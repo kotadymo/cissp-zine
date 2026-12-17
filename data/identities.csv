@@ -1,0 +1,5 @@
+"identity_id","identity_type","role","status"
+"I01","human","security_analyst","active"
+"I02","human","asset_owner","active"
+"I03","human","new_role","active"
+"I04","service","ai_assistant","active"

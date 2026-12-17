@@ -1,0 +1,5 @@
+"asset_id","owner_role","classification","lifecycle_status","service_id"
+"A01","service_owner","restricted","active","S01"
+"A02","identity_owner","internal","active","S02"
+"A03","legal_owner","restricted","legal_hold","S01"
+"A04","development_owner","restricted","review","S03"

@@ -1,0 +1,35 @@
+{
+  "fixture_version": "1.0",
+  "risk": {
+    "asset_value": 10000000,
+    "loss_fraction": 0.2,
+    "aro_before": 0.5,
+    "aro_after": 0.1,
+    "annual_control_cost": 300000,
+    "sle": 2000000,
+    "ale_before": 1000000,
+    "ale_after": 200000,
+    "net_benefit": 500000
+  },
+  "recovery": {
+    "service_id": "S01",
+    "actual_rto_hours": 3,
+    "actual_rpo_hours": 1.5,
+    "rto_met": true,
+    "rpo_met": false
+  },
+  "expected_counts": {
+    "services": 3,
+    "assets": 4,
+    "identities": 4,
+    "access_requests": 3,
+    "risks": 3,
+    "controls": 3,
+    "bia": 3,
+    "events": 4,
+    "evidence": 4,
+    "test_results": 2,
+    "suppliers": 1,
+    "changes": 2
+  }
+}

@@ -1,0 +1,4 @@
+"service_id","owner_role","criticality","dependencies"
+"S01","service_owner","high","S02"
+"S02","identity_owner","high",""
+"S03","development_owner","medium","S02"

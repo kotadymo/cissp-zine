@@ -1,0 +1,5 @@
+"evidence_id","source","collected_at","custodian_role","verification_status","event_id"
+"E01","synthetic_access_review","2027-01-11T09:10:00Z","audit_role","verified","EV01"
+"E02","synthetic_retest","2027-01-15T10:10:00Z","audit_role","verified","EV02"
+"E03","synthetic_alert","2027-01-18T09:10:00Z","soc_role","unconfirmed","EV03"
+"E04","synthetic_exercise","2027-01-19T12:00:00Z","continuity_role","verified","EV04"

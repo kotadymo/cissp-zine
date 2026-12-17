@@ -1,0 +1,5 @@
+"event_id","service_id","synthetic_time","category","evidence_status","episode"
+"EV01","S02","2027-01-11T09:00:00Z","stale_access","verified","11"
+"EV02","S02","2027-01-15T10:00:00Z","access_correction","verified","45"
+"EV03","S01","2027-01-18T09:00:00Z","anomaly","unconfirmed","57"
+"EV04","S01","2027-01-19T09:00:00Z","recovery_exercise","verified","59"

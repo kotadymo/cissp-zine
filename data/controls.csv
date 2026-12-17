@@ -1,0 +1,4 @@
+"control_id","risk_id","type","owner_role","implementation_status"
+"C01","R01","preventive","service_owner","proposed"
+"C02","R02","corrective","identity_owner","planned"
+"C03","R03","detective","development_owner","planned"
