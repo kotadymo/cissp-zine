@@ -1,0 +1,79 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 027
+Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・ハッシュ・署名｜秘密のメッセージを守るには？【027】
+ファイル名: 027-cissp-cryptography.html
+パーマリンク: 027-cissp-cryptography
+検索向け説明文: 連絡文書の保護要求から、暗号化、ハッシュ、MAC、デジタル署名、認証付き暗号を目的別に学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 暗号技術, 共通鍵暗号, 公開鍵暗号, ハッシュ, デジタル署名
+ステータス: P2代表試作第1稿・独立校閲待ち・Blogger未投稿
+対応学習項目: 3.6（2024年版）
+使用データ: data/assets.csv（A01）、data/services.csv（S01）
+アイキャッチ案: 連絡文書を囲む暗号・署名・ハッシュの青い概念パネル。
+アイキャッチ予定: cissp/images/cissp-027.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>暗号化すれば、文書の内容も送り主も信用できるのでしょうか。</strong> 連絡文書の保護要求から、暗号化、ハッシュ、MAC、デジタル署名、認証付き暗号を目的別に学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>暗号化だけでは答えられない要求</h2>
+<p>映画の任務では、受け取った情報が意図した相手から届いたものか、その内容が信用できるかという疑問が緊張を生む。情報を読めないようにすることと、情報の正しさを確認することは、別の要求である。</p>
+<p>支援局では連絡基盤S01の更新に向け、情報資産A01の文書を関係機関に共有する方法を検討していた。資産の分類と設計原則は既に整理している。今回の会議で所有者は、許可されていない人には内容を読ませず、受領者が文書の改変や送り主の確認に必要な根拠を得られるようにしてほしいと説明した。</p>
+<p>まきは暗号化済みというラベルを設計資料に付けようとしたが、要求欄の三つの条件が気になった。暗号化しただけで改変を必ず検知できるのか。誰が文書を作ったかを第三者に説明できるのか。鍵を持つ人が変わったらどうするのか。設計資料にはまだ答えがなかった。</p>
+<p>支援ナビゲーターは要求を別々のカードに書き出した。カードの間には、機密性、完全性、送り主の真正性という見出しがある。まきは、暗号技術を製品名で選ぶ前に、各カードの意味を整理することにした。</p>
+
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化は機密性を守ります。でも、暗号化だけで完全性も送り主の証明も保証されるわけではないんですよね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。適切な認証付き暗号なら機密性と完全性・データの真正性を保護できる。一方で暗号方式によっては改変検知を別に設計する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>文書のハッシュ値を比べれば、改変の確認ができそうです。ハッシュは暗号化とは違って復号しないんですよね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。ただし比較するハッシュ値が信頼できることが前提だ。文書とハッシュ値の両方が置き換わったら、単なる一致だけでは送り主を確認できない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>秘密鍵を共有する相手との間ならMACが使えますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>共通の秘密鍵を持つ相手との改変検知や真正性の確認に使える。ただ、その鍵を持つ複数人のうち誰が作ったかを第三者に証明する用途には限界がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>それならデジタル署名が必要な場面もありますね。署名者の秘密鍵で署名を作り、公開鍵で検証する。公開鍵自体を信頼できることも必要です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いい理解だ。署名は内容を秘密にする機能ではないし、署名が検証できても法的な否認防止が無条件に成立するわけではない。鍵の管理、本人との結び付き、証跡が重要になる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>要求ごとに適した機能を選んで組み合わせます。独自の暗号方式を作るのではなく、検証された方式と実装を使いましょう。</p></div></div>
+</div>
+
+<h2>共通鍵暗号と公開鍵暗号</h2>
+<p>共通鍵暗号（Symmetric Cryptography）は暗号化と復号に同じ秘密鍵、または密接に関連する秘密鍵を用いる方式である。AESは代表例で、大量のデータを効率よく保護する用途に向く。鍵が許可されていない相手に渡れば、保護が損なわれるため、安全な鍵の生成、配布、保管、更新、廃止が必要になる。</p>
+<p>ブロック暗号は一定長のブロックを処理する原始的な機能であり、そのままでは文書全体の保護方式を決めたことにならない。適切な利用モード、認証、乱数やノンスの管理が必要である。ストリーム暗号も用途に応じた方式選定と鍵・ノンス管理が重要になる。実装には専門的なレビューを受けた標準的なライブラリを用いる。</p>
+<p>公開鍵暗号（Asymmetric Cryptography）は公開鍵と秘密鍵の組を使う。用途に応じて暗号化、鍵確立、署名などを行う。ただし、すべての公開鍵方式がこれらの機能を全部提供するわけではない。RSAや楕円曲線に基づく方式も、用途や具体的なアルゴリズムによって機能が異なる。</p>
+<p>現実の通信保護では、公開鍵技術で相手を確認したり共有秘密を確立したりし、その後に共通鍵技術でデータを効率よく保護する組み合わせが使われる。公開鍵が公開されていることと、その鍵が正しい相手のものと確認できていることは別である。証明書と信頼の管理は次回で扱う。</p>
+<h2>ハッシュ・MAC・デジタル署名</h2>
+<p>暗号学的ハッシュ関数（Cryptographic Hash Function）は任意長の入力から一定長のダイジェストを生成する。SHA-256などが例であり、暗号化と違って元の文書を復号するためのものではない。適切な暗号学的ハッシュには原像計算困難性、第二原像計算困難性、衝突困難性などの性質が求められる。</p>
+<p>信頼できる原本のダイジェストと現在の文書から計算したダイジェストを比較すれば、改変の有無を判断する根拠になる。ただし一致は絶対的な数学上の同一性を保証するものではなく、ハッシュ関数の性質や比較元の信頼性に依存する。鍵を使わないハッシュだけでは、作成者の認証はできない。</p>
+<p>メッセージ認証コード（Message Authentication Code、MAC）は秘密鍵を使って認証用の値を生成し、メッセージの完全性とデータの真正性を確認するために用いる。HMACはハッシュ関数を利用するMACの一種である。共通の鍵を持つ者が認証値を生成できるため、第三者への署名者の証明とは性質が異なる。</p>
+<p>デジタル署名（Digital Signature）は署名者の秘密鍵で署名値を生成し、対応する公開鍵で検証する。適切に運用すれば文書の完全性、署名者の真正性、否認防止を支える証拠を提供できる。署名は文書を読めなくする機能ではない。署名用の秘密鍵が侵害された場合や署名者の本人確認が不十分な場合、署名の意味を再評価する必要がある。</p>
+<p>否認防止は暗号アルゴリズムだけの性質として絶対に保証できるものではない。鍵の管理、証明書の有効性、署名時点、業務記録、適用法令などを含めて評価する。署名の検証成功と、文書の内容が真実であることも別である。承認の権限や文書の内容は別途確認する。</p>
+<h2>認証付き暗号と鍵管理</h2>
+<p>認証付き暗号（Authenticated Encryption）は暗号化による機密性と認証による完全性・データ真正性を組み合わせる。AEADは暗号化しない関連データも認証対象にできる方式で、AES-GCMなどが例である。認証タグの検証、鍵やノンスの適切な管理など、方式の前提を守る必要がある。</p>
+<p>暗号方式を選ぶ際には、保護の目的、情報の機密性保持期間、処理性能、運用能力、互換性、適用される基準を確認する。暗号の強度はアルゴリズムや鍵長だけで決まらず、実装、乱数、鍵管理、更新方針にも依存する。古い方式を選ぶことや独自方式を作ることは避け、適用時点の標準と組織方針を確認する。</p>
+<p>鍵はライフサイクル全体で管理する。生成と用途の決定、保管、配布、利用権限、更新、失効、廃棄の責任を明確にする。暗号化用と署名用など用途の異なる鍵の混用は避ける。鍵が失われたときの復旧要求と、漏えいした場合の対応は別々に設計する。</p>
+
+<div class="table-scroll"><table><caption>暗号機能と保護目的（適切な実装・鍵管理が前提）</caption><thead><tr><th scope="col">機能</th><th scope="col">主な役割</th><th scope="col">注意点</th></tr></thead><tbody><tr><th scope="row">共通鍵暗号</th><td>機密性</td><td>認証を備えない方式では改変検知を別途考える</td></tr><tr><th scope="row">公開鍵技術</th><td>暗号化・鍵確立・署名など</td><td>方式ごとに用途が異なる</td></tr><tr><th scope="row">ハッシュ</th><td>信頼できる基準との改変比較</td><td>鍵なしでは送り主を認証しない</td></tr><tr><th scope="row">MAC</th><td>完全性・データ真正性</td><td>共有鍵の保有者を個別に証明できない</td></tr><tr><th scope="row">デジタル署名</th><td>完全性・真正性・否認防止を支援</td><td>機密性は別に確保する</td></tr><tr><th scope="row">AEAD</th><td>機密性と認証</td><td>共有鍵方式では署名者の証明とは異なる</td></tr></tbody></table></div>
+
+<h2>実務例・演習</h2>
+<p>まきはA01の文書保護について、許可された相手以外に読ませない要求には適切な暗号化、改変検知には認証付きの方式、組織間の承認文書の署名者を検証する要求にはデジタル署名という対応を整理した。必要ならこれらを組み合わせる。具体的な方式の導入は互換性や管理責任を確認してから承認を受ける。</p>
+<p>読者は三つの独立した例で考えてみよう。公開してよいファイルの配布元が提示したダイジェストを確認する場合、秘密にする必要はない。二つのシステム間で機密のメッセージを共有する場合は、認証付き暗号が候補になる。承認者の署名を検証して記録を残す場合はデジタル署名と信頼できる公開鍵の管理が必要になる。</p>
+<p>同じ方式を全場面に当てはめるのではなく、何を保証したいのか、その保証の前提は何か、鍵や証拠の責任者は誰かを説明できることが目標だ。今回の設計表は提案段階で、実際の暗号導入や安全性評価の完了を意味しない。</p>
+
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>文書を秘密にする必要はなく、信頼できる既存のダイジェストと比較して改変を調べたい。適切な機能はどれか。</p>
+<ol type="A"><li>共通鍵暗号</li><li>暗号学的ハッシュ</li><li>ネットワーク分離</li><li>アクセスログ</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>機密性の保護が主目的である。</li><li><strong>正しい：</strong>信頼できる比較元がある場合の改変確認に適する。</li><li><strong>誤り：</strong>通信範囲の制御であり文書の比較機能ではない。</li><li><strong>誤り：</strong>行為の記録でありダイジェスト比較ではない。</li></ol></details>
+<h3>第2問</h3><p>共通の秘密鍵を共有する複数人がMACを生成できる。この方式の限界はどれか。</p>
+<ol type="A"><li>改変検知が原理的に不可能</li><li>鍵がなくても必ず正しいMACを作れる</li><li>共有鍵保有者のうち誰が生成したかをMACだけで第三者に証明できない</li><li>必ず文書を暗号化する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>MACは完全性の確認に用いられる。</li><li><strong>誤り：</strong>適切なMACには秘密鍵が必要。</li><li><strong>正しい：</strong>共有鍵の保有者を個別に区別できない。</li><li><strong>誤り：</strong>MAC自体は暗号化機能ではない。</li></ol></details>
+<h3>第3問</h3><p>機密文書の保護と承認者の署名検証を両方求められた。最善の設計方針はどれか。</p>
+<ol type="A"><li>適切な暗号化と署名を組み合わせ、鍵の信頼性と管理も確認する</li><li>署名だけで機密性も保証する</li><li>ハッシュ値だけを保存すれば本人を証明できる</li><li>独自暗号を作って標準の検証を省く</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>異なる要求に対応し運用上の前提も考慮する。</li><li><strong>誤り：</strong>署名は暗号化ではない。</li><li><strong>誤り：</strong>鍵なしハッシュは本人認証を提供しない。</li><li><strong>誤り：</strong>検証不足によるリスクが増える。</li></ol></details>
+
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化、ハッシュ、署名を目的で分けられました。次は公開鍵が誰のものかをどう確認するかですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まさに次の課題だよ。証明書や信頼関係、鍵の更新を整理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>公開されている鍵ならどれでも信用していい、とは言えませんね。</p></div></div>
+</div>
+
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（3.6）</a></li><li><a href="https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines">NIST Cryptographic Standards and Guidelines</a></li><li><a href="https://csrc.nist.gov/pubs/fips/186-5/final">NIST FIPS 186-5 Digital Signature Standard</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D GCM and GMAC</a></li></ul><p>参照日：2026年12月17日。試験範囲・規格・法令は適用時点を確認してください。</p>
+
+</article>

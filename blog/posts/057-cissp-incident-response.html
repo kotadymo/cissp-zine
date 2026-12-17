@@ -1,0 +1,79 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 057
+Bloggerタイトル: 【CISSP】インシデント対応 検知・分析・封じ込め・復旧｜機密情報が漏れたかもしれません！【057】
+ファイル名: 057-cissp-incident-response.html
+パーマリンク: 057-cissp-incident-response
+検索向け説明文: 未確認の異常イベントを起点に、証拠保全、対応権限、業務影響、復旧と事後改善を状況判断として学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, インシデント対応, SOC, 証拠保全, NIST CSF
+ステータス: P2代表試作第1稿・独立校閲待ち・Blogger未投稿
+対応学習項目: 7.6（2024年版）
+使用データ: data/events.csv（EV03）、data/evidence.csv（E03）、data/services.csv（S01）
+アイキャッチ案: 青い監視室で未確認アラートを検討する馬木まき。疑いと確認済みを分けた表示。
+アイキャッチ予定: cissp/images/cissp-057.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>監視画面に異常が表示されたとき、すぐに漏えいと断定してよいのでしょうか。</strong> 未確認の異常イベントを起点に、証拠保全、対応権限、業務影響、復旧と事後改善を状況判断として学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>未確認のアラートが届いた朝</h2>
+<p>映画の任務では、断片的な情報が集まる中で判断を求められることがある。情報セキュリティでも、異常の最初の報告には不確実な点が多い。急いで対応する必要と、誤った結論を出さない必要は、同時に存在する。</p>
+<p>架空の2027年1月18日、支援局の連絡基盤S01に関する異常報告EV03が記録された。監視担当者が報告し、証拠候補E03として記録を保全する手続を開始した。記録上の状態は未確認であり、実際の機密情報の外部流出が確認されたわけではない。</p>
+<p>まきの机に届いた報告を見た職員は、資料が漏れたのではないかと心配した。別の職員は、誤検知なら問題ないとして通常業務を続けたいと言った。連絡基盤を不用意に止めれば救援活動に影響し、逆に根拠を確認せず放置すれば被害が広がる可能性もある。</p>
+<p>以前の権限管理の問題では、まきは記録と承認を区別することを学んだ。今回も、異常報告と漏えいの確定を混同しない。ただし、確認が完了するまで何もしないという意味でもない。まきは対応手順に従い、責任を持つインシデント対応チームに報告する。</p>
+
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>EV03は未確認ですね。でも、何も起きていないと決めるのも早いです。対応チームに報告し、E03の保全状況を確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いいね。観測された事実、影響の推定、未確認の事項を分けよう。緊急性は影響や進行中の危険に応じて判断する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>連絡基盤を全部止めるべきだという声もあります。以前のBIAでは重要なサービスと整理しました。停止する場合は救援への影響も考えないと。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>封じ込めは被害拡大を抑えるための活動だ。必要な緊急措置は、既定の手順と委任された権限の範囲で実施する。常に全体停止が最適とは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人の安全や進行中の重大な被害が関係するなら、証拠の完全な確認を待てない場合もありますね。その理由と実施内容を記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。証拠保全と業務継続を考慮しつつ、必要な対応を遅らせない。法務やプライバシー担当にも所定の経路で連携する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>外部への通知も、私が勝手に漏えい確定と発表するわけにはいきません。ただ、適用される通知義務の期限があるなら、確定を待てないこともあります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>適用法令、契約、所定の基準に従って、権限を持つ担当が判断する。確認済みの内容と不確実な点を正確に伝えることが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>今回の記録には、異常は報告済み、漏えいの有無は未確認、対応チームで評価中と書きます。復旧したら終わりではなく、改善まで追跡したいです。</p></div></div>
+</div>
+
+<h2>イベントとインシデントの区別</h2>
+<p>セキュリティイベント（Security Event）はシステムやネットワークなどで観測された出来事を指す。監視により通常の活動や異常候補が記録されることがある。一方、セキュリティインシデント（Security Incident）は情報の保護に対する実際または差し迫った悪影響など、組織が定義する対応対象の条件を満たす事象である。定義や分類基準は組織と適用規則に従う。</p>
+<p>異常イベントがすべて侵害を意味するわけではない。正常な変更や誤検知によって異常表示が出る場合もある。しかし確証がないことは、安全が確認されたことでもない。対応手順に沿ってトリアージし、緊急度、影響範囲、必要な追加情報を整理する。</p>
+<p>インシデント分類と事実認定は異なる。調査や対応を開始するためにインシデントとして扱っても、情報漏えいの事実を確定したわけではない。今回のEV03については、漏えいが起きたか、影響を受けた情報があるか、原因は何かといった事項を未確認として扱う。</p>
+<h2>対応を組織的な活動として捉える</h2>
+<p>インシデント対応（Incident Response）には、検知、分析、封じ込め、原因・悪影響の除去、復旧、報告、事後改善などの活動が含まれる。教材では活動の目的を分けて説明するが、実際の対応は常に厳密な一方向の順序で進むわけではない。複数の作業が並行し、新しい証拠によって判断が変わることもある。</p>
+<p>NIST SP 800-61 Rev.3はCSF 2.0と整合するインシデント対応の考え方を示す。Govern、Identify、Protectに関連する準備やリスク管理がDetect、Respond、Recoverの活動を支え、対応から得た教訓を継続的改善に活用する。従来の段階的な説明モデルと現行の統合的な考え方を混同せず、平時から対応能力を整えることを重視する。</p>
+<p>準備では対応計画、責任分担、連絡経路、証拠取扱い、優先順位、演習を整備する。検知・分析では観測事実と推測を区別し、事業影響と緊急度を評価する。封じ込めでは悪影響の拡大を抑え、対象範囲や業務上の副作用を考慮する。</p>
+<p>原因や悪影響の除去、復旧では、承認された是正、サービスの安全な再開、確認済みの結果と残るリスクを扱う。事業継続・復旧の要求を満たしたかは別途検証する。復旧したという事実だけで、原因が完全に解消したことや再発しないことを保証するものではない。</p>
+<p>事後改善では、対応時間だけでなく、判断に必要だった情報、連絡の遅れ、統制の不備、再発防止策を確認する。責任追及だけを目的とせず、改善担当、期限、効果確認を決める。重要な事項はリスク登録簿や教育計画に戻す。</p>
+<h2>証拠・通知・権限</h2>
+<p>調査のために取得した記録については、取得時点、出所、管理担当、取扱い履歴、検証状態を明確にする。証拠の来歴や取扱いの連鎖（Chain of Custody）は、後から記録の信頼性を説明するために重要である。必要な権限のもとで保全し、無関係な個人情報を漫然と収集しない。</p>
+<p>対応担当は人の安全、進行中の被害、業務継続、証拠保全を総合して判断する。切迫した被害を止めるために緊急対応が必要な場合は、既定の権限と手順に沿って行い、理由と結果を記録する。証拠保全を理由にあらゆる対応を延期することも、急いでいることを理由に記録を無視することも適切ではない。</p>
+<p>法令や契約に基づく通知・報告要件は法域、情報の種類、事象の重大性などで異なる。通知期限の起算条件も一律ではない。担当者は所定の手順で法務・プライバシー担当や責任者に連携し、必要な通知を遅らせないようにする。未確認の事項を確定事実として伝えたり、すべての事実がそろうまで必ず通知しないと決めたりしてはいけない。</p>
+<p>支援AIは情報を整理できるが、権限を持つ対応責任者の代わりに業務停止や対外発表を承認しない。記録の分析結果も検証が必要である。対応中に得た情報は必要な関係者だけに共有し、状況に応じて更新する。</p>
+
+<div class="table-scroll"><table><caption>対応活動と判断根拠（机上演習用の整理）</caption><thead><tr><th scope="col">活動</th><th scope="col">目的</th><th scope="col">確認する事項</th></tr></thead><tbody><tr><th scope="row">準備</th><td>対応能力を整える</td><td>役割・計画・訓練</td></tr><tr><th scope="row">検知と分析</th><td>異常と影響の評価</td><td>事実・疑い・緊急度</td></tr><tr><th scope="row">封じ込め</th><td>悪影響の拡大抑制</td><td>権限・安全・業務影響</td></tr><tr><th scope="row">除去と復旧</th><td>是正・安全な再開</td><td>検証・継続要求・残余リスク</td></tr><tr><th scope="row">報告・改善</th><td>説明責任と再発防止</td><td>通知基準・証跡・改善担当</td></tr></tbody></table></div>
+
+<h2>実務例・演習</h2>
+<p>EV03の記録には、対象サービスS01、観測時点2027年1月18日09:00 UTC、分類anomaly、evidence_statusはunconfirmedとある。E03は同日09:10 UTCの証拠候補で、verification_statusもunconfirmedである。確定しているのは異常が報告され、その候補記録が存在することだ。情報流出の有無、影響範囲、原因、必要な措置は別の情報をもとに評価する。</p>
+<p>まきの状況報告は、観測事実、評価中の事項、現在の対応、次に判断する責任者、更新時点という欄で構成する。対応チームへの連携と記録の保全を行い、必要な措置は権限者が手順に従って選ぶ。人命や進行中の重大な危険が判明した場合は緊急手順を適用する。今回の台帳にはそのような危険が確認済みであるという情報はない。</p>
+<p>読者は、仮に追加調査で正当な業務変更と確認された場合と、悪影響が進行中と確認された場合で、優先する判断がどのように違うかを考えてみよう。いずれも教材内の仮定であり、EV03の結果を確定させるものではない。最初の対応判断を後から検証できるように記録することが共通して重要だ。</p>
+
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>EV03は異常報告だが証拠の状態は未確認である。現時点で最も適切な記述はどれか。</p>
+<ol type="A"><li>情報漏えいが確定した</li><li>誤検知と確定した</li><li>異常が報告され、影響と原因を評価中である</li><li>対応の必要はない</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>漏えいを示す確定証拠がない。</li><li><strong>誤り：</strong>誤検知と判断する根拠もない。</li><li><strong>正しい：</strong>事実と不確実性を区別している。</li><li><strong>誤り：</strong>未確認でも評価と必要な対応が求められる。</li></ol></details>
+<h3>第2問</h3><p>進行中の重大な危険があり、緊急措置が必要と判断された。担当者の適切な行動はどれか。</p>
+<ol type="A"><li>既定の権限と緊急手順に従い、必要な対応と記録を行う</li><li>証拠の全確認が終わるまで必ず何もしない</li><li>記録を残さずに独断で全サービスを停止する</li><li>公開SNSで未確認の原因を発表する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>安全・被害抑制と権限・証跡を両立する。</li><li><strong>誤り：</strong>必要な措置が遅れる可能性がある。</li><li><strong>誤り：</strong>範囲、権限、業務影響、記録を無視している。</li><li><strong>誤り：</strong>不正確な情報の外部公開は適切でない。</li></ol></details>
+<h3>第3問</h3><p>インシデントから復旧した後の最善の対応はどれか。</p>
+<ol type="A"><li>復旧したので評価を終了する</li><li>根拠なく再発しないと宣言する</li><li>記録をすべて直ちに消去する</li><li>復旧の検証、事後レビュー、改善担当と効果確認を整理する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>改善や残余リスクが未評価になる。</li><li><strong>誤り：</strong>復旧は再発防止の保証ではない。</li><li><strong>誤り：</strong>保持・証拠・法令上の要件を無視している。</li><li><strong>正しい：</strong>対応の結果を検証し継続的改善につなげる。</li></ol></details>
+
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>漏えいの確定を急がず、対応の開始も遅らせない。記録には分かっていることと分からないことを分けました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、是正のために急いで更新する場合のリスクも考えよう。変更で新しい業務影響を生むことがある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対応したつもりで別の障害を起こさないように、変更の判断と検証も学びます。</p></div></div>
+</div>
+
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（7.6）</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev.3 Incident Response</a></li><li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a></li></ul><p>参照日：2026年12月17日。試験範囲・規格・法令は適用時点を確認してください。</p>
+
+</article>

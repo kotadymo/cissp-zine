@@ -1,0 +1,77 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 001
+Bloggerタイトル: 【CISSP】CISSPとは？8ドメインと情報セキュリティの基礎｜馬木まき、機密情報を守る任務に就く！【001】
+ファイル名: 001-cissp-introduction.html
+パーマリンク: 001-cissp-introduction
+検索向け説明文: 国際連携組織に配属された馬木まきと、CISSPの8領域、資格の位置付け、事業目的と情報保護の関係を学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, CISSP入門, リスク管理, セキュリティガバナンス
+ステータス: P2代表試作第1稿・独立校閲待ち・Blogger未投稿
+対応学習項目: 1.1, 1.3（8領域概観）（2024年版）
+使用データ: data/services.csv（S01〜S03）
+アイキャッチ案: 青い指令室で任務資料を受け取る馬木まきと支援ナビゲーター。8領域を示す抽象的なパネル。
+アイキャッチ予定: cissp/images/cissp-001.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>誰にも情報を見せなければ、最も安全なのでしょうか。</strong> 国際連携組織に配属された馬木まきと、CISSPの8領域、資格の位置付け、事業目的と情報保護の関係を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>情報を守る任務の始まり</h2>
+<p>映画『ミッション：インポッシブル』の世界では、限られた情報をもとに人が判断し、組織が協力して任務を遂行する。情報が誤っていたり、必要な相手に届かなかったりすれば、任務そのものが危うくなる。ここからは、その緊張感を情報セキュリティの仕事に置き換えた独自の物語である。</p>
+<p>オービット支援局は、国際的な救援活動や危機対応のための連絡基盤を運用する架空の組織だ。壁一面の画面には救援拠点の稼働状態が表示され、職員たちが関係機関との連絡を続けている。新任の情報セキュリティ担当者、馬木まきは、配属初日からその忙しさに圧倒された。</p>
+<p>局長は一冊の任務資料を机に置いた。連絡基盤S01には外部へ公開できない資料がある。しかし、必要な職員が期限内にその資料を読めなければ、支援活動は滞る。局長は「情報を守るために何をするか」ではなく、「組織の目的を達成しながら、何を守るか」を説明してほしいと言った。</p>
+<p>まきは資料を閉じ、誰にもアクセスさせない仕組みなら漏えいの心配が減ると答えた。隣にいた銀色の人型AI、支援ナビゲーターは、救援担当者の画面を指し示した。そこには業務に必要な連絡を待つ表示がある。まきは口をつぐんだ。守ること自体が目的ではなかったのだ。</p>
+
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>私、初日から答えを間違えた気がします。情報を厳しく制限すれば安全だと思ったのに、それでは任務を妨げてしまいます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>漏えい防止は必要だよ。ただ、必要な人が正しい情報を必要な時に使えることも大切だ。局長が守りたいのは資料だけではなく、救援という事業目的なんだ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、全員に便利な仕組みを作ればいいわけでもないですね。誰が何を使う必要があるのか、先に確認しないと。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その判断を支える知識の体系を学ぶのが、CISSPの学習だ。資格の名前はCertified Information Systems Security Professional。技術だけでなく、組織の責任、リスク、運用、設計を横断して考える。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ネットワークや暗号の専門家になる試験だと思っていました。経営や人の問題も範囲なんですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。例えば暗号を導入する費用、鍵を管理する責任、障害時に業務を続ける方法は別々の問題ではない。設計が良くても運用が伴わなければ、期待した効果は得られない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>私が対策を選んで、残った危険も引き受ければ早そうですが……私にその権限があるとは限りませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>担当者は根拠を集めて提案できる。組織が定めた権限を持つ責任者が、残余リスクを受け入れるか判断する。君の役割を明確にすることもセキュリティの一部だよ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>なるほど。技術を使う前に、目的、守る対象、責任者、判断の根拠を整理する。これが私の最初の任務ですね。</p></div></div>
+</div>
+
+<h2>CISSPはどのような資格か</h2>
+<p>CISSPはISC2が認定する情報セキュリティの資格である。個別製品の操作や特定の技術だけでなく、セキュリティプログラムを設計し、管理し、評価するための広い知識を扱う。例えば、認証を強くすることと、業務で安全かつ継続的に利用できることの両方を検討する。対策の選択理由を説明できることが重要になる。</p>
+<p>受験と認定は分けて理解したい。原則として現行の8領域のうち2領域以上で通算5年の対象実務経験が必要となる。所定の学位または認められた資格による免除は最大1年で、対象条件は公式の経験要件に従う。経験不足でも試験に合格し、Associate of ISC2となって所定期間内に経験を積む経路がある。AssociateはCISSP認定そのものではない。</p>
+<p>2024年4月15日適用の試験範囲では、CAT方式、100〜150問、最大3時間が基本である。合格基準の700点は1000点尺度であり、単純な正答率70%を意味しない。問題の形式や数も固定式の練習問題とは異なる。2027年4月15日から新Outlineが適用される予定なので、受験日と公式資料の版を合わせる必要がある。本教材の初稿は現行版を基準にする。</p>
+<h2>セキュリティは事業の目的から考える</h2>
+<p>情報セキュリティは情報の機密性、完全性、可用性を保つための活動である。機密性は許可された者だけが情報にアクセスできること、完全性は情報が不適切に変更・破壊されないこと、可用性は許可された利用者が必要な時に情報やサービスを使えることである。三つはCIAと呼ばれ、次回で詳しく扱う。</p>
+<p>三つの性質は、いつも同じ強さで優先されるわけではない。救援活動中に連絡が途絶えれば、人の安全に影響する可能性がある。一方、公開できない資料の無制限な共有も容認できない。業務の目的、扱う情報、影響、法令、利用者の要求から、必要な保護水準を決めることになる。</p>
+<p>リスクは不確実性を伴う。担当者がすべての危険をなくすと約束することはできない。対策の導入後にも残るリスクを残余リスクと呼ぶ。評価、対策の提案、受容の判断、対策の実施、効果の検証は役割が異なる。責任者の承認が必要な場面で、担当者やAIが独断で承認してはいけない。</p>
+<p>例えばS01の利用制限を変更するときには、資料の所有者が利用要求を整理し、セキュリティ担当がリスクと統制を評価し、運用担当が承認された変更を実施する。監査担当はその記録や有効性を独立して評価できる。規模によって役割を兼ねる場合もあるが、責任と利益相反への配慮は必要だ。</p>
+<h2>8つの領域を一つの仕事として捉える</h2>
+<p>CISSPの8ドメインは独立した科目の寄せ集めではない。情報を分類するには組織の方針が必要であり、保護のためには設計やアクセス制御が必要になる。対策を導入すれば、適切に機能するか評価し、運用で維持する。新しいソフトウェアの開発にも同じ目的を反映する。表は支援局の業務と各領域の関係を示した独自の例である。</p>
+<p>このシリーズでは前半で責任とリスク、資産と設計を理解し、後半で通信、権限、評価、運用、開発をつなぐ。暗号を知っているだけでは適切な資料共有を決められないし、監査ログを持っているだけでは監査の独立性を保証できない。学習した知識を判断の場面で組み合わせることを目標にする。</p>
+<p>ISC2の職業倫理も学習の中心になる。専門家の判断は組織の短期的な都合だけでなく、公共の利益、信頼、適法な行動、能力に見合った業務を考慮する必要がある。担当者に許されていない情報閲覧や調査は、任務のためという理由だけでは正当化されない。疑義がある場合には適切な相談・報告経路を利用する。</p>
+
+<div class="table-scroll"><table><caption>2024年版8ドメインと支援局の仕事</caption><thead><tr><th scope="col">領域・出題比率</th><th scope="col">支援局での例</th></tr></thead><tbody><tr><th scope="row">D1 セキュリティとリスク管理（16%）</th><td>方針、責任、倫理、リスク評価、事業継続</td></tr><tr><th scope="row">D2 資産のセキュリティ（10%）</th><td>資料の分類、保管、保持・廃棄</td></tr><tr><th scope="row">D3 アーキテクチャとエンジニアリング（13%）</th><td>安全設計、暗号、施設の保護</td></tr><tr><th scope="row">D4 通信とネットワーク（13%）</th><td>組織間通信、ネットワーク分離</td></tr><tr><th scope="row">D5 IDとアクセス管理（13%）</th><td>本人確認、権限付与、異動時の見直し</td></tr><tr><th scope="row">D6 評価とテスト（12%）</th><td>統制の有効性の検証、監査</td></tr><tr><th scope="row">D7 セキュリティ運用（13%）</th><td>監視、インシデント対応、復旧</td></tr><tr><th scope="row">D8 ソフトウェア開発（10%）</th><td>安全な開発・調達・受入</td></tr></tbody></table></div>
+
+<h2>実務例・演習</h2>
+<p>支援局の初期サービス台帳にはS01連絡基盤、S02 ID管理、S03開発環境が登録されている。S01はS02に依存しているので、連絡基盤だけを正常にしてもID管理が利用できないと業務が続けられない場合がある。まだ具体的な復旧目標や統制の評価は決まっていない。</p>
+<p>まきが最初に作る任務メモには、目的を「許可された職員に正しい連絡情報を適時提供する」、資産を「連絡資料と連絡基盤」、関係者を「所有者、運用担当、セキュリティ担当、利用者」と書く。リスク欄には漏えい、誤情報、利用不能の可能性を挙げる。対策の決定は必要な情報を確認してから行う。</p>
+<p>読者も自分の職場や架空の図書館を題材に、何のためのサービスか、どの情報が必要か、誰が判断するかを三行で整理してみよう。最初から製品名や対策を並べる必要はない。目的を先に書けば、その後の対策が過剰なのか不足なのかを議論する基準になる。</p>
+
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>CISSP認定について最も適切な説明はどれか。</p>
+<ol type="A"><li>試験合格だけで必ず認定される</li><li>経験要件などの認定条件を満たす必要がある</li><li>特定の暗号製品の操作だけを証明する</li><li>経験不足の場合は一切受験できない</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>試験合格と認定は別である。</li><li><strong>正しい：</strong>所定の実務経験等が必要であり、公式要件を確認する。</li><li><strong>誤り：</strong>8領域にわたる広い知識を扱う。</li><li><strong>誤り：</strong>Associate of ISC2の経路がある。</li></ol></details>
+<h3>第2問</h3><p>必要な職員が連絡情報を時間内に使用できない問題は、CIAのどれと最も直接的に関係するか。</p>
+<ol type="A"><li>完全性</li><li>機密性</li><li>可用性</li><li>否認防止</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>不適切な変更・破壊に関する性質。</li><li><strong>誤り：</strong>許可された者へのアクセス制限に関する性質。</li><li><strong>正しい：</strong>必要時に利用可能であることが直接の問題。</li><li><strong>誤り：</strong>行為を後から否定しにくくする性質。</li></ol></details>
+<h3>第3問</h3><p>セキュリティ担当者が残余リスクを発見した場合、最も適切な行動はどれか。</p>
+<ol type="A"><li>独断で受容する</li><li>評価を隠して導入を急ぐ</li><li>すべてのサービスを恒久停止する</li><li>根拠と対策案を権限を持つ責任者へ提示する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>受容には組織が定めた権限が必要。</li><li><strong>誤り：</strong>説明責任を損なう。</li><li><strong>誤り：</strong>状況・事業影響を無視した過剰な判断。</li><li><strong>正しい：</strong>担当者の役割と決定権を区別している。</li></ol></details>
+
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>情報を守ることは、業務を止めないこととも関係するんですね。任務メモには目的と責任者から書きます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いいね。次はCIAの三つの性質を、実際の困りごとと結び付けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>秘密が守られていても、間違った情報が届いたら困ります。三つの違いをちゃんと理解したいです。</p></div></div>
+</div>
+
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-experience-requirements">ISC2 CISSP Experience Requirements</a></li><li><a href="https://www.isc2.org/insights/2026/11/cissp-exam-outline-update">ISC2 2027年版改訂案内</a></li></ul><p>参照日：2026年12月17日。試験範囲・規格・法令は適用時点を確認してください。</p>
+
+</article>

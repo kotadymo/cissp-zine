@@ -1,0 +1,77 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 012
+Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策費｜その対策にいくらかけるべき？【012】
+ファイル名: 012-cissp-risk-analysis.html
+パーマリンク: 012-cissp-risk-analysis
+検索向け説明文: 架空の支援局のリスク登録簿を使い、定量評価・定性評価・残余リスクと対策の費用効果を解説します。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, リスク評価, SLE, ARO, ALE
+ステータス: P2代表試作第1稿・独立校閲待ち・Blogger未投稿
+対応学習項目: 1.9（2024年版）
+使用データ: data/risks.csv（R01）、data/expected_results.json（risk）
+アイキャッチ案: 予算審査の机で損失期待値と対策費を比較する馬木まき。青い計算パネル。
+アイキャッチ予定: cissp/images/cissp-012.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>年間100万円の期待損失に30万円の対策費を払うべきでしょうか。</strong> 架空の支援局のリスク登録簿を使い、定量評価・定性評価・残余リスクと対策の費用効果を解説します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>予算会議に持ち込まれたリスク登録簿</h2>
+<p>映画の任務では、使える時間や資源に制限がある。すべての可能性に同じだけ人員を割けないように、情報セキュリティの対策費も限られる。限られた予算で事業への影響を抑えるためには、何を優先し、何を残すかの根拠が求められる。</p>
+<p>支援局の会議室では、次年度の対策予算を決める資料が並べられていた。前回までに責任と業務影響を確認したまきは、リスクR01の評価票を手にした。連絡基盤に関係する資産A01について、担当者は価値1000万円、想定した一回の損失割合20%、年間発生頻度0.5回という仮定を記録している。</p>
+<p>対策案の見積額は年間30万円。対策を導入すれば発生頻度は年間0.1回まで下がると担当者は推定した。しかし会議の席では、費用を抑えたい担当と、万全に備えたい担当の意見が対立している。どちらも資料に書かれた数字の意味を異なるように解釈していた。</p>
+<p>まきは当初、資産価値1000万円をそのまま年間の損失と考えそうになった。だが一回の事故で全資産が失われるとは限らない。さらに、推定された発生頻度は将来の事故回数を確約する数字ではない。まきは支援ナビゲーターと、見積もりの前提をそろえることにした。</p>
+
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>1000万円を守るために30万円なら安い気がします。でも、それは毎年1000万円を失うという意味ではないですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。まず一回の損失を推定しよう。価値1000万円の20%が影響を受けるという仮定なら、200万円になる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>それがSLEですね。年間0.5回なら、200万円×0.5で年間100万円。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正解。ALEは長期的な年間期待損失の推定値だ。ある年に必ず100万円を失うわけではない。大きな損失がまれに起きる場合もある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対策後は年間0.1回なので20万円。差額80万円から対策費30万円を引けば50万円の期待純便益ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>ただし、損失割合が変わらない、年間費用に必要な費用が含まれる、頻度の推定が妥当という前提がある。前提が違えば結論も変わる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>数字を出すだけでなく、見積もりの根拠と不確実性を書く必要がありますね。もし人の安全や法令が関係するなら、金額だけで判断できません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。対策後にも年間20万円相当のリスクが残る。受容できるかは権限を持つ責任者が判断する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>会議には対策案、計算、前提、残ったリスクを一緒に提出します。まだ採用済みとは書きません。</p></div></div>
+</div>
+
+<h2>定性評価と定量評価</h2>
+<p>リスク評価では脅威が資産に及ぼす影響と、発生の可能性などを分析する。定性評価（Qualitative Risk Assessment）は高・中・低などの尺度を使い、優先度や判断理由を整理する。十分な統計データがない場合にも利用できるが、評価者や部門によって尺度が違うと比較が難しくなるため、基準を定める必要がある。</p>
+<p>定量評価（Quantitative Risk Assessment）は金額や発生頻度などの数値を使ってリスクの大きさを推定する。予算の比較や感度分析に役立つ一方、入力値の不確実性を消すものではない。精密に見える数値でも根拠が弱ければ判断を誤る。定性・定量のどちらが常に優れているという関係ではない。</p>
+<p>例えば人命、法令違反、社会的信頼への影響は一つの金額に換算することが難しい。金額に換算しない評価軸を残し、必要なら複数の評価方法を組み合わせる。異なる資産の評価を比較するときも、期間や対象範囲、損失の定義をそろえる。</p>
+<h2>SLE・ARO・ALEの関係</h2>
+<p>資産価値（Asset Value、AV）は評価対象の価値である。ここでは演習用に1000万円と設定する。損失割合（Exposure Factor、EF）は一回の想定事象により失われる価値の割合であり、20%を0.2として計算する。事故が起きる確率とは別の量である。</p>
+<p>単一損失期待値（Single Loss Expectancy、SLE）はAV×EFで求める。この例では1000万円×0.2＝200万円となる。年間発生頻度（Annualized Rate of Occurrence、ARO）は年間の発生回数の期待値であり、0.5回は平均的な頻度の推定を意味する。1年に必ず半回起きるということでも、必ず隔年に起きるということでもない。</p>
+<p>年間損失期待値（Annualized Loss Expectancy、ALE）はSLE×AROで求める。対策前は200万円×0.5＝100万円／年。対策後のAROが0.1でSLEが変わらなければ、200万円×0.1＝20万円／年となる。期待損失の削減額は80万円／年である。</p>
+<p>年間対策費30万円を差し引くと単純な期待純便益は50万円／年となる。初期投資、保守、人件費、運用への影響、時間価値が別途ある場合には、ここに含まれていない費用を追加評価する必要がある。この計算は単純化された一年当たりの比較であって、投資の現在価値や収益率そのものではない。</p>
+<h2>リスク対応と残余リスク</h2>
+<p>対策はリスク低減（Mitigation）だけではない。活動を取りやめる回避、契約や保険による一部の負担移転・分担、許容範囲内での受容などの選択肢がある。契約や保険で金銭的負担を移しても、法令上の義務、社会的影響、説明責任がすべて消えるわけではない。</p>
+<p>リスク対応後に残るリスクを残余リスクという。この例の残余ALEは20万円／年だが、それだけで受容可能とは決められない。組織のリスク許容度、法令、契約、事業の重要性、影響の分布を確認する。セキュリティ担当は評価を提示し、承認権限を持つ責任者が判断する。</p>
+<p>リスク登録簿には評価日、対象資産、想定事象、入力値の根拠、評価者、リスク所有者、対応案、残余リスク、状態、再評価の時期を記載するとよい。対策案の提出、承認、導入、効果確認は別の状態として扱う。支援局のR01はこの段階では提案中であり、効果が実証されたわけではない。</p>
+
+<div class="table-scroll"><table><caption>R01の期待損失と対策費（架空の一年当たり比較）</caption><thead><tr><th scope="col">項目</th><th scope="col">対策前</th><th scope="col">対策後</th></tr></thead><tbody><tr><th scope="row">資産価値</th><td>1000万円</td><td>1000万円</td></tr><tr><th scope="row">損失割合</th><td>20%</td><td>20%</td></tr><tr><th scope="row">SLE</th><td>200万円</td><td>200万円</td></tr><tr><th scope="row">ARO</th><td>0.5回／年</td><td>0.1回／年</td></tr><tr><th scope="row">ALE</th><td>100万円／年</td><td>20万円／年</td></tr><tr><th scope="row">年間対策費</th><td>0円（増分比較）</td><td>30万円／年</td></tr><tr><th scope="row">ALE＋増分対策費</th><td>100万円／年</td><td>50万円／年</td></tr></tbody></table></div>
+
+<h2>実務例・演習</h2>
+<p>基準ケースでは100万円−20万円−30万円＝50万円／年の期待純便益が得られる。次に、対策後のAROが想定ほど低下せず0.4回／年だったと仮定してみよう。SLEは200万円で変わらないため残余ALEは80万円。純便益は100−80−30＝マイナス10万円／年になる。これは感度分析のための別の仮定で、共通データの固定値を変更したわけではない。</p>
+<p>他の条件を一定とした単純モデルでは、対策後AROが0.35回／年なら残余ALEは70万円で、期待純便益はゼロになる。年間頻度の推定が結論を左右していることが分かる。頻度推定の根拠を収集する価値も見えてくる。</p>
+<p>まきの提出資料には、基準ケースの数値と感度分析の両方を載せる。対策の実施を決める場合は費用の範囲、責任者、検証方法、再評価の条件を合意する。金額が負でも義務として必要な対策があり、正でも安全や法令に反する対策は採用できない。読者も資産価値や頻度を変え、どの条件で判断が変わるかを考えてみよう。</p>
+
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>資産価値1000万円、EF20%、ARO0.5回／年のとき、対策前ALEはいくらか。</p>
+<ol type="A"><li>200万円／年</li><li>500万円／年</li><li>100万円／年</li><li>20万円／年</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>SLEであり年間頻度を掛けていない。</li><li><strong>誤り：</strong>EFが反映されていない。</li><li><strong>正しい：</strong>1000×0.2×0.5＝100万円／年。</li><li><strong>誤り：</strong>対策後ARO0.1の場合の値。</li></ol></details>
+<h3>第2問</h3><p>SLE200万円、対策前ARO0.5、対策後ARO0.1、年間対策費30万円のとき、期待純便益はどれか。</p>
+<ol type="A"><li>50万円／年</li><li>80万円／年</li><li>20万円／年</li><li>130万円／年</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>100−20−30＝50万円。</li><li><strong>誤り：</strong>対策費を差し引く前の期待削減額。</li><li><strong>誤り：</strong>残余ALE。</li><li><strong>誤り：</strong>費用を加えるなど比較の方向が誤っている。</li></ol></details>
+<h3>第3問</h3><p>人の安全に関係する対策の期待純便益が負となった。担当者の最善の行動はどれか。</p>
+<ol type="A"><li>直ちに対策を却下する</li><li>頻度を都合よく変更する</li><li>担当者が残余リスクを独断で受容する</li><li>法令・安全・不確実性も評価し権限者に判断材料を提示する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>金額以外の必要条件を無視している。</li><li><strong>誤り：</strong>根拠のない入力変更は評価を歪める。</li><li><strong>誤り：</strong>受容には適切な権限が必要。</li><li><strong>正しい：</strong>費用と非金銭的制約を合わせて判断する。</li></ol></details>
+
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>会議資料がやっとまとまりました。50万円という数字だけでなく、前提が変われば結果も変わると説明します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、そもそもどんな事象をリスクとして見落としているかを設計段階から考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計図を見れば対策の候補も見つけられそうです。次の会議に持っていきます。</p></div></div>
+</div>
+
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（1.9）</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 Rev.1 Risk Assessments</a></li></ul><p>参照日：2026年12月17日。試験範囲・規格・法令は適用時点を確認してください。</p>
+
+</article>

@@ -1,0 +1,121 @@
+/* CISSP編の吹き出し・表スタイル。Bloggerテーマの追加CSSに登録する。 */
+.cissp-series-article .dialogue {
+  margin: 1.5em 0;
+}
+.cissp-series-article .dialogue-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.cissp-series-article .dialogue-line--ai {
+  flex-direction: row-reverse;
+}
+.cissp-series-article .dialogue-line--guest {
+  flex-direction: row-reverse;
+}
+.cissp-series-article .dialogue-avatar {
+  display: block;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
+}
+.cissp-series-article .dialogue-bubble {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 12px 16px;
+  border: 1px solid #bc8583;
+  border-radius: 12px;
+  background: #fff7f1;
+  box-sizing: border-box;
+}
+.cissp-series-article .dialogue-line--ai .dialogue-bubble {
+  background: #edf8ff;
+  border-color: #69a6cc;
+}
+.cissp-series-article .dialogue-line--guest .dialogue-bubble {
+  background: #f2f4f6;
+  border-color: #8794a2;
+}
+.cissp-series-article .dialogue-bubble::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+}
+.cissp-series-article .dialogue-line--maki .dialogue-bubble::before {
+  left: -16px;
+  border-right-color: #bc8583;
+}
+.cissp-series-article .dialogue-line--ai .dialogue-bubble::before {
+  right: -16px;
+  border-left-color: #69a6cc;
+}
+.cissp-series-article .dialogue-line--guest .dialogue-bubble::before {
+  right: -16px;
+  border-left-color: #8794a2;
+}
+.cissp-series-article .dialogue-bubble .dialogue-message {
+  margin: 0;
+  line-height: 1.75;
+  font-size: 0.97em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .cissp-series-article .dialogue-line { gap: 8px; margin-bottom: 12px; }
+  .cissp-series-article .dialogue-avatar {
+    width: 48px; height: 48px; flex-basis: 48px;
+  }
+  .cissp-series-article .dialogue-bubble {
+    padding: 10px 12px; border-radius: 10px;
+  }
+  .cissp-series-article .dialogue-bubble::before {
+    top: 13px; border-width: 6px;
+  }
+  .cissp-series-article .dialogue-line--maki .dialogue-bubble::before { left: -12px; }
+  .cissp-series-article .dialogue-line--ai .dialogue-bubble::before { right: -12px; }
+  .cissp-series-article .dialogue-line--guest .dialogue-bubble::before { right: -12px; }
+}
+
+/* 記事内の比較表をスマートフォンで横スクロールできるようにする */
+.cissp-series-article .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25em 0;
+}
+.cissp-series-article .table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 430px;
+  font-size: 0.95em;
+}
+.cissp-series-article .table-scroll th,
+.cissp-series-article .table-scroll td {
+  border: 1px solid #d7dee8;
+  padding: 0.65em 0.8em;
+  vertical-align: top;
+  text-align: left;
+}
+.cissp-series-article .table-scroll th {
+  background: #f3f5f7;
+  font-weight: 700;
+}
+
+.cissp-series-article .dialogue-bubble { color: #24303b; }
+
+.cissp-series-article .table-scroll th { color: #24303b; }
+
+/* 画像登録までのテキストアバター。公開前に実画像へ置換する。 */
+.cissp-series-article .dialogue-avatar { display:flex; align-items:center; justify-content:center; font-weight:700; color:white; background:#233d5c; font-size:0.9em; }
+.cissp-series-article .dialogue-avatar--maki { background:#a44918; }
+.cissp-series-article details { margin:1em 0; padding:0.7em; border:1px solid #a8b8c9; border-radius:8px; }
+.cissp-series-article summary { cursor:pointer; font-weight:700; }
+.cissp-series-article figure { max-width:100%; margin:1em 0; }
+.cissp-series-article img,.cissp-series-article svg { max-width:100%; }
