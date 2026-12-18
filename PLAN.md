@@ -5,7 +5,7 @@
 策定日：2026-12-17  
 シリーズ：馬木まきの物語で学ぶラボ 第6弾  
 対象：kotadymo/cissp-zine / main  
-状態：制作計画（原稿・データ・画像・校閲は未着手）  
+状態：制作計画 v1.0。記事制作・レビューの実行状況は [docs/writing-progress.md](docs/writing-progress.md) を参照。
 全体ロードマップ：[ROADMAP.md](ROADMAP.md)
 
 ## 1. 企画と到達目標
@@ -22,7 +22,8 @@
 
 2026-12-17時点の参照資料：
 
-- [ISC2 CISSP Exam Outline](https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline)（2024-04-15適用の現行版。2027版への案内あり）
+- [ISC2 CISSP Exam Outline](https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline)（2024版・2027版の公式PDFリンク）
+- [2027 CISSP Exam Outline PDF](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf)（2027-04-15適用）
 - [2027改訂の公式解説（2026-11-24）](https://www.isc2.org/insights/2026/11/cissp-exam-outline-update)
 - [ISC2 CISSP認定概要](https://www.isc2.org/certifications/cissp)
 - [経験要件](https://www.isc2.org/Certifications/CISSP/CISSP-Experience-Requirements)
@@ -30,7 +31,7 @@
 
 現行試験はCAT、100〜150問、3時間、尺度得点700/1000が合格基準。単純な70%正答率とは異なる。経験要件は原則8領域中2領域以上で通算5年、認められる免除は最大1年。経験不足の受験者は合格後にAssociate of ISC2の経路を検討できる。試験合格とCISSP認定は別。認定手続、CPE、維持費、免除対象は公開時に再確認する。
 
-2027-04-15に新Outlineへ移行することを公式案内で確認。改訂後も8領域。公式解説ではD1の比率低下（13.6%）、D2・D8増加、D5 13.6%、D6 11.2%を確認した。新版全文の逐項・全比率照合は未完了であり、2027完全対応とは表示しない。執筆開始前に公式ページの次期Outline原文を取得し、旧新項目番号、追加・削除・変更、各領域の比率を `docs/syllabus-mapping.csv` と `docs/outline-transition.md` に記録する。取得できない項目は未確認とする。2024と2027の適用期間を区別し、版差分は記事番号を維持して本編・補足へ反映。069は対象版の公式比率を照合後に問題数を確定する。
+2027-04-15に新Outlineへ移行する。2026-12-17にISC2公式の英語版PDFを取得し、適用日、8領域の名称と比率、および62件のサブドメイン番号・見出しを照合した。2027版ではD1の名称がSecurity Governance and Risk Managementに変わり、各比率と一部の見出し・説明が更新された。公式の版別対応は `docs/syllabus-mapping.csv` と `docs/outline-transition.md` に記録する。補足的な編集テーマは公式タスクと混同しない。2024と2027の適用期間を記事で区別し、069は次期試験向けの固定式学習問題として2027比率を参考に整数配分する。
 
 ### 2024版の領域と暫定配分
 
@@ -65,7 +66,7 @@
 
 ## 4. 全70話の詳細目次
 
-以下は2024項目番号による初期対応表。2027番号は別途差分管理する。各話の物語場面と成果物が、学習目標・会話・図解・独自設問の設計根拠となる。記事ごとの詳細プロット、学習目標3点、会話の転換点、図解案、3問の出題観点、アイキャッチ案を執筆前に `docs/article-outline.md` に展開する。
+以下は主に2024項目番号で構成した初期対応表。2027版ではサブドメイン番号が維持されているため、版別の正式な対応と見出し差分を `docs/syllabus-mapping.csv` と `docs/outline-transition.md` に記録する。各話の物語場面と成果物が、学習目標・会話・図解・独自設問の設計根拠となる。記事ごとの詳細プロット、学習目標3点、会話の転換点、図解案、3問の出題観点、アイキャッチ案を `docs/article-outline.md` に展開済み。
 
 ### 第1部 基礎と任務の始まり（5話）
 
@@ -378,5 +379,7 @@ scripts/
 
 - 確定：シリーズテーマ、全70話、PLAN.mdの作成先。ROADMAP.mdの既存ファイルは維持。
 - 本計画の提案：オービット支援局、キャラクター衣装、各話題名と配分、架空データ、模試100問・総307問、画像パスと制作分担。
-- 未完了：2027版原文の全項目と比率の照合、2024下位例示の完全対応確認、記事詳細プロット、原稿、演習データ、画像、試験問題のレビュー、Blogger実機、権利確認。
-- 2026-12-17：v1.0作成。次工程はP0とP1。公開日や受験対象版は公式情報と公開計画を照合して確定する。
+- 完了：2027公式Outlineの取得・比率・62サブドメインの確認、全70話の初稿、通常207問と模擬試験100問の作成。
+- 完了（2026-12-18）：執筆担当と異なる担当者による全70話の技術・物語・設問校閲、全307問の独立解答確認、ケース・HTML・出典の最終QA。記事別得点と残る制約は `docs/review/final-audit.md`、工程記録は `docs/writing-progress.md` を参照。
+- 未着手／今回対象外：画像生成、登録、Blogger実機、公開・予約投稿。公開前の権利確認も別工程。
+- 2026-12-17：v1.0作成。後続作業は `docs/writing-progress.md` に記録し、実施済みと未確認を分けて更新する。

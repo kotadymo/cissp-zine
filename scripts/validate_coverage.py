@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate plan identifiers and 2024 primary-objective mapping, not article content."""
+"""Validate plan identifiers and 2024/2027 primary-objective maps, not article content."""
 import csv
 import re
 from pathlib import Path
@@ -11,8 +11,13 @@ assert len({f for _,f in rows}) == 70 and all(f.startswith(n+"-") for n,f in row
 with (root/"docs/syllabus-mapping.csv").open(newline="",encoding="utf-8") as f:
     mapping = list(csv.DictReader(f))
 expected = {f"{d}.{k}" for d,m in enumerate([12,6,10,3,6,5,15,5],1) for k in range(1,m+1)}
-assert {r["objective"] for r in mapping if r["version"]=="2024"} == expected
+for version in ("2024", "2027"):
+    mapped = {r["objective"] for r in mapping if r["version"] == version}
+    assert mapped == expected, (version, sorted(expected - mapped), sorted(mapped - expected))
+    assert all(r["episode"] in {n for n,_ in rows} for r in mapping if r["version"] == version)
 assert all(r["episode"] in {n for n,_ in rows} for r in mapping)
 outline = (root/"docs/article-outline.md").read_text(encoding="utf-8")
 assert re.findall(r"^## (\d{3}) ",outline,re.M) == [n for n,_ in rows]
-print("PASS: 70 sequential plan and plot entries, 62 primary objectives mapped; not proof of full syllabus coverage")
+posts = root / "blog/posts"
+assert all((posts / f).is_file() for _,f in rows)
+print("PASS: 70 sequential plan/plot/article files; 62 primary objectives mapped for both 2024 and 2027; not proof of article-content coverage")

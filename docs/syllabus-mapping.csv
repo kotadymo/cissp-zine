@@ -1,149 +1,272 @@
-"version","objective","episode","scope","status","source"
-"2024","1.1","001","CISSPの位置づけ、8領域、認定と試験、倫理","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.1","004","職業倫理、公共の利益、調査と権限","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.2","002","CIA、真正性、否認防止、プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.3","001","CISSPの位置づけ、8領域、認定と試験、倫理","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.3","005","経営目標、リスク許容度、責任分担、方針と統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.3","006","ガバナンス、役割、due care/due diligence、ISO・NIST・COBIT等","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.4","007","法令、個人情報、越境移転、知財、輸出入、契約","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.5","004","職業倫理、公共の利益、調査と権限","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.5","008","行政・刑事・民事・規制・社内調査の違い","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.5","054","調査、証拠保全、chain of custody、フォレンジックの概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.6","005","経営目標、リスク許容度、責任分担、方針と統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.6","009","方針、標準、手順、ガイドライン、例外管理","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.7","010","BIA、依存関係、MTPD、RTO/RPOの要求","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.8","011","採用・異動・退職、契約、委託者の管理","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.8","045","登録、変更、失効、定期棚卸し、サービスアカウント","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.9","003","脅威、脆弱性、影響、リスク、統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.9","005","経営目標、リスク許容度、責任分担、方針と統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.9","012","定性・定量評価、SLE、ARO、ALE、残余リスク","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.9","015","教育、訓練、測定、AI倫理、成熟度、報告","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.10","013","資産・信頼境界、STRIDE等の分類、防御側の脅威モデリング","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.11","014","SCRM、供給者評価、SBOM、真正性確認、SLA","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.11","065","COTS、OSS、委託、SaaS等、供給連鎖、SBOM、保守契約","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","1.12","015","教育、訓練、測定、AI倫理、成熟度、報告","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.1","016","情報・資産分類、業務影響、ラベル","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.1","021","分類と取扱いの総合、モデル・データ・プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.2","017","取扱い、伝送・保管、持出し、例外","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.2","021","分類と取扱いの総合、モデル・データ・プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.3","018","資産所有者、棚卸し、供給・廃止、管理責任","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.3","021","分類と取扱いの総合、モデル・データ・プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.4","019","収集・保存・保持・消去、残留データ、EOL/EOS、法的保留","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.4","021","分類と取扱いの総合、モデル・データ・プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.5","019","収集・保存・保持・消去、残留データ、EOL/EOS、法的保留","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.5","021","分類と取扱いの総合、モデル・データ・プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.6","020","保存中・転送中・利用中、DLP、DRM、CASB、マスキング","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","2.6","021","分類と取扱いの総合、モデル・データ・プライバシー","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.1","013","資産・信頼境界、STRIDE等の分類、防御側の脅威モデリング","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.1","022","最小権限、多層防御、fail secure、secure defaults、ゼロトラスト、privacy by design","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.2","023","Bell-LaPadula、Biba、Clark-Wilson、アクセス制御モデル","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.3","024","制御選定、メモリ保護、TPM、セキュアブート、信頼基盤","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.4","024","制御選定、メモリ保護、TPM、セキュアブート、信頼基盤","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.5","025","クライアント、サーバ、DB、分散、仮想化、IaaS/PaaS/SaaS、共有責任","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.5","026","IoT、ICS、組込み、エッジ、HPC、API、コンテナ、サーバレス","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.6","027","共通鍵・公開鍵、ハッシュ、MAC、署名、AEAD、鍵用途","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.6","028","PKI、証明書チェーン、失効、鍵管理、HSM、暗号敏捷性、量子耐性の概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.7","029","暗号解析・実装上のリスク、サイドチャネル、中間者、認証情報保護、ランサムウェアの概念と対策","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.8","030","立地、電源、空調、火災、物理区画、証拠・媒体保管","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.9","030","立地、電源、空調、火災、物理区画、証拠・媒体保管","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.10","031","要求、設計、実装、統合、V&V、移行、運用、廃止","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","3.10","062","SDLC、ウォーターフォール、アジャイル、DevSecOps、CMM/SAMM、運用・変更","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","032","OSI、TCP/IP、IPv4/IPv6、ユニキャスト等、層間の関係","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","033","TLS、IPsec、SSH、証明書検証、通信保護の範囲","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","034","物理・論理分離、VLAN、VPN、VRF、マイクロセグメンテーション、東西・南北","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","035","NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源・保守","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","036","Wi-Fi、Bluetooth、Zigbee、衛星、4G/5G、接続の信頼性と認証","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","037","SDN、SD-WAN、NFV、VPC、CDN、エッジ、SASE","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","038","音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP/iSCSI等","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.1","039","帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーン","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.2","035","NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源・保守","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.2","039","帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーン","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.3","033","TLS、IPsec、SSH、証明書検証、通信保護の範囲","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.3","036","Wi-Fi、Bluetooth、Zigbee、衛星、4G/5G、接続の信頼性と認証","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","4.3","038","音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP/iSCSI等","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.1","040","物理・論理アクセス、識別、認証、認可、アカウンティング","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.1","047","人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.2","040","物理・論理アクセス、識別、認証、認可、アカウンティング","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.2","041","MFA、知識・所持・生体、パスキー、認証強度、本人確認","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.2","042","セッション、資格情報保管、パスワードレス、SSO、失効","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.2","043","フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.2","047","人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.3","043","フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.3","047","人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.4","044","RBAC、ABAC、MAC、DAC、ルール・リスクベース、PDP/PEP","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.4","047","人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.5","011","採用・異動・退職、契約、委託者の管理","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.5","045","登録、変更、失効、定期棚卸し、サービスアカウント","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.5","046","PAM、JIT、職務分離、特権監査、緊急アクセス","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.5","047","人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.6","041","MFA、知識・所持・生体、パスキー、認証強度、本人確認","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.6","042","セッション、資格情報保管、パスワードレス、SSO、失効","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","5.6","047","人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.1","048","内部・外部・第三者評価、範囲、独立性、クラウド/オンプレミス","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.1","052","監査、独立性、証拠、内部・外部・第三者、保証の限界","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.1","053","テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.2","049","評価と許可されたテストの目的、レッド/ブルー/パープル、ログ・コード・インターフェース・合成テスト","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.2","053","テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.3","050","アカウントレビュー、管理データ、KPI/KRI、バックアップ検証、教育・DR指標","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.3","053","テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.4","051","結果分析、優先度、是正、例外、再試験、報告","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.4","053","テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.5","052","監査、独立性、証拠、内部・外部・第三者、保証の限界","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","6.5","053","テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.1","008","行政・刑事・民事・規制・社内調査の違い","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.1","054","調査、証拠保全、chain of custody、フォレンジックの概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.2","055","ログ、SIEM、SOAR、UEBA、脅威情報、監視・検知・予防、AI支援の限界","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.3","056","構成管理、最小権限、職務分離、交代、SLA、媒体保護","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.4","046","PAM、JIT、職務分離、特権監査、緊急アクセス","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.4","056","構成管理、最小権限、職務分離、交代、SLA、媒体保護","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.5","056","構成管理、最小権限、職務分離、交代、SLA、媒体保護","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.6","057","検知、分析、封じ込め、復旧、報告、教訓、人命と証拠","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.7","055","ログ、SIEM、SOAR、UEBA、脅威情報、監視・検知・予防、AI支援の限界","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.8","058","脆弱性管理、パッチ、変更承認、検証、ロールバック","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.9","058","脆弱性管理、パッチ、変更承認、検証、ロールバック","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.10","059","RTO/RPO、バックアップ、復元、HA、代替サイト、災害復旧","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.11","059","RTO/RPO、バックアップ、復元、HA、代替サイト、災害復旧","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.11","060","DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.12","060","DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.13","010","BIA、依存関係、MTPD、RTO/RPOの要求","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.13","060","DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.14","030","立地、電源、空調、火災、物理区画、証拠・媒体保管","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.14","061","物理安全、出張、緊急事態、強要、内部脅威、MFA疲労","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","7.15","061","物理安全、出張、緊急事態、強要、内部脅威、MFA疲労","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.1","062","SDLC、ウォーターフォール、アジャイル、DevSecOps、CMM/SAMM、運用・変更","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.1","067","AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.2","063","リポジトリ、IDE、CI/CD、依存関係、構成、実行環境、署名","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.2","064","SAST、DAST、SCA、IAST、変更ログ、効果測定","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.2","067","AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.3","064","SAST、DAST、SCA、IAST、変更ログ、効果測定","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.3","067","AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.4","014","SCRM、供給者評価、SBOM、真正性確認、SLA","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.4","065","COTS、OSS、委託、SaaS等、供給連鎖、SBOM、保守契約","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.4","067","AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.5","066","入力検証、出力処理、認可、秘密管理、API、OWASPの防御概念","planned_primary_or_related","ISC2 official 2024 outline"
-"2024","8.5","067","AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制","planned_primary_or_related","ISC2 official 2024 outline"
-"2027-candidate","D1","006","組織再編時の統治、責任と継続的な監督","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D1","012","リスク低減・回避・移転・受容と保険、推定の限界","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D1","014","供給者の評判リスク、AI供給連鎖","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D1","015","ステークホルダー参加、AI倫理、研修の効果測定","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D2","019","データ主体・管理者・処理者・保管者の区別、資産方針","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D2","020","CNAPPの役割とDLP/CASBとの差（新版候補）","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D3","022","職務分離、単純化、AI設計の検証可能性","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D3","023","Star Modelを含むモデル比較","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D3","026","自律システム・量子計算のリスク概念","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D3","028","耐量子暗号とQKDの区別","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D3","029","AI固有の脅威を防御側から分類、暗号解析の概念比較","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D4","038","データ通信・第三者回線の責任","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D5","041","パスキーと適応型認証","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D5","047","非人間IDの責任者と失効","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D6","049","誤用ケース、合成取引、コンプライアンス確認、許可範囲","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D6","051","倫理的な開示と是正の再試験","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D6","053","AI評価の限界、モデルの頑健性","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D7","055","EDR/XDR、SOAR、モデルドリフト、人による判断","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D7","056","媒体の保護・記録、運用分掌","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D7","059","不変バックアップ、warm site、復旧指標","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D7","061","SNS上の情報取扱いと従業員安全","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D8","062","SSDF、統合製品チーム、成熟度","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D8","063","言語選択・メモリ安全性、SBOM、依存関係","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D8","066","メモリ安全性と設計・レビュー、ソフトウェア定義の統制","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
-"2027-candidate","D8","067","AI生成コードの検証、モデルとライブラリの供給連鎖","candidate_pending_official_pdf","ISC2 announcement / secondary cross-check / editorial supplement"
+version,objective,episode,scope,status,source
+2024,1.1,001,CISSPの位置づけ、8領域、認定と試験、倫理,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.1,004,職業倫理、公共の利益、調査と権限,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.2,002,CIA、真正性、否認防止、プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.3,001,CISSPの位置づけ、8領域、認定と試験、倫理,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.3,005,経営目標、リスク許容度、責任分担、方針と統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.3,006,ガバナンス、役割、due care/due diligence、ISO・NIST・COBIT等,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.4,007,法令、個人情報、越境移転、知財、輸出入、契約,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.5,004,職業倫理、公共の利益、調査と権限,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.5,008,行政・刑事・民事・規制・社内調査の違い,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.5,054,調査、証拠保全、chain of custody、フォレンジックの概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.6,005,経営目標、リスク許容度、責任分担、方針と統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.6,009,方針、標準、手順、ガイドライン、例外管理,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.7,010,BIA、依存関係、MTPD、RTO/RPOの要求,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.8,011,採用・異動・退職、契約、委託者の管理,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.8,045,登録、変更、失効、定期棚卸し、サービスアカウント,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.9,003,脅威、脆弱性、影響、リスク、統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.9,005,経営目標、リスク許容度、責任分担、方針と統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.9,012,定性・定量評価、SLE、ARO、ALE、残余リスク,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.9,015,教育、訓練、測定、AI倫理、成熟度、報告,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.10,013,資産・信頼境界、STRIDE等の分類、防御側の脅威モデリング,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.11,014,SCRM、供給者評価、SBOM、真正性確認、SLA,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.11,065,COTS、OSS、委託、SaaS等、供給連鎖、SBOM、保守契約,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,1.12,015,教育、訓練、測定、AI倫理、成熟度、報告,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.1,016,情報・資産分類、業務影響、ラベル,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.1,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.2,017,取扱い、伝送・保管、持出し、例外,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.2,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.3,018,資産所有者、棚卸し、供給・廃止、管理責任,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.3,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.4,019,収集・保存・保持・消去、残留データ、EOL/EOS、法的保留,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.4,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.5,019,収集・保存・保持・消去、残留データ、EOL/EOS、法的保留,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.5,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.6,020,保存中・転送中・利用中、DLP、DRM、CASB、マスキング,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,2.6,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.1,013,資産・信頼境界、STRIDE等の分類、防御側の脅威モデリング,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.1,022,最小権限、多層防御、fail secure、secure defaults、ゼロトラスト、privacy by design,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.2,023,Bell-LaPadula、Biba、Clark-Wilson、アクセス制御モデル,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.3,024,制御選定、メモリ保護、TPM、セキュアブート、信頼基盤,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.4,024,制御選定、メモリ保護、TPM、セキュアブート、信頼基盤,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.5,025,クライアント、サーバ、DB、分散、仮想化、IaaS/PaaS/SaaS、共有責任,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.5,026,IoT、ICS、組込み、エッジ、HPC、API、コンテナ、サーバレス,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.6,027,共通鍵・公開鍵、ハッシュ、MAC、署名、AEAD、鍵用途,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.6,028,PKI、証明書チェーン、失効、鍵管理、HSM、暗号敏捷性、量子耐性の概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.7,029,暗号解析・実装上のリスク、サイドチャネル、中間者、認証情報保護、ランサムウェアの概念と対策,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.8,030,立地、電源、空調、火災、物理区画、証拠・媒体保管,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.9,030,立地、電源、空調、火災、物理区画、証拠・媒体保管,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.10,031,要求、設計、実装、統合、V&V、移行、運用、廃止,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,3.10,062,SDLC、ウォーターフォール、アジャイル、DevSecOps、CMM/SAMM、運用・変更,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,032,OSI、TCP/IP、IPv4/IPv6、ユニキャスト等、層間の関係,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,033,TLS、IPsec、SSH、証明書検証、通信保護の範囲,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,034,物理・論理分離、VLAN、VPN、VRF、マイクロセグメンテーション、東西・南北,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,035,NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源・保守,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,036,Wi-Fi、Bluetooth、Zigbee、衛星、4G/5G、接続の信頼性と認証,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,037,SDN、SD-WAN、NFV、VPC、CDN、エッジ、SASE,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,038,音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP/iSCSI等,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.1,039,帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーン,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.2,035,NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源・保守,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.2,039,帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーン,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.3,033,TLS、IPsec、SSH、証明書検証、通信保護の範囲,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.3,036,Wi-Fi、Bluetooth、Zigbee、衛星、4G/5G、接続の信頼性と認証,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,4.3,038,音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP/iSCSI等,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.1,040,物理・論理アクセス、識別、認証、認可、アカウンティング,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.1,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.2,040,物理・論理アクセス、識別、認証、認可、アカウンティング,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.2,041,MFA、知識・所持・生体、パスキー、認証強度、本人確認,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.2,042,セッション、資格情報保管、パスワードレス、SSO、失効,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.2,043,フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.2,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.3,043,フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.3,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.4,044,RBAC、ABAC、MAC、DAC、ルール・リスクベース、PDP/PEP,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.4,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.5,011,採用・異動・退職、契約、委託者の管理,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.5,045,登録、変更、失効、定期棚卸し、サービスアカウント,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.5,046,PAM、JIT、職務分離、特権監査、緊急アクセス,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.5,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.6,041,MFA、知識・所持・生体、パスキー、認証強度、本人確認,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.6,042,セッション、資格情報保管、パスワードレス、SSO、失効,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,5.6,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.1,048,内部・外部・第三者評価、範囲、独立性、クラウド/オンプレミス,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.1,052,監査、独立性、証拠、内部・外部・第三者、保証の限界,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.1,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.2,049,評価と許可されたテストの目的、レッド/ブルー/パープル、ログ・コード・インターフェース・合成テスト,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.2,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.3,050,アカウントレビュー、管理データ、KPI/KRI、バックアップ検証、教育・DR指標,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.3,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.4,051,結果分析、優先度、是正、例外、再試験、報告,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.4,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.5,052,監査、独立性、証拠、内部・外部・第三者、保証の限界,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,6.5,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.1,008,行政・刑事・民事・規制・社内調査の違い,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.1,054,調査、証拠保全、chain of custody、フォレンジックの概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.2,055,ログ、SIEM、SOAR、UEBA、脅威情報、監視・検知・予防、AI支援の限界,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.3,056,構成管理、最小権限、職務分離、交代、SLA、媒体保護,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.4,046,PAM、JIT、職務分離、特権監査、緊急アクセス,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.4,056,構成管理、最小権限、職務分離、交代、SLA、媒体保護,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.5,056,構成管理、最小権限、職務分離、交代、SLA、媒体保護,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.6,057,検知、分析、封じ込め、復旧、報告、教訓、人命と証拠,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.7,055,ログ、SIEM、SOAR、UEBA、脅威情報、監視・検知・予防、AI支援の限界,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.8,058,脆弱性管理、パッチ、変更承認、検証、ロールバック,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.9,058,脆弱性管理、パッチ、変更承認、検証、ロールバック,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.10,059,RTO/RPO、バックアップ、復元、HA、代替サイト、災害復旧,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.11,059,RTO/RPO、バックアップ、復元、HA、代替サイト、災害復旧,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.11,060,DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.12,060,DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.13,010,BIA、依存関係、MTPD、RTO/RPOの要求,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.13,060,DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.14,030,立地、電源、空調、火災、物理区画、証拠・媒体保管,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.14,061,物理安全、出張、緊急事態、強要、内部脅威、MFA疲労,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,7.15,061,物理安全、出張、緊急事態、強要、内部脅威、MFA疲労,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.1,062,SDLC、ウォーターフォール、アジャイル、DevSecOps、CMM/SAMM、運用・変更,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.1,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.2,063,リポジトリ、IDE、CI/CD、依存関係、構成、実行環境、署名,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.2,064,SAST、DAST、SCA、IAST、変更ログ、効果測定,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.2,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.3,064,SAST、DAST、SCA、IAST、変更ログ、効果測定,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.3,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.4,014,SCRM、供給者評価、SBOM、真正性確認、SLA,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.4,065,COTS、OSS、委託、SaaS等、供給連鎖、SBOM、保守契約,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.4,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.5,066,入力検証、出力処理、認可、秘密管理、API、OWASPの防御概念,article_scope_independently_reviewed,ISC2 official 2024 outline
+2024,8.5,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2024 outline
+2027,1.1,001,CISSPの位置づけ、8領域、認定と試験、倫理,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.1,004,職業倫理、公共の利益、調査と権限,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.2,002,CIA、真正性、否認防止、プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.3,001,CISSPの位置づけ、8領域、認定と試験、倫理,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.3,005,経営目標、リスク許容度、責任分担、方針と統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.3,006,ガバナンス、役割、due care/due diligence、ISO・NIST・COBIT等,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.4,007,法令、個人情報、越境移転、知財、輸出入、契約,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.5,004,職業倫理、公共の利益、調査と権限,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.5,008,行政・刑事・民事・規制・社内調査の違い,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.5,054,調査、証拠保全、chain of custody、フォレンジックの概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.6,005,経営目標、リスク許容度、責任分担、方針と統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.6,009,方針、標準、手順、ガイドライン、例外管理,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.7,010,BIA、依存関係、MTPD、RTO/RPOの要求,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.8,011,採用・異動・退職、契約、委託者の管理,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.8,045,登録、変更、失効、定期棚卸し、サービスアカウント,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.9,003,脅威、脆弱性、影響、リスク、統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.9,005,経営目標、リスク許容度、責任分担、方針と統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.9,012,定性・定量評価、SLE、ARO、ALE、残余リスク,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.9,015,教育、訓練、測定、AI倫理、成熟度、報告,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.10,013,資産・信頼境界、STRIDE等の分類、防御側の脅威モデリング,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.11,014,SCRM、供給者評価、SBOM、真正性確認、SLA,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.11,065,COTS、OSS、委託、SaaS等、供給連鎖、SBOM、保守契約,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,1.12,015,教育、訓練、測定、AI倫理、成熟度、報告,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.1,016,情報・資産分類、業務影響、ラベル,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.1,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.2,017,取扱い、伝送・保管、持出し、例外,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.2,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.3,018,資産所有者、棚卸し、供給・廃止、管理責任,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.3,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.4,019,収集・保存・保持・消去、残留データ、EOL/EOS、法的保留,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.4,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.5,019,収集・保存・保持・消去、残留データ、EOL/EOS、法的保留,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.5,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.6,020,保存中・転送中・利用中、DLP、DRM、CASB、マスキング,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,2.6,021,分類と取扱いの総合、モデル・データ・プライバシー,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.1,013,資産・信頼境界、STRIDE等の分類、防御側の脅威モデリング,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.1,022,最小権限、多層防御、fail secure、secure defaults、ゼロトラスト、privacy by design,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.2,023,Bell-LaPadula、Biba、Clark-Wilson、アクセス制御モデル,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.3,024,制御選定、メモリ保護、TPM、セキュアブート、信頼基盤,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.4,024,制御選定、メモリ保護、TPM、セキュアブート、信頼基盤,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.5,025,クライアント、サーバ、DB、分散、仮想化、IaaS/PaaS/SaaS、共有責任,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.5,026,IoT、ICS、組込み、エッジ、HPC、API、コンテナ、サーバレス,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.6,027,共通鍵・公開鍵、ハッシュ、MAC、署名、AEAD、鍵用途,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.6,028,PKI、証明書チェーン、失効、鍵管理、HSM、暗号敏捷性、量子耐性の概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.7,029,暗号解析・実装上のリスク、サイドチャネル、中間者、認証情報保護、ランサムウェアの概念と対策,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.8,030,立地、電源、空調、火災、物理区画、証拠・媒体保管,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.9,030,立地、電源、空調、火災、物理区画、証拠・媒体保管,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.10,031,要求、設計、実装、統合、V&V、移行、運用、廃止,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,3.10,062,SDLC、ウォーターフォール、アジャイル、DevSecOps、CMM/SAMM、運用・変更,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,032,OSI、TCP/IP、IPv4/IPv6、ユニキャスト等、層間の関係,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,033,TLS、IPsec、SSH、証明書検証、通信保護の範囲,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,034,物理・論理分離、VLAN、VPN、VRF、マイクロセグメンテーション、東西・南北,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,035,NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源・保守,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,036,Wi-Fi、Bluetooth、Zigbee、衛星、4G/5G、接続の信頼性と認証,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,037,SDN、SD-WAN、NFV、VPC、CDN、エッジ、SASE,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,038,音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP/iSCSI等,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.1,039,帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーン,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.2,035,NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源・保守,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.2,039,帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーン,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.3,033,TLS、IPsec、SSH、証明書検証、通信保護の範囲,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.3,036,Wi-Fi、Bluetooth、Zigbee、衛星、4G/5G、接続の信頼性と認証,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,4.3,038,音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP/iSCSI等,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.1,040,物理・論理アクセス、識別、認証、認可、アカウンティング,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.1,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.2,040,物理・論理アクセス、識別、認証、認可、アカウンティング,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.2,041,MFA、知識・所持・生体、パスキー、認証強度、本人確認,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.2,042,セッション、資格情報保管、パスワードレス、SSO、失効,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.2,043,フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.2,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.3,043,フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.3,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.4,044,RBAC、ABAC、MAC、DAC、ルール・リスクベース、PDP/PEP,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.4,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.5,011,採用・異動・退職、契約、委託者の管理,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.5,045,登録、変更、失効、定期棚卸し、サービスアカウント,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.5,046,PAM、JIT、職務分離、特権監査、緊急アクセス,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.5,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.6,041,MFA、知識・所持・生体、パスキー、認証強度、本人確認,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.6,042,セッション、資格情報保管、パスワードレス、SSO、失効,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,5.6,047,人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.1,048,内部・外部・第三者評価、範囲、独立性、クラウド/オンプレミス,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.1,052,監査、独立性、証拠、内部・外部・第三者、保証の限界,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.1,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.2,049,評価と許可されたテストの目的、レッド/ブルー/パープル、ログ・コード・インターフェース・合成テスト,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.2,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.3,050,アカウントレビュー、管理データ、KPI/KRI、バックアップ検証、教育・DR指標,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.3,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.4,051,結果分析、優先度、是正、例外、再試験、報告,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.4,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.5,052,監査、独立性、証拠、内部・外部・第三者、保証の限界,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,6.5,053,テストカバレッジ、誤検知・見逃し、統制の有効性、AI評価,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.1,008,行政・刑事・民事・規制・社内調査の違い,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.1,054,調査、証拠保全、chain of custody、フォレンジックの概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.2,055,ログ、SIEM、SOAR、UEBA、脅威情報、監視・検知・予防、AI支援の限界,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.3,056,構成管理、最小権限、職務分離、交代、SLA、媒体保護,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.4,046,PAM、JIT、職務分離、特権監査、緊急アクセス,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.4,056,構成管理、最小権限、職務分離、交代、SLA、媒体保護,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.5,056,構成管理、最小権限、職務分離、交代、SLA、媒体保護,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.6,057,検知、分析、封じ込め、復旧、報告、教訓、人命と証拠,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.7,055,ログ、SIEM、SOAR、UEBA、脅威情報、監視・検知・予防、AI支援の限界,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.8,058,脆弱性管理、パッチ、変更承認、検証、ロールバック,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.9,058,脆弱性管理、パッチ、変更承認、検証、ロールバック,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.10,059,RTO/RPO、バックアップ、復元、HA、代替サイト、災害復旧,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.11,059,RTO/RPO、バックアップ、復元、HA、代替サイト、災害復旧,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.11,060,DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.12,060,DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.13,010,BIA、依存関係、MTPD、RTO/RPOの要求,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.13,060,DRP/BCP、机上・ウォークスルー・シミュレーション・並行・全面停止試験の概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.14,030,立地、電源、空調、火災、物理区画、証拠・媒体保管,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.14,061,物理安全、出張、緊急事態、強要、内部脅威、MFA疲労,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,7.15,061,物理安全、出張、緊急事態、強要、内部脅威、MFA疲労,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.1,062,SDLC、ウォーターフォール、アジャイル、DevSecOps、CMM/SAMM、運用・変更,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.1,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.2,063,リポジトリ、IDE、CI/CD、依存関係、構成、実行環境、署名,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.2,064,SAST、DAST、SCA、IAST、変更ログ、効果測定,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.2,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.3,064,SAST、DAST、SCA、IAST、変更ログ、効果測定,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.3,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.4,014,SCRM、供給者評価、SBOM、真正性確認、SLA,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.4,065,COTS、OSS、委託、SaaS等、供給連鎖、SBOM、保守契約,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.4,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.5,066,入力検証、出力処理、認可、秘密管理、API、OWASPの防御概念,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027,8.5,067,AI支援開発、生成物の検証、モデル供給連鎖、秘密漏えい防止、ソフトウェア定義の統制,article_scope_independently_reviewed,ISC2 official 2027 Exam Outline (effective 2027-04-15)
+2027-supplement,1.3,006,組織再編時の統治、責任と継続的な監督,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §1.3; example/detail, not a separate objective"
+2027-supplement,1.9,012,リスク低減・回避・移転・受容と保険、推定の限界,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §1.9; example/detail, not a separate objective"
+2027-supplement,1.11,014,供給者の評判リスク、AI供給連鎖,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §1.11 examples plus editorial application
+2027-supplement,1.12,015,ステークホルダー参加、AI倫理、研修の効果測定,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §1.12; example/detail, not a separate objective"
+2027-supplement,2.4,019,データ主体・管理者・処理者・保管者の区別、資産方針,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §2.4; example/detail, not a separate objective"
+2027-supplement,2.6,020,CNAPPの役割とDLP/CASBとの差（新版候補）,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §2.6; example/detail, not a separate objective"
+2027-supplement,3.1,022,職務分離、単純化、AI設計の検証可能性,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §3.1 examples plus editorial application
+2027-supplement,3.2,023,Star Modelを含むモデル比較,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §3.2; example/detail, not a separate objective"
+2027-supplement,3.5,026,自律システム・量子計算のリスク概念,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §3.5; example/detail, not a separate objective"
+2027-supplement,3.6,028,耐量子暗号とQKDの区別,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §3.6 examples plus editorial application
+2027-supplement,3.7,029,AI固有の脅威を防御側から分類、暗号解析の概念比較,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §3.7; example/detail, not a separate objective"
+2027-supplement,4.3,038,データ通信・第三者回線の責任,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §4.3; example/detail, not a separate objective"
+2027-supplement,5.2 / 5.4,041,パスキーと適応型認証,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §5.2 / 5.4; example/detail, not a separate objective"
+2027-supplement,5.5,047,非人間IDの責任者と失効,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §5.5 examples plus editorial application
+2027-supplement,6.2,049,誤用ケース、合成取引、コンプライアンス確認、許可範囲,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §6.2; example/detail, not a separate objective"
+2027-supplement,6.4,051,倫理的な開示と是正の再試験,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §6.4 examples plus editorial application
+2027-supplement,6.2,053,AI評価の限界、モデルの頑健性,editorial_extension_cross_referenced_not_explicit,Editorial extension; related ISC2 official 2027 outline §6.2; not explicit in the outline
+2027-supplement,7.2 / 7.7,055,EDR/XDR、SOAR、モデルドリフト、人による判断,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §7.2 / 7.7 examples plus editorial application
+2027-supplement,7.3 / 7.5,056,媒体の保護・記録、運用分掌,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §7.3 / 7.5; example/detail, not a separate objective"
+2027-supplement,7.10 / 7.11,059,不変バックアップ、warm site、復旧指標,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §7.10 / 7.11; example/detail, not a separate objective"
+2027-supplement,7.15,061,SNS上の情報取扱いと従業員安全,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §7.15 examples plus editorial application
+2027-supplement,8.1,062,SSDF、統合製品チーム、成熟度,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §8.1; example/detail, not a separate objective"
+2027-supplement,8.2,063,言語選択・メモリ安全性、SBOM、依存関係,official_2027_example_cross_reference_not_separate_objective,"ISC2 official 2027 outline §8.2; example/detail, not a separate objective"
+2027-supplement,8.2,066,メモリ安全性と設計・レビュー、ソフトウェア定義の統制,official_2027_example_plus_editorial_application,ISC2 official 2027 outline §8.2 examples plus editorial application
+2027-supplement,8.1 / 8.2,067,AI生成コードの検証、モデルとライブラリの供給連鎖,editorial_extension_cross_referenced_not_explicit,Editorial extension; related ISC2 official 2027 outline §8.1 / 8.2; not explicit in the outline
