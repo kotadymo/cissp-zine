@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】物理セキュリティ設計｜データセン
 対応ドメイン: D3 Security Architecture and Engineering; related: D7 7.14 (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.8, 3.9, 7.14; 2027 Exam Outline 3.8, 3.9, 7.14 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,9 +26,9 @@ Bloggerタイトル: 【CISSP】物理セキュリティ設計｜データセン
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>候補Bは電源が二系統あるので、候補Aより安全だと思います。ですが、二つの経路が同じ変電設備に依存している可能性は調べていません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>冗長化は共通原因の障害を除けるかが大切だね。経路、切替、自家発電、燃料、保守要員の依存関係を調べ、実際に切替を試験しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は冗長化の共通依存を確認する。経路、切替、発電機、燃料、保守要員を追い、計画と試験記録が一致するか見よう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>火災時に機器を守ることと、職員が安全に避難できることも同時に確認します。消火方法の選定は安全・施設の専門家と相談します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。人命と避難は優先すべき要求だ。証拠媒体の保管区画、記録の取り出し、入館者の記録も、通常運用と緊急時の両方で確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>人命と避難を優先する。そのうえで証拠媒体の保管区画、記録の取り出し、入館者の記録も、通常運用と緊急時の両方で確認しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>立地リスクだけで決めず、業務が止まった場合の時間とデータ損失、代替拠点へ切り替える手順を一緒に比べます。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>候補の点数だけでリスクを受け入れることはできない。証拠と残る依存先を示し、施設所有者や事業責任者の判断につなごう。</p></div></div>
 </div>
@@ -53,6 +53,11 @@ Bloggerタイトル: 【CISSP】物理セキュリティ設計｜データセン
 </tbody></table></div></figure>
 <p>支局の連絡基盤S01は、共通ケースでMTPD 8時間、RTO 4時間、RPO 1時間という業務上の目標を持つ。施設候補の試験を通じて、実際に目標を達成できるか確認しなければならない。RTOは復旧までの目標時間、RPOは許容されるデータ損失の時間幅、MTPDは業務が中断できる最大の許容期間を示す概念であり、施設の仕様書にある数字だけで達成が証明されるわけではない。</p>
 <p>まきは、候補ごとの評価を「合計点が高い方」とだけ報告せず、共通依存、試験の有無、調査が必要なリスク、代替策を併記した。未確認の情報を合格として扱わず、法的保留がある媒体は施設移転・廃棄の手順から切り離して管理する。最終的な候補と残余リスクの受容は、委任範囲を持つ責任者が決める。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>立地や設備数だけで候補を選ばず、電源・燃料・回線・保守の共通依存と試験を確かめます。避難や媒体の保全も含め、業務復旧要求から比較しました。現地調査後に候補と依存を見直します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り、まき。私は未確認の試験と残余リスクを表に残す。安全担当と施設責任者の現地調査が終わるまで候補選定を承認済みとはせず、判断者へ材料を渡そう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>冗長電源があるデータセンターの単一障害点を評価する方法として最も適切なのはどれか。</p>
 <ol type="A">
@@ -68,7 +73,7 @@ Bloggerタイトル: 【CISSP】物理セキュリティ設計｜データセン
 </ol></details>
 <h3>第2問</h3><p>調査用の媒体が法的保留の対象になっている場合の取り扱いとして最も適切なのはどれか。</p>
 <ol type="A">
-<li>アクセスを一時停止して法務へ照会し、移送記録は受入先の台帳へ任せる</li>
+<li>アクセスを一時停止して法務へ照会し、保留媒体の移送中の記録は受入先の台帳へ委ねる</li>
 <li>保留媒体を識別し、アクセス・移送を記録して廃棄条件を法務・所有者へ確認する</li>
 <li>読み取り専用の複製を作り、原本は保留記録を残さず通常手順で消去する</li>
 <li>保管者を一名に限定し、貸出や閲覧の記録は作業終了時にまとめる</li>
@@ -80,10 +85,10 @@ Bloggerタイトル: 【CISSP】物理セキュリティ設計｜データセン
 </ol></details>
 <h3>第3問</h3><p>施設候補を業務継続の観点から選ぶ際、最も適切な判断方法はどれか。</p>
 <ol type="A">
-<li>候補の総合点を比べ、費用差を残余リスクの代理指標として用いる</li>
+<li>施設候補の総合点と費用差を比べ、復旧契約の条件も残余リスクの代理指標として使う</li>
 <li>物理アクセスを制限し、施設設備の故障リスクは保険と契約で移転する</li>
 <li>近い候補を選び、輸送・保守が容易な利点を災害差より優先する</li>
-<li>立地・設備・依存・復旧試験・安全・残余リスクを確認し、責任者が判断する</li>
+<li>立地・設備・依存・復旧試験・安全・残余リスクを確認し、責任者が選ぶ</li>
 </ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
 <li><strong>誤り：</strong>費用は要素の一つであり、重要な依存や安全要求を点数へ埋没させない。</li>
 <li><strong>誤り：</strong>契約や保険は影響を移転・補償し得るが、復旧能力や人の安全を確認する必要がある。</li>

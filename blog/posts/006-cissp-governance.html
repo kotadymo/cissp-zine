@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】セキュリティガバナンスと責任｜セ
 パーマリンク: 006-cissp-governance
 検索向け説明文: 責任者が分からない例外申請を題材に、経営層、資産所有者、運用担当、セキュリティ、法務、監査の責任とdue care・due diligenceを整理します。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ガバナンス・役割・リスク管理
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
 対応学習項目: 2024 Outline 1.3
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -27,7 +27,7 @@ Bloggerタイトル: 【CISSP】セキュリティガバナンスと責任｜セ
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>全員が責任を持つと言うと、結局、誰も最終判断をしないことがあります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのとおり。全員の関与と、決定責任の所在を分ける。業務所有者は要件を定め、統制担当者は実装し、適切な権限者が例外やリスク受容を決める。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、関与する人が多くても、決定責任は曖昧にしないわ。業務所有者は要件を定め、統制担当は実装し、委任権限を持つ人が例外や残余リスクを決める。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>セキュリティ部門はリスクを評価して、選択肢を示せばよいのですね。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>評価・助言・監督と、業務上の受容判断を区別する。小さな組織では同じ人が複数の役割を担うこともあるけれど、その場合は独立レビューなど補完策を考える。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ガバナンスの仕組みを作る責任は経営層にあり、日々の運用は権限を委任された担当者が行う。</p></div></div>
@@ -46,7 +46,14 @@ Bloggerタイトル: 【CISSP】セキュリティガバナンスと責任｜セ
 <p>まきは、例外申請の決定に関係する役割を列にし、各作業に対して実施者、最終責任者、協議先、報告先を記入した。組織の正式な委任規程に照らして、誰が残余リスクを受容できるかを確認する。担当者名ではなく、役割名と代行経路も記録すれば、異動時の混乱を減らせる。</p>
 <p>セキュリティ担当が示す分析は、承認者の判断を置き換えない。例外が許可されても、実施担当は承認された範囲と期限内だけ設定を変更し、テストと監視の証拠を残す。監査は必要に応じて独立した立場で記録を評価し、例外の有効性を検証する。</p>
 <p>申請が差し戻された場合、所有者の業務要件や法務上の確認事項を追加する。全員が一枚の表に署名すること自体を目的にせず、意思決定が誰の責任で行われたか、どの根拠を用いたか、次にいつ見直すかが分かる状態にする。</p>
-<p>この申請では、まきの草案に「業務目的と対象情報の記載」「資産所有者による利用条件の確認」「残余リスクを受容できる役職の特定」「期限と補完統制の設定」を未完了事項として残す。欄が埋まるまでは例外を実装せず、決定権者が承認した後にだけ運用担当へ作業を依頼する。これにより、分析が終わったことと、組織がリスクを受け入れたことを混同しない。</p>
+<p>この申請では、まきの草案に「業務目的と対象情報の記載」「資産所有者による利用条件の確認」「残余リスクを受容できる役職の特定」「期限と補完統制の設定」を未完了事項として残す。欄が埋まるまでは例外を実装せず、決定権者が承認した後にだけ運用担当へ作業を依頼する。委任規程に沿う承認が記録されるまでは例外を実装しない。審査が間に合わない場合の代替策も、責任者の判断に戻す。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>例外票の空欄を役割と期限に結び付け、未承認のまま実装しないと決めました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は分析と決定責任を分けて示すことが統治の要だと思うわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>回答が間に合わない時の承認済み代替策も、責任者に確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理ね。承認後も期限、実施証跡、見直しを追い、期限前に所有者へ再評価を求めましょう。期限切れ前に担当へ知らせるわ。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>リスク評価の結果、例外に伴う残余リスクが大きいと分かった。セキュリティ担当者の役割として最も適切なのはどれか。</p><ol type="A"><li>セキュリティ担当が評価した残余リスクを、そのまま自分の権限で受容する</li><li>リスクと対応案を示し、委任規程に定めた権限者へ判断を求める</li><li>運用責任者の同意を口頭で取り、申請期限を定めず例外設定を継続する</li><li>変更を実装する担当者が独立監査も引き受け、同じ証拠を自己評価する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>受容権限は組織の規程と役割に従う。</li><li><strong>正しい：</strong>評価と助言を行い、決定権を持つ人へつなぐ。</li><li><strong>誤り：</strong>承認や期限、記録のない恒久例外になる。</li><li><strong>誤り：</strong>実施責任と独立評価を同一化し利益相反を招く。</li></ol></details>
 <h3>第2問</h3><p>due diligenceを示す活動として最も適切なのはどれか。</p><ol type="A"><li>合理的な保護策を選び、方針や統制として組織に整える</li><li>承認済みの方針を周知し、その後の実施や変化は現場の裁量に任せる</li><li>認知されたフレームワークを採用したことを、リスク管理の完了証拠とする</li><li>統制を実施し、その有効性と状況変化を見直して必要な改善を続ける</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>合理的な保護策を整えるのは注意義務に沿うが、継続的な実施確認までは示していない。</li><li><strong>誤り：</strong>方針の公表だけでは継続的確認にならない。</li><li><strong>誤り：</strong>枠組みの採用だけで実施状況や有効性は証明できない。</li><li><strong>正しい：</strong>統制を監督・検証・改善する活動が該当する。</li></ol></details>
@@ -54,7 +61,7 @@ Bloggerタイトル: 【CISSP】セキュリティガバナンスと責任｜セ
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>役割を定めると、誰が分析し、誰が決め、誰が実施したか追えるようになります。次は、判断が法令や国境を越える情報にどう関係するか確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>法務やプライバシー担当と協力し、適用条件を確認しよう。技術的に共有できることと、共有してよいことは別だからね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、法務やプライバシー担当と連携して適用条件を確かめましょう。技術的に共有できることと、共有が許されることは別の判断よ。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a></li>

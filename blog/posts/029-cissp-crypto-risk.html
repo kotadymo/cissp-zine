@@ -8,7 +8,7 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 ラベル: CISSP, 情報セキュリティ, 暗号, サイドチャネル, 中間者攻撃, ランサムウェア
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.7; 2027 Exam Outline 3.7 (effective 2027-04-15)
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
@@ -22,21 +22,21 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 <p>支援局の技術レビューでは、連絡データに標準的な暗号ライブラリを使う設計が確認された。設計書には「強度の高い暗号を採用」とある一方、古い互換設定を許可する理由、鍵を読み取れる運用者、証明書の検証動作、端末のロック方針が別々の資料に分かれていた。</p>
 <p>まきは、アルゴリズムの名前が正しいなら暗号化した情報は安全だと考えかけた。しかし、端末で平文を表示したままなら画面やメモリから情報が見える。秘密鍵が漏れたり、通信相手の身元を確認しなかったりすれば、暗号処理自体が成功していても、相手やデータを取り違える可能性がある。</p>
 <p>旧互換設定の理由と鍵のアクセス範囲には文書間の不一致があったが、侵害を示す証拠はない。まきは疑いを確定事実にせず、構成・証明書検証・鍵の権限・平文処理を承認済みの試験環境で確認する項目に分けた。修正案は影響と切戻し条件を含め、変更責任者の審査へ回す。</p>
-<p>運用責任者は互換設定を止めると旧端末との通信が途切れると訴え、監査担当は鍵に触れる担当者の範囲を確認したいと言う。まきは一括変更を避け、依存先と権限を一覧化し、影響の大きい経路から確認する順序を提案した。切替後の安全な状態も評価項目に含める。</p>
+<p>運用責任者は互換設定を止めれば旧端末との通信が切れると懸念し、監査担当は鍵の権限範囲を確認したいと求めた。まきは対象・期限付き例外、鍵の分離、証明書検証、切替と切戻しを試験条件にまとめ、責任者の審査へ回した。結果が出るまで変更は承認済みとしない。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>規格に沿った暗号を使っても、秘密鍵を管理者全員が読める状態なら危険ですね。安全性はアルゴリズム一つで決まらない。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。アルゴリズム、実装、鍵、プロトコル、端末と運用を分けて評価しよう。強い設計と正しい実装は別の確認事項だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私はアルゴリズム、実装、鍵、プロトコル、端末、運用を分けて評価する。強い方式を選ぶことと、正しく使うことは別の確認点だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>サイドチャネルは、暗号の計算結果ではなく、処理時間や電力など周辺の情報から秘密が推測されるリスクですね。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。対策は脅威モデルと実装に応じて評価する。利用環境の権限や物理的な保護も関係するため、アルゴリズムの更新だけでは解決しない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>中間者のリスクには、通信を暗号化するだけでなく、証明書と相手の検証が要ります。リンクの警告を無視させる運用も改めます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい視点だ。発生した事実を示す証拠がない間は、疑いと確認済みの侵害を分けて報告しよう。問題を想定した演習も、許可範囲と安全を定めて実施する。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい視点ね。発生した事実を示す証拠がない間は、疑いと確認済みの侵害を分けて報告しよう。問題を想定した演習も、許可範囲と安全を定めて実施する。</p></div></div>
 </div>
 <h2>暗号解析と実装リスクを分ける</h2>
-<p><strong>暗号解析（cryptanalysis）</strong>は、暗号方式や暗号化されたデータを研究し、その安全性の前提、限界、弱点を評価する分野である。CISSPの学習では、暗号の目的、設計上の性質、鍵長やアルゴリズムの選択が、脅威や標準の変化にどう関係するかを理解することが重要だ。組織の防御担当者は、専門的な暗号評価や標準化状況を参照し、独自の暗号方式を作ったり、許可なく実システムを試験したりしない。</p>
+<p><strong>暗号解析（cryptanalysis）</strong>は暗号方式・暗号文の安全性を評価する分野である。ここでは方式・鍵・実装・サイドチャネルの暗号固有の弱点と、中間者、認証情報の悪用、ランサムウェア、ゼロデイ、AIなどの隣接脅威を分けて見る。防御側は標準や専門評価を参照し、独自暗号を作らず、許可なく実環境を試験しない。</p>
 <p>暗号の問題には複数の層がある。アルゴリズムや鍵長の選択が時代遅れである、モードやノンスの扱いが仕様に沿っていない、乱数が予測可能、鍵を用途間で使い回す、暗号化した後に平文を安全に扱えない、といった例だ。原因が異なるため、「アルゴリズムを強くする」だけで直るとは限らない。</p>
 <p>総当たり（brute force）は鍵やパスワードの候補を繰り返し試す考え方で、候補空間が小さいほど成功しやすい。十分な鍵長と乱数、承認済みの鍵導出機能を使い、パスワード認証には適切なハッシュ化や試行制限を組み合わせる。暗号解析でいう攻撃者の情報条件も区別する。暗号文のみ攻撃（ciphertext-only）は対応する平文を知らず暗号文だけを得る場合、既知平文攻撃（known-plaintext）は一つ以上の平文と対応する暗号文を得る場合、選択暗号文攻撃（chosen-ciphertext）は選んだ暗号文を復号する仕組みの応答を観察できる場合である。防御側は安全性評価済みの方式や認証付き暗号を用い、鍵を保護し、復号エラーなどから不用意に情報を返さない設計を評価する。</p>
-<p>頻度分析（frequency analysis）は、暗号文の文字・記号の偏りから平文のパターンを推測する古典的手法である。単純な置換などに有効となり得る。防御では、標準の現代暗号と適切なモードを用い、独自方式や弱い互換設定を避ける。</p>
+<p>頻度分析（frequency analysis）は、暗号文の記号の偏りから平文のパターンを推測する古典的手法で、単純な置換などに有効となり得る。防御には標準の現代暗号と適切なモードを使い、独自方式や弱い互換設定を避ける。</p>
 <p><strong>実装上のリスク</strong>には、検証を省いた独自実装、ライブラリの誤用、初期化値や鍵の再利用、証明書検証の無効化、不適切なエラー処理、古い設定の許容などがある。標準ライブラリを使用する場合も、サポート状況、設定、バージョン、既知の欠陥、更新手続を管理する。テストでは正常系だけでなく、無効な入力、期限切れ証明書、鍵のローテーション、失効情報の取得失敗など、想定した状態を確認する。</p>
 <p><strong>サイドチャネル（side-channel）</strong>は、暗号演算の出力だけでなく、処理時間、電力消費、電磁的な放射、メモリやキャッシュの挙動、エラーメッセージといった副次的な情報が秘密を推測する手掛かりになり得る問題である。処理時間の差を観察して情報を推測するものはタイミング攻撃（timing attack）の一例となる。具体的な危険度は、攻撃者の位置や能力、機器、実装、鍵の価値によって異なる。一定時間処理、実装レビュー、専用ハードウェア、物理的保護、鍵の権限分離などが防御策候補となるが、それらの効果は脅威モデルに基づき評価する。</p>
 <p>故障注入（fault injection）は、機器や処理に異常を起こし、その誤動作が秘密の露出や検査回避につながらないかを問う攻撃分類である。防御側は、信頼できるハードウェア、異常検知、複数の検証、鍵の保護・失効などを脅威モデルに応じて評価する。具体的な試験は、権限と安全条件が整った専門環境に限る。</p>
@@ -55,8 +55,13 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 <tr><th scope="row">鍵・認証情報</th><td>誰がどの用途で使えるか</td><td>保護、最小権限、分離、ローテーション、失効</td></tr>
 <tr><th scope="row">端末・運用</th><td>平文、セッション、障害時の動きは適切か</td><td>端末保護、監視、バックアップ、演習</td></tr>
 </tbody></table></div>
-<p>まきは指摘を層別に整理し、互換設定を一括廃止せず、所有者に対象・期限付き例外と代替経路の審査を求めた。鍵の権限分離と証明書検証、切替・切戻しの試験を受入条件にした。運用責任者と監査担当は判断材料を共有できたが、試験結果が出るまでは変更を承認済みとしない。</p>
-<p>異常ログが見つかっても、直ちに機密情報が漏えいしたと断定しない。調査範囲を承認し、証拠の保全と影響評価を行う。もしランサムウェアが疑われるなら、事業継続と人命・安全に配慮し、組織のインシデント手順に従って適切な担当へ連絡する。復旧後は技術だけでなく、権限、供給者、手順、訓練の改善を検討する。</p>
+<p>まきは互換設定を一括廃止せず、対象・期限付き例外、代替経路、鍵の権限分離、証明書検証、切替・切戻しを審査条件に記録した。試験結果が出るまでは変更を未承認とする。</p>
+<p>異常ログだけで漏えいを断定せず、承認範囲で証拠保全と影響評価を行う。ランサムウェアが疑われたら、安全と事業継続を踏まえて対応手順に従う。復旧後は権限、供給者、手順、訓練を見直す。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>強いアルゴリズムだけでなく、鍵、実装、相手確認、端末、運用を分けて見ます。疑いを証拠なしに侵害と断定せず、承認済みの試験と切替条件を審査に出しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は確認済みと未確認を分けて記録する。暗号の強度だけではリスクを受容できないため、残る依存と是正責任を示し、担当者の承認後に範囲を定めて再評価しよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>暗号アルゴリズムを変更せずに機密性を損なう可能性がある実装上の問題はどれか。</p>
 <ol type="A">

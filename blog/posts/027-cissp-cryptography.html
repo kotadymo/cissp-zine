@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・�
 パーマリンク: 027-cissp-cryptography
 検索向け説明文: 連絡文書の保護要求から、暗号化、ハッシュ、MAC、デジタル署名、認証付き暗号を目的別に学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 暗号技術, 共通鍵暗号, 公開鍵暗号, ハッシュ, デジタル署名
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応する学習項目: 2024 Exam Outline 3.6; 2027 Exam Outline 3.6 (effective 2027-04-15)
 使用データ: data/assets.csv（A01）、data/services.csv（S01）
 アイキャッチ案: 連絡文書を囲む暗号・署名・ハッシュの青い概念パネル。
@@ -21,22 +21,21 @@ Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・�
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
 <h2>暗号化だけでは答えられない要求</h2>
-<p>映画の任務では、受け取った情報が意図した相手から届いたものか、その内容が信用できるかという疑問が緊張を生む。情報を読めないようにすることと、情報の正しさを確認することは、別の要求である。</p>
-<p>支援局では連絡基盤S01の更新に向け、情報資産A01の文書を関係機関に共有する方法を検討していた。資産の分類と設計原則は既に整理している。今回の会議で所有者は、許可されていない人には内容を読ませず、受領者が文書の改変や送り主の確認に必要な根拠を得られるようにしてほしいと説明した。</p>
+<p>連絡基盤S01の更新会議で、情報資産A01の文書を関係機関へ共有する方法を検討した。資産の分類と設計原則は既に整理済みだが、所有者は未承認者に本文を読ませず、受領者が改変と送り主を確かめる根拠も求めている。まきは暗号化だけで全てを満たせるか、要求の根拠を確かめる。</p>
 <p>まきは暗号化済みというラベルを設計資料に付けようとしたが、要求欄の三つの条件が気になった。暗号化しただけで改変を必ず検知できるのか。誰が文書を作ったかを第三者に説明できるのか。鍵を持つ人が変わったらどうするのか。設計資料にはまだ答えがなかった。</p>
 <p>支援ナビゲーターは要求を別々のカードに書き出した。カードの間には、機密性、完全性、送り主の真正性という見出しがある。まきは、暗号技術を製品名で選ぶ前に、各カードの意味を整理することにした。</p>
-<p>鍵管理者は交代時に扱いやすいよう一つの共有鍵を使う案を示した。まきは、誰が署名・検証できるかと、鍵の失効後に配布先をどう切り替えるかを別の確認事項として加えた。</p>
+<p>鍵管理者は交代時に扱いやすいよう一つの共有鍵を使う案を示した。まきは、誰が署名・検証できるかと、鍵の失効後に配布先をどう切り替えるかを別の確認事項として加えた。比較用ハッシュ値の配布元と、署名用公開鍵の確認者も未定だったため、その情報源と責任者をレビュー項目に加えた。受領者が信頼できる照合値と公開鍵を得られるまで、配布開始は保留することになった。</p>
 
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化は機密性を守ります。でも、暗号化だけで完全性も送り主の証明も保証されるわけではないんですよね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。適切な認証付き暗号なら機密性と完全性・データの真正性を保護できる。一方で暗号方式によっては改変検知を別に設計する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は機密性、改変検知、送り主の真正性を分けて設計する。認証付き暗号などの機能と鍵の前提を照合し、必要な証拠も確認しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>文書のハッシュ値を比べれば、改変の確認ができそうです。ハッシュは暗号化とは違って復号しないんですよね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。ただし比較するハッシュ値が信頼できることが前提だ。文書とハッシュ値の両方が置き換わったら、単なる一致だけでは送り主を確認できない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。ただし比較するハッシュ値が信頼できることが前提だ。文書とハッシュ値の両方が置き換わったら、単なる一致だけでは送り主を確認できない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>秘密鍵を共有する相手との間ならMACが使えますか？</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>共通の秘密鍵を持つ相手との改変検知や真正性の確認に使える。ただ、その鍵を持つ複数人のうち誰が作ったかを第三者に証明する用途には限界がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>それならデジタル署名が必要な場面もありますね。署名者の秘密鍵で署名を作り、公開鍵で検証する。公開鍵自体を信頼できることも必要です。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いい理解だ。署名は内容を秘密にする機能ではないし、署名が検証できても法的な否認防止が無条件に成立するわけではない。鍵の管理、本人との結び付き、証跡が重要になる。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理は的確ね。署名は内容を秘密にする機能ではないし、署名が検証できても法的な否認防止が無条件に成立するわけではない。鍵の管理、本人との結び付き、証跡が重要になる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>要求ごとに適した機能を選んで組み合わせます。独自の暗号方式を作るのではなく、検証された方式と実装を使いましょう。</p></div></div>
 </div>
 
@@ -64,11 +63,16 @@ Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・�
 <p>同じ方式を全場面に当てはめるのではなく、何を保証したいのか、その保証の前提は何か、鍵や証拠の責任者は誰かを説明できることが目標だ。今回の設計表は提案段階で、実際の暗号導入や安全性評価の完了を意味しない。</p>
 
 <figure class="cissp-concept-diagram"><figcaption><strong>要求から暗号機能を選ぶ</strong></figcaption><div class="table-scroll"><table><caption>代表的な機能と確認点</caption><thead><tr><th scope="col">必要な性質</th><th scope="col">候補となる機能</th><th scope="col">確認する点</th></tr></thead><tbody><tr><th scope="row">機密性</th><td>共通鍵暗号、公開鍵暗号、鍵共有</td><td>鍵の配布・保護・更新と相手の認証</td></tr><tr><th scope="row">改変検知</th><td>ハッシュ、MAC、デジタル署名</td><td>比較対象または鍵・署名者の信頼</td></tr><tr><th scope="row">相手の認証・完全性</th><td>MAC、デジタル署名、認証付き暗号</td><td>誰が生成・検証できるか</td></tr><tr><th scope="row">第三者へ説明可能な署名</th><td>デジタル署名</td><td>本人と秘密鍵の結び付け、証明書・失効</td></tr></tbody></table></div><p>暗号機能は互いの代替とは限りません。必要な性質を分け、標準に基づく方式と鍵管理を組み合わせます。</p></figure>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化だけでは、送り主の確認や改変検知まで自動で得られません。A01に必要な性質を分け、方式ごとの前提と鍵の責任者を設計表に残します。鍵の交代時の連絡先も確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理は的確ね、まき。私は比較の根拠を記録するが、方式の採用は所有者と技術責任者が互換性・管理条件を確認した後に決める。提案段階と導入完了を混同しないでね。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>文書は公開配布で共有秘密鍵はなく、信頼できる既存の公開ダイジェストとの比較で改変を調べたい。適切な機能はどれか。</p>
 <ol type="A">
 <li>HMACで、受信側が共有秘密鍵を使って変更を検知する</li>
-<li>暗号学的ハッシュ</li>
+<li>内容のダイジェストを暗号学的ハッシュで計算する</li>
 <li>公開鍵のデジタル署名で、作成者の身元と署名を検証する</li>
 <li>アクセスログで、誰がファイルを開いたかを追跡する</li>
 </ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
@@ -81,7 +85,7 @@ Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・�
 <ol type="A">
 <li>MAC値の検証には公開鍵が必要となり、同じ秘密鍵を持つ受信側は検証できない</li>
 <li>MACを暗号化しないと完全性を検証できず、共有鍵では処理できない</li>
-<li>共有鍵の保有者がいずれも生成できるため、MACだけで第三者に個人を特定できない</li>
+<li>共有鍵の保有者が同じMAC値を作れるため、個人の作成者を証明できない</li>
 <li>MACは鍵を使う方式なので、鍵の更新・失効やアクセス管理を省略できる</li>
 </ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A">
 <li><strong>誤り：</strong>MACは共有秘密鍵を使って計算・検証でき、公開鍵による検証はデジタル署名の特徴。</li>
@@ -105,7 +109,7 @@ Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・�
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化、ハッシュ、署名を目的で分けられました。次は公開鍵が誰のものかをどう確認するかですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まさに次の課題だよ。証明書や信頼関係、鍵の更新を整理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう、次は証明書や信頼関係、鍵の更新を整理しよう。私も一緒に論点を確認するね。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>公開されている鍵ならどれでも信用していい、とは言えませんね。</p></div></div>
 </div>
 

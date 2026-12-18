@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 対応ドメイン: D8 Software Development Security（2024・2027）
 対応学習項目: 8.1, 3.10（2024・2027）
 対象Exam Outline: 2024-04-15版および2027-04-15適用版
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 アイキャッチ案: 任務支援アプリの受入条件を確認する設計レビュー
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
@@ -23,15 +23,15 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 <p>まきはまず、業務所有者に「訓練で守る情報」と「停止時に許される業務影響」を尋ね、開発責任者には次の反復で決められる条件を提案した。訓練に必要な機能と後回しにできる機能を切り分け、各機能の責任者、確認方法、例外承認者を記録する。支援ナビゲーターは未決の論点を一覧にしたが、リスクを受容したり公開を承認したりはしない。まきは、早い段階の相談が納期を止めるのではなく、後から作り直す範囲を見定める助けになると気付いた。</p>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>先にセキュリティ要件を決めれば、開発を遅らせることになりませんか。画面ができてから確認した方が早そうにも見えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>要件が後から変わると、画面やデータ構造を作り直すことがある。先に利用目的、情報の分類、利用者と運用条件を確認すれば、必要な作業を計画に含められる。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、要件が後から変わると、画面やデータ構造を作り直すことがあるわ。先に利用目的、情報の分類、利用者と運用条件を確かめれば、必要な作業を計画に含められる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、セキュリティ担当が要件を全部決めて、開発者に渡せばいいのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務所有者は利用目的と受容できる影響を決める。開発者は設計と実装を提案し、セキュリティ担当はリスクと統制を助言する。運用・プライバシー担当も必要に応じて参加し、承認権限は組織の役割に従う。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、業務所有者は利用目的と受容できる影響を決める。開発者は設計と実装を提案し、セキュリティ担当はリスクと統制を助言する。私は論点整理を支援できるけれど、承認権限は組織の役割に従うわ。</p></div></div>
 </div>
 <h2>SDLCは段階と責任をつなぐ枠組み</h2>
 <p>ソフトウェア開発ライフサイクル（SDLC）は、要求の把握から設計、実装、検証、導入、保守、廃止までを計画し、成果と責任を管理する枠組みである。各組織で段階の名前や順序は異なる。重要なのは、機能と品質だけでなく、セキュリティ要求、プライバシー、法令・契約上の条件、運用可能性をライフサイクル全体で扱うことだ。</p>
 <p>ウォーターフォール型の計画では、要求や設計をまとめて確認してから実装へ進む。範囲や承認点が明確になりやすい一方、変更への反応に時間がかかることがある。アジャイル型では、短い反復で優先順位を見直す。利用者からのフィードバックを早く取り入れられるが、セキュリティ作業をバックログから落とさない仕組みが必要だ。どちらも適切な統制を設計すれば利用でき、手法名だけで安全性は決まらない。</p>
 <p>DevSecOpsは開発・セキュリティ・運用が協力し、反復可能な検証とフィードバックを開発の流れに組み込む考え方である。自動検査を増やすことだけが目的ではない。誰が結果を確認するか、誤検知や例外をどう判断するか、修正をどう再確認するか、リリースを誰が承認するかまで決める。自動化された処理も、誤った設定や不適切な基準を大量に繰り返す可能性がある。</p>
-<p>成熟度モデルは、組織の現在の能力と改善目標を会話する助けになる。段階を上げること自体をゴールにせず、業務上のリスク、チームの能力、改善コストを基準にする。NISTのSecure Software Development Framework（SSDF）は、開発組織が安全な開発の実践を選び、既存のライフサイクルへ統合するための実践群を示す。特定の製品や開発手法の認証を与えるものではない。</p>
+<p>成熟度モデルは、組織の現在の能力と改善目標を会話する助けになる。段階を上げること自体をゴールにせず、業務上のリスク、チームの能力、改善コストを基準にする。NISTのSecure Software Development Framework（SSDF）は、開発組織が安全な開発の実践を選び、既存のライフサイクルへ統合するための実践群を示す。特定の製品や開発手法の認証を与えるものではない。Capability Maturity Model（CMM）は、プロセスが定義・管理され、再現可能になり、継続的に改善される度合いを評価する一般的な成熟度の考え方である。OWASP Software Assurance Maturity Model（SAMM）は、ソフトウェア開発のセキュリティ活動を評価し、リスクに応じた改善計画を立てる枠組みで、CMMとは評価対象が異なる。今回なら、権限別テストの現状を確認し、再現可能な検証手順と責任者を改善項目にできる。成熟度はプロセスの目安であり、個別製品の安全性や脆弱性がないことを証明しない。</p>
 <p>2024年版と2027年4月15日適用のISC2 Outlineはいずれも、D8の8.1でSDLCへのセキュリティ統合を扱う。2027版もこの番号を保持する。版の違いはシラバス対応表に記録し、次期版で比率が変わることを理由に他の領域の基礎を省略しない。</p>
 <p>2027年版では、統合製品チーム（Integrated Product Team）やShift Leftも明示される。業務所有者、開発、セキュリティ、運用、プライバシーなどの関係者が、要求や設計の早い段階から同じ目的を確認することで、後工程で大きな手戻りになる前にリスクと受入条件を検討できる。Shift Leftはセキュリティの説明責任を開発者だけへ移す意味ではない。リスク受容とリリースの権限は、組織の委任範囲に従って保持する。</p>
 <h2>任務支援アプリの受入条件を定める</h2>
@@ -40,6 +40,13 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 <figure aria-labelledby="sdlc-flow-caption"><figcaption id="sdlc-flow-caption">セキュリティ要求を引き継ぐSDLCの流れ</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">要求</th><th scope="col">設計</th><th scope="col">実装</th><th scope="col">検証</th><th scope="col">運用・廃止</th></tr></thead><tbody><tr><td>所有者が保護対象と受入条件を決める</td><td>設計担当が対策・失敗時の動作を記録</td><td>開発者が承認済み変更と部品を追跡</td><td>評価担当が条件・修正・再試験を確認</td><td>運用者が監視・更新・保持・消去を引き継ぐ</td></tr></tbody></table></div><p>各段階の成果物は、次の担当者が利用できる形で引き継ぎます。手法が反復型でも、責任者と判断根拠は途切れさせません。</p></figure>
 <p>受入条件は「安全であること」のような曖昧な一文では不十分だ。例えば、権限のない利用者が制限資料を参照できないこと、その確認を権限別のテストで記録すること、利用者の役割が変わった際に所有者承認を再確認すること、といった観察可能な条件にする。条件の設計とテストの独立性は、システムのリスクと組織の手順に応じて決める。</p>
 <p>条件を満たせない場合も、開発担当者が単独で例外を承認するのではない。影響、代替統制、期限、責任者を整理し、委任された権限者が判断する。残余リスクが受容された後も、期限や前提が変われば再評価が必要だ。AIの提案を用いる場合も、生成物の根拠やテスト結果を人が確認し、AIにリリース承認を任せない。</p>
+<p>会議では、制限資料を扱う機能の権限別テストと証拠の担当を次の反復で確認することになった。テスト結果はまだなく、公開判断も未決である。まきは残件の責任者と期限を記録し、画面の完成と受入れを同じ状態として報告しなかった。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>支援ナビゲーターさん、要件を先に確認して、現場・開発・運用の役割をそろえられました。テスト前の条件も見える形にしますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね、まき。私は未決事項を並べられるけれど、受入れ基準とリスク判断は業務所有者が担う。条件と確認方法を一緒に結び付けておきましょう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>例外が必要なら、影響と期限、代替策を添えて相談します。準備ができたことと、公開できることは分けて報告します。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>SDLCにセキュリティを組み込む目的として最も適切なのはどれか。</p>
 <ol type="A">
@@ -80,7 +87,7 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>安全は最後の関門ではなく、要求から運用まで続く条件なんですね。受入基準と、誰が証拠を確認するのかを先に決めます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発を支えるリポジトリやビルド環境自体をどう守るか考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、次は開発を支えるリポジトリやビルド環境をどう守るか、一緒に考えましょう。</p></div></div>
 </div>
-<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。Outlineの適用版は受験日に合わせて確認してください。</p>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://owaspsamm.org/">OWASP Software Assurance Maturity Model (SAMM)</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。Outlineの適用版は受験日に合わせて確認してください。</p>
 </article>

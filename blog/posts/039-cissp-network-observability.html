@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】ネットワーク性能・監視・容量計画
 パーマリンク: 039-cissp-network-observability
 検索向け説明文: 帯域、スループット、遅延、ジッタ、損失、SNRを区別し、トポロジーや各プレーンを踏まえた測定計画と業務品質目標を作ります。 CISSPのExam Outline 4.1, 4.2に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワーク性能, 可用性, 監視
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: Domain 4 / 4.1, 4.2（2024年版・2027年版）
 対応学習項目: Domain 4 / 4.1, 4.2
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -26,10 +26,10 @@ Bloggerタイトル: 【CISSP】ネットワーク性能・監視・容量計画
 <p>目標値を決める前に、何を測った値かを揃える必要がある。平均値だけの報告には欠測時間、ピーク時間、端末・経路別の内訳がないため、まきは利用者影響と測定区間を明記した再抽出を依頼した。</p>
 <p>予算と観測機材に制約があるため、まきは業務影響の大きい音声経路から測る案を出した。現場責任者が音声と画像共有のSLOを分けて定め、技術チームは測定区間と欠測の扱いを示す。帯域増強を含む対策は観測結果を見てから比較する。会議中に音声が聞き取れない場合は指示を復唱し、画像共有に頼れないときは座標や文書版を口頭で確認する暫定手順も提案した。これは品質の原因や閾値を確定するものではなく、測定中の誤伝達を抑える運用案として責任者に示す。契約上のSLA達成と業務側のSLO達成を同じ意味で扱わず、測定区間・母数・欠測条件を並べて報告することも計画に加えた。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>契約帯域は十分でも、端末や無線、経路、サービス側の待ち時間で品質は落ちます。原因を一つに決める前に、同じ時間帯のデータを揃えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>帯域とスループット、平均遅延と変動は違う指標だ。定義と測定位置を固定し、ピーク時や障害時の分布も業務要件に合わせて確認しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>現場責任者は音声会議が止まる影響と画像配信の許容遅延を別に示しました。技術担当だけで品質目標を決めないようにします。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それなら優先度を説明できるね。容量予測には前提と幅があるため、目標・測定方法・再評価条件を合意し、将来容量を保証するような約束を避けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>音声の途切れは確認できましたが、原因や許容値はまだ不明です。音声と画像の業務影響を別々に尋ねました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>暫定策の位置づけが明確ね、まき。私は測定区間と欠測の扱いがそろったデータを待つわ。平均だけでは現場の困りごとが隠れることもある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>復唱や口頭確認の暫定手順も示しました。これは誤伝達を抑える案で、品質の原因を決めたわけではありません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は仮説と結果を混ぜずに記録する。次は、アクセスを持つ人の範囲を検討しよう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>異なる性能指標を混同しない</h3>
@@ -53,6 +53,13 @@ Bloggerタイトル: 【CISSP】ネットワーク性能・監視・容量計画
 <h2>ケーススタディ：選択を根拠で支える</h2>
 <p>まきは、利用者が体感した会議品質、実際のスループット、往復遅延、ジッタ、損失率、無線SNR、サービス応答時間を同じ時間帯で測る計画を作った。業務所有者は、どの品質を満たせば意思決定ができるかを定め、技術チームは観測点と報告頻度を設定する。改善案は測定結果の後に比較し、帯域増強を先に決めない。</p>
 <p>指標表には観測点、単位、期間、集計法、成功条件、欠測の扱いを記し、業務所有者が音声と画像共有それぞれのSLOを承認してから閾値を定める。測定結果と契約上のSLAは区別し、回線増速や原因を先に結論づけない。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>音声と画像共有の業務目標を分け、原因の判断は測定後に行うことになりました。帯域増強はまだ選んでいません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>測定を待つ判断は妥当ね、まき。私は測定区間と欠測の扱いをそろえて比べるわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>聞き違いを避ける運用案も共有しました。観測結果と暫定策は別々に記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は仮説が結果へすり替わらないよう見ている。次は利用者と資源の権限を確かめましょう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>回線の契約帯域は十分なのに、会議の音声品質が悪い。最もよい初期対応はどれか。</p>
@@ -66,10 +73,5 @@ Bloggerタイトル: 【CISSP】ネットワーク性能・監視・容量計画
 <p>会議の品質目標を決める際、最も適切な進め方はどれか。</p>
 <ol type="A"><li>一律の目標値を設定し、各用途の測定差は注記にとどめる</li><li>ネットワーク班が許容遅延を決め、業務責任者へ結果を通知する</li><li>業務影響と用途を確認し、基準と測定方法を責任者と合意する</li><li>今月の容量測定を余裕値なしで来年の利用上限として保証する</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>一律の目標では異なる業務影響を反映しにくい。</li><li><strong>誤り：</strong>技術測定は支援になるが、許容する業務影響は責任者が決める。</li><li><strong>正しい：</strong>要求と観測定義を結び付けて評価可能にする。</li><li><strong>誤り：</strong>予測には仮定や成長幅があり、測定値を将来保証とみなせない。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーンを、目的・境界・証拠の順に整理できました。測定結果は、アクセスできる人がその利用目的に適しているかという次の問題にも関わります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「入室できる人と閲覧できる人は違う！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
-</div>
 <h2>参考資料</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc3393">IETF RFC 3393: IP Packet Delay Variation Metric for IP Performance Metrics (IPPM)</a></li><li><a href="https://doi.org/10.6028/NIST.SP.800-55v2">NIST SP 800-55v2: Measurement Guide for Information Security, Volume 2 — Developing an Information Security Measurement Program</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6349">IETF RFC 6349: Framework for TCP Throughput Testing</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

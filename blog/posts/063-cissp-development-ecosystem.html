@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 対応ドメイン: D8 Software Development Security（2024・2027）
 対応学習項目: 8.2（2024）、8.1・8.2（2027）
 対象Exam Outline: 2024-04-15版および2027-04-15適用版
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 アイキャッチ案: リリース候補とビルド証跡を確認するレビュー画面
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
@@ -20,12 +20,12 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 <h2>署名の付いたファイルが届いた</h2>
 <p>新アプリの訓練環境への配布は翌日に予定されていた。開発チームから届いた候補ファイルには「承認済みソースから自動ビルドし、署名を付けた」と記されている。署名検証は成功したが、変更承認、依存ライブラリ一覧、ビルド環境の版、署名鍵の管理記録は別々の保管先にあり、審査担当が一つの流れとして照合できなかった。供給者は通常どおりのリリースだと説明しているものの、証跡の一部は添付されていない。</p>
 <p>まきは、記録が欠けていることと、成果物が改ざんされたことを混同しなかった。署名が検証できれば、適切な鍵と検証手続を前提に、署名対象が署名後に変わっていないことや、その鍵との関係を確認できる。しかし元のソースが安全であること、レビューが適切だったこと、鍵が不正利用されなかったことまでは証明しない。候補の配布を急ぐ声がある一方、訓練用の架空データへ切り替える案なら本番連絡への影響を抑えられる。</p>
-<p>まきは開発責任者に、承認記録、ソースの版、ビルド識別子、依存部品、鍵管理の記録を同じ成果物へ結び直すよう依頼した。支援ナビゲーターは台帳の対応関係を探す手伝いをしたが、欠落を許容するかは判断しない。まきは、現時点で確かめられた署名の事実と、足りない証拠を別欄にして、受入れ責任者へ提示する。結論を急がず、次の訓練で扱う範囲を所有者に決めてもらうことにした。</p>
+<p>まきは開発責任者に、承認記録、ソースの版、ビルド識別子、依存部品、鍵管理を成果物と結び直すよう依頼した。支援ナビゲーターは照合を助けたが、欠落を許容する判断は担わない。まきは署名検証の成功と未確認の証跡を分けて受入れ責任者へ渡し、翌日の訓練で候補を使うかは判断待ちとして記録した。架空データへの切替案も選択肢として残した。</p>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>配布ファイルの署名が正しければ、承認済みの安全なコードだと結論してもよいのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>署名は出所や完全性を調べる一つの証拠だ。どの鍵を使い、誰が管理し、どの成果物へ署名したのかを確認しよう。安全性はレビュー、試験、依存部品、構成の記録などを合わせて判断する。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、署名は出所や完全性を調べる一つの証拠ね。どの鍵を使い、誰が管理し、どの成果物へ署名したのかを確かめましょう。安全性はレビュー、試験、依存部品、構成の記録も合わせて判断するわ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リポジトリとビルド環境を別々に見ていては、変更から配布物までのつながりを追えないですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。開発者の身元、変更承認、ビルド構成、依存部品、成果物を記録で結び付けよう。記録の保管と閲覧権限も統制の対象だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね、まき。開発者の身元、変更承認、ビルド構成、依存部品、成果物を記録で結び付けましょう。記録の保管と閲覧権限も統制の対象よ。</p></div></div>
 </div>
 <h2>ソフトウェア開発エコシステムの境界</h2>
 <p>開発エコシステムには、ソースコードを管理するリポジトリ、統合開発環境（IDE）、ビルドやテストを行う継続的インテグレーション／継続的デリバリー（CI/CD）基盤、依存ライブラリ、アーティファクト保管庫、実行・配布環境が含まれる。各要素には人、サービスアカウント、鍵、設定、ネットワーク接続が関係する。ひとつのサービスに強い認証を設定しても、他の要素の権限や構成が弱ければ全体の信頼性は保てない。</p>
@@ -39,6 +39,12 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 <div class="table-scroll"><table><caption>ビルドとリリースの確認項目</caption><thead><tr><th scope="col">対象</th><th scope="col">確認例</th><th scope="col">確認の限界</th></tr></thead><tbody><tr><th scope="row">リポジトリ</th><td>変更者、レビュー、承認、版管理</td><td>記録があってもレビューの質は別途見る</td></tr><tr><th scope="row">依存部品</th><td>SBOM、出所、版、脆弱性通知</td><td>一覧化だけで安全性は保証されない</td></tr><tr><th scope="row">CI/CD</th><td>管理者、権限、構成変更、実行記録</td><td>自動化も誤設定や不正な入力の影響を受ける</td></tr><tr><th scope="row">成果物</th><td>識別子、署名、配布先、受入れ試験</td><td>署名は設計やソースの妥当性を代替しない</td></tr></tbody></table></div>
 <figure aria-labelledby="build-chain-caption"><figcaption id="build-chain-caption">変更から受入れまでの証拠の連鎖</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">承認済み変更</th><th scope="col">再現可能なビルド</th><th scope="col">識別済み部品</th><th scope="col">署名済み成果物</th><th scope="col">受入れ判断</th></tr></thead><tbody><tr><td>提案・レビュー・承認の記録</td><td>ソース版・設定・ツールの記録</td><td>SBOMと版・来歴の照合</td><td>鍵の管理と検証結果</td><td>欠落証拠と残余リスクを権限者へ</td></tr></tbody></table></div><p>署名はこの連鎖の一部です。各記録を成果物の識別子と結び付けて初めて、受入れの根拠を追いやすくなります。</p></figure>
 <p>証跡を集める目的は、書類の量を増やすことではない。リスクに重要な変更を追跡し、欠けている統制を検出し、リリース判断を説明できるようにすることだ。例えば、署名検証の失敗や承認記録の欠落が見つかった場合、影響と配布状況を整理し、所定の責任者が次の判断を行う。検証できない成果物を、担当者が期限を理由に黙って受け入れるべきではない。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>署名を確かめた後も、承認から成果物までの記録に空白がありました。改ざんと決めつけず、証拠の不足として責任者へ伝えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理でよいわ、まき。私は成果物と記録の対応を見つける支援をする。受入れを急ぐ場合も、判断できる根拠と制約を所有者へ示していきましょう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>訓練の範囲は所有者に決めてもらい、資料がそろうまでは未確認を残します。次の確認先も記録しておきますね。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>有効な電子署名から直接確認できる事項として最も適切なのはどれか。</p>
 <ol type="A">
@@ -79,7 +85,7 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>署名は大切ですが、それだけで安全と決められません。変更の承認から依存部品、ビルド、配布物までつながる証跡を確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発基盤で行う検査の種類と、それぞれが見つけられる範囲を比べよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、次は開発基盤で行う検査と、それぞれが示す範囲を一緒に比べましょう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://www.ntia.gov/page/software-bill-materials">NTIA: Software Bill of Materials (SBOM)</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024年版および2027年版）</a></li></ul><p>参照日：2026年12月17日。対象の版・設定・契約条件は利用前に確認してください。</p>
 </article>

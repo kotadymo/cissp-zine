@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 パーマリンク: 010-cissp-bia
 検索向け説明文: 連絡サービスS01の依存関係と業務影響を調べ、MTPD、RTO、RPOを区別して、復旧順序を業務責任者と決める方法を学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, BIA・事業継続・災害復旧
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D7）
 対応学習項目: 2024 Outline 1.7, 7.13
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -27,11 +27,11 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RTOを4時間にするなら、4時間以内にサービスを復旧させれば十分ですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務を支える依存関係も回復して初めて利用できる。S02の復旧目標や人員、通信経路、バックアップも確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、業務を支える依存関係も戻って初めて利用できるわ。S02の復旧目標、人員、通信経路、バックアップを合わせて確認しましょう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RPOが1時間なら、復旧にかける時間が1時間という意味ですか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>違う。RPOは障害後に許容できるデータ損失の時間幅、RTOはサービス回復までの目標時間だ。MTPDは業務中断が許容できなくなる上限として扱われる。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうではないわ。RPOは復旧後に許容するデータ損失の時間幅、RTOはサービス回復の目標時間よ。MTPDは業務中断が許容できなくなる上限として扱う。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、現場にとって何が止まるか、どこまでのデータを戻せるかを一緒に考えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう。目標値を宣言するだけでなく、依存関係、復旧能力、演習結果、承認者を合わせて確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのとおり。目標値だけでなく、依存関係、復旧能力、演習結果、承認者を合わせて確かめましょう。</p></div></div>
 </div>
 <h2>BIAはシステムではなく業務影響から始める</h2>
 <p>事業影響分析（Business Impact Analysis, BIA）は、重要な業務プロセス、支援サービス、依存関係を特定し、中断時間が経過するにつれて生じる影響を分析する。影響には、人の安全、使命・救援活動、法令・契約、金銭、評判、情報の保護などが含まれる。BIAの目的は単に機器を重要度順に並べることではなく、許容できる停止と復旧上の優先順位を事業側の要件から導くことにある。</p>
@@ -51,7 +51,14 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 <h2>復旧順序と分析記録をつくる</h2>
 <p>まきは業務責任者に、S01が停止した場合に何分・何時間ごとにどの影響が生じるか、どの情報を代替手段で渡せるかを尋ねる。データ所有者には、どの記録が復旧対象で、復旧後に整合性をどう確認するかを確認する。運用者にはバックアップや代替環境、復元の手順と実際の所要時間を聞く。</p>
 <p>S01の依存先であるS02の台帳にはMTPD 4時間、RTO 2時間、RPO 0.5時間と記載される。BIAの目標値を機械的に足したり、依存サービスだけを先に戻したと宣言したりせず、S01の利用者が認証できる状態までの経路を確認する。具体的な順序は担当者と業務所有者が演習で検証する。</p>
-<p>復旧計画には、責任者、連絡先、代替業務、必要なアクセス権、復旧判断の基準、データ検証、関係者への通知を含める。実際に目標を満たせないと判明したら、数値だけ書き換えて成功に見せず、能力不足のリスクと改善期限を権限者へ報告する。</p>
+<p>復旧計画には、責任者、連絡先、代替業務、必要なアクセス権、復旧判断の基準、データ検証、関係者への通知を含める。実際に目標を満たせないと判明したら、数値だけ書き換えて成功に見せず、能力不足のリスクと改善期限を権限者へ報告する。まきはS01だけでなくS02の目標と復元能力も業務責任者へ返し、両サービスが利用できる状態までの演習を提案した。実測前の達成可否は未確認として残す。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>S01の復旧だけでなく、依存するS02と業務再開条件を演習で確かめる案を現場責任者へ提案しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は目標値と実際の復旧能力を分けて見る必要があると思うわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>実測前の達成可否は未確認として、業務責任者へ返します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい判断ね。RTO、RPO、業務影響を依存関係と一緒に検証し、未達なら改善責任者と期限を決めるわ。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>S01のRTOが4時間、RPOが1時間である。RPOの意味として最も適切なのはどれか。</p><ol type="A"><li>障害後、合意した業務機能を復旧させるまでに要する目標時間</li><li>障害後に許容するデータ損失の時間幅に関する目標</li><li>業務中断が許容範囲を超えるまでの最大期間を示す影響分析上の目安</li><li>復旧演習を1時間ごとに行う計画</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>これはRTOの説明。</li><li><strong>正しい：</strong>RPOはデータ復旧点と許容損失の時間幅を表す。</li><li><strong>誤り：</strong>MTPDの目安であり、安全の保証ではない。</li><li><strong>誤り：</strong>訓練頻度とは異なる。</li></ol></details>
 <h3>第2問</h3><p>S01のBIAで復旧計画に含めるべき視点として最も適切なのはどれか。</p><ol type="A"><li>機器価格と交換時期を先に比較し、業務の優先度は技術担当が後で決める</li><li>依存先S02の復旧は独立作業として扱い、S01が起動すれば復旧と判定する</li><li>業務影響、依存関係、復旧能力と各目標を合わせて順序と実現性を評価する</li><li>バックアップ媒体の有無を確認し、復元時間や業務の再開条件は省略する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>資産価格だけでは業務上の優先順位を判断できない。</li><li><strong>誤り：</strong>認証依存を無視するとサービスを使える状態にできない。</li><li><strong>正しい：</strong>BIAと依存関係、能力を合わせて検討している。</li><li><strong>誤り：</strong>バックアップの整合性や復元時間は演習で確認する。</li></ol></details>
@@ -59,7 +66,7 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RTOやRPOは数字だけでなく、どの業務と依存関係を復旧させるかを表しているんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は、システム上の権限が人の役割と一致しているかを見ていこう。異動の記録とアクセス権の確認がつながるよ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、次回はシステム上の権限が人の役割と一致しているかを確かめましょう。異動記録とアクセス権の変更がどう結び付くかを見ていくわ。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a></li>

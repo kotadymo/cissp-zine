@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】クラウドアーキテクチャと責任分界
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.5; 2027 Exam Outline 3.5 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,11 +26,11 @@ Bloggerタイトル: 【CISSP】クラウドアーキテクチャと責任分界
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設備の保護や仮想化基盤は提供者が管理するはずです。利用者側では、アカウント設定と情報の分類を確認すればよいのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>サービス形態と契約によるよ。IaaS、PaaS、SaaSでは利用者が管理する構成要素が変わる。個別サービスの責任分界と設定ガイドを確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私はIaaS、PaaS、SaaSの形態と個別契約に沿って責任分界を確認する。一般図をそのままサービスへ当てはめず、設定ガイドと証拠を照合しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じSaaSでも、データの持ち出し、利用者の認証、監査ログの保存、委託先の範囲は契約や機能で違いそうです。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。認証取得だけで、支局の目的に合った管理が実装されているとは限らない。適用範囲と証拠を照合する必要がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>移行の判断には、運用の利点だけでなく、データ所在地、サービス終了時の移行、復旧条件、障害時の代替も含めます。承認は資産所有者と契約責任者に確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理だ。技術的な構成図、責任分界表、契約上の条件を同じ移行審査にそろえよう。サービスを使うことと残るリスクを受け入れることは別の決定だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理ね、まき。技術的な構成図、責任分界表、契約上の条件を同じ移行審査にそろえよう。サービスを使うことと残るリスクを受け入れることは別の決定だ。</p></div></div>
 </div>
 <h2>クラウドの構成要素とサービス形態</h2>
 <p>クラウドは、共有された構成可能なコンピューティング資源をネットワーク経由で利用できる提供形態である。サービスによって、クライアント端末、ネットワーク、アプリケーション、サーバ、ストレージ、データベース、仮想化基盤、物理設備の管理主体が変わる。分散配置は可用性や拡張性を高める一方、依存先、データ所在地、通信経路、障害の影響範囲を複雑にすることがある。</p>
@@ -51,6 +51,11 @@ Bloggerタイトル: 【CISSP】クラウドアーキテクチャと責任分界
 <p>サービス提供者の認証、監査報告、セキュリティ資料は有用な証拠だが、その評価範囲が目的と合っているか確かめる。認証の対象システム、拠点、下請事業者、評価期間、例外、補完的な顧客統制を読む。サービスの監査報告が「顧客が利用者アカウントを定期確認すること」を前提としているなら、支局側でその統制を実施し、証拠を残す必要がある。</p>
 <p>契約では、サービス水準（SLA）、データ処理と保管場所、委託先、インシデント通知、監査権、脆弱性対応、サービス変更、復旧目標、責任上限、契約終了時のデータ返却・削除などを確認する。法令やデータ移転の条件は法務・プライバシー担当が該当法域と事実関係を確認する。システム担当だけで「適法」と断定しない。</p>
 <p>クラウド移行を判断する表には、業務上の利点、依存関係、障害時の代替、RTO/RPOとの整合、残るリスク、管理責任者を記載する。移行の可否を決めるのは権限を持つ組織の責任者であり、提供者の説明やAIの要約だけでリスク受容を決めてはならない。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>クラウドの認証資料を一つの保証と見なさず、対象サービス・期間・例外を確かめます。S01の要求、契約、設定、責任者を同じ審査表でつなげました。依存先ごとの未確認点も残しておきます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理で進めよう、まき。私は未確認事項を担当別に記録し、障害時の代替や終了時の返却・削除条件も確認する。責任者には残る依存先と証拠を添えて渡そう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>IaaSを利用する際の利用組織の責任について、最も適切な説明はどれか。</p>
 <ol type="A">

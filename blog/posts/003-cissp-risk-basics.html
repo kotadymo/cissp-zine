@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】脅威・脆弱性・リスクの基礎｜危険
 パーマリンク: 003-cissp-risk-basics
 検索向け説明文: 旧端末に関する指摘を出発点に、脅威、脆弱性、影響、可能性、リスク、統制を区別し、未確認の侵害を事実と混同しない方法を整理します。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, リスク管理
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
 対応学習項目: 2024 Outline 1.9
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -23,13 +23,13 @@ Bloggerタイトル: 【CISSP】脅威・脆弱性・リスクの基礎｜危険
 <p>前日の運用会議から、旧型端末が残っているというメモがセキュリティ窓口へ届いた。機器の型番、利用者、ネットワーク接続、更新状態、業務上の役割は記載されていない。本文には「危険。すぐ全拠点を切り離すべき」と太字で書かれていた。</p>
 <p>まきは「侵害された可能性が高い」とリスク台帳に記そうとしたが、支援AIは確認できた事実を尋ねた。指摘が示すのは古い機器が存在するかもしれないという情報であり、誰かが攻撃したという証拠でも、情報流出の証拠でもない。</p>
 <p>運用責任者と資産台帳を照合すると、対象候補は研修室の予備端末だった。現在の接続状態と更新可否は未確認のまま残る。局長は、利用者の業務を不必要に止めずに状態を確かめるため、権限を持つ資産所有者と運用担当者へ確認を依頼した。</p>
-<p>予備端末の所在が確認できても、更新が可能か、保守中にどの業務が止まるかは別の質問だ。明日の訓練で使う予定があるため、まきは端末の管理者に利用予定、サポート状態、ネットワーク接続、代替機の有無を当日中に回答してもらうことにした。調査の期限と担当を記録すれば、何も分からないまま危険と決めつけることも、指摘を埋もれさせることも避けられる。確認期限も台帳に残した。</p>
+<p>予備端末の所在が確認できても、更新が可能か、保守中にどの業務が止まるかは別の質問だ。明日の訓練で使う予定があるため、まきは端末の管理者に利用予定、サポート状態、ネットワーク接続、代替機の有無を当日中に回答してもらうことにした。調査の担当と回答期限を台帳に記録すれば、何も分からないまま危険と決めつけることも、指摘を埋もれさせることも避けられる。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>「古い端末あり」という一文から、すでに攻撃があったところまで想像してしまいました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それは仮説の一つだね。脅威は潜在的な危害の源、脆弱性は悪用され得る弱点、影響は事象が起きた場合の結果だ。リスク評価には可能性や不確実性も必要だよ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、それは仮説の一つね。脅威は損害の源、脆弱性は利用され得る弱点、影響は起きた場合の結果よ。私は可能性と不確実性も分けて記録したい。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、端末が古いなら脆弱性があると言えますか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>更新終了は重要な要素だけれど、実際にどのソフトウェアが動き、どう接続され、補完統制があるかを見ないと影響は決められない。台帳と設定の確認は承認された範囲で行おう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>更新終了は重要な要素だけれど、実際にどのソフトウェアが動き、どう接続され、補完統制があるかを見ないと影響は決められない。台帳や設定を見るときは、承認された範囲を守ることが大切ね。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>確認できていない欄は、空欄を埋めるために断定せず「未確認」と記録します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別が意思決定を助ける。可能性の幅と情報の信頼度も書けば、誰が何を次に確認するかが明確になるね。</p></div></div>
 </div>
@@ -45,7 +45,14 @@ Bloggerタイトル: 【CISSP】脅威・脆弱性・リスクの基礎｜危険
 <p>記録の題名は断定を避けて「予備端末候補の更新状態と接続状況の確認」とする。確認済み情報として、指摘の受領日と資産台帳に候補があることだけを記す。攻撃の実施、端末の脆弱性、情報への影響は未確認と明示する。</p>
 <p>次に、資産所有者、運用責任者、セキュリティ担当を割り当てる。承認済みの調査範囲内で、資産識別、管理状態、更新状況、ネットワーク区分、保存データの分類、補完統制を確認する。初動で端末を隔離するかは安全・業務影響と証拠保全を考慮し、権限者が決める。</p>
 <p>確認結果が出たら、対象が見つからない、更新済み、更新不能だが未接続、影響を受ける情報を保持している、などのシナリオを分けて評価する。リスクの点数を付けるだけで終わらせず、評価根拠、未確定事項、対応期限、残余リスクの判断者を残す。</p>
-<p>例えば、未接続で業務情報もない予備機と、現役業務に使われ更新不能な端末では、同じ「古い」という指摘でも影響や緊急度は変わる。前者なら資産の保管・廃止状況を確認し、後者なら業務継続と代替機、補完統制を含めて優先度を検討する。どちらのシナリオでも、確認された弱点と実際に悪用された事実は別に記録し、隔離や受容の判断は権限者へつなぐ。</p>
+<p>例えば、未接続で業務情報もない予備機と、現役業務に使われ更新不能な端末では、同じ「古い」という指摘でも影響や緊急度は変わる。前者なら資産の保管・廃止状況を確認し、後者なら業務継続と代替機、補完統制を含めて優先度を検討する。どちらのシナリオでも、確認された弱点と実際に悪用された事実は別に記録し、まきは確認担当と期限を記録し、回答までは暫定評価として保つ。隔離や受容の判断は権限者へつなぐ。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>旧端末の指摘は台帳照合まで進みましたが、更新状態や影響はまだ未確認です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は事実・仮説・評価を分けた記録が次の判断を支えると思うわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>担当と期限を残し、結果が出てからリスクの優先度を見直します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう、まき。弱点の存在と悪用の事実は別々に評価する必要がある。担当と期限を記録しておけば、根拠が増えた時に見直しやすいわ。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>古い端末が存在するという指摘だけが届き、侵害の証拠はない。最も適切な記録はどれか。</p><ol type="A"><li>機器が古いという指摘に加え、情報が漏えいした可能性も記録済みとする</li><li>型番が不明でも、端末の脆弱性が確定したものとして優先度を最高にする</li><li>候補資産と確認済み事実を記し、更新状態・脆弱性・影響・侵害は未確認とする</li><li>詳細が届くまで記録を作らず、資産所有者からの次の報告を待つ</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>報告にない事実を断定している。</li><li><strong>誤り：</strong>脆弱性の有無や悪用を示す証拠はまだない。</li><li><strong>正しい：</strong>事実と仮説を分けて記録し、次の確認を明確にしている。</li><li><strong>誤り：</strong>指摘を無視すると、確認すべき可能性が管理されない。</li></ol></details>
 <h3>第2問</h3><p>リスク記録で「脆弱性」に最も近いものはどれか。</p><ol type="A"><li>サービス停止で生じる救援活動への遅延</li><li>攻撃者や自然災害など損害を生む潜在的な要因</li><li>統制後に残る不確実な影響</li><li>弱点が利用され得る設定・設計・運用上の欠落</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>これは影響の例。</li><li><strong>誤り：</strong>これは脅威の要因。</li><li><strong>誤り：</strong>これは残余リスクの説明に近い。</li><li><strong>正しい：</strong>弱点や欠落が脆弱性に当たる。</li></ol></details>
@@ -53,7 +60,7 @@ Bloggerタイトル: 【CISSP】脅威・脆弱性・リスクの基礎｜危険
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リスク台帳には、分かったことだけでなく、まだ分からないことと確認担当も書きました。記録を正確にすれば、過剰反応も放置も減らせそうです。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。次は判断の正しさだけでなく、誰が権限を持つか、どう誠実に動くかを考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね。次は判断の正しさに加え、誰が権限を持ち、どう誠実に動くかも考える必要があるわ。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments</a></li>

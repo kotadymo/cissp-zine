@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】RBAC・ABACと認可ポリシー｜役職だけ�
 パーマリンク: 044-cissp-authorization
 検索向け説明文: RBACとABACを含むアクセス制御モデル、ポリシー決定点（PDP）と強制点（PEP）の役割を、任務・地域・期限の例で比較します。 CISSPのExam Outline 5.4に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, RBAC, ABAC, 認可
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: Domain 5 / 5.4（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.4
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -26,10 +26,10 @@ Bloggerタイトル: 【CISSP】RBAC・ABACと認可ポリシー｜役職だけ�
 <p>既存ロールの範囲が広く見えても、どの属性値が正本か、いつ更新されるかは分からなかった。まきは属性の発行元、責任者、最終更新、欠落時の処理を一覧にするよう設計担当へ求めた。</p>
 <p>任務が重なる週に、まきはロールを細分化する案と属性で絞る案の作業量を比較した。ロールを増やせば承認・棚卸しが複雑になり、属性に任せすぎれば古い任務データが誤った許可を生む可能性がある。情報所有者は判断を急ぐが、どのデータが正本かは人事、任務管理、アプリの記録で食い違っていた。</p><p>まきはポリシーの変更を即日反映せず、属性の責任者と更新頻度を決め、正常系と欠落時の両方を試験する計画を示した。AIはモデルの選択肢と影響を比較するが、誰にどのデータを開くかは所有者が承認する。今回の設定上の懸念を、過去に不正閲覧があった証拠として扱わないことも明記した。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>役職だけで全員に同じ権限を与えると、担当外地域の記録も見えてしまいます。ロールの内容と任務期間を組み合わせられるか調べます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>RBACは役割に対応する権限、ABACは主体・資源・操作・環境の属性と方針に基づく判断だ。属性の正確性と更新責任も統制しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>方針を評価して決定する機能がPDP、決定を実際の経路で強制する要素がPEPと理解しました。ログや属性の正本とは区別します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別で合っている。許可が強制点まで届くか、属性の欠落時にどう動くか、任務終了時に条件が失効するかを確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>任務記録の更新元が一致せず、属性の正本が決まりませんでした。現行設定の悪用を示す証拠もありません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>属性の出所を確認するのは大切ね、まき。私はモデル名だけでなく、入力する情報と更新責任を確認したいわ。古い根拠なら判断も不確かになる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>情報所有者と各データ担当を結び、欠落値や異動時の扱いも試す計画にしました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は役割・属性・実施経路の差を整理しておく。次は、異動後の権限をどう追うか考えよう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2><figure aria-label="PDPとPEPを含む認可判断の流れ"><figcaption>認可の判断と、その決定の強制を分けて確認</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">入力・段階</th><th scope="col">役割</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">主体・対象・操作・環境</th><td>属性の正本と要求情報</td><td>方針判断の入力</td></tr><tr><th scope="row">PDP</th><td>方針を評価し決定</td><td>許可・拒否等を返す</td></tr><tr><th scope="row">PEP</th><td>経路上で決定を強制</td><td>資源アクセスを適用・記録</td></tr></tbody></table></div></figure>
 <h3>アクセス制御モデル</h3>
@@ -52,23 +52,25 @@ PDPが「許可」と返しても、その決定が古い属性や誤った対�
 <h2>ケーススタディ：選択を根拠で支える</h2>
 <p>まきは、既存の「調整担当」ロールが含む権限を分解し、担当地域と任務期間、情報分類、職員区分を属性としてどう正確に維持するか整理した。資産所有者が閲覧対象と操作を承認し、ID管理担当が属性の正本を維持し、アプリケーションが方針を強制する案である。現在の権限が不適切に使われたという証拠はなく、設定の過剰範囲と利用履歴の確認を別の作業として記録した。</p>
 <p>判定表には属性の正本、更新頻度、責任者、欠落・古い値の扱い、判定記録を追加した。所有者の承認後、ポリシー決定点と強制点の双方で許可・拒否を試験する。過去に不正利用があったとは記録していない。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>権限設定の懸念は見つかりましたが、過去の利用は確認していません。属性の責任者を先にそろえます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>属性の品質まで見ているのね、まき。私は判定に使う情報の出所や更新も見たいわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>欠落や古い値が届く場合の確認を、担当者と所有者へ割り当てました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は検証結果と現状の区別を保つ。次は異動後の変更記録を追いましょう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>ABACの特徴を最もよく表すものはどれか。</p>
-<ol type="A"><li>ABACは利用者属性のみを参照し、対象や要求操作は評価しない</li><li>主体・対象・操作・環境属性を方針に適用してアクセスを判断する</li><li>DACでは所有者が必ず制約なくすべての利用者へ共有する</li><li>監査ログを記録すれば、アクセス制御の強制も実施したことになる</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>ABACの判断には主体だけでなく、対象、要求操作、環境などの方針関連属性も含まれます。</li><li><strong>正しい：</strong>複数属性と方針を評価する。</li><li><strong>誤り：</strong>DACの説明としても所有者の無条件共有とは異なる。</li><li><strong>誤り：</strong>記録だけでは認可を強制しない。</li></ol></details>
+<ol type="A"><li>ABACでは主体属性と所属ロールを組み合わせれば、対象データや操作属性を確認しなくてよい</li><li>主体・対象・操作・環境属性を方針に適用してアクセスを判断する</li><li>属性の正本と更新時刻を一度決めれば、異動や任務終了後の古い値も自動的に許可判定から除かれる</li><li>方針決定点が許可を返してログを残せば、各アクセス経路での強制確認は省ける</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>主体属性や所属だけでは不十分で、対象と操作など方針に必要な属性も評価する。</li><li><strong>正しい：</strong>複数属性と方針を評価する。</li><li><strong>誤り：</strong>属性の正本、更新頻度、失効を継続管理しなければ、古い値で誤った許可が残り得る。</li><li><strong>誤り：</strong>PDPの判断を全ての対象経路で適用するPEPが必要で、ログは強制の代わりにならない。</li></ol></details>
 <h3>第2問</h3>
 <p>あるアプリで、方針に基づき許可・拒否を決める機能と、その決定を通信経路上で強制する機能を区別した。概念上のPEPに当たるのはどれか。</p>
 <ol type="A"><li>属性の正本を管理し、利用者の所属を更新する人事システム</li><li>属性と方針を評価して許可・拒否を返す判定機能</li><li>認可結果をアクセス経路上で実際に適用する要素</li><li>事後に設計とログを独立評価し、報告する監査人</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>属性の供給元であり、強制点とは限らない。</li><li><strong>誤り：</strong>これはPDPの役割に相当する。</li><li><strong>正しい：</strong>PEPは決定をアクセスに適用する。</li><li><strong>誤り：</strong>監査は独立した評価・確認の役割。</li></ol></details>
 <h3>第3問</h3>
 <p>役職が同じ職員でも地域と任務期間が異なる。最も適切な設計検討はどれか。</p>
-<ol type="A"><li>同じ役職には全員同じ地域・期間の資料閲覧を許可する</li><li>既存ロールを分析し、地域・期間属性と所有者承認を組み合わせる</li><li>任務終了後に人が思い出した場合だけ権限を手動で変更する</li><li>過去に許可された権限は見直さず、恒久ロールとして維持する</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>業務上必要な範囲を超える。</li><li><strong>正しい：</strong>ロールと属性を使い、維持・承認の責任を定める。</li><li><strong>誤り：</strong>不確実な手作業に依存し期限管理がない。</li><li><strong>誤り：</strong>権限は現在の必要性と期限に基づき見直す。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RBAC、ABAC、MAC、DAC、ルール・リスクベース、PDP/PEPを、目的・境界・証拠の順に整理できました。権限を適切に決めても、異動・退職で人の役割が変われば権限を維持・失効する必要があります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「退職した人のアクセスを止めよう！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
-</div>
+<ol type="A"><li>地域・任務期間ごとにロールを細分化し、組合せごとのロールを追加していく</li><li>既存ロールを分析し、地域・期間属性と所有者承認を組み合わせる</li><li>人事・任務データをアプリ管理者が開始時に入力し、終了後は定期棚卸しで更新する</li><li>判定サービスが条件を評価して結果を記録すれば、対象アプリに強制点を設けなくてよい</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>組合せごとのロールが増えると、承認・棚卸しが複雑になり、属性での絞り込みとの比較が必要になる。</li><li><strong>正しい：</strong>ロールと属性を使い、維持・承認の責任を定める。</li><li><strong>誤り：</strong>任務終了後の更新を定期棚卸しまで待つと、古い属性が許可判定に残る可能性がある。</li><li><strong>誤り：</strong>PDPの判断記録だけではアクセスを止められない。各経路でPEPが判定を強制する必要がある。</li></ol></details>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/162/final">NIST SP 800-162: Guide to Attribute Based Access Control (ABAC) Definition and Considerations</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

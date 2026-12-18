@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】システムライフサイクル｜完成した
 対応ドメイン: D3 Security Architecture and Engineering; related: D8 8.1 (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.10, 8.1; 2027 Exam Outline 3.10, 8.1 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,7 +26,7 @@ Bloggerタイトル: 【CISSP】システムライフサイクル｜完成した
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能試験は完了しています。ですが、現場が使う条件や運用時の記録まで要求どおりか、独立して確認した証拠がありません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>「作ったものが仕様どおりか」と「利用者が必要とする問題を解決するか」を分けて確認しよう。検証と妥当性確認は関連するが、同じ問いではない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は「仕様どおりか」と「利用者の必要を満たすか」を別の問いとして確かめる。検証と妥当性確認の証拠を対応付けよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>アクセス権の例外が残っているなら、導入前に所有者と期限を確認します。残るリスクを私が勝手に受容することもできません。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。影響度、緩和策、期限、監視、撤回条件を示し、承認権を持つ責任者に判断してもらおう。重大な証拠欠落は未完了として記録する。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>移行手順、旧システムへ戻す条件、利用者への説明、運用チームの訓練もゲートの対象ですね。稼働後に所有者が不明にならないようにします。</p></div></div>
@@ -56,6 +56,11 @@ Bloggerタイトル: 【CISSP】システムライフサイクル｜完成した
 </tbody></table></div></figure>
 <p>まきは、導入審査の不足を「未完了」として表に残した。アクセス権限の例外は資産所有者に確認し、実装後に期限、記録、撤回条件を設ける。運用チームは復旧試験と障害時の連絡先を準備し、利用者は任務シナリオで機能が必要に応えるか評価する。重大な試験が未実施であることを、平均点や作業完了率で隠さない。</p>
 <p>安全性を高めるために導入を延期するか、限定範囲で段階導入するかは、残るリスク、代替策、任務の期限、要件に基づく意思決定である。まきは判断材料を整えるが、リスク受容の権限は組織の責任者にある。承認された例外は、いつまで有効か、誰が監視するか、どの条件で撤回するかを記録する。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>動くデモは、必要な業務を満たす証明とは限りません。未実施のシナリオを隠さず、追加試験や限定導入、延期の条件を並べて責任者の判断を待ちます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は要求から廃止まで証拠と担当を結び直す。導入後の変更でも再確認できるよう、停止条件と責任者を記録に残す。残余リスクは権限を持つ人が判断するのが大切ね。運用側が引き継いだ後も確認できる資料にしよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>検証（verification）と妥当性確認（validation）の違いを最も適切に表すものはどれか。</p>
 <ol type="A">

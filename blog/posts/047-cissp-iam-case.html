@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】サービス・AIエージェントの非人間I
 パーマリンク: 047-cissp-iam-case
 検索向け説明文: サービスやAIエージェントにも、人間の責任者、固有ID、認証情報、対象資産、操作範囲、期限と失効を割り当てる方法を学びます。 CISSPのExam Outline 5.1–5.6に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, 非人間ID, AIガバナンス
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: Domain 5 / 5.1–5.6（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.1–5.6
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -23,16 +23,16 @@ Bloggerタイトル: 【CISSP】サービス・AIエージェントの非人間I
 <!-- アイキャッチ挿入位置 -->
 <p><small>AIエージェントの事例は、非人間ID・サービスアカウント管理の原則を適用する編集上の応用例です。独立した公式試験項目としては扱いません。</small></p>
 <h2>任務で起きたこと</h2>
-<p>支援ナビゲーターAI I04は、資料の検索候補や比較表を提示する提案専用として運用されてきた。新しい業務担当者は、I04に記録更新、外部通知、アクセス申請の承認まで任せたいと要望したが、対象データ、誤処理時の責任者、停止条件、承認記録は示されていない。</p>
-<p>台帳にはI04からA04への限定レビュー申請AR03があり、状態はpendingだった。申請内容と広い自動化案を分け、現在のアクセス権が拡張済みとは扱わない。</p>
-<p>試行開始日が近づき、運用チームは要約の精度が高ければ権限も広げられると提案した。まきは品質評価とアクセス権限を別の判断にし、書込み・通知・承認は目的、対象、リスク、人的確認を定める別審査へ回すよう求めた。まず限定された読取試験の前提を確認し、許可範囲外の要求を拒否できるかも検証項目にした。</p>
-<p>試行条件の打合せで、まきは権限者、実装担当、試験担当を確認した。承認前は提案専用の現行権限を維持し、承認後の限定試験では指定資料の読取りだけを許可して、書込み・通知・申請承認を拒否する。試験ログには利用者ID、対象、判断結果、時刻を残し、範囲外の要求は所有者へ戻す。異常時の停止窓口も記録した。</p>
+<p>支援ナビゲーターAI I04は、資料の検索候補や比較表を示す提案専用として使われてきた。新しい業務担当者は記録更新や外部通知も任せたいと提案したが、対象データ、誤処理時の責任者、停止条件は示されていない。まきは出力の品質とアクセス範囲を別の審査にする。</p>
+<p>台帳にはI04からA04への限定レビュー申請AR03がある。広い自動化案と現在の運用を混ぜず、誰が資料の所有者で何を試す予定かを確認した。試行開始日が近づいても、申請を実装済みと扱わないことを関係者に共有する。</p>
+<p>運用チームは要約の精度が高ければ権限も広げられると話した。まきは品質評価と権限判断を分け、読取以外の操作は目的、対象、人的確認、停止方法を含む別審査へ戻した。まず所有者の判断と安全な試験範囲を明確にする。</p>
+<p>試験に進む場合の担当、記録、範囲外の動きを確認する方法、停止窓口を一覧にした。現在のI04の運用範囲は変えていない。まきは承認・設定・検証がそれぞれ記録された後に、結果を改めて判断する段取りを示した。試験担当は範囲外の要求と停止連絡の結果もまとめ、所有者が審査できる形で返す。変更案と現行運用は別の記録で管理する。結果は後から追える形にする。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>新しい操作案と、現に承認された権限を分けて説明します。出力の品質だけでは、アクセス範囲を広げられません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正しい整理だね。非人間IDにも目的と所有者、認証情報、許可操作、失効条件が必要で、申請が提出されたことを承認・実装済みと解釈してはいけない。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まずAR03の申請者、資産所有者、閲覧できる資料、操作範囲、期限を確認します。書込みや通知の拡張案は別の審査にします。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その手順なら提案と実行権限の境界を保てる。AI自身は権限を承認できないため、人間の責任者が目的と残余リスクを判断し、実装後のテストを行う。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>現在のI04の運用と、新しい実行案を分けて検討しました。申請担当、資産所有者、停止窓口も確認しています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>提案と権限の境界が見えてきたね、まき。私は出力の品質とアクセス権を同じ証拠にしないわ。サービスIDにも使い道と責任を結び付けたい。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>試験で扱う範囲と停止時の連絡先を整理し、担当者間で確認できる形にしました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は人の承認と設定が見える形で残す。次は、その仕組みが本当に有効かを確かめよう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>非人間IDにも所有者が必要</h3>
@@ -54,6 +54,13 @@ I04は現時点で提案専用であり、データ更新や申請承認の権�
 <h3>エージェントの実行主体を追跡可能にする</h3><p>AIエージェントを呼び出すワークロードには、用途・所有者・環境ごとの固有IDを割り当て、可能なら管理されたワークロードIDや短寿命トークンを使う。対象リソース・操作・audience（そのトークンを受け取る対象サービス）を絞り、利用可能なツール、読取／書込、送信先、実行回数、人の追加確認を分ける。静的な資格情報をソース、プロンプト、ログへ置かず、保存・発行・更新・失効を管理する。監査ログでは人間の依頼者、サービスID、モデル／設定版、対象、操作、結果を関連付け、秘密情報を記録しない。申請状態と実装済みの権限を突き合わせ、記録がない操作を承認済みと推測しない。<a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207</a>と<a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">SP 800-53</a>のID・アクセス管理を組織の実装に当てはめる。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">識別</th><td>ID、所有者、目的、認証情報の発行元・期限を登録。</td></tr><tr><th scope="row">認可</th><td>対象データ、操作、委任者、制限・承認点を明示。</td></tr><tr><th scope="row">監督</th><td>操作記録、独立レビュー、モデル・設定変更時の再評価、停止と失効。</td></tr></tbody></table></div>
 <h2>ケーススタディ：選択を根拠で支える</h2>
 <p>照合後もI04は提案専用で、新しい操作権は付与されていなかった。まきはその状態を記録し、申請が承認された後に限って読取試験へ進むことにした。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>サービスIDに目的、責任者、対象範囲をひも付ける条件を確認しました。担当者が試験前に使い方を相談できるようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>責任と範囲が見える整理ね、まき。私は出力の評価と権限の判断を一つにしないわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>範囲を確かめる担当と、停止時の連絡先を試験準備に含めました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は人の承認と設定が見える形を保つ。次は統制の有効性をどう確かめるか考えよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>非人間IDの管理で最初に明確にすべきことはどれか。</p>
@@ -67,10 +74,5 @@ I04は現時点で提案専用であり、データ更新や申請承認の権�
 <p>AIエージェントに限定的なデータ更新を許可する場合、適切な統制の組合せはどれか。</p>
 <ol type="A"><li>所有者が対象と目的を承認し、最小権限・試験・人の確認・記録・失効を設ける</li><li>汎用管理者資格情報をエージェントへ委任し、作業中だけ共有保管庫に置く</li><li>更新操作を限定し、モデル設定の変更時はログを残さず再評価する</li><li>書込み許可後に出力の一部を人が確認し、権限範囲は共通ロールに合わせる</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>権限の範囲と人間の責任、検証可能な記録を組み合わせる。</li><li><strong>誤り：</strong>一時的でも共有管理者資格情報は範囲・追跡性を損なう。</li><li><strong>誤り：</strong>設定変更時の記録が欠け、監査や変更原因の確認が難しくなる。</li><li><strong>誤り：</strong>部分的な確認だけでは対象範囲・所有者承認・個別の最小権限が不足する。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合を、目的・境界・証拠の順に整理できました。新しいアクセス制御が正しく働くかは、次の評価工程で独立した証拠を使って確かめます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「安全性はどうやって証明するの？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
-</div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4: Authentication and Authenticator Management</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

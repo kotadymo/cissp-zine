@@ -381,5 +381,6 @@ scripts/
 - 本計画の提案：オービット支援局、キャラクター衣装、各話題名と配分、架空データ、模試100問・総307問、画像パスと制作分担。
 - 完了：2027公式Outlineの取得・比率・62サブドメインの確認、全70話の初稿、通常207問と模擬試験100問の作成。
 - 完了（2026-12-18）：執筆担当と異なる担当者による全70話の技術・物語・設問校閲、全307問の独立解答確認、ケース・HTML・出典の最終QA。記事別得点と残る制約は `docs/review/final-audit.md`、工程記録は `docs/writing-progress.md` を参照。
+- 第3稿（2026-12-18開始・最終QA完了）：第2稿の技術範囲・設問・ケース値を維持しつつ、支援ナビゲーターの口調、物語の連続性、全69通常記事の会話形式まとめ、定型表現を改善した。全70話を独立採点し、95〜98点（平均95.53点）を確認。作業計画・記事別監査・品質スコア・最終QAは `docs/review/revision-3-plan.md`、`docs/review/revision-3-article-audit.csv`、`docs/review/revision-3-quality-scores.csv`、`docs/review/revision-3-final-audit.md` に記録。第3稿専用検証、Outline対応、データセット、差分空白検査を通過。Blogger投稿・画像生成は未実施。Git反映状況は `docs/writing-progress.md` に記録する。
 - 未着手／今回対象外：画像生成、登録、Blogger実機、公開・予約投稿。公開前の権利確認も別工程。
 - 2026-12-17：v1.0作成。後続作業は `docs/writing-progress.md` に記録し、実施済みと未確認を分けて更新する。

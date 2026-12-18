@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】TLS・IPsec・SSHと通信経路の保護｜暗�
 パーマリンク: 033-cissp-secure-protocols
 検索向け説明文: TLS、IPsec、SSHの保護範囲と接続先検証を比較します。暗号化された経路でも、保存データ、アプリ権限、業務上の承認は別に設計する必要があります。 CISSPのExam Outline 4.1, 4.3に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワークセキュリティ, TLS, IPsec
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: Domain 4 / 4.1, 4.3（2024年版・2027年版）
 対応学習項目: Domain 4 / 4.1, 4.3
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -26,10 +26,10 @@ Bloggerタイトル: 【CISSP】TLS・IPsec・SSHと通信経路の保護｜暗�
 <p>まきは申請を文書閲覧、拠点間接続、管理保守の三用途に分け、両端、暗号化終端、相手認証、許可操作の記入欄を作った。候補方式はまだ決めず、暗号化方式名だけでは端から端までの保護を説明できないと伝えた。</p>
 <p>接続の期限は翌週だが、契約担当は接続相手の審査が終わるまでは先へ進められないと釘を刺す。まきはスケジュールを守るために例外的な恒久トンネルを設ける案を採らず、短いレビュー会議で回答できる質問表を作った。経路を図に描けないままでは、暗号化の範囲も運用責任も合意できない。</p><p>まきは、方式を選ぶ前に保護対象、接続終端、相手認証、許可操作、ログと失効を確かめると決めた。AIは仕様の不足を埋めず、未確認の欄を列挙する。SUP01の審査状況は保留のまま記録し、承認後の受入試験を次の判断点に残した。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>資料閲覧の接続、拠点間の通信、保守端末への管理接続では、保護する区間も相手も違います。暗号方式を決める前に終端と責任者を特定します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>TLSは多くの場合アプリケーション接続、IPsecはIP層の通信、SSHはリモートシェル等の接続に使われる。目的ごとにピア認証と許可範囲を確認しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>委託先の接続では、証明書を使うだけでは足りませんね。発行者、対象名、有効期間を検証し、接続後に何ができるかは別の認可で決めます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。暗号化は保存データや組織の業務承認を代替しない。責任分担、ログ、鍵更新、失効、例外を含めて審査記録に残そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>三つの接続依頼を分けたら、閲覧・拠点間・管理では終端が違うと見えてきました。支援ナビゲーターさん、先に経路を図にします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね、まき。私は方式名から保護範囲を決めず、相手の確認と接続後の操作を別に整理するわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SUP01は審査中のままにして、承認後に確かめる条件を先に用意します。日程を急いでも、空欄は残したくありません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私もその順がよいと思う。鍵更新や終了時の扱いも確認表に残して、接続の可否は責任者へ返しましょう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>TLSが保護する範囲</h3>
@@ -52,6 +52,13 @@ SSHは安全な遠隔ログインやコマンド実行、ファイル転送な�
 <h2>ケーススタディ：選択を根拠で支える</h2>
 <p>まきは、文書のWeb閲覧にはTLSの終端と証明書検証、拠点間の広い通信にはIPsecゲートウェイ間の経路制限、保守操作には承認されたSSH接続とホスト鍵の管理という候補を比較した。資産所有者とネットワーク責任者に終端点とログ共有条件を確認し、方式の採用は承認前の設計案として記録した。</p>
 <p>設定値と責任者が揃うまでは接続承認を保留した。TLS終端後の経路、IPsecで通過する範囲、SSHのホスト鍵と利用者権限をそれぞれ確認し、契約と実構成が一致した後に検証環境で受入れ試験を行う計画を残した。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>閲覧、拠点間接続、保守の依頼を別々に整理できました。契約審査が終わるまでは、案と承認状態を分けておきます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いい切り分けだわ、まき。私は終端や運用責任を各案に対応させるわ。方式名だけでは足りない点が見えてきた。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SUP01の未確認事項を担当者へ返し、受入れ前に確かめる条件を残しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は鍵の更新や終了時の扱いも一覧に保つ。次は、つながった先をどう区切るか考えましょう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>TLSで保護されたWeb接続について、正しい説明はどれか。</p>
@@ -65,10 +72,5 @@ SSHは安全な遠隔ログインやコマンド実行、ファイル転送な�
 <p>委託先接続の設計審査で、まきが最初に求めるべき情報はどれか。</p>
 <ol type="A"><li>暗号スイートと証明書期限の一覧を受け取り、経路の確認は受入れ試験で行う</li><li>必要な運用ログを定期共有し、保持期間は双方の通常基準に合わせる</li><li>保護対象、終端、相互認証、通過経路、各者の運用責任を確認する</li><li>証明書警告は担当者の承認後に限り接続を継続する</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>方式名だけでは保護区間や接続相手をまだ評価できない。</li><li><strong>誤り：</strong>共有するログの範囲や目的、法域、保持条件を合意する必要がある。</li><li><strong>正しい：</strong>方式選定の前提となる範囲、相手、責任を確認できる。</li><li><strong>誤り：</strong>警告が示す検証失敗の理由を先に解消する必要がある。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>TLS、IPsec、SSH、証明書検証、通信保護の範囲を、目的・境界・証拠の順に整理できました。暗号化の名前ではなく、どこからどこまで誰を守るのかを説明できる設計にします。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「一つのネットワークに全部つなげていい？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
-</div>
 <h2>参考資料</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc8446">IETF RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4301">IETF RFC 4301: Security Architecture for the Internet Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4251">IETF RFC 4251: The Secure Shell (SSH) Protocol Architecture</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

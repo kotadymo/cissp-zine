@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】セキュリティプログラムとリスク許
 パーマリンク: 005-cissp-security-program
 検索向け説明文: 支援業務を全面禁止する案と無制限に続ける案を比べ、経営目標、リスク許容度、統制、責任者、セキュリティプログラムの成果指標を結び付けます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, セキュリティプログラム・ガバナンス
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
 対応学習項目: 2024 Outline 1.3, 1.6, 1.9
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -27,11 +27,11 @@ Bloggerタイトル: 【CISSP】セキュリティプログラムとリスク許
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>外部共有を止めれば誤送信の経路は減りますが、正当な連携まで止まってしまいます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>統制の目的は任務を妨げることではなく、組織の目的と許容できるリスクに合わせて設計すること。誰が、何を、どの相手へ、どの条件で共有する必要があるかを確かめよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、統制は任務を妨げるためでなく、組織の目的と許容できるリスクに合わせるものよ。誰が何をどの相手へどんな条件で共有するか、まず確かめましょう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>その許容できる範囲は、私が決めてよいのでしょうか。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>担当者は評価と提案を行う。リスクの受容は組織が定めた権限の中で事業責任者が行う。方針には基準や委任範囲を定め、例外には根拠と期限を付ける。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、共有先を認可済み組織に絞る案と、機密度に応じて情報を分ける案を、運用負荷や残るリスクと一緒に比較します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いいね。セキュリティプログラムは単一の製品ではなく、統治、役割、方針、統制、測定、改善を継続して組み合わせる仕組みだ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いい視点ね。セキュリティプログラムは単一の製品ではなく、統治、役割、方針、統制、測定、改善を継続して組み合わせる仕組みなの。</p></div></div>
 </div>
 <h2>セキュリティプログラムを事業目標に結び付ける</h2>
 <p>セキュリティガバナンスは、組織の目的とセキュリティの目標を結び、意思決定、監督、説明責任を定める。経営層は許容できるリスクの方向と資源配分を決める。業務責任者や資産所有者は事業要件と情報利用条件を示す。セキュリティ担当はリスクを分析し統制を提案し、運用担当は承認済みの対策を実施・記録する。監査者は必要に応じて独立性を保って有効性を評価する。</p>
@@ -45,7 +45,14 @@ Bloggerタイトル: 【CISSP】セキュリティプログラムとリスク許
 <p>まきはまず、どの共有が任務に必要か、どの情報に個人・機微情報が含まれるか、相手先と契約の条件は何かを業務担当と資産所有者に確認する。情報を同じ一つの束として扱わず、配布可能な概要と制限付き原資料を分ける案を作る。</p>
 <p>候補案では、認可済み相手の一覧と責任者を管理し、共有目的に応じて必要最小限の項目を使い、一定期間でアクセスを見直す。送信経路を保護し、受領・変更を記録する。代替手段や障害時の連絡経路も確認する。これらは候補であり、局の方針、法務確認、運用能力に照らして承認が必要だ。</p>
 <p>セキュリティ委員会には、提案の期待効果、実施費用、運用上の負荷、未解決事項を報告する。委員会が委任された権限の範囲で残余リスクを受容するか判断し、まきはその判断を実装担当へ伝え、後日指標を確認する。条件が変わればリスク評価と承認を更新する。</p>
-<p>報告では、任務に必要な共有目的、対象情報、受領者、必要な統制、残余リスク、判断者を一つの流れで示す。例えば「認可済みの相手に概要を共有する」という提案なら、どの項目を省けるか、アクセスの責任者は誰か、受領と変更をどう記録するか、現場の処理時間をどう測るかを説明する。まきは選択肢と根拠を整え、委員会の判断と実装担当の作業を分けて記録する。</p>
+<p>報告では、任務に必要な共有目的、対象情報、受領者、必要な統制、残余リスク、判断者を一つの流れで示す。例えば「認可済みの相手に概要を共有する」という提案なら、どの項目を省けるか、アクセスの責任者は誰か、受領と変更をどう記録するか、現場の処理時間をどう測るかを説明する。まきは比較案を委員会へ提出し、決定前の切替は保留した。採用後に測る指標も添え、提案・受容・実装・効果確認を別々に追える形にする。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>停止と現状維持だけでなく、条件付き共有を比較案に加えました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は便益・運用負荷・残余リスクを一緒に示すことが判断を助けると思うわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>委員会の判断前には切り替えず、承認後は指標で効果を測ります。承認状況も記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね。提案・受容・実施・評価を記録でつなぎ、決定者と測定時期も明示しましょう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>セキュリティプログラムの役割として最も適切なのはどれか。</p><ol type="A"><li>セキュリティ担当が組織の許容度を決め、経営層は対策予算だけを承認する</li><li>経営目標に沿ってリスクを管理し、責任と統制の有効性を継続的に整える</li><li>技術部門が全領域のリスクを所有し、受容も単独で決定する</li><li>導入した統制の数を中心に評価し、例外の実効性は運用部門に任せる</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>リスク許容度や責任の決定は組織のガバナンスと委任規程に従う。</li><li><strong>正しい：</strong>統治から運用・改善までを事業目標に結び付ける。</li><li><strong>誤り：</strong>リスク受容の権限は組織の委任に従い、技術部門だけに当然に属さない。</li><li><strong>誤り：</strong>統制数だけでは効果を証明できない。</li></ol></details>
 <h3>第2問</h3><p>リスクアペタイトとリスクトレランスの扱いとして最も適切なのはどれか。</p><ol type="A"><li>組織の定義とガバナンスに沿って使い、個人の独断受容と区別する</li><li>担当者が案件ごとに値を決めて管理する</li><li>どちらも技術的な脆弱性の数を意味する</li><li>リスクを測定した後は管理に使わない</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>組織の意思決定枠組みに位置付けて用いる。</li><li><strong>誤り：</strong>個人の裁量に委ねるものではない。</li><li><strong>誤り：</strong>脆弱性数と同義ではない。</li><li><strong>誤り：</strong>許容範囲は対応・監視・再評価の判断に用いる。</li></ol></details>
@@ -53,7 +60,7 @@ Bloggerタイトル: 【CISSP】セキュリティプログラムとリスク許
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>守る方法は、業務の目的と許容範囲の中で選ぶ。提案と受容の責任も分けて伝えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回から局の責任や制度を整えよう。組織を動かす役割が見えれば、例外の処理も変わるはずだ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は局の責任や制度を整える方法を考えるわ。組織を動かす役割が見えれば、例外の扱いも明確になる。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a></li>

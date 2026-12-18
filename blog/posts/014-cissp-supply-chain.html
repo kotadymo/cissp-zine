@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】サプライチェーンリスク管理｜取引
 パーマリンク: 014-cissp-supply-chain
 検索向け説明文: 審査中の供給者SUP01を題材に、供給者リスク評価、SBOM、契約、SLA、真正性確認、導入前の承認と継続監視を学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, サプライチェーン・供給者管理
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D8）
 対応学習項目: 2024 Outline 1.11, 8.4
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -27,11 +27,11 @@ Bloggerタイトル: 【CISSP】サプライチェーンリスク管理｜取引
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>委託先の管理策が整っていれば、私たちのリスクは委託先に移るのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>作業は外部に移せても、組織の責任や業務影響がすべてなくなるわけではない。委託先が担う役割、こちらが保持する統制、契約で分担する義務を確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、作業を外部に委託しても、組織の責任や業務影響がすべてなくなるわけではないわ。供給者の役割、こちらに残る統制、契約上の分担を確認しましょう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SBOMがあれば脆弱な部品を全部検出できますか。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>部品の識別情報が正確で、網羅され、更新されていれば影響調査を助ける。動作中の構成や設定、運用プロセスまでSBOMだけで確認できるわけではないよ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>契約で通知義務や監査協力を定めても、利用中の状態を見続ける必要がありますね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのとおり。リスクは導入後も変わる。重要度に応じた継続監視、再評価、終了・代替計画まで用意しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。リスクは導入後も変わるわ。重要度に応じた継続監視、再評価、終了・代替計画まで用意しましょう。</p></div></div>
 </div>
 <h2>サプライチェーンリスクをライフサイクルで管理する</h2>
 <p>サプライチェーンリスク管理（SCRM）は、製品・サービスの設計、開発、調達、配備、保守、運用、終了に関わる供給者や関係者から生じるリスクを、組織のリスク管理へ統合する活動である。直接の供給者だけでなく、下位の再委託先、ソフトウェア部品、運用拠点、更新経路、クラウド基盤、サポート要員などを考慮する。</p>
@@ -46,7 +46,14 @@ Bloggerタイトル: 【CISSP】サプライチェーンリスク管理｜取引
 <h2>SUP01の評価票と承認状態を保つ</h2>
 <p>まきは、依頼されたデータ、必要な機能、接続先、サポート担当、再委託先、運用場所を整理した。セキュリティ資料は質問票の回答だけでなく、更新日時、適用するサービス範囲、第三者保証報告の対象、例外事項を確認する。SUP01の評価は開始済みだが、承認条件を満たしたかはまだ決まっていない。</p>
 <p>SBOMについては、対象リリースと生成時点、使用形式、依存関係の網羅性、署名や改変検証、更新時の受領方法を尋ねる。既知の部品情報と脆弱性情報を照合しても、脆弱性の存在だけで実際の影響を断定せず、構成・使用条件・緩和策を技術担当が評価する。</p>
-<p>委員会は必要な証拠を確認し、接続範囲、データの最小化、再委託条件、事故通知、SLA、終了時のデータ返却・消去、継続監視を検討する。承認前は機微情報の本番提供や権限付与を行わない。契約締結後も評価を閉じず、変更とリスクのトリガーを追跡する。</p>
+<p>委員会は必要な証拠を確認し、接続範囲、データの最小化、再委託条件、事故通知、SLA、終了時のデータ返却・消去、継続監視を検討する。承認前は機微情報の本番提供や権限付与を行わない。SUP01は審査中で、契約・証拠・残余リスクの判断が完了するまで本番データも権限も渡さない。利用開始後も変更を再評価する責任者とトリガーを明記する。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SUP01は審査中のままです。契約条件と証拠がそろうまで、本番利用を保留します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私はSBOMや認証資料を保証そのものと扱わない姿勢が重要だと思うわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>接続、データ、再委託、終了条件を確認し、利用中も監視します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。供給者の更新や事故も再評価の契機として、組織の責任を見直しましょう。判断日も記録します。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>SBOMの役割を最も適切に説明しているものはどれか。</p><ol type="A"><li>部品情報を示し、製品内の構成把握や脆弱性影響調査を助ける</li><li>全ての部品が安全で、既知の脆弱性がないことを認証する</li><li>調達契約に定めた供給者の責任や通知条件を置き換える</li><li>実稼働中の製品版、設定、脆弱性への影響まで一覧から完全に追跡できる</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>構成部品の可視化を助けるが、品質・網羅範囲の確認が必要。</li><li><strong>誤り：</strong>SBOMは安全性の認証ではない。</li><li><strong>誤り：</strong>契約や責任分担を置き換えない。</li><li><strong>誤り：</strong>実環境の設定や運用は別途評価する。</li></ol></details>
 <h3>第2問</h3><p>供給者評価に関する適切な進め方はどれか。</p><ol type="A"><li>知名度と過去の評価を根拠に、現行サービスの証拠確認を省略する</li><li>契約時に一度評価し、その後の変更は年次更新まで扱わない</li><li>重要度に応じた証拠を評価し、利用中も変更やリスクを監視する</li><li>SLAの稼働率を合意すれば、セキュリティ条件も全て満たされたと判断する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>知名度は個別の管理策やサービスを証明しない。</li><li><strong>誤り：</strong>状態変化や新たなリスクに応じた見直しが必要。</li><li><strong>正しい：</strong>リスクに比例した評価と継続監視を組み合わせる。</li><li><strong>誤り：</strong>SLAはサービス条件の一部であり、包括的な安全保証ではない。</li></ol></details>
@@ -54,7 +61,7 @@ Bloggerタイトル: 【CISSP】サプライチェーンリスク管理｜取引
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>供給者を使う時も、私たちの資産と説明責任は残ります。審査中の状態を崩さず、契約・技術・運用の証拠を一緒に確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は人がどうすればその仕組みを正しく使えるか、教育と訓練の効果を考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、次回は人が仕組みを正しく使える条件を考えましょう。教育と訓練の効果も、リスクに合わせて確かめるわ。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1-upd1.pdf">NIST SP 800-161 Rev. 1, Update 1, Cybersecurity Supply Chain Risk Management Practices</a></li>

@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.2; 2027 Exam Outline 3.2 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,7 +26,7 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>非公開報告を上位の許可レベルの人だけに見せるなら、機密性を中心に考えればよさそうです。でも、文書を公開する承認手続は別ですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。Bell-LaPadulaは機密性を扱う代表的なモデルで、「上を読まない」「下へ書かない」という規則で説明される。実際の組織ルールへ適用するときは分類と許可の定義が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私はBell-LaPadulaを機密性の代表モデルとして扱う。上位・下位の向きは定義した分類に沿って確認し、規則名だけで運用を決めない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>内容の完全性を重視するなら、Bibaの考え方が近いのですね。機密性モデルの規則をそのまま逆に読めばよいのでしょうか。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>モデルごとの定義を確認しよう。Bibaの代表的な単純性規則は「下を読まない」、*規則は「上へ書かない」と表される。どのレベルを高いと呼ぶかも含め、規則の向きを混同しないことが大切。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>承認済みの公開手続には、状態遷移や役割分担を設けるモデルもありますか？</p></div></div>
@@ -47,7 +47,13 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <tr><th scope="row">アクセス制御方式</th><td>MAC、DAC、RBAC、ABAC</td><td>誰に、どの属性や規則で操作を許可するか</td></tr>
 </tbody></table></div>
 <p>支局の公開案内は、内容の正確さを確認する役割、変更を行う役割、公開を承認する役割を分ける。非公開報告は、分類に基づいて閲覧範囲を制御する。まきは、二つのデータ種別に一つのモデルだけを当てはめるのではなく、保護目標と手続ごとの要件を表にする。アクセス制御の実装後には、許可・拒否のテスト、異常時のログ確認、定期的な権限レビューを行う必要がある。</p>
+<p>表を使って公開会議の確認項目を整理した結果、案内文書の公開はまだ保留となった。記録管理者が原本と作業版の一致、承認履歴、完全性検査を確認し、データ所有者が承認するまで運用担当は公開操作を行わない。モデルや権限表は判断を支えるが、公開可否を決める責任は所有者に残る。</p>
 <figure class="cissp-concept-diagram"><figcaption><strong>保護モデルは守る性質と手続で比べる</strong></figcaption><div class="table-scroll"><table><caption>代表的なモデルの焦点</caption><thead><tr><th scope="col">モデル</th><th scope="col">主な焦点</th><th scope="col">代表的な考え方</th><th scope="col">この例での問い</th></tr></thead><tbody><tr><th scope="row">Bell-LaPadula</th><td>機密性</td><td>no read up、no write down</td><td>非公開報告が下位分類へ流れないか</td></tr><tr><th scope="row">Biba</th><td>完全性</td><td>no read down、no write up</td><td>低信頼データが高完全性記録を変えないか</td></tr><tr><th scope="row">Clark-Wilson</th><td>正当な処理と完全性</td><td>認可手続、職務分離、監査</td><td>公開文書の変更が承認された手続を通るか</td></tr><tr><th scope="row">Brewer-Nash</th><td>利害相反</td><td>アクセス履歴に応じた制限</td><td>競合する情報群への同時アクセスを防ぐか</td></tr></tbody></table></div><p>「上」「下」の意味はモデルが保護する性質によって異なります。モデル名だけでアクセス制御の要件が完成するわけではありません。</p></figure>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>閲覧範囲の機密性と公開文書の変更手続は、同じモデルで一括説明できませんね。守りたい性質、役割、承認手順を分けてから、アクセス制御へ落とします。公開までの確認担当も明記します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り、まき。私は各モデルが答える問いを権限表と照合する。抽象規則だけでは運用の矛盾を見つけにくいので、例外やログも含めて確かめる必要があるね。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>Bell-LaPadulaモデルの代表的な機密性規則の組み合わせはどれか。</p>
 <ol type="A">
@@ -78,7 +84,7 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <li>非公開報告と公開文書の全てに同じ機密性モデルを適用する</li>
 <li>機密性モデルを適用し、変更記録は導入後の監査で補う</li>
 <li>一つの役割体系に統合し、閲覧・編集・公開を同じ権限にまとめる</li>
-<li>機密性と完全性を分け、対象に応じたモデル・手続・権限を定義する</li>
+<li>機密性と完全性を分け、対象別にモデルと手続を定める</li>
 </ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
 <li><strong>誤り：</strong>公開文書の承認済み変更という完全性・手続要件を覆いきれない。</li>
 <li><strong>誤り：</strong>後日の監査だけでは、変更前の承認や完全性統制を実装できない。</li>
@@ -88,7 +94,7 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Bell-LaPadulaは機密性、BibaやClark-Wilsonは完全性に関係する考え方。業務の承認手続はモデルをそのまま貼るのでなく、権限と記録に落とすんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>うん。次は端末の信頼基盤を確かめる。調達仕様にある機能名だけで、安全が実現したと言えるかを検討しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね。次は端末の信頼基盤を確かめる。調達仕様の機能名と実際の状態を一緒に見よう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能が存在することと、要求どおり働くことを確かめるのは別ですね。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final">NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。モデルの定義や例外は利用する教材・設計の前提に照らして確認してください。</p>

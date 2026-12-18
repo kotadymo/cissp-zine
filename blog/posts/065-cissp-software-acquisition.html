@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】取得ソフトウェアのセキュリティ審
 対応ドメイン: D8 Software Development Security（2024・2027）、D1 Security Governance and Risk Management（2027）
 対応学習項目: 8.4（2024・2027）、1.11（2024・2027、技術例は014参照）
 対象Exam Outline: 2024-04-15版および2027-04-15適用版
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 アイキャッチ案: 供給者審査の証拠と未解決条件を確認する会議
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
@@ -18,13 +18,13 @@ Bloggerタイトル: 【CISSP】取得ソフトウェアのセキュリティ審
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
 <h2>更新版を受け取ったが審査は未完了</h2>
-<p>支援局は任務支援システムS03に使うソフトウェアの更新を検討していた。供給者SUP01は、適用すれば保守が容易になり、現場連絡員が必要とする機能も増えると説明した。訓練は翌週で、運用担当は現行版の保守期限も近いと伝えている。契約案と部品一覧は提出されたが、更新の署名検証、脆弱性通知の期限、障害時の連絡、サポート終了時の移行支援は追加資料の確認中だった。</p>
+<p>支援局は、開発環境S03上で使う任務支援アプリのソフトウェア更新を検討していた。供給者SUP01は、適用すれば保守が容易になり、現場連絡員が必要とする機能も増えると説明した。訓練は翌週で、運用担当は現行版の保守期限も近いと伝えている。契約案と部品一覧は提出されたが、更新の署名検証、脆弱性通知の期限、障害時の連絡、サポート終了時の移行支援は追加資料の確認中だった。</p>
 <p>まきが台帳を確認すると、SUP01のレビュー状態は「pending」、関連リスクR03も「open」だった。書類が届いたことは審査の完了や受入れ承認を意味しない。運用担当は予定どおりに更新したい一方、調達担当は契約条項の追加交渉に時間がかかると伝える。まきは現在の版を使い続けるリスク、更新を急ぐリスク、限定された訓練環境で先に検証する案を並べ、誰がどの条件を決めるべきか整理した。未確認の安全性や供給者の不備を、既に判明した事実としては扱わない。</p>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>有名な供給者の製品ですから、契約に従って更新を入れれば大丈夫だと思っていました。契約だけで技術や運用の確認は不要になりますか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>契約は責任、通知、保守、監査、退出などの条件を定める重要な統制だが、実装や履行の証拠を自動で生み出すものではない。提供形態と業務リスクに合わせて確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、契約は責任、通知、保守、監査、退出などを定める大切な統制ね。ただし、実装や履行の証拠を自動で生むわけではない。提供形態と業務リスクに合わせて確認しましょう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>供給者が出した証明書を一つ確認して終わり、ではなく、サービスが続く間の変更や障害も見ないといけないのですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。重要な機能が止まった場合の代替策や、契約終了後のデータ返却・消去も含め、調達から終了まで責任を定める必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね、まき。重要機能が止まった場合の代替策や、契約終了後のデータ返却・消去も含め、調達から終了までの責任を定めましょう。</p></div></div>
 </div>
 <h2>取得する形態によって確認の焦点が変わる</h2>
 <p>市販ソフトウェア（COTS）、オープンソース（OSS）、開発委託、サービスとしてのソフトウェア（SaaS）は、調達・運用の形が異なる。COTSでは製品の更新、サポート期間、設定、ライセンスを確認する。OSSではライセンスと依存部品、保守者や脆弱性対応の状況、組織内での利用方法に注意する。委託開発では要求・受入条件、知的財産、ソースや成果物の引渡し、変更管理を定める。SaaSでは提供者の統制だけでなく、利用者側の設定、ID、データ取扱い、連携、契約上の役割分担が重要になる。</p>
@@ -34,10 +34,17 @@ Bloggerタイトル: 【CISSP】取得ソフトウェアのセキュリティ審
 <p>ソフトウェア部品表（SBOM）は、成果物が含むソフトウェア部品の把握を支援する。SBOMがあっても、部品が完全に特定されたこと、使い方が安全であること、脆弱性がないこと、供給者が対応を続けることまでは保証しない。フォーマットや版、生成主体、対象の成果物、更新時点を確認し、自組織の資産台帳や脆弱性対応の流れに結び付ける。</p>
 <p>セキュリティ保証資料も範囲を確認する。独立監査や認証があっても、評価対象、期間、拠点、除外事項、前提条件が自分たちの利用条件に合うとは限らない。証明書の有効期限と対象サービスを確かめ、必要な場合は追加証拠や補完統制を求める。供給者が「安全」と述べたことは、受け手がリスクを評価する責任をなくさない。</p>
 <h2>SUP01の審査を具体化する</h2>
-<p>まきはSUP01の資料を、受入可否を決めるための条件と追加証拠に分けて整理した。更新の出所と署名検証、サポート期間、障害時連絡、脆弱性修正、使用する下請け、S03とのデータ連携、更新の試験方法を確認項目に置く。台帳上のレビュー状態は引き続きpendingであり、審査が完了するまでは承認済みとして扱わない。</p>
+<p>まきはSUP01の資料を、受入可否を決めるための条件と追加証拠に分けて整理した。更新の出所と署名検証、サポート期間、障害時連絡、脆弱性修正、使用する下請け、S03上の任務支援アプリとのデータ連携、更新の試験方法を確認項目に置く。台帳上のレビュー状態は引き続きpendingであり、審査が完了するまでは承認済みとして扱わない。</p>
 <div class="table-scroll"><table><caption>購入・委託ソフトウェアの審査表</caption><thead><tr><th scope="col">観点</th><th scope="col">確認する証拠</th><th scope="col">証拠だけで結論できないこと</th></tr></thead><tbody><tr><th scope="row">提供元・依存関係</th><td>供給者、下請け、SBOM、更新経路</td><td>全依存部品の安全性・将来の対応</td></tr><tr><th scope="row">契約・法務</th><td>データ利用、通知、監査範囲、責任、終了条件</td><td>契約文言どおりの運用実績</td></tr><tr><th scope="row">運用・保守</th><td>サポート期間、脆弱性対応、復旧、連絡体制</td><td>障害時の完全な可用性</td></tr><tr><th scope="row">受入れ</th><td>版の特定、検証、設定、所有者の承認</td><td>全てのリスクが消えたこと</td></tr></tbody></table></div>
 <p>緊急性が高い場合も、審査そのものをなかったことにしない。現在の版に残るリスク、更新の未確認条件、代替運用、期限と影響を比較し、必要な責任者へ提示する。承認された暫定措置があるなら、対象・範囲・期間・監視・見直し日を記録する。セキュリティ担当者やAIが、供給者の採用やリスク受容を独断で決めてはいけない。</p>
 <p>調達の終わりも計画する。供給者を切り替える時にデータを標準形式で移せるか、アカウントや鍵を失効できるか、バックアップをどのように扱うか、複製・ログ・一時ファイルが残らないことをどう確認するかを確認する。契約終了後も法的保留や保持義務がある場合があるため、データ消去の範囲と証跡は法務・資産所有者の判断と整合させる。</p>
+<p>レビューの結論は引き続きpendingで、更新の採用も例外承認も記録されていない。まきは、現行版の保守期限と更新案の未確認条件を所有者へ示し、追加資料を受けてから判断する工程を台帳に残した。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>契約書と部品表が届いても、審査はまだpendingです。現行版と更新案の条件を並べ、未確認の点をSUP01の責任者へ返しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、証拠がそろうまでは保留と記録しておきましょう。私は条件の比較を助けるけれど、採用や残余リスクを承認する立場ではないわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>更新の利点だけで急がず、保守期限や移行の負担も見ます。最終判断は委任された所有者に委ねますね。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>SBOMの役割として最も適切な説明はどれか。</p>
 <ol type="A">
@@ -78,7 +85,7 @@ Bloggerタイトル: 【CISSP】取得ソフトウェアのセキュリティ審
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SUP01の資料は審査の材料で、承認ではありません。更新の技術、契約、運用、終了までをつないで確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、アプリの入力や出力をどう扱えば、予期しない値を危険な命令として処理しないか考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、次はアプリの入力や出力を、値の利用文脈に合わせてどう守るか見ていきましょう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final">NIST SP 800-161 Rev. 1 Update 1, Cybersecurity Supply Chain Risk Management Practices</a></li><li><a href="https://www.ntia.gov/page/software-bill-materials">NTIA: Software Bill of Materials (SBOM)</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。供給者、契約、法域、サービスの具体的条件を確認してください。</p>
 </article>

@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】採用・異動・退職、契約者と委託者
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）、D5 Identity and Access Management
 対応する学習項目: CISSP Exam Outline 2024年版 1.8, 5.5
 対象Outlineの版: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -20,15 +20,15 @@ Bloggerタイトル: 【CISSP】採用・異動・退職、契約者と委託者
 <!-- アイキャッチ挿入位置 -->
 <h2>任務で見つかった課題</h2>
 <p>オービット支援局の運用会議に、組織変更一覧とアクセス権レビューの差分が届いた。人事システムではI03の担当が「新任任務」に変わっている一方、S02の権限一覧には旧任務のロールが残っていた。I03は現職であり、アカウントの停止通知はない。資料の受け渡しは急いでいるが、差分を見たまきは影響範囲を確認するよう依頼した。</p>
-<p>「旧権限あり」と「その権限を使って旧資料を読んだ」は別の命題だ。台帳の照合で確認できたのは、異動後も不要になった権限が有効に残っているという点までである。利用履歴の確認は、承認された手順と必要な範囲に限る。まきは画面に「侵害」と書きかけて、証拠が示す状態と自分の推測を分けることにした。</p>
+<p>権限一覧だけでは、だれがいつどの情報にアクセスしたかは分からない。まきは画面に「侵害」と書きかけたが、確認前の推測と記録上の事実を分けることにした。利用履歴の確認は、承認された手順と必要な範囲に限る。</p>
 <p>アクセス担当は、すぐ全アカウントを停止すべきだと提案した。資産所有者は、現職の業務まで止まると救援連絡に支障が出ると懸念する。まきは、変更元の人事通知、旧・新の職務、対象システム、承認者、失効予定を一つずつ突き合わせる。期限を過ぎた委託者のアカウントも同じ一覧に現れ、雇用形態を問わず、契約終了と権限失効を連携させる必要が明らかになった。</p>
 <p>局長は、次回の定期棚卸しまで保留する案を退けた。資産所有者とIAM担当は同日中に旧ロールの業務影響と一時制限の要否を評価し、責任者、是正期限、確認に使う証跡を記録する。権限の変更は承認済みの手順で行い、利用履歴の調査は別途認められた範囲に限る。まきはこの暫定対応と後日の再試験を区別し、まだ実施されていない変更を完了済みとして報告しない。</p>
 <h2>馬木まきと支援ナビゲーター</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>画面上は旧任務の権限が残っています。でも、実際にその権限が使われたかは、まだ分かりません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別を記録に残そう。EV01は旧権限残存が確認済みという扱いだ。閲覧の有無は別の証拠で確かめる必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、旧権限が残っている事実と、実際に使った事実は分けて記録しましょう。EV01は権限残存を示すけれど、閲覧の有無は別の証拠で確認する必要があるわ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人事通知の変更日、IAMの権限、資産所有者の承認を照合します。新任務の権限も必要最小限で確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よいね。異動時に旧権限を外すだけでなく、新しい職務に合う権限を承認し直す。職務分離や一時的な代行も確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>いい確認ね。異動時は旧権限を外すだけでなく、新しい職務に合う権限も改めて承認する。職務分離や一時的な代行も確かめましょう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>その場で本人のアカウントを止める前に、影響と手順を担当者・所有者と確認します。未承認の変更はしません。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>記録には発見、承認、実施、検証を別々に残す。対処後に権限一覧を再確認できれば、変更が反映されたかを示せる。</p></div></div>
 </div>
@@ -42,17 +42,20 @@ Bloggerタイトル: 【CISSP】採用・異動・退職、契約者と委託者
 <div class="table-scroll"><table><caption>人事イベントとIAM処理の照合項目</caption><thead><tr><th>イベント</th><th>アクセス側の確認</th><th>証跡・責任</th></tr></thead><tbody><tr><th>採用・参画</th><td>本人・役割・開始日、初期権限、教育</td><td>人事または契約元の通知と所有者承認</td></tr><tr><th>異動</th><td>旧権限の見直し、新職務の最小権限、相反職務</td><td>変更日、承認者、実施・再確認記録</td></tr><tr><th>退職・契約終了</th><td>有効日での停止、特権・遠隔アクセス、貸与資産</td><td>停止確認、記録保持、例外の責任者</td></tr></tbody></table></div>
 <h2>ケーススタディ：確認事項を行動に移す</h2>
 <p>今回のチェックリストでは、①正式な変更通知の受信時刻、②人物・雇用形態・所属・有効日、③変更前後の職務と各システムのロール、④資産所有者の承認、⑤旧権限の終了・新権限の開始、⑥例外の期限、⑦実施後の照合、⑧未処理・失敗時の通知先を記録する。人事情報を広くIAM運用者へ開示する必要はない。処理に必要な最小限の情報だけを共有し、プライバシーと監査可能性を両立させる。</p>
-<p>I03については、旧権限残存がEV01として確認されたことを記録し、旧権限を使った閲覧や漏えいは未確認と記す。権限を変更する場合は資産所有者とIAM担当の承認・手続に従い、変更後の一覧を確認する。後続の045では、承認済みの是正と再試験を扱う。現時点ではまだ是正済みと書かない。</p>
-<p>アクセス担当が一括停止を急ぎ、業務側が現職の支援機能を止めないよう求めたため、まきは「人のアカウント全体」ではなく、旧ロール、新任務に必要なロール、各権限の所有者を分けた処理票を作る。誰がどの権限を外すか、新しい権限は誰が承認するか、実施後に何を照合するかを決めてから、IAM担当が承認済み手順を実行できる形にする。実際の利用有無の確認は、必要性と調査権限が確定した別の作業として扱う。</p>
+<p>アクセス担当の一括停止案と業務側の懸念を受け、まきは新任務に必要な権限、各権限の所有者、業務影響を分けて整理した。資産所有者とIAM担当には、暫定制限の要否、是正期限、実施後の照合方法を評価するよう依頼する。権限変更は承認済み手順で行い、利用履歴の調査は認可された別作業とする。今回の処理は評価・承認段階で、是正後の再試験は後続の045で扱う。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人事通知の変更日と各システムの役割を照合し、是正担当・期限・再確認の証跡を処理票に残します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は発見・承認・実施・検証の状態を分けて整理するね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>はい。新任務に必要な権限も、所有者の承認を受けてから設定します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その手順なら、現職の業務を守りながら、次回の権限レビューで完了を確かめられるわ。</p></div></div>
+</div>
 <h2>理解度チェック</h2><p>各問について、最も適切な選択肢を一つ選んでください。回答の理由も確認しましょう。</p>
 <h3>第1問</h3><p>異動した職員のアクセスを適切に更新するため、最も適切な管理方法はどれか。</p><ol type="A"><li>旧ロールを維持して引き継ぎを優先し、半年後にまとめて権限を見直す</li><li>本人の申告と上司の確認で権限を更新し、所有者確認は後日にする</li><li>全アカウントを停止すれば旧権限は消えるため、業務影響や記録は考慮しない</li><li>信頼できる人事通知を基に旧権限を見直し、新しい職務の権限を承認・記録する</li></ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>旧権限を期限なく維持すると最小権限に反し、不要なアクセスを残す。</li><li><strong>誤り：</strong>本人や直属上司の申告だけでは、人事上の正式な変更日、資産所有者の承認、職務分離を確認したことにならない。</li><li><strong>誤り：</strong>異動と退職では処理が異なる。必要な新任務アクセスや保持すべき記録への影響を確認していない。</li><li><strong>正しい：</strong>人事イベントとIAMを連携し、必要な権限を再評価・承認・記録する方法である。</li></ol></details>
 <h3>第2問</h3><p>I03に不要になった旧ロールが残っていることを確認した。これだけで何が分かったといえるか。</p><ol type="A"><li>I03が旧ロールで情報を閲覧した事実まで、権限一覧から確認できた</li><li>旧権限の残存は確認できたが、利用や漏えいは別の証拠で評価する</li><li>ログが一覧にないので、旧ロールが使われていないことまで証明された</li><li>現職の業務アカウントを削除する判断が、権限残存だけで確定した</li></ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>権限の存在はアクセス可能性を示すが、利用の事実までは示さない。</li><li><strong>正しい：</strong>確認済みの権限状態と未確認の利用事実を区別しており、証拠に即している。</li><li><strong>誤り：</strong>アクセス権一覧だけでは閲覧がなかったとも証明できない。</li><li><strong>誤り：</strong>アカウント削除は影響・承認・業務要件を評価した上で判断する。</li></ol></details>
 <h3>第3問</h3><p>異動後に旧権限が残っていると発見した担当者の適切な次の対応はどれか。</p><ol type="A"><li>事実を記録し、所有者が影響と暫定制限を直ちに評価し、承認手順で是正・再確認する</li><li>旧権限の利用状況が分からないため、アクセスは維持し、是正期限を設けず定期棚卸しまで待つ</li><li>権限の残存を侵害確定とみなし、関係しそうな複数アカウントを予防的に一律停止する</li><li>変更を急ぎ、証跡や所有者の確認を省いて担当者の権限で即時修正する</li></ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>確認済みの問題を記録して是正を進め、利用の有無は別の証拠で調べる。</li><li><strong>誤り：</strong>検出した統制上の問題を記録しないと、是正や再確認ができない。</li><li><strong>誤り：</strong>現在の証拠以上に断定し、不要な混乱や誤情報を広げてしまう。</li><li><strong>誤り：</strong>無承認・無記録の変更は説明責任と監査可能性を損なう。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="学びのまとめ">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人事の変更は、IAM上の権限変更が確認されて初めて完了といえるんですね。I03の旧権限は確認済みですが、利用や漏えいは別の証拠で評価します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よく整理できたね。次はリスク台帳の数字と前提を見直し、対策の価値と残余リスクを判断できる形にしよう。</p></div></div>
-</div>
+<h2>次回予告</h2>
+<p>次回は、リスク台帳の数字と前提を見直し、対策の価値と残余リスクを判断できる形にします。</p>
 <h2>参考資料</h2>
 <ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024年版、1.8／5.5）</a></li>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5 Update 1（PS・AC統制群）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2027 English PDF（2027年4月15日適用）</a></li>

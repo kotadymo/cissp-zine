@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 パーマリンク: 012-cissp-risk-analysis
 検索向け説明文: 架空の支援局のリスク登録簿を使い、定量評価・定性評価・残余リスクと対策の費用効果を解説します。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, リスク評価, SLE, ARO, ALE
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
 対応学習項目: 1.9（2024年版）
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -30,9 +30,9 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>1000万円を守るために30万円なら安い気がします。でも、それは毎年1000万円を失うという意味ではないですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。まず一回の損失を推定しよう。価値1000万円の20%が影響を受けるという仮定なら、200万円になる。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、まず一回の損失を推定しましょう。資産価値1000万円に20%の損失割合を置くなら、SLEは200万円になるわ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>それがSLEですね。年間0.5回なら、200万円×0.5で年間100万円。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正解。ALEは長期的な年間期待損失の推定値だ。ある年に必ず100万円を失うわけではない。大きな損失がまれに起きる場合もある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのとおり。ALEは年間期待損失の推定値よ。ある年に必ず100万円を失うわけではなく、大きな損失がまれに起きることもある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対策後は年間0.1回なので20万円。差額80万円から対策費30万円を引けば50万円の期待純便益ですね。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>ただし、損失割合が変わらない、年間費用に必要な費用が含まれる、頻度の推定が妥当という前提がある。前提が違えば結論も変わる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>数字を出すだけでなく、見積もりの根拠と不確実性を書く必要がありますね。もし人の安全や法令が関係するなら、金額だけで判断できません。</p></div></div>
@@ -66,8 +66,15 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 <h2>実務例・演習</h2>
 <p>基準ケースでは100万円−20万円−30万円＝50万円／年の期待純便益が得られる。次に、対策後のAROが想定ほど低下せず0.4回／年だったと仮定してみよう。SLEは200万円で変わらないため残余ALEは80万円。純便益は100−80−30＝マイナス10万円／年になる。これは感度分析のための別の仮定で、共通データの固定値を変更したわけではない。</p>
 <p>他の条件を一定とした単純モデルでは、対策後AROが0.35回／年なら残余ALEは70万円で、期待純便益はゼロになる。年間頻度の推定が結論を左右していることが分かる。頻度推定の根拠を収集する価値も見えてくる。</p>
-<p>まきの提出資料には、基準ケースの数値と感度分析の両方を載せる。対策の実施を決める場合は費用の範囲、責任者、検証方法、再評価の条件を合意する。金額が負でも義務として必要な対策があり、正でも安全や法令に反する対策は採用できない。読者も資産価値や頻度を変え、どの条件で判断が変わるかを考えてみよう。</p>
+<p>まきの提出資料には、基準ケースの数値と感度分析の両方を載せる。対策の実施を決める場合は費用の範囲、責任者、検証方法、再評価の条件を合意する。金額が負でも義務として必要な対策があり、正でも安全や法令に反する対策は採用できない。R01の対策はまだ提案中で、数値だけでは受容や実施を決められない。委員会には費用範囲、効果の検証方法、再評価条件を決めてもらう。</p>
 
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>基準値と感度分析を並べ、R01の対策は提案中として委員会に渡しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は数字の前提と残余リスクを一緒に見せることが必要だと思うわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>費用以外の安全・法令条件も残し、判断は権限者に求めます。費用は結論ではなく材料ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理なら義務や不確実性も隠さないわ。入力値の根拠は次の評価でも更新しましょう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>資産価値1000万円、EF20%、ARO0.5回／年のとき、対策前ALEはいくらか。</p>
 <ol type="A"><li>200万円／年</li><li>500万円／年</li><li>100万円／年</li><li>20万円／年</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>SLEであり年間頻度を掛けていない。</li><li><strong>誤り：</strong>EFが反映されていない。</li><li><strong>正しい：</strong>1000×0.2×0.5＝100万円／年。</li><li><strong>誤り：</strong>対策後ARO0.1の場合の値。</li></ol></details>
@@ -79,7 +86,7 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>会議資料がやっとまとまりました。50万円という数字だけでなく、前提が変われば結果も変わると説明します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、そもそもどんな事象をリスクとして見落としているかを設計段階から考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は、設計段階で見落としやすい事象をどう見つけるかを考えましょう。脅威モデリングが役立つ場面ね。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計図を見れば対策の候補も見つけられそうです。次の会議に持っていきます。</p></div></div>
 </div>
 

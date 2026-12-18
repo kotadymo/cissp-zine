@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】保存中・転送中・利用中のデータ保
 対応ドメイン: D2 Asset Security (2024: 10%; 2027: 12%)
 対応する学習項目: 2024 Exam Outline 2.6; 2027 Exam Outline 2.6 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,9 +26,9 @@ Bloggerタイトル: 【CISSP】保存中・転送中・利用中のデータ保
 <h2>馬木まきと支援ナビゲーター</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存時と送信時の暗号化は設定されています。でも、利用者が画面に開いた後は、その情報が見える状態になります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用中の保護は、利用者・端末・用途の制御、最小化、監視などを組み合わせる。暗号化だけで全ての利用を管理することはできない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は利用中の保護を利用者・端末・用途の制御、最小化、監視から整理する。暗号化だけで全ての利用を管理することはできない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>DLPは情報の流出を検知・制限する製品群ですが、どのデータも誤りなく識別するわけではありませんね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。分類やルール、通信経路、例外処理に依存する。検知が業務へ与える影響も評価し、人の確認経路を準備しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね。運用は分類・ルール、通信経路、例外処理にも左右される。検知が業務へ与える影響を評価し、人が確認できる経路を用意しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>外部会議で必要な項目を減らし、別の閲覧権限を設定します。マスキング結果も受領者や利用目的に合わせて検証します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>各対策の適用範囲、鍵の管理、ログ、利用者への説明を一覧にし、残るリスクを所有者へ提示しよう。</p></div></div>
 </div>
@@ -36,12 +36,17 @@ Bloggerタイトル: 【CISSP】保存中・転送中・利用中のデータ保
 <p>データ保護はライフサイクル全体で行う。保存中（at rest）には、暗号化、ストレージ・データベースのアクセス制御、バックアップ保護、鍵管理などがある。転送中（in transit）には、認証済み相手と安全な通信プロトコル、証明書・鍵の適切な検証、誤送信対策を組み合わせる。利用中（in use）には、認証・認可、最小権限、端末管理、セッション制御、画面・印刷制限、作業目的に必要なデータの最小化などを使う。どの状態も一つの製品では完全に覆えない。</p>
 <p>暗号化は平文を鍵なしでは読みにくい形へ変換し、媒体の紛失や通信の盗聴など一定の脅威を低減する。保護の強さはアルゴリズムだけではなく、鍵の生成・保管・利用・失効、実装、本人確認、利用端末、復号後のデータ処理に依存する。正当に復号できる利用者が画面で見る情報は、通常の保存暗号化だけでは隠せない。暗号鍵とアクセス権が同じ侵害範囲に置かれたり、誤った受領者へ渡したりする場合にも保護は不十分になり得る。</p>
 <p>データ損失防止（Data Loss Prevention: DLP）は、定義した情報パターンや分類、利用文脈などに基づき、保存先・端末・通信・クラウドで機密データの移動や共有を検知、記録、警告、制限する対策の総称である。検出精度、暗号化された通信への可視性、誤検知・見逃し、利用者プライバシー、緊急業務への影響を評価する必要がある。DLPを有効にする前に、データ分類、ルール所有者、例外承認、ログ保持、誤検知の解消担当を決める。</p>
-<p>デジタル著作権管理（Digital Rights Management: DRM）や情報権利管理は、文書の閲覧・編集・印刷・転送などに条件を付け、可能な範囲で利用を制御する。制御は管理対象のアプリや認証基盤に依存し、画面撮影、転記、外部撮影などを万能に防ぐものではない。クラウドアクセスセキュリティブローカー（CASB）は、利用者とクラウドサービスの間で可視性やポリシー適用を支援するカテゴリーで、機能や適用方式は製品・構成により異なる。クラウドネイティブアプリケーション保護プラットフォーム（CNAPP）は、クラウド環境の設定状態やアプリケーション・ワークロードを横断して可視化・保護する製品群で、構成評価やコンテナ保護などを統合する場合がある。CASBがクラウドサービス利用の可視化・制御を支援するのに対し、CNAPPはクラウド基盤やその上のワークロードのリスク管理に重点を置く。機能は製品により異なり、どちらもID管理やデータ分類、責任共有を置き換えない。DLP・DRM・CASB・CNAPPは一対一の代替策ではなく、役割と対象が異なる。</p>
+<p>デジタル著作権管理（Digital Rights Management: DRM）や情報権利管理は、文書の閲覧・編集・印刷・転送などに条件を付け、可能な範囲で利用を制御する。制御は管理対象のアプリや認証基盤に依存し、画面撮影、転記、外部撮影などを万能に防ぐものではない。クラウドアクセスセキュリティブローカー（CASB）は、利用者とクラウドサービスの間で可視性やポリシー適用を支援するカテゴリーで、機能や適用方式は製品・構成により異なる。クラウドネイティブアプリケーション保護プラットフォーム（CNAPP）は、クラウド環境の設定状態やアプリケーション・ワークロードを横断して可視化・保護する製品群で、構成評価やコンテナ保護などを統合する場合がある。CASBがクラウドサービス利用の可視化・制御を支援するのに対し、CNAPPはクラウド基盤やその上のワークロードのリスク管理に重点を置く。ここではCNAPPをクラウド防御の隣接する製品ファミリー例として扱い、CISSP Outlineの中核概念や独立した試験目標とは区別する。機能は製品により異なり、どちらもID管理やデータ分類、責任共有を置き換えない。DLP・DRM・CASB・CNAPPは一対一の代替策ではなく、役割と対象が異なる。</p>
 <p>マスキングやデータ編集は、画面・帳票・テスト用データから機微な値を隠し、必要な業務に限定した表現を渡す方法である。単純に一部の文字を伏せるだけでは、別の項目との照合で個人が特定されることがある。匿名化、仮名化、マスキングは同義ではなく、再識別可能性や鍵・対応表の管理を評価する。データを減らす方法は、技術的な保護層を増やす前の有効な選択肢となる。</p>
 <div class="table-scroll"><table><caption>データの状態別保護マトリクス</caption><thead><tr><th>状態</th><th>主なリスク</th><th>対策例と限界</th></tr></thead><tbody><tr><th>保存中</th><td>媒体紛失、過剰権限、バックアップ露出</td><td>暗号化・アクセス制御・鍵管理。復号後や権限過剰は別対策</td></tr><tr><th>転送中</th><td>盗聴、宛先誤り、再共有</td><td>安全なプロトコル・受領者確認・期限設定。誤送信は暗号だけで防げない</td></tr><tr><th>利用中</th><td>不必要な表示・複製・持出し</td><td>最小化、端末・セッション管理、DLP/DRM。撮影や転記を完全防止できない</td></tr><tr><th>クラウド</th><td>設定誤り、未承認サービス、可視性不足</td><td>CASB等・契約・アクセス制御。提供者・利用側の責任分担を確認</td></tr></tbody></table></div>
 <h2>ケーススタディ：確認事項を行動に移す</h2>
 <p>共有資料を審査する際は、業務目的と受領者を確認し、個人情報を含む欄を必要最小限にする。保存場所と転送経路の暗号化、鍵の管理主体、アクセス認証、リンク期限、ダウンロード許可、監査記録、会議後の保持・削除条件をマトリクスに記載する。外部参加者に全資料が必要でないなら、公開用の分離版や個別のデータ表示を検討する。例外はデータ所有者が承認し、理由と期限を記録する。</p>
 <p>DLP導入の前には、まず正規のデータ分類・処理フローを確認し、特定の共有経路やファイル群で試行する。検知結果の正解率だけでなく、誤検知の業務影響、未検知のリスク、例外の件数、ルール更新責任を評価する。CASBが可視化する範囲、API連携と中継方式の違い、利用者へ表示される警告を確認する。技術機能と契約上の責任を混同せず、残余リスクを意思決定者に報告する。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化の有無だけでなく、保存中・転送中・利用中それぞれで必要な保護を整理します。不要な欄を削り、受領者や保持条件を決めてから機能を選ぶ流れですね。誤検知が現場の連絡を止めない条件も確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理は的確ね、まき。私はDLPなどの検知範囲と誤判定時の業務影響も記録する。制御が及ばない複製や再識別の残余リスクは、所有者と別に検討しよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2><p>各問について、最も適切な選択肢を一つ選んでください。回答の理由も確認しましょう。</p>
 <h3>第1問</h3><p>保存時と転送時の暗号化が正しく設定されている資料について、最も適切な説明はどれか。</p><ol type="A">
 <li>暗号化は閲覧中の再配布も防ぐため、受領者の確認は省ける</li>

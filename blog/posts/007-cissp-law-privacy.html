@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】法令・プライバシー・越境移転｜国
 パーマリンク: 007-cissp-law-privacy
 検索向け説明文: 海外委託先への情報提供依頼を題材に、法域、個人データ、契約、知的財産、輸出規制を事実に応じて確認し、法務とプライバシーの役割を整理します。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 法令・プライバシー・越境移転
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
 対応学習項目: 2024 Outline 1.4
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -27,11 +27,11 @@ Bloggerタイトル: 【CISSP】法令・プライバシー・越境移転｜国
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>転送経路を暗号化しても、共有自体が許可されているとは限らないんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう。技術的な機密性と、処理の適法性・契約上の権限は別の問いだ。誰のどのデータを、誰が、どの目的で、どの国からどの国へ扱うのかを整理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は技術的な機密性と、処理の適法性・契約上の権限を分けて考えるわ。誰のデータを誰がどの目的で扱い、どこからどこへ移すのかを整理すると見通しがよくなる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データが匿名化されていれば法律の対象外でしょうか。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>識別可能性や再識別の可能性、適用法域の定義で変わる。匿名化と仮名化も区別し、法務が事実と法令を確認する必要がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SUP01は審査中なので、承認済みだと扱わず、提供要件を満たすまで送らないことを担当者へ伝えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正しい。調達の急ぎを理由に契約審査や情報所有者の承認を省くのではなく、必要な情報を先に集めて判断を早めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その理解で問題ないわ。調達の急ぎを理由に契約審査や情報所有者の承認を省かず、必要な情報を先にそろえると判断を進めやすい。</p></div></div>
 </div>
 <h2>法令とプライバシーは事実・法域に結び付ける</h2>
 <p>情報セキュリティの実務では、国や地域の法令、規制、判例、行政ガイダンス、契約、業界要件が関わる。個人情報、労務記録、医療・金融情報、知的財産、暗号輸出管理、記録保持、電子証拠などで適用条件は異なる。組織の所在地だけでなく、データ主体、管理者・処理者、処理場所、受領者、サービス提供形態、契約相手などが論点になることがある。</p>
@@ -46,8 +46,14 @@ Bloggerタイトル: 【CISSP】法令・プライバシー・越境移転｜国
 <div class="table-scroll"><table><caption>越境提供を判断する前の確認表</caption><thead><tr><th>確認領域</th><th>具体的な質問</th><th>主な相談先</th></tr></thead><tbody><tr><td>データと目的</td><td>何をなぜ提供し、個人・機微情報を含むか</td><td>業務責任者・資産所有者・プライバシー担当</td></tr><tr><td>法域と移転</td><td>誰がどこからアクセスし、処理場所・再委託先はどこか</td><td>法務・プライバシー担当</td></tr><tr><td>契約と権利</td><td>利用目的、知財、保管、通知、監査、削除の条件は何か</td><td>法務・調達</td></tr><tr><td>保護策</td><td>最小化、暗号、鍵、権限、ログ、保持制限は適切か</td><td>セキュリティ・運用・所有者</td></tr></tbody></table></div>
 <h2>法務へ渡す事実を整理する</h2>
 <p>まきは依頼元に、検証の目的、必要な項目、個人識別子の有無、保持期間、作業者、アクセス場所、再委託、成果物の権利を尋ねた。必要な情報だけで検証できないかを提案し、個人データの不要な複製は避ける。情報が不明なまま「匿名だから大丈夫」と結論を出さない。</p>
-<p>調達担当からの確認で、SUP01は正式なセキュリティ・契約審査中と判明した。資料の送付は保留し、サプライヤー審査とデータ処理条件の確認を並行して進める。提供可能となる場合も、資産所有者の承認と法務・プライバシー担当の確認を得て、最小限の範囲と期限を設定する。</p>
-<p>承認後の記録には、適用条件、契約条項、受領者・場所、利用目的、保護策、再委託管理、通知経路、保持・消去の証拠を残す。処理実態や法令が変われば再評価する。暗号化された通信を利用したことだけで、移転判断の記録を省略しない。</p>
+<p>調達担当への確認で、SUP01は正式なセキュリティ・契約審査中と判明した。まきは資料送付を保留し、不足していたデータの種類、処理者、保管国、再委託、保持期間を調達票に追記した。サプライヤー審査とデータ処理条件の確認は並行して進めるが、資産所有者の承認と法務・プライバシー担当の確認がそろうまでは、暗号化を理由に実データの提供を始めない。必要なら、合成データで審査を進められるかも検討する。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データ、処理者、保管場所、再委託の不足事項を相談票にまとめました。提供は保留中です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は法域と契約の判断を技術的な暗号化から切り分けたいわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>条件が確認できるまでは実データを送らず、必要性も所有者へ確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その慎重さが大切ね。個別の適法性は法務が事実に基づいて判断し、処理状況の再確認も記録に含めておくとよいわ。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>海外委託先に個人情報を含む資料を送る依頼が来た。最も適切な初期対応はどれか。</p><ol type="A"><li>転送経路を暗号化し、提供先の役割やデータ目的は契約締結後に確認する</li><li>受領国の一般的なデータ保護水準を調べ、個別の処理条件は後から照会する</li><li>目的・データ・関係者・移転先・契約を整理し、法務等に適用条件を確認する</li><li>受領者の所在地を確認すれば、他の処理条件にかかわらず適法性を判断できる</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>暗号化だけでは提供根拠や契約条件を満たすと限らない。</li><li><strong>誤り：</strong>国の一般情報だけで個別のデータ・主体・目的・契約条件は判断できない。</li><li><strong>正しい：</strong>法域と処理実態を特定して専門家が判断できる情報を整える。</li><li><strong>誤り：</strong>国名だけでは主体、データ、目的、例外等を評価できない。</li></ol></details>
 <h3>第2問</h3><p>暗号化について最も適切な説明はどれか。</p><ol type="A"><li>暗号化は提供の安全性を高めるため、データ提供の権限も満たすとみなせる</li><li>転送・保管中の保護には役立つが、目的や法的根拠は別途確認が必要である</li><li>暗号化データは内容を読めない間、通常の保持・削除条件の対象外となる</li><li>受領後に再委託があっても、暗号化を維持すれば契約・監督は不要になる</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>暗号化は処理の適法性を決めるものではない。</li><li><strong>正しい：</strong>技術的保護と法令・契約判断を分けている。</li><li><strong>誤り：</strong>暗号化しても保持・削除ルールは検討される。</li><li><strong>誤り：</strong>受領者による再委託や利用条件は別途管理が必要。</li></ol></details>
@@ -55,7 +61,7 @@ Bloggerタイトル: 【CISSP】法令・プライバシー・越境移転｜国
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>安全な通信と適法な共有は、別々に確かめる必要がありますね。次は、もし事故や不審な事象が起きたとき、証拠をどう扱うか学びます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>調査の早さと正当性の両方を守るために、権限、目的、証拠の来歴を先に整えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>調査の速さと正当性を両立するには、権限・目的・証拠の来歴を先に整えることが大切ね。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></li>

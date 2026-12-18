@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.1; 2027 Exam Outline 3.1 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,9 +26,9 @@ Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>公開後に権限を狭める案は早く作れます。でも、その間に広すぎる権限が使われるかもしれません。利用者の仕事と情報の分類を、設計前に確かめるべきですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。最小権限は「何もさせない」ことではなく、役割に必要な操作だけを与えること。現地の安全要求や緊急時の手順も、同じ設計レビューで確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は最小権限を役割に必要な操作だけを与える原則として整理する。現地の安全要求や緊急時の手順も、設計レビューで確かめよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>接続に失敗したときは、情報を出さない状態にすれば安全そうです。ただ、救援の判断が止まるサービスまで一律に閉じるのは危険かもしれません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その懸念が大切だね。フェイルセキュアは保護対象へのアクセスが失敗時に無制限にならない設計を指す。安全上の機能まで止めてよいかは、業務影響と人命を含めて責任者が決める。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その懸念は大切ね。フェイルセキュアは保護対象へのアクセスが失敗時に無制限にならない設計を指す。安全上の機能まで止めてよいかは、業務影響と人命を含めて責任者が決める。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、初期設定は権限を絞り、必要な人が申請できる道を作る。非常時の代替手順も訓練して、誰が例外を承認するか決めます。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>加えて、誰を信頼するかをネットワークの場所だけで決めない設計にしよう。アクセスごとに主体、端末、対象、状況を確かめるゼロトラストの考え方が役立つ。</p></div></div>
 </div>
@@ -52,6 +52,11 @@ Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計
 </tbody></table></div>
 <p>まきは、提案書の「全員がどこからでも使える」という表現を、実際の役割と任務の条件に分解した。現地チームが必要とする情報、調整担当の承認範囲、緊急アクセスの期間、端末を紛失したときの失効手順を一覧化する。設計者は各要求に対して対策と検証方法を記録し、資産所有者と運用責任者がレビューする。設計表は承認済みのリスク受容を意味しない。残余リスクは権限を持つ人が判断する。</p>
 <figure class="cissp-concept-diagram"><figcaption><strong>多層防御は独立した確認点を重ねる</strong></figcaption><div class="table-scroll"><table><caption>層ごとの防御例と限界</caption><thead><tr><th scope="col">層</th><th scope="col">例</th><th scope="col">確認する限界</th></tr></thead><tbody><tr><th scope="row">利用者・ID</th><td>強い認証、最小権限、職務分離</td><td>過剰な共有アカウントは他の層も迂回し得る</td></tr><tr><th scope="row">端末・アプリ</th><td>安全な初期設定、更新、入力検証</td><td>管理権限や更新経路の共通依存を確認する</td></tr><tr><th scope="row">ネットワーク・データ</th><td>分離、暗号化、アクセス制御</td><td>誤った主体や鍵管理の問題は残り得る</td></tr><tr><th scope="row">監視・復旧</th><td>記録、検知、保護されたバックアップ</td><td>検知だけでは対応・復元の実効性を証明しない</td></tr></tbody></table></div><p>層の数より、異なる失敗を検出・抑制し、障害時に責任者が次の対応を取れるかを確認します。</p></figure>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>利用者の役割で権限を絞るだけでなく、接続失敗時に救援が止まらない条件も考えます。限定範囲と承認、記録、終了条件をセットにし、現地シナリオで確かめます。現場担当の懸念も会議記録に残します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう、まき。私は情報保護と人命・可用性への影響を同じ設計表に残す。残余リスクの判断は所有者に委ね、緊急経路が恒常的な抜け道にならないかも確認しよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>新しい業務システムの初期設定として最も適切なのはどれか。</p>
 <ol type="A">

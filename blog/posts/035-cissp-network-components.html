@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】ネットワーク機器・統制と保守｜通
 パーマリンク: 035-cissp-network-components
 検索向け説明文: NAC、ファイアウォール、IDS/IPS、端末保護、冗長性とサポート期限を学びます。機器の機能だけでなく、運用責任、証跡、保守と復旧試験を評価します。 CISSPのExam Outline 4.2, 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワーク機器, IDS, IPS, NAC
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: Domain 4 / 4.2, 4.1（2024年版・2027年版）
 対応学習項目: Domain 4 / 4.2, 4.1
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -26,10 +26,10 @@ Bloggerタイトル: 【CISSP】ネットワーク機器・統制と保守｜通
 <p>まきは台帳で装置の識別子、管理面、所有者、サポート終了日、予備部品を照合した。二つの電源入力が見えるだけでは、同じ配電盤やUPSに依存していないか分からない。故障を推定せず、切替試験と保守履歴を求めた。</p>
 <p>交換予算が届くまでの期間、運用班はアラートを止めて負荷を下げたいと申し出た。まきは検知を減らす設定が調査の手掛かりも失わせる可能性を確認し、対象機器と期限を示す変更案に戻した。切替試験は本番を不用意に止めないよう、所有者が認める保守枠と復旧条件を先に定める必要がある。</p><p>機器所有者はサポート終了までのリスクと代替日程を確認し、まきは未試験の冗長機能を可用性の根拠として報告しないと決めた。変更前に設定のバックアップ、連絡先、期待結果を記録する。検知、遮断、冗長化は異なる目的を持つため、製品名だけでなく有効範囲と運用担当を台帳に残す。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>通信は動いていますが、試験記録がない予備電源を「可用性が確認済み」とは言えません。所有者と保守期限も台帳で照合します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>NACやファイアウォールは接続・通信を制御し、IDS/IPSは配置と構成に応じて検知や遮断を行う。製品の存在だけで統制の有効性は分からないね。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保守期限が近い装置は、停止した事実と、将来のサポート切れのリスクを別に記録します。切替試験の承認と結果を追加で確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理だ。試験の条件、共通電源・管理基盤などの単一障害要因、例外の期限を含めて、期待する可用性が実環境で成り立つか評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>台帳を照合すると、保守期限と切替試験の証拠が足りませんでした。停止や故障は確認されていません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>落ち着いた見方ね、まき。私は機器の機能と、実環境で効く運用証拠を分けて整理するわ。未試験は未検証として残しましょう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>所有者へ確認担当と保守枠を返し、記録がそろうまで可用性を断定しない案です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は交換日程と試験結果の確認先を並べておく。次は、無線の電波が物理境界を越える場面を見ていこう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>ネットワーク統制は役割を組み合わせる</h3>
@@ -53,6 +53,13 @@ IDSはイベントを検知し報告する仕組み、IPSは配置や動作に�
 <h2>ケーススタディ：選択を根拠で支える</h2>
 <p>まきは、各装置に機能の説明だけでなく、責任者、保守終了日、設定バックアップ、ログ保管、予備品、更新・復旧試験をひも付けた。管理者はすぐに機器が故障したとは報告していないため、アラートのない状態を故障確定と扱わず、期限が近い保守と未確認の試験記録を別の課題として登録する。</p>
 <p>切替試験の履歴はまだ提出されていないため、冗長性は未検証と記録した。保守期限が近いファイアウォールについても、更新可能期間と移行期限を責任者に照会する。設定バックアップの復元確認は、承認された保守枠で計画する。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>稼働中の説明と、保守・切替試験の記録を分けて台帳に戻しました。故障は確認されていません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>証拠の扱いが丁寧ね、まき。私は未検証の機能を確定情報のように扱わないわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保守担当と試験枠を照会し、更新期限の確認先も決めました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は確認欄を追跡できるようにする。次は電波や無線の環境条件を考えよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>IDSとIPSの一般的な役割の違いとして正しいものはどれか。</p>
@@ -66,10 +73,5 @@ IDSはイベントを検知し報告する仕組み、IPSは配置や動作に�
 <p>冗長電源を設置した機器の可用性を説明する最も強い根拠はどれか。</p>
 <ol type="A"><li>二系統の電源が図面に示され、機器がラックに設置済みである</li><li>承認された試験条件で切替を実施し、結果と影響を記録する</li><li>保守担当者が切替機能は動くと説明し、台帳を更新する</li><li>ベンダー仕様書に冗長電源の対応機種と記載されている</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>図面は実運用で切り替わる証拠にならない。</li><li><strong>正しい：</strong>試験と記録で期待動作と制約を確認できる。</li><li><strong>誤り：</strong>独立した検証可能な証拠を補う必要がある。</li><li><strong>誤り：</strong>製品名は構成・運用・共通原因を示さない。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源、保守を、目的・境界・証拠の順に整理できました。機器の導入だけではなく、更新と保守を含む責任がなければ統制は続きません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「無線でつなぐときに何を守る？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
-</div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST SP 800-82 Rev. 3: Guide to Operational Technology Security</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final">NIST SP 800-128: Guide for Security-Focused Configuration Management of Information Systems</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

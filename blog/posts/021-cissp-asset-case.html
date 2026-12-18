@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 対応ドメイン: D2 Asset Security (2024: 10%; 2027: 12%)
 対応する学習項目: 2024 Exam Outline 2.1–2.6; 2027 Exam Outline 2.1–2.6 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,7 +26,7 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 <h2>馬木まきと支援ナビゲーター</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名を消せば匿名だと考えていましたが、時刻や場所、任務の組み合わせから個人が分かる場合があります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その可能性はある。仮名化と匿名化を区別し、他のデータとの照合や再識別のリスクを評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は仮名化と匿名化を分け、他の情報との照合で再識別される可能性を評価する。氏名を外すだけでは十分とは限らない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>訓練データだけでなく、評価用データ、プロンプト、出力、ログにも分類と保持条件が必要ですね。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。データの取得元と利用権、保存場所、供給者による再利用、削除確認も確認しよう。モデルそのものにも知的財産・機密性・完全性上の価値がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まず学習で改善したい要件を絞り、少ないデータや合成データで実現できるか比較します。</p></div></div>
@@ -43,10 +43,15 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 <h2>ケーススタディ：確認事項を行動に移す</h2>
 <p>最小化の提案では、過去の記録を丸ごと提供するのではなく、改善したい応答能力を特定する。氏名・住所・連絡先などの直接識別子を除くだけでなく、組み合わせによる再識別、自由記述の偶発的な機微情報、訓練後の記憶可能性を評価する。合成例や専門家が作る一般化されたシナリオで代替できるなら、実データの提供を避ける。最終データセット、モデル出力、評価用記録にそれぞれアクセス・保持・廃棄条件を定める。</p>
 <p>外部サービスを使う場合は、契約上の処理目的、再利用、保管・削除、サブプロセッサ、越境先、インシデント通知、監査権限を確認する。技術的には、分離環境、最小権限、転送・保存保護、鍵管理、記録、出力検証を組み合わせる。テストで機微情報が出力された場合の停止・調査・是正経路も決める。提案書には未確認事項と採用前の条件を残し、性能向上の期待だけで承認済みと誤解されないようにする。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>訓練データだけでなく、評価用資料やログ、モデル出力にも責任と保持条件がありますね。性能の改善と利用の承認を切り分け、SUP01は審査中として残します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう、まき。私は目的・権利・供給者の再利用条件を並べ、不明点を決裁者へ示す。I04は比較を手伝えても承認はできないので、合成データで足りる範囲から検討しよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2><p>各問について、最も適切な選択肢を一つ選んでください。回答の理由も確認しましょう。</p>
 <h3>第1問</h3><p>支援AIの訓練データに、元の業務目的で収集された個人情報が含まれる。最も適切な初期対応はどれか。</p><ol type="A">
 <li>直接識別子を除き、残りのデータは性能評価用として先に渡す</li>
-<li>目的・法域・権利・必要性を確認し、少ない情報で代替可能か評価する</li>
+<li>目的・法域・権利・必要性を確認し、データ最小化を検討する</li>
 <li>開発チームが精度改善を示せれば、所有者の追加承認なしで利用する</li>
 <li>データを暗号化して提供し、学習後は元データの保持判断を終了する</li>
 </ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A">
@@ -69,8 +74,8 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 <h3>第3問</h3><p>データ所有者が訓練利用を検討中だが、外部供給者の再利用条件が不明である。まきの適切な提案はどれか。</p><ol type="A">
 <li>合成データの評価が成功したら、実データ利用も承認済みとして扱う</li>
 <li>開発部門の責任者が技術リスクを受容し、契約条件は稼働後に確認する</li>
-<li>外部処理のリスクを下げるため対象データを公開分類へ変更する</li>
-<li>目的・処理・再利用・保持・削除・責任を確認し、未解決事項を承認条件に残す</li>
+<li>外部処理の懸念を減らすため、所有者の確認前に対象データの分類を公開へ変更する</li>
+<li>目的・処理・再利用・保持・削除・責任を調べ、未解決点は承認条件に残す</li>
 </ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A">
 <li><strong>誤り：</strong>合成データでの性能評価は実データの権利・目的・処理条件の承認を代替しない。</li>
 <li><strong>誤り：</strong>契約とデータ処理条件が不明なままでは、権限ある承認判断に必要な情報がない。</li>

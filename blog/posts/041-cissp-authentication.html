@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 パーマリンク: 041-cissp-authentication
 検索向け説明文: 多要素認証の要素カテゴリ、パスキー、本人確認、回復手順を解説します。認証強度は操作のリスクと利用者の条件を考慮して決めます。 CISSPのExam Outline 5.2, 5.6に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, MFA, パスキー
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 対応ドメイン: Domain 5 / 5.2, 5.6（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.2, 5.6
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -22,14 +22,16 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
 <h2>任務で起きたこと</h2>
-<p>次の現地任務では、連絡先の登録、機密情報の承認、一般的な社内ポータルなど、影響の異なるシステムを同じログイン方式で使う案が出ている。パスワードを定期変更するだけで十分だと考える担当者もいれば、すべての場面に強い生体認証を必須にすべきだという意見もある。まきはアカウントのリスクと利用条件に応じた認証強度を比較する。</p>
-<p>候補の認証方式には、フィッシング耐性や回復手段の違いがある。まきは方式の決定・展開済みという記載を避け、登録時の本人確認、端末喪失、代替認証器、回復後の失効を比較する質問を作った。</p>
-<p>訓練の前に選択肢を決め切るよう求められたが、現地では端末を扱える人数や通信状況に差がある。まきは生体認証の強さだけを比べる会議から、どの操作を誰が行うか、端末を失った場合に任務を止めず安全に復旧できるかという問いへ切り替えた。利用者負担を無視した一律導入も、弱い回復経路を残せば期待する効果につながらない。</p><p>方式の候補はまだ選定中で、まきは登録、紛失、回復、再発行を含む受入試験を設ける。支援AIは個人の身元確認を代行せず、要件と制約の比較を手伝う。資産所有者が保証水準を決め、IAM担当が方式と回復処理を確認してから、現場への展開時期を判断する。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
+<p>次の現地任務に向け、連絡先登録、機密情報の承認、一般ポータルを同じログイン方式に統一したいとの案が出た。ある担当者はパスワードの定期変更で十分と言い、別の担当者は生体認証を全員に求めたいと言う。まきは便利さと強さだけの競争にせず、失敗時の影響から考え直した。</p>
+<p>対象には情報の閲覧だけでなく承認操作も含まれる。まきは業務所有者にアカウントごとの必要水準を尋ね、本人確認、端末登録、認証器の紛失、代替手段、回復後の失効を方式比較と同じ表に載せた。</p>
+<p>現地では端末を扱える人数や通信状態に差がある。訓練担当は一つのログインへ統一したいが、サポート側は弱い回復手段が強い認証の効果を損なうと心配している。まきはアクセシビリティや予備認証器も受入れ条件として調べることにした。</p>
+<p>候補方式はまだ選定中である。支援AIは本人の身元を確かめず、要件と制約の比較を支援する。資産所有者が保証水準を決め、IAM担当が登録・紛失・回復の試験を確認してから展開時期を判断する。現地利用者への説明も計画し、予備手段で迷わないか確かめる。方式の選択理由と対象範囲を任務責任者へ示し、現場へ展開する前に合意を得る。利用者の負担も確認する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機密情報の承認と一般ポータルでは、失敗時の影響が違います。要素の数だけでなく、盗難・フィッシングへの耐性や回復の弱さを考えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>パスワードとPINはいずれも知識要素として扱われ、二つを並べても要素カテゴリが増えるわけではない。パスキーも登録・同期・端末・失効と回復を含むライフサイクル管理が必要だ。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生体認証を一律に強制するのではなく、アクセシビリティと予備の認証器を含む運用を比較して、リスクごとの要件案を作ります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>本人確認はアカウント発行時の身元確認、認証は利用時の主張検証だ。どちらも回復窓口を弱点にしないよう、証拠・承認・通知を整えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>現地任務の三種類のアカウントを比べ、紛失後の回復とアクセシビリティも条件に加えました。方式はまだ選定中です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>要件の分け方が見えてきたね、まき。私は強さを一律に決めず、操作の影響や代替手段を整理するわ。回復窓口も重要な経路よ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>本人確認、予備認証器、再登録の試験案をIAM担当へ渡しました。利用者の声も受入れ前に聞いておきます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は未決の条件を見える形にしておく。次は、ログイン後に残る状態を確かめよう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2><figure aria-label="認証要素とアカウント回復の比較"><figcaption>認証器の要素だけでなく、登録と回復も設計する</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">要素カテゴリ</th><th scope="col">一般例</th><th scope="col">ライフサイクル上の確認</th></tr></thead><tbody><tr><th scope="row">知識</th><td>パスワード、PIN</td><td>漏えい時の変更とリセット</td></tr><tr><th scope="row">所持</th><td>認証器、登録端末</td><td>紛失、再登録、失効</td></tr><tr><th scope="row">生体</th><td>端末上の指紋・顔照合</td><td>代替手段、プライバシー、回復</td></tr></tbody></table></div></figure>
 <h3>認証要素とMFA</h3>
@@ -52,6 +54,13 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 <h2>ケーススタディ：選択を根拠で支える</h2>
 <p>まきはアカウントごとの影響度、利用場所、端末、本人確認の根拠を一覧にし、機密情報の承認にはフィッシング耐性を考慮した認証を候補にした。生体認証を一律に強制するのではなく、利用者のアクセシビリティ、予備認証器、復旧手順も比較する。具体的な保証要件は資産所有者が決めるため、設計案と残るリスクを提示した。</p>
 <p>試行案では、登録、端末・認証器の紛失、予備認証器、回復後の失効を、承認済み端末と利用者で確認する。アクセシビリティとサポート能力を評価してから適用範囲を広げ、必要な保証水準は資産所有者の承認事項として残した。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>認証の候補と回復時の条件を同じ審査に載せました。展開方法は、所有者の判断と利用者試験を待っています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>回復経路まで見たのがよいわ、まき。私は利用時だけでなく、登録や紛失後の経路も見ているわ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>アクセシビリティや予備の手段を含む試験案をIAM担当へ返しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>私は未決の保証条件を残しておく。次はログイン後のセッションに目を向けましょう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>パスワードとPINの二つを要求する場合、一般に何が問題となるか。</p>
@@ -65,10 +74,5 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 <p>高リスク操作の認証方式を選ぶために最も適切な手順はどれか。</p>
 <ol type="A"><li>利用者への負荷を問わず、全操作へ最も強い認証器を一律に求める</li><li>パスワード変更間隔を短くするだけで認証保証の目標を決める</li><li>操作の影響、端末条件、回復、アクセシビリティを踏まえる</li><li>認証強度を高めれば、操作権限の認可確認を省略できる</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>業務負担や代替手段を考慮していない。</li><li><strong>誤り：</strong>変更間隔だけでは認証の盗難耐性を評価できない。</li><li><strong>正しい：</strong>リスクと利用環境を踏まえて必要な強度を決める。</li><li><strong>誤り：</strong>本人確認とアクセス権限は別の管理である。</li></ol></details>
-<h2>まとめ・次回予告</h2>
-<div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>MFA、知識・所持・生体、パスキー、認証強度、本人確認を、目的・境界・証拠の順に整理できました。本人確認の強さを決めても、認証後のセッションをどう守り、終わらせるかが続きます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「ログインした後も安全ですか？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
-</div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4: Authentication and Authenticator Management</a></li><li><a href="https://fidoalliance.org/passkeys/">FIDO Alliance: Passkeys</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/63/a/4/final">NIST SP 800-63A-4: Identity Proofing and Enrollment</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

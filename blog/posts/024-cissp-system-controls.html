@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.3, 3.4; 2027 Exam Outline 3.3, 3.4 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -22,13 +22,13 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 <p>任務用端末の更新に向け、支援局の調達チームは複数機種の仕様表をレビュー会議へ持ち込んだ。表には、トラステッド・プラットフォーム・モジュール（TPM）、セキュアブート、メモリ保護機能、暗号化ストレージの欄がある。いずれも「対応」と表示されているが、製品ごとに有効化の条件や管理方法は異なる。</p>
 <p>まきは、前回の設計モデルの話を思い出し、機能の有無だけで要求達成と扱わないようにした。端末の起動時にどのソフトウェアを信頼するのか、測定値を誰が評価するのか、端末が紛失した場合に鍵をどう扱うのか。調達要件には、導入後の設定、更新、監視、廃止まで含めなければならない。</p>
 <p>技術チームは、ブート構成が変わったときの動作確認を提案した。一方、現地運用担当は、更新の失敗で端末が使えなくなった場合の代替手段も必要だと指摘する。安全な起動と、任務を続けるための可用性を一緒に設計することが会議の焦点になった。</p>
-<p>調達担当は価格の低い機種を今週中に選びたいが、カタログの「対応」表示は実際の構成証拠ではない。現場側は更新失敗時の代替端末を確認したいと申し出た。まきは機能を要求・設定・測定結果へ結び付け、起動検証と回復手順の試験を受け入れ条件にする。未提出の資料を合格として扱わず、納期への影響と暫定策を責任者へ報告した。</p>
+<p>調達担当は低価格の機種を今週中に選びたいが、カタログの「対応」表示だけでは実際の構成を確認できない。現場側は更新失敗時の代替端末を求めた。まきは起動検証と回復手順を要求・設定・測定結果に結び付け、未提出の証拠を未確認のまま記録した。納期への影響と暫定策は責任者へ報告し、選定前の審査事項に残した。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>仕様書にセキュアブート対応とあります。これなら未承認のプログラムは起動しない、と調達条件に書いてよいでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>機能の設定と信頼する鍵、更新時の検証、障害時の回復方法を確認してからだね。対応機能が無効なら期待した保護は得られない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は機能設定、信頼する鍵、更新時の検証、障害時の回復を確認する。対応機能が無効なら期待する保護は得られない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>TPMは、端末の起動状態を測定する値や鍵の保護に使われる部品ですね。搭載されているだけで端末全体を安全にするわけではない。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その理解でよい。TPMなどの信頼できる基盤をどう構成し、測定や鍵をどう使うかまで含めて設計する必要がある。測定されたことと、適切だと判定されたことも別だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうね。TPMなどの信頼できる基盤をどう構成し、測定や鍵をどう使うかまで含めて設計する必要がある。測定されたことと、適切だと判定されたことも別だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>メモリ保護も同じですね。OSの機能があっても、アプリの設計やパッチ、権限設定が弱ければ安全とは言えない。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。必要な脅威を整理し、機能ごとに受け入れ試験を定めよう。失敗時の代替と責任者も決めておけば、現場要件と保護の両方を見られる。</p></div></div>
 </div>
@@ -50,6 +50,11 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 </tbody></table></div>
 <p>まきは各候補について「要件」「実装機能」「検証方法」「運用所有者」を並べた追跡表を作った。たとえば、セキュアブートが有効か画面で確認するだけでなく、承認した更新が適用できること、未承認の状態で想定どおり扱われること、正当な更新に失敗した際の復旧ができることを試験する。試験は組織の管理する調達用環境で行い、任務用端末へ無許可の変更を加えない。</p>
 <p>受け入れ後も、標準構成、変更履歴、脆弱性通知、パッチ期限、サポート終了、紛失端末の処理を追跡する。テスト結果が合格でも、利用者が保護機能を無効化できたり、回復鍵が誰でも取り出せたりするなら、要求は十分に満たされていない。技術担当は証拠を提示し、資産所有者と承認者が残るリスクを判断する。</p>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能名は出発点で、設定・信頼する鍵・更新・回復まで証拠が必要です。納期や価格の前提だけでなく、現場の運用条件も調達審査へ結び付けました。供給者への追加質問と現場側の確認担当も記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は未確認の証拠と担当者を記録する。導入後も構成やサポートの変化を追い、残る障害リスクは資産所有者が判断できる形で渡そう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>TPMを搭載した端末の安全性について最も適切な説明はどれか。</p>
 <ol type="A">

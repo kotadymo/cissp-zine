@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】データライフサイクル、保持・廃棄
 対応ドメイン: D2 Asset Security (2024: 10%; 2027: 12%)
 対応する学習項目: 2024 Exam Outline 2.4, 2.5; 2027 Exam Outline 2.4, 2.5 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -21,11 +21,11 @@ Bloggerタイトル: 【CISSP】データライフサイクル、保持・廃棄
 <h2>任務で見つかった課題</h2>
 <p>記録管理チームが古い支援記録の一括廃棄を申請した。通常の保存期限は過ぎている。しかし、A03の一部に関する法務部門の保留指示が有効だった。廃棄ツールの一覧には対象データが一件の大きな保管領域として表示され、保留対象と通常対象を区別できない。運用担当は、期限切れなので予定通り削除したいと相談する。</p>
 <p>保持しすぎれば情報漏えい、保管費用、検索負荷が増える一方、証拠や業務記録を早く消せば法令・契約・調査への対応ができなくなる。法的保留は、特定の訴訟・調査等に関連する情報の通常の廃棄を停止する指示であり、組織の記録管理者や法務が対象範囲・解除条件を指定する。技術担当が期限だけを見て処理することはできない。</p>
-<p>まきはデータの所有者・管理者と法務に対象範囲を確認し、保留中の資料、通常の保存期限が過ぎた資料、バックアップ上の残存コピーを切り分ける。A03は法的保留状態として廃棄対象から外し、承認された保管・アクセス制御を維持する。他のデータは保持根拠と削除方法を確認し、処理結果を記録する。廃棄依頼の一時停止は全データを無期限保存する判断ではない。記録管理者には、保留対象を分けている間も、承認済みの通常廃棄を安全に続けられる範囲を確認してもらう。</p>
+<p>まきはデータ所有者・管理者と法務から保留の対象範囲と解除条件を確認する。保留記録を通常対象と区別できる単位に分け、保全中のアクセスを限定する。記録管理者には、分離が完了した範囲と通常廃棄を続けられる範囲を照合してもらう。法務の通知に記された対象者・期間を台帳と照らし、データ所有者が記録単位で範囲を確認するまで、一括処理の再開は認めない。所有者は対象外の記録について通常の保存期限と廃棄承認を確認し、判断の根拠を残す。まきは共有コピーとバックアップにも保留範囲が及ぶかを照合し、削除対象の漏れを防ぐ。</p>
 <h2>馬木まきと支援ナビゲーター</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>通常の期限は過ぎていますが、A03には法的保留があります。すぐに削除するのは危険ですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保留の対象と解除条件を法務・記録管理者に確認しよう。期限切れと法的保留が同じデータにかかるなら、保留の扱いが優先する。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は保留の対象と解除条件を法務・記録管理者に確かめる。期限切れと法的保留が重なる資産は、保留の指示に従って扱う。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>他のデータまで全部残せばよい、ということでもありません。保留対象だけ分離できるか確認します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。通常の保持期間を超えたデータは、別の根拠がない限り適切な廃棄を進める。バックアップや複製にどう反映するかも手順で決めておこう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>廃棄が承認されたら、媒体の種類と再利用の有無に応じて、検証可能な方法を選びます。</p></div></div>
@@ -39,9 +39,14 @@ Bloggerタイトル: 【CISSP】データライフサイクル、保持・廃棄
 <p>資産のサポート終了（End of Support, EOS）やライフサイクル終了（End of Life, EOL）は、パッチ提供、保守、交換部品、契約支援の終了などを意味することがあり、リスクと継続計画に関係する。廃止前には、データ移行・保持、アクセス権と接続の失効、ライセンス、外部委託契約、記録保存、媒体処理を調整する。移行先で同じ分類・利用目的が認められるかも確認し、単に古い機器を処分すれば情報管理が終わると考えない。</p>
 <div class="table-scroll"><table><caption>保持・廃棄判断の確認表</caption><thead><tr><th>確認段階</th><th>判断・証拠</th><th>状態</th></tr></thead><tbody><tr><th>目的・所有者</th><td>利用目的、データ所有者、記録管理責任者</td><td>必要性を確認</td></tr><tr><th>保持要件</th><td>法令・契約・記録方針・法的保留</td><td>保持期限と例外を記録</td></tr><tr><th>廃棄承認</th><td>対象範囲、媒体、再利用、承認者</td><td>保留対象を除外・分離</td></tr><tr><th>処理検証</th><td>実行結果、複製・バックアップ・委託先</td><td>証跡を保存、失敗は再処理</td></tr></tbody></table></div>
 <h2>ケーススタディ：確認事項を行動に移す</h2>
-<p>A03の廃棄依頼は、法務保留の範囲が特定され、解除が正式に確認されるまで停止する。法務保留が記録の一部だけに適用されるなら、記録管理者と運用担当は保留データを分離して、通常の廃棄対象と混在しない方法を設計する。暗号鍵の削除や保管場所の移動が保留要件にどう影響するかも確認する。今回の状態は「法的保留中」であり、「廃棄済み」や「保留解除」とは記録しない。</p>
+<p>確認会では、記録管理者がA03の該当分を別の保護領域へ移し、アクセス権と暗号鍵の扱いを保全要件に合わせた。解除通知がない間はその領域を削除ジョブから除外する。一方、対象外と確認され、通常の保持期限も満了した記録は、承認者が別マニフェストを確認してから通常の廃棄へ進める。保留範囲と処理範囲は台帳に残し、後から照合できるようにした。</p>
 <p>廃棄後は、申請対象と処理結果の照合、対象媒体の確認、委託先の処理証明の受領、例外の記録を行う。バックアップは即時消去できない構造の場合、復元時に廃棄済み情報を再び稼働環境へ戻さない処理を定める。保留解除の通知が来たら、残ったデータの通常保持期限を再確認し、廃棄可能なものは期限を設定して処理する。</p>
 <figure class="cissp-concept-diagram"><figcaption><strong>データライフサイクルで確認すること</strong></figcaption><div class="table-scroll"><table><caption>取得から廃棄までの判断点</caption><thead><tr><th scope="col">段階</th><th scope="col">確認する問い</th><th scope="col">記録・統制の例</th></tr></thead><tbody><tr><th scope="row">取得・作成</th><td>目的と権利が明確か</td><td>所有者、取得元、利用目的</td></tr><tr><th scope="row">利用・共有</th><td>誰が何の目的で使うか</td><td>分類、最小化、アクセス記録</td></tr><tr><th scope="row">保管・移送</th><td>場所・複製・移送が管理されているか</td><td>暗号化、保管場所、受領記録</td></tr><tr><th scope="row">保持</th><td>期限と保留の例外があるか</td><td>保持期間、A03の法的保留状態</td></tr><tr><th scope="row">廃棄・再利用</th><td>承認と完了を証明できるか</td><td>権限確認、消去方法、証跡</td></tr></tbody></table></div><p>通常の保存期限が到来しても、有効な法的保留がある資産は廃棄しません。保留解除を確認した後に、承認済みの廃棄手順へ進みます。</p></figure>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>通常の廃棄期限をA03へ機械的に当てず、法的保留の範囲と解除を確かめます。保留中の記録と通常廃棄分を分ければ、証拠を守りながら不要な保存も続けずに済みます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り、まき。私は所有者・法務・記録管理者の確認と処理証跡をそろえる。保留解除後の再評価日も定め、保留中・廃棄済み・解除済みを混同しない状態にしよう。</p></div></div>
+</div>
 <h2>理解度チェック</h2><p>各問について、最も適切な選択肢を一つ選んでください。回答の理由も確認しましょう。</p>
 <h3>第1問</h3><p>通常の保存期限が過ぎたデータに、有効な法的保留がかかっていると分かった。適切な対応はどれか。</p><ol type="A">
 <li>通常の期限を優先し、法務には削除完了後に保留対象を通知する</li>
@@ -66,7 +71,7 @@ Bloggerタイトル: 【CISSP】データライフサイクル、保持・廃棄
 <li><strong>誤り：</strong>バックアップの保持周期・削除方式は別に確認する必要がある。</li>
 </ol></details>
 <h3>第3問</h3><p>A03のデータが法的保留中である場合の台帳状態として適切なのはどれか。</p><ol type="A">
-<li>保留解除を正式に確認するまで保留状態を維持し、通常廃棄から除外する</li>
+<li>正式な解除確認まで保留を維持し、通常廃棄から除外する</li>
 <li>通常の保存期限を過ぎたため廃棄候補とし、保留解除は別欄で追跡する</li>
 <li>管理者が保留中のデータを別媒体へ移し、台帳上は通常保管に戻す</li>
 <li>保留期間に関係なく、対象データを永久保存とする</li>

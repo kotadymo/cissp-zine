@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】PKIと鍵管理｜その証明書、本当に信
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.6; 2027 Exam Outline 3.6 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
+制作ステータス: 第3稿・校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
@@ -26,7 +26,7 @@ Bloggerタイトル: 【CISSP】PKIと鍵管理｜その証明書、本当に信
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>発行元の名前が表示されていて、期限もまだ先なら、信頼できる証明書と考えてよいですか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>発行者の署名と信頼チェーン、対象名、用途、有効期間、失効情報、鍵の保護を確認しよう。チェーンが検証できても、組織がその認証局を信頼すべきとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まき、私は署名と信頼チェーン、対象名、用途、有効期間、失効情報、秘密鍵の保護を確認する。チェーンが通っても組織が発行者を信頼すべきとは限らない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>証明書は公開鍵と識別情報を結び付けますが、秘密鍵を安全に保つのは鍵管理の役割ですね。更新や失効の責任者も決めます。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。鍵の生成、保管、使用、更新、失効、廃棄まで一連のライフサイクルで管理する。機能の重要度に応じて、承認と記録を組み合わせる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>将来の暗号方式変更にも備えたいです。鍵や証明書を直接アプリに埋め込まず、用途や依存箇所を把握できるようにします。</p></div></div>
@@ -55,6 +55,11 @@ Bloggerタイトル: 【CISSP】PKIと鍵管理｜その証明書、本当に信
 <p>まきは証明書ごとに所有者、利用システム、用途、発行者、期限、更新担当、秘密鍵保護方式、失効確認方法、依存関係を記録する。自動発行や自動更新を使う場合も、対象範囲、鍵生成の主体、失敗通知、記録、ロールバックが必要だ。期限が過ぎる前に更新できる余裕を持ち、旧証明書を使う依存システムが残っていないか確認する。</p>
 <p>設計や運用の変更は、秘密鍵を持つすべての担当者だけで承認せず、所有者と運用責任者が分担する。緊急の失効は、影響の広がりと代替通信の安全を評価し、権限者が決定する。まきの表は更新作業の完了を示すだけでなく、信頼関係が維持されているかを継続的に確認する運用の入口となった。</p>
 <figure class="cissp-concept-diagram"><figcaption><strong>証明書は信頼の連鎖と利用条件を確認する</strong></figcaption><div class="table-scroll"><table><caption>PKIの検証と運用</caption><thead><tr><th scope="col">順序</th><th scope="col">確認対象</th><th scope="col">意味</th></tr></thead><tbody><tr><th scope="row">1</th><td>信頼されたルートから中間CA</td><td>署名と信頼アンカーへの連鎖を検証</td></tr><tr><th scope="row">2</th><td>相手の証明書</td><td>対象名、有効期間、用途、ポリシーを確認</td></tr><tr><th scope="row">3</th><td>失効状態と鍵</td><td>失効情報の扱い、秘密鍵の保護・所有者を確認</td></tr><tr><th scope="row">4</th><td>切替と継続運用</td><td>更新、試験、ロールバック、期限監視を記録</td></tr></tbody></table></div><p>チェーン検証に成功しても、相手の用途や対象名が一致しなければ、期待した相手への認証とは言えません。</p></figure>
+<h2>まきと支援ナビゲーターの振り返り</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの振り返り">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>期限通知だけで終えず、証明書の用途、失効、鍵、依存先を確認します。双方の試験時刻と切戻し条件を決め、接続が止まる影響も見える形にします。担当者不在時の連絡先も記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理ね、まき。私は所有者と更新担当を台帳で結び、試験の証跡がそろうまで切替完了とは扱わない。残る依存システムの確認は次の審査事項として残そう。</p></div></div>
+</div>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>証明書チェーンの検証が成功した後も確認すべきこととして最も適切なのはどれか。</p>
 <ol type="A">
@@ -83,9 +88,9 @@ Bloggerタイトル: 【CISSP】PKIと鍵管理｜その証明書、本当に信
 <h3>第3問</h3><p>組織の長期保護データで将来の暗号移行に備える際、最も適切な対応はどれか。</p>
 <ol type="A">
 <li>暗号資産を棚卸しし、移行順位は利用頻度だけで決める</li>
-<li>製品が新方式をサポートするまで待ち、長期保護データの棚卸しは後で行う</li>
+<li>製品が新方式を正式サポートするまで待ち、長期保護データの棚卸しは後で行う</li>
 <li>暗号敏捷性を確保するため、全ての暗号方式を一度に置き換える</li>
-<li>資産と依存を整理し、標準・製品対応・影響・試験に基づく移行計画を作る</li>
+<li>資産・依存・影響を整理し、標準・製品対応に沿う移行と試験を計画する</li>
 </ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
 <li><strong>誤り：</strong>利用頻度だけでは機密保持期間やデータの露出期間を反映できない。</li>
 <li><strong>誤り：</strong>長い機密期間を持つデータは、製品対応を待つ間も優先度を評価できる。</li>
