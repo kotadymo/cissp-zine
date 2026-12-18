@@ -1,0 +1,3 @@
+question_id,answer,confidence_1_to_5,reason
+064-2,B,5,"The missed authenticated route should be directly exercised with an authorized authenticated test account against the same build; the SAST finding alone does not substitute for dynamic coverage."
+069-Q064,B,5,"For a former contractor with no reported suspicious activity, suspend through approved IAM procedures, preserve evidence, and then verify transfer needs with an authorized owner before completing offboarding."

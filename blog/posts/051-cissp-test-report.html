@@ -10,7 +10,7 @@ Bloggerタイトル: 【CISSP】是正と報告｜発見した問題をどう報
 対応学習項目: 6.4（ISC2 Exam Outline 2024年版）
 対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
 使用データ: 所見管理表（架空の例）
-制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 アイキャッチ案: 改善期限と証拠を整理するまき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -18,11 +18,7 @@ Bloggerタイトル: 【CISSP】是正と報告｜発見した問題をどう報
 <p><strong>技術的な重大度が同じでも、業務影響や緊急度は同じとは限りません。</strong> 評価所見を根拠、影響、優先度、是正、例外、再試験に結び付ける報告の作り方を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
-<h2>異なる二つの指摘</h2>
-<p>稼働前評価の報告書に、二つの指摘が並んだ。一つは高い技術スコアが付いたが、対象は隔離された検証環境で、保護対象データはなかった。もう一つは中程度の技術スコアだったが、運用記録が欠けており、重要な連絡サービスの変更が適切に追跡できない可能性があった。</p>
-<p>管理者はスコア順に処理しようとした。まきはスコアを無視するのではなく、資産の重要度、露出、既存の統制、攻撃の現実性、影響、修正の困難さ、期限などを加えて優先順位を考える必要があると説明した。評価の観点と組織のリスク判断は関連するが、同じものではない。</p>
-<p>また、再試験で修正が確認できても、指摘を消すだけでは十分でない。範囲、修正した版、関連する回帰影響、残るリスク、証拠、承認を記録する。例外を申請する場合は理由、代替統制、有効期限、リスク所有者、再評価条件を明らかにする。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<h2>異なる二つの指摘</h2><p>稼働前評価の報告書に、二つの指摘が並んだ。一つは高い技術スコアが付いたが、対象は隔離された検証環境で、保護対象データはなかった。もう一つは中程度の技術スコアだったが、運用記録が欠けており、重要な連絡サービスの変更が適切に追跡できない可能性があった。</p><p>管理者はスコア順に処理しようとした。まきはスコアを無視するのではなく、資産の重要度、露出、既存の統制、攻撃の現実性、影響、修正の困難さ、期限などを加えて優先順位を考える必要があると説明した。評価の観点と組織のリスク判断は関連するが、同じものではない。</p><p>また、再試験で修正が確認できても、指摘を消すだけでは十分でない。範囲、修正した版、関連する回帰影響、残るリスク、証拠、承認を記録する。例外を申請する場合は理由、代替統制、有効期限、リスク所有者、再評価条件を明らかにする。</p><p>別の評価案件では、外部研究者から潜在的な脆弱性の報告を受け付ける手順も確認した。まきは公開窓口、受領記録、検証担当、連絡期限を定める案を出した。報告は受け付けても、脆弱性の確定や追加試験の許可を意味しない。担当者は、まず内容の受領を確認し、所有者と検証計画を調整する流れを審査会へ示した。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>スコアの高い指摘から自動的に直せばよいと思っていました。でも、業務上の影響や対象環境を確かめる必要があります。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>技術スコアは有用な入力だが、組織固有のリスクを完全には表さない。資産価値、露出、脅威、統制、法的義務を合わせて判断しよう。</p></div></div>
@@ -36,7 +32,7 @@ Bloggerタイトル: 【CISSP】是正と報告｜発見した問題をどう報
 <h2>所見は証拠から改善完了まで追跡する</h2>
 <p>評価所見（Finding）は、事実、評価基準との差、証拠、対象範囲、影響、原因や条件、推奨する対応を区別して記録する。まだ確認されていない仮説は、確認済みの事実と同じ欄に断定的に記載しない。情報源が不明、サンプルに限界がある、環境差がある場合も明示する。</p>
 <p>優先度は技術的な深刻度だけでなく、業務影響、資産の重要性、脅威の状況、露出、既存統制、悪用可能性、修正の難しさ、法令・契約上の期限などで決める。共通のスコアリング方式を使う場合も、利用した版、前提、例外を記録し、機械的に重大度を決めない。人命、個人情報、任務の継続など、単一の数値に収めにくい影響も考慮する。</p>
-<p>是正管理表には所見ID、責任者、対応方針、期限、進捗、依存関係、検証証拠、承認者を含める。高リスクの所見は、経営・リスク委員会に適切な経路で報告する。報告対象と頻度は組織の統治と緊急性に合わせ、重要な事実を隠さない。</p>
+<p>是正管理表には所見ID、責任者、対応方針、期限、進捗、依存関係、検証証拠、承認者を含める。高リスクの所見は、経営・リスク委員会に適切な経路で報告する。報告対象と頻度は組織の統治と緊急性に合わせ、重要な事実を隠さない。</p><p>責任ある脆弱性開示（responsible vulnerability disclosure）は、報告窓口と、受領・検証・是正・利用者保護のための連絡を整える考え方である。協調的脆弱性開示（coordinated vulnerability disclosure）は、報告者、影響組織、必要に応じて製品提供者や調整機関が、修正と公開の時期を調整する点を強調する。実務では名称の使い分けが方針や地域で異なるため、用語だけで許可範囲を推測せず、受領、検証、連絡、公開の手順を明文化する。報告を受けたことは追加試験の許可、脆弱性の確定、法的な免責を意味しない。第三者や法務への連絡、公開時期は適用方針と契約に従って判断する。</p>
 <p>是正は、問題の根本原因を取り除く、影響を軽減する、リスクを移転する、活動を停止するなど、状況に応じて選ぶ。代替統制を採る場合は、それが元の要求をどの程度満たすかを評価する。保険加入や委託契約だけで、組織の説明責任や残余リスクがすべて移転するとは限らない。</p>
 <p>例外申請には、例外の対象と理由、代替統制、リスク所有者の承認、有効期限、監視方法、再評価の条件を含める。例外は無期限の標準状態にしない。業務状況や脅威が変化した時に再審査し、期限切れや所有者不在を検出できるよう台帳を保つ。</p>
 <p>再試験は「変更を実施した」という報告を受け取るだけでは終わらない。修正後の構成や運用記録を確認し、元の指摘が解消したか、別機能に影響が出ていないかを確かめる。再試験の範囲が限定的ならその範囲を記録する。完了状態は、検証結果と権限者の承認に基づいて更新する。</p>
@@ -53,16 +49,13 @@ Bloggerタイトル: 【CISSP】是正と報告｜発見した問題をどう報
 <p>是正管理表では、実装担当者と承認者、検証者を分ける。緊急変更で同一担当が一部の役割を兼ねる場合は、事後レビューなどの補完措置を定める。報告には未完了事項とその理由を残し、予定日だけでなく実際の再試験結果を記録する。</p>
 <p>重要所見を受容する必要がある場合、担当者は影響と代替案をリスク所有者に説明する。受容は、期限や前提を伴う明示的な決定として記録し、担当者が独断でスプレッドシートの状態を「クローズ」に変えることとは区別する。</p>
 <h2>理解度チェック</h2>
-<h3>第1問</h3><p>二つの所見を比較して対応順位を決める際、最も妥当な考え方はどれか。</p><ol type="A"><li>技術スコアだけで順位を固定する</li><li>修正が簡単な所見を常に最優先する</li><li>報告書のページ順に対応する</li><li>業務影響、資産、露出、脅威、統制、期限などを根拠とともに評価する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>組織固有の影響と前提を反映できない。</li><li><strong>誤り：</strong>実装容易性は考慮要因だが、唯一の判断基準ではない。</li><li><strong>誤り：</strong>記載順は優先度の根拠にならない。</li><li><strong>正しい：</strong>リスクに関連する複数の要因を説明可能な形で扱う。</li></ol></details>
-<h3>第2問</h3><p>期限内に是正できない所見について、適切な例外申請に含めるべき要素はどれか。</p><ol type="A"><li>所有者の承認、代替統制、残余リスク、有効期限、再評価条件</li><li>担当者の口頭説明だけ</li><li>例外を無期限にする理由だけ</li><li>所見を台帳から削除する指示</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>管理された例外として責任、対策、期限、再評価を明確にする。</li><li><strong>誤り：</strong>口頭説明だけでは承認・追跡・監査可能性が弱い。</li><li><strong>誤り：</strong>無期限にすると環境変化や未解消リスクの確認を失う。</li><li><strong>誤り：</strong>記録削除は透明性と追跡可能性を損なう。</li></ol></details>
-<h3>第3問</h3><p>システム変更後、担当者が修正済みと報告した。評価者の適切な次の行動はどれか。</p><ol type="A"><li>報告を受けた時点で所見を閉じる</li><li>過去の評価結果だけで有効性を確認する</li><li>再試験の範囲と証拠を定め、修正の有効性と関連影響を確認する</li><li>リスク所有者の承認なしに残余リスクを受け入れる</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>実装の申告だけでは有効性を確認できない。</li><li><strong>誤り：</strong>変更後の状態を示す証拠にならない。</li><li><strong>正しい：</strong>修正の結果を確認し、残る範囲と回帰影響を把握できる。</li><li><strong>誤り：</strong>評価者は無権限にリスクを受容できない。</li></ol></details>
-<h2>まとめ・次の任務</h2>
+<h3>第1問</h3><p>二つの所見を比較して対応順位を決める際、最も妥当な考え方はどれか。</p><ol type="A"><li>業務影響・資産・露出・脅威・既存統制を根拠に比較する</li><li>重大度と修正コストを合わせ、着手しやすい順に並べる</li><li>悪用が確認された所見を先にし、他の所見は契約期限で決める</li><li>重要サービスの所見だけを優先し、露出や既存統制は後で確認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>業務影響、資産の重要性、露出、脅威、既存統制など複数の根拠から比較する。</li><li><strong>誤り：</strong>修正コストは対応計画に関係するが、着手しやすさだけでリスク順位を決めると重要な影響を見落とす。</li><li><strong>誤り：</strong>確認済みの悪用は重要な要素だが、それだけで他の所見の優先度を決められない。</li><li><strong>誤り：</strong>サービス重要度は一要素だが、露出・脅威・既存統制を外して優先順位を決めるのは不十分である。</li></ol></details><h3>第2問</h3><p>期限内に是正できない所見について、適切な例外申請に含めるべき要素はどれか。</p><ol type="A"><li>所有者承認、代替統制、期限、残余リスク、再確認条件を記す</li><li>担当者と納期を示し、未達理由と修正計画を添える</li><li>監査責任者へ説明し、修正後の確認日を記録する</li><li>事業責任者へ通知し、対策を定めて次年度に再評価する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>例外は権限者がリスクを受容する判断であり、条件・代替統制・期限・見直しを追跡可能にする。</li><li><strong>誤り：</strong>担当者や納期は必要だが、リスク受容の権限・条件や期限後の扱いが不足する。</li><li><strong>誤り：</strong>監査への説明と再確認は有用だが、所有者の受容判断と有効期限を代替しない。</li><li><strong>誤り：</strong>通知や対策だけでは例外の承認者、残余リスク、有効期限が不明確である。</li></ol></details><h3>第3問</h3><p>システム変更後、担当者が修正済みと報告した。評価者の適切な次の行動はどれか。</p><ol type="A"><li>担当部署の記録だけで所見を閉じ、次の定期評価を待つ</li><li>以前の評価結果を根拠に、今回の修正効果も確認する</li><li>修正対象と影響範囲を再試験し、結果を証拠とともに記録する</li><li>変更承認と保守期限を確認し、残余リスクは所有者へ報告する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>担当部署の報告は入力情報になるが、修正有効性の独立した確認を代替しない。</li><li><strong>誤り：</strong>前回の結果は変更後の状態を示す証拠ではない。</li><li><strong>正しい：</strong>修正が意図どおり実装され、関連範囲へ悪影響がないことを確かめる。</li><li><strong>誤り：</strong>変更記録は必要だが、技術的・運用上の効果を再試験しなければ閉じられない。</li></ol></details><h2>まとめ・次の任務</h2>
 <p>指摘を閉じる基準は、「対策したと言われた」ことではなく、根拠ある有効性確認と適切な承認である。未完了や受容されたリスクも、説明可能な状態で追跡しよう。</p>
 <p>次回は評価者と監査人の独立性、保証の境界、証拠の扱いを整理する。</p>
 <div class="dialogue" role="group" aria-label="学びのまとめ">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>重大度の点数を起点にしつつ、現場の影響と証拠を加えて優先順位を説明します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そして、是正と例外を同じ台帳で期限まで追跡しよう。</p></div></div>
 </div><h2>参考資料</h2><ul>
-<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 6）</a></li>
-<li><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 6）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2027年4月15日適用版、Domain 6）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/216/final" target="_blank" rel="noopener noreferrer">NIST SP 800-216, Recommendations for Federal Vulnerability Disclosure Guidelines</a></li>
 </ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

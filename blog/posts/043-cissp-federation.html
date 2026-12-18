@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】フェデレーション・SAML・OIDCと信頼�
 パーマリンク: 043-cissp-federation
 検索向け説明文: 組織間のID連携で信頼する相手、認証応答、属性、アプリ側認可を確認します。OAuthの認可委任とOIDCの認証情報を区別します。 CISSPのExam Outline 5.3, 5.2に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, フェデレーション, OIDC, OAuth
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: Domain 5 / 5.3, 5.2（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.3, 5.2
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -23,14 +23,14 @@ Bloggerタイトル: 【CISSP】フェデレーション・SAML・OIDCと信頼�
 <h2>任務で起きたこと</h2>
 <p>新しい人道支援パートナーの職員が、既存の組織アカウントで支援局のポータルへ入れるよう、ID連携を求めている。提案には「フェデレーションとOAuthを使う」とあるが、どの組織が本人確認を行い、どの属性が共有され、誰がポータル上の権限を決めるかは書かれていない。まきは相手組織を信頼することと、個々のアクセス要求を許可することを分けて審査する。</p>
 <p>相手方のIDプロバイダーを信頼するだけでは、対象利用者やポータル上の権限は決まらない。まきは識別子の対応、発行者・対象・有効期限・署名の検証、属性の最小化、連携終了時の無効化を確認項目にした。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<p>連携を求める協力団体は現地要員の登録を急いでいるが、契約審査と技術設定の完了時期は一致していない。まきは、ユーザーに便利なサインオンを提供することと、相手のすべてのIDを信頼することを同じ判断にしない。属性の発行元や更新遅れが分からなければ、任務終了後の権限失効も確実にできない。</p><p>まきはプロトコル名だけで実装を承認せず、SPが受け入れる属性とアプリ側の認可ルールを試験項目にした。契約担当は通知・失効条件を確認し、資産所有者は必要なデータと操作を決める。確認が終わるまでは相手の申請状態を「審査中」と記録し、接続済みと誤解されないようにする。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>相手組織が認証したことと、こちらの全資料を閲覧してよいことは別の判断です。どの属性を受け取り、どのサービスへ渡すか確認します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>OAuth 2.0は認可委任の枠組みで、OIDCはその上に利用者認証の層を加える。SAMLなどでも発行者・宛先・期限・署名・必要属性を検証する必要がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>連携後もリソース所有者がアプリ内のロールを決め、契約終了や属性変更が反映される手順を作ります。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。相手IdPの保証、受信側の応答検証、アプリ認可、監査、信頼解除の各条件を契約と構成記録に対応させよう。</p></div></div>
 </div>
-<h2>専門知識を整理する</h2>
+<h2>専門知識を整理する</h2><figure aria-label="フェデレーション認証情報の流れ"><figcaption>認証連携の後に、サービス側で権限を判断する</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">段階</th><th scope="col">担当</th><th scope="col">確認する内容</th></tr></thead><tbody><tr><th scope="row">1 認証</th><td>利用者・IdP</td><td>利用者と発行者を確認</td></tr><tr><th scope="row">2 応答</th><td>IdPからSP/RP</td><td>署名、発行者、対象、期限、属性</td></tr><tr><th scope="row">3 認可</th><td>サービス・資産所有者</td><td>アプリの資源・操作権限、失効条件</td></tr></tbody></table></div></figure>
 <h3>フェデレーションの役割</h3>
 <p>IDフェデレーションは、複数の組織やサービスの間で認証情報や属性をやり取りし、利用者が連携先のアカウントで認証できるようにする仕組みである。通常、Identity Provider（IdP）が利用者を認証し、Service ProviderやRelying Party（SP/RP）が受け取った応答を検証する。連携しても、SP側の資産所有者がどの操作を許すか判断する認可は残る。
 
@@ -54,16 +54,16 @@ OpenID Connect（OIDC）はOAuth 2.0の上に認証層を加え、ID Token等を
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>OAuth 2.0について正しい説明はどれか。</p>
-<ol type="A"><li>OAuth単独が利用者認証プロトコルである</li><li>OAuth導入後はリソース側の認可が不要になる</li><li>OAuthアクセストークンは必ず人の身元を証明する</li><li>OAuthは認可委任の枠組みであり、認証情報を表すOIDCとは区別する</li></ol>
+<ol type="A"><li>OAuth 2.0そのものが利用者認証を行い、身元を保証する</li><li>アクセストークンの提示だけで資源側の個別権限判断を不要にする</li><li>OAuthのトークンは常に人間の氏名と本人確認結果を含む</li><li>認可委任の枠組みであり、認証目的のOIDCとは役割が異なる</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>OAuthは認可フレームワーク。</li><li><strong>誤り：</strong>リソースに対する権限管理は必要。</li><li><strong>誤り：</strong>トークンの意味は仕様と発行者の契約による。</li><li><strong>正しい：</strong>OIDCがOAuth 2.0上に認証層を加える。</li></ol></details>
 <h3>第2問</h3>
 <p>別組織のIdPから届く認証応答を受け入れる前に、SPが検証すべき内容として最も適切なのはどれか。</p>
-<ol type="A"><li>署名・発行者・対象サービス・期限・必要属性等</li><li>画面のロゴだけ</li><li>パートナー職員であるという申告だけ</li><li>応答のXMLやJSONが読めることだけ</li></ol>
+<ol type="A"><li>署名者、発行者、対象サービス、有効期限、必要属性を確認する</li><li>相手組織のロゴと画面デザインが一致することを確認する</li><li>利用者がパートナー所属だと申告した記録を受入れ根拠とする</li><li>XMLまたはJSONとして正しく解析できることだけを確かめる</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>応答の真正性、宛先、時刻、内容を検証する。</li><li><strong>誤り：</strong>ロゴは認証証拠でない。</li><li><strong>誤り：</strong>申告だけでは相手IdPからの応答を検証できない。</li><li><strong>誤り：</strong>構文解析の成功は署名や対象確認を保証しない。</li></ol></details>
 <h3>第3問</h3>
 <p>委託先とのフェデレーション申請を評価する最善の進め方はどれか。</p>
-<ol type="A"><li>信頼の対象、属性、認証保証、SP側の権限、失効・契約条件を審査する</li><li>相手企業の規模だけを見て全社員に管理者権限を付与する</li><li>OAuthと記載されているため本人確認・認可の設計を省く</li><li>契約担当者の承認だけで技術的な応答検証を省く</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>技術・契約・権限の境界を一体で確認する。</li><li><strong>誤り：</strong>企業規模は個々の業務権限の根拠にならず、過剰権限となる。</li><li><strong>誤り：</strong>仕様と役割を確認する必要がある。</li><li><strong>誤り：</strong>技術検証と業務・契約承認は相互補完である。</li></ol></details>
+<ol type="A"><li>信頼の対象、属性、認証保証、アプリ権限、失効、契約を審査する</li><li>所属確認を前提に相手の既定ロールを付け、個別見直しは後日行う</li><li>OAuthと書かれていれば認証・認可要件の追加確認を省く</li><li>契約承認後は開発環境で応答を確認し、本番の検証は運用開始後に行う</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>信頼境界と技術・契約・認可を一体で確認する。</li><li><strong>誤り：</strong>組織の所属情報は業務上の必要性や権限範囲を確定しない。</li><li><strong>誤り：</strong>方式名だけでは認証・認可の役割や設定が確定しない。</li><li><strong>誤り：</strong>本番の信頼設定と受入れを開始前に検証する必要がある。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係を、目的・境界・証拠の順に整理できました。外部組織の認証を確かめた後、連絡システム内の具体的な権限をどう決めるかが問題になります。</p></div></div>

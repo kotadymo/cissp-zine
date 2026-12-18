@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】識別・認証・認可と物理アクセス｜
 パーマリンク: 040-cissp-access-basics
 検索向け説明文: 識別・認証・認可・アカウンティングの役割と、建物への入室許可と情報閲覧許可の違いを学びます。アクセス要求を主体・対象・操作・目的で定義します。 CISSPのExam Outline 5.1, 5.2に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, 物理アクセス, 認証
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: Domain 5 / 5.1, 5.2（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.1, 5.2
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -21,14 +21,16 @@ Bloggerタイトル: 【CISSP】識別・認証・認可と物理アクセス｜
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
 <h2>任務で起きたこと</h2>
-<p>支援局の現地センターで、新しい調整担当者に入館バッジを発行する申請があった。申請者は資料庫に入れる認可も同時に得られると思っていたが、業務上必要な資料は担当任務ごとに異なる。物理的な施設への入室と、システムや情報への論理的アクセスが一つの申請欄にまとまっていた。まきは二種類の権限を分け、誰が何を承認するかを確認する。</p>
-<p>施設管理者は建物への入室要件を、情報資産の所有者は連絡先データの閲覧範囲をそれぞれ審査することになった。申請受付、承認、設定、本人による動作確認が混ざらないよう、まきは処理状態を分けて記録した。</p>
+<p>支援局の現地センターで、新しい調整担当者が翌朝の任務に必要な入館バッジと資料閲覧を一度に申請した。フォームには建物への入室と連絡先データの参照が同じ欄に並び、担当任務に必要な資料もまだ特定されていない。</p>
+<p>交代時刻が迫り、窓口担当者は一度に処理できないかと尋ねた。まきは、入館バッジを持つことが資料庫の閲覧許可を意味しないと気づき、申請者に必要な区域、資料、操作、期間を聞き返した。</p>
+<p>施設管理者は区域と時間帯を審査し、情報所有者は当日の調整任務に必要な連絡先の範囲を確認する。まきは共通情報の再入力を減らしつつ、審査結果と責任者を別々に記録できる形へ申請欄を直した。設定担当者が確認済み範囲を反映し、利用者と所有者が許可・拒否の両方を試験する段取りになった。</p>
+<p>申請者は、連絡先を参照するだけなのでバッジと同じ権限でよいと思っていた。まきは入館と閲覧では対象と失効時期が違うと説明し、本人が必要とするのは当日任務に関わる連絡先の読取りだけと確認した。編集、外部送信、資料庫全体は範囲外とし、任務終了時の失効を記録する。申請者も範囲を絞れば翌朝に間に合うと納得し、担当者は本人IDと各承認記録を別々に残した。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>入館できる人が資料を閲覧できるとは限りません。バッジの対象と、情報アクセスで許可する操作を申請書で分けます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>本人がIDを示すのは識別、その主張を確かめるのは認証、どの操作を許すか決めるのは認可だ。物理と論理の権限はそれぞれの所有者が必要性を確認する。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>今回は調整任務に必要な連絡先の参照だけです。施設と情報の承認者を区別し、期限と動作確認の担当も書きます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>申請を受け取っただけでは権限は付与されていない。承認、設定、試験、ログ確認の状態を分けて追跡しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>聞き返すと、必要なのは当日の調整任務に関わる連絡先の参照だけだと分かりました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>バッジと資料権限は別々に審査し、許可後に設定しよう。識別・認証・認可の段階も分けて記録する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>試験では対象の連絡先が読めることと、範囲外の資料が拒否されることを確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>施設の入退記録とアプリの操作記録を分けて残し、利用者IDと時刻で後から確認できるようにしよう。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>アクセス管理の基本用語</h3>
@@ -49,21 +51,20 @@ Bloggerタイトル: 【CISSP】識別・認証・認可と物理アクセス｜
 業務継続のための緊急入館やアクセスは、事前定義された対象・承認者・記録・事後確認を持つ必要がある。人の安全が危ぶまれる緊急時は救助を優先する一方、状況が落ち着いたら利用記録と必要な権限を速やかに見直す。安全確保と証拠・監査の保全を両立する手順を、現場が理解しているか訓練する。</p>
 <h3>許可の実装と証跡を分ける</h3><p>バッジを提示する行為、リーダーが資格情報を検証すること、扉の規則が入室を許可すること、入退室を記録することは別の段階である。論理アクセスでも、利用者IDの提示・認証後に対象資産の所有者が定めた操作権限を判定し、結果を記録する。例えば連絡センターへの入館を許可しても、別地域の資料庫を閲覧する必要性は自動では生じない。施設ログは建物の入退室を示し、アプリ監査ログはデータ操作を示すため、相関できても一方を他方の証拠と取り違えない。NIST SP 800-53の物理・論理アクセス管理策を参照しつつ、承認者・実装者・確認者は組織の権限表で定める。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">識別・認証</th><td>IDを示すことと、身元の主張を検証することを分ける。</td></tr><tr><th scope="row">認可</th><td>対象・操作・目的・条件に基づき所有者が許可範囲を決める。</td></tr><tr><th scope="row">記録</th><td>物理・論理の入退室や操作を必要な範囲で記録し、保護・確認する。</td></tr></tbody></table></div>
 <h2>ケーススタディ：選択を根拠で支える</h2>
-<p>まきは入館バッジ申請を施設管理者へ、資料庫閲覧を情報資産の所有者へ振り分けた。申請者が必要とするのは、当日の調整任務に関わる連絡先の参照だけだった。両方の審査記録に業務目的・対象・期限を記載し、承認後の設定と動作確認は担当運用者が実施する案を作成した。申請の受領だけで権限が付いたとは扱わない。</p>
-<p>申請の受領と承認は別状態のまま残した。承認後には施設管理者がバッジ範囲を、情報所有者が閲覧範囲を決め、運用者が設定と許可・拒否の動作を確認する。二つの申請のどちらも、受付だけでは権限付与済みにならない。</p>
+<p>承認後、施設管理者は任務期間と必要区域に限るバッジを、情報所有者は指定された連絡先の読取り権限を決めた。設定担当者は本人のIDにそのアプリ権限だけを付与した。動作確認では指定範囲の連絡先が表示され、別地域の資料は拒否された。施設ログとアプリ監査ログも別々に記録され、後続確認用にID・時刻が照合できた。</p>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>利用者が社員IDを入力した。これは主にどの活動に当たるか。</p>
-<ol type="A"><li>識別</li><li>認証</li><li>認可</li><li>アカウンティング</li></ol>
+<ol type="A"><li>利用者が自分のIDを提示して、誰であるかを名乗ること</li><li>提示された認証器や秘密が本人のものか確認すること</li><li>許可された資源と操作の範囲をポリシーで決めること</li><li>利用者と操作の記録を保持し、後から追跡すること</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>IDを提示して自分が誰かを主張する。</li><li><strong>誤り：</strong>認証はその主張を検証する段階。</li><li><strong>誤り：</strong>認可は許された操作を決定する。</li><li><strong>誤り：</strong>アカウンティングは記録・追跡に関する。</li></ol></details>
 <h3>第2問</h3>
 <p>物理的な入室許可と、機密情報を閲覧する許可の関係として正しいものはどれか。</p>
-<ol type="A"><li>入室できれば資料閲覧も自動的に許可される</li><li>施設アクセスと情報アクセスは、目的と所有者に基づき別々に評価する</li><li>資料閲覧権があれば安全上の入室審査は不要</li><li>両方の許可は認証要素の強さだけで決まる</li></ol>
+<ol type="A"><li>入室資格があれば、同じ区画の資料閲覧も許可する</li><li>施設と情報のアクセスを目的・所有者別に評価する</li><li>情報閲覧権限があれば、施設の安全審査は不要とする</li><li>両方の権限を認証強度だけで決め、業務目的は問わない</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>施設内にいることは情報閲覧の業務必要性を示さない。</li><li><strong>正しい：</strong>物理と論理の権限は対象・責任者が異なる。</li><li><strong>誤り：</strong>施設の安全や安全衛生の審査は別に必要。</li><li><strong>誤り：</strong>権限の範囲には業務目的や所有者承認が関わる。</li></ol></details>
 <h3>第3問</h3>
 <p>入館申請と資料閲覧申請が同じ欄にまとまっていることが分かった。まきの最善の対応はどれか。</p>
-<ol type="A"><li>申請の承認者を一人にまとめて審査を省く</li><li>施設と情報の各所有者へ目的・対象・期限を分けて審査してもらう</li><li>申請が提出された時点で両方の権限を付与する</li><li>事後監査があれば事前承認は不要とする</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>責任者の専門と承認範囲が不明確になる。</li><li><strong>正しい：</strong>それぞれの対象資産を所管する権限者が判断する。</li><li><strong>誤り：</strong>申請は承認や実装完了と同じではない。</li><li><strong>誤り：</strong>事後の記録確認は予防的な承認を代替しない。</li></ol></details>
+<ol type="A"><li>フォームは一つのままにし、窓口担当者が入館と資料閲覧をまとめて承認する</li><li>施設・情報の各所有者へ対象・目的・期限を確認し、それぞれの判断を記録する</li><li>片方の所有者に両権限を任せ、もう片方の確認は事後監査で補う</li><li>受付時に期限付き仮アクセスを設定し、対象と正式承認は後日調整する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>一つのフォームは使えても、窓口担当者に施設と情報の両方を承認する権限があるとは限りません。</li><li><strong>正しい：</strong>施設所有者は入館、情報所有者は資料閲覧をそれぞれ判断し、対象・目的・期限を記録します。</li><li><strong>誤り：</strong>一方の所有者の判断は他方の資産を審査する権限を代替せず、事後監査だけでは未承認アクセスを防げません。</li><li><strong>誤り：</strong>申請の受付や一時設定は承認ではありません。仮アクセスにも範囲、期限、責任者の事前判断が必要です。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>物理・論理アクセス、識別、認証、認可、アカウンティングを、目的・境界・証拠の順に整理できました。アクセスの許可を決めた後は、主張された本人をどの強さで確認するかが課題です。</p></div></div>

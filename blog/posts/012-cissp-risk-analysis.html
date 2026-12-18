@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 パーマリンク: 012-cissp-risk-analysis
 検索向け説明文: 架空の支援局のリスク登録簿を使い、定量評価・定性評価・残余リスクと対策の費用効果を解説します。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, リスク評価, SLE, ARO, ALE
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
 対応学習項目: 1.9（2024年版）
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -25,6 +25,7 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 <p>対策案の見積額は年間30万円。対策を導入すれば発生頻度は年間0.1回まで下がると担当者は推定した。しかし会議の席では、費用を抑えたい担当と、万全に備えたい担当の意見が対立している。どちらも資料に書かれた数字の意味を異なるように解釈していた。</p>
 <p>まきは当初、資産価値1000万円をそのまま年間の損失と考えそうになった。だが一回の事故で全資産が失われるとは限らない。さらに、推定された発生頻度は将来の事故回数を確約する数字ではない。まきは支援ナビゲーターと、見積もりの前提をそろえることにした。</p>
 
+<p>会議の開始前に、まきは各入力値を誰が見積もり、どの期間の記録に基づくかを評価票へ追記した。委員会は一つの点推定だけで判断せず、発生頻度が変わる場合の感度も見たいという。数字の比較は選択肢を狭める材料になるが、損失の定義、対策の運用負担、法令、人の安全は別欄に残し、採否は権限者が決めることにした。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>1000万円を守るために30万円なら安い気がします。でも、それは毎年1000万円を失うという意味ではないですね。</p></div></div>
@@ -52,6 +53,13 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 <p>リスク対応後に残るリスクを残余リスクという。この例の残余ALEは20万円／年だが、それだけで受容可能とは決められない。組織のリスク許容度、法令、契約、事業の重要性、影響の分布を確認する。セキュリティ担当は評価を提示し、承認権限を持つ責任者が判断する。</p>
 <p>リスク登録簿には評価日、対象資産、想定事象、入力値の根拠、評価者、リスク所有者、対応案、残余リスク、状態、再評価の時期を記載するとよい。対策案の提出、承認、導入、効果確認は別の状態として扱う。支援局のR01はこの段階では提案中であり、効果が実証されたわけではない。</p>
 
+<figure aria-labelledby="cissp-012-figure-caption" style="margin:1.25em 0;">
+<figcaption id="cissp-012-figure-caption"><strong>R01の計算の流れ</strong></figcaption>
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5em;margin-top:0.6em;">
+<div style="flex:1 1 10em;min-width:0;border:1px solid #64748b;padding:0.7em;"><strong>1 一回の損失</strong><br>AV 1000万円 × EF 20% = SLE 200万円</div><div aria-hidden="true" style="align-self:center;padding:0.2em;">→</div>
+<div style="flex:1 1 10em;min-width:0;border:1px solid #64748b;padding:0.7em;"><strong>2 年間期待損失</strong><br>SLE × ARO = ALE<br>200万円 × 0.5 = 100万円</div><div aria-hidden="true" style="align-self:center;padding:0.2em;">→</div>
+<div style="flex:1 1 10em;min-width:0;border:1px solid #64748b;padding:0.7em;"><strong>3 対策後の比較</strong><br>100万円 − 20万円 − 30万円 = 50万円／年</div>
+</div><p>単純モデルの期待純便益であり、法令、人の安全、推定値の不確実性や追加費用を置き換えるものではない。</p></figure>
 <div class="table-scroll"><table><caption>R01の期待損失と対策費（架空の一年当たり比較）</caption><thead><tr><th scope="col">項目</th><th scope="col">対策前</th><th scope="col">対策後</th></tr></thead><tbody><tr><th scope="row">資産価値</th><td>1000万円</td><td>1000万円</td></tr><tr><th scope="row">損失割合</th><td>20%</td><td>20%</td></tr><tr><th scope="row">SLE</th><td>200万円</td><td>200万円</td></tr><tr><th scope="row">ARO</th><td>0.5回／年</td><td>0.1回／年</td></tr><tr><th scope="row">ALE</th><td>100万円／年</td><td>20万円／年</td></tr><tr><th scope="row">年間対策費</th><td>0円（増分比較）</td><td>30万円／年</td></tr><tr><th scope="row">ALE＋増分対策費</th><td>100万円／年</td><td>50万円／年</td></tr></tbody></table></div>
 
 <h2>実務例・演習</h2>
@@ -65,7 +73,7 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 <h3>第2問</h3><p>SLE200万円、対策前ARO0.5、対策後ARO0.1、年間対策費30万円のとき、期待純便益はどれか。</p>
 <ol type="A"><li>50万円／年</li><li>80万円／年</li><li>20万円／年</li><li>130万円／年</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>100−20−30＝50万円。</li><li><strong>誤り：</strong>対策費を差し引く前の期待削減額。</li><li><strong>誤り：</strong>残余ALE。</li><li><strong>誤り：</strong>費用を加えるなど比較の方向が誤っている。</li></ol></details>
 <h3>第3問</h3><p>人の安全に関係する対策の期待純便益が負となった。担当者の最善の行動はどれか。</p>
-<ol type="A"><li>直ちに対策を却下する</li><li>頻度を都合よく変更する</li><li>担当者が残余リスクを独断で受容する</li><li>法令・安全・不確実性も評価し権限者に判断材料を提示する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>金額以外の必要条件を無視している。</li><li><strong>誤り：</strong>根拠のない入力変更は評価を歪める。</li><li><strong>誤り：</strong>受容には適切な権限が必要。</li><li><strong>正しい：</strong>費用と非金銭的制約を合わせて判断する。</li></ol></details>
+<ol type="A"><li>期待純便益が負なら、法令や業務影響にかかわらず提案を却下する</li><li>実績がない場合は、見積もりの頻度を対策に有利な値へ置き換える</li><li>対策の費用を負担する担当者が、委任規程を問わず残余リスクを受容する</li><li>前提と不確実性を確認し、安全・法令を含む判断材料を権限者へ示す</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>金額以外の必要条件を無視している。</li><li><strong>誤り：</strong>根拠のない入力変更は評価を歪める。</li><li><strong>誤り：</strong>受容には適切な権限が必要。</li><li><strong>正しい：</strong>費用と非金銭的制約を合わせて判断する。</li></ol></details>
 
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">

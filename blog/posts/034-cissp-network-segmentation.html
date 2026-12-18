@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】ネットワーク分割と信頼境界｜一つ
 パーマリンク: 034-cissp-network-segmentation
 検索向け説明文: VLAN、VPN、VRF、マイクロセグメンテーションと信頼境界の違いを学びます。区画の作成と、区画を越える通信の許可・検証を分けて考えます。 CISSPのExam Outline 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワークセキュリティ, セグメンテーション
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: Domain 4 / 4.1（2024年版・2027年版）
 対応学習項目: Domain 4 / 4.1
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -23,14 +23,14 @@ Bloggerタイトル: 【CISSP】ネットワーク分割と信頼境界｜一つ
 <h2>任務で起きたこと</h2>
 <p>海外支援拠点から、救援調整端末、来訪者用Wi-Fi、設備監視機器、管理用端末を同じネットワークに接続したいと提案が届いた。現場の担当者は「パスワードがあれば安全」と説明するが、各端末が必要とする通信や、侵害時に影響が広がる範囲は整理されていない。任務を止めずに支援を続けるため、まきは許可する通信と分離境界の案を作る。</p>
 <p>まきは拠点管理者と業務所有者へ、設備センサーが調整サービスへ送る状態通知と、来訪者が必要とするインターネット閲覧を別々に確認した。開始元・宛先・方向が特定されるまで、VLANの追加だけで分離できるという案は審査保留にした。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<p>現場は保守の手間を理由に来訪者用Wi-Fiから管理端末への接続を求めたが、必要な業務要件は示されていない。まきは一律許可も一律遮断もせず、既存運用と緊急時の依存関係を所有者に確認し、この経路を未確認事項として接続図に残した。</p><p>工事期限に合わせ、必要フローごとに責任者、許可・拒否試験、監視、ロールバック条件を定める。段階導入の影響を確認してから変更するよう、まきは計画案をまとめた。保守班は、制御端末から調整サービスへ送る状態通知が復旧判断に必要だと説明した。所有者と経路を照合するまでは依存関係を未確認として残し、本番変更の前に検証環境で許可・拒否の両方を確かめる。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>VLANは論理的な区分を作りますが、区画間通信を自動で全て遮断するわけではありません。どの業務が境界を越えるかを確認します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。ルーティング、ファイアウォール、クラウド設定などを含め、許可経路と強制点を確認しよう。利用者の認証やデータ暗号化も別の統制だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>来訪者端末から管理区画への経路は業務上不要だと担当者が確認しました。切替前に依存関係と、拒否された場合の業務影響を試験します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>変更を段階的に適用し、必要な通信が動くことと不要な通信が止まることを両方確認しよう。誤った許可・拒否ログも監視し、所有者承認の例外には期限を付ける。</p></div></div>
 </div>
-<h2>専門知識を整理する</h2>
+<h2>専門知識を整理する</h2><figure aria-label="ネットワーク区画と境界制御の図"><figcaption>区画を越える通信には明示的な境界制御が必要</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">区画</th><th scope="col">例</th><th scope="col">境界で確認すること</th></tr></thead><tbody><tr><th scope="row">利用者区画</th><td>職員端末、来訪者端末</td><td>相手、目的、必要な宛先</td></tr><tr><th scope="row">サービス区画</th><td>連絡アプリ、収集先</td><td>許可方向、認証、記録</td></tr><tr><th scope="row">管理区画</th><td>管理端末、制御面</td><td>管理者、期限、監視、拒否試験</td></tr></tbody></table></div></figure>
 <h3>セグメンテーションの目的</h3>
 <p>ネットワーク分割は、信頼境界を設け、必要な通信だけを許可し、侵害や誤設定の影響範囲を小さくする設計である。物理分離は設備や媒体を分ける。論理分離は共有基盤上でVLAN、VRF、仮想ネットワーク、アクセス制御を使い、通信範囲を分ける。どちらも適切な構成管理、管理者権限、監視、変更手順が必要で、境界があるだけで攻撃や誤操作が必ず止まるわけではない。
 
@@ -54,15 +54,15 @@ VLANはレイヤー2のブロードキャストドメインを分割する仕組
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>VLANについて適切な説明はどれか。</p>
-<ol type="A"><li>VLANを設定すれば異なる区画間の通信は絶対に起きない</li><li>VLANは利用者の身元確認を代替する</li><li>VLANは論理的にブロードキャスト範囲を分けるが、境界の安全性には経路・制御設定も関わる</li><li>VLANは通信を暗号化する方式である</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>経路や設定によって区画間通信は可能。</li><li><strong>誤り：</strong>本人認証を提供しない。</li><li><strong>正しい：</strong>VLANは分割の一要素で、許可経路を別途管理する。</li><li><strong>誤り：</strong>暗号化機能ではない。</li></ol></details>
+<ol type="A"><li>異なるVLAN間では経路設定があっても通信できない</li><li>VLANは論理区画を作り、境界の許可経路は別の設定で制御する</li><li>VLANの割当で利用者の本人確認と端末健全性も判定できる</li><li>VLAN自体が通信内容を暗号化する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>ルーティングや境界規則が設定されれば、異なるVLAN間でも必要な通信は可能。</li><li><strong>正しい：</strong>VLANは論理的なレイヤー2区画を作り、区画間の許可はルーティングや境界装置の規則で別に制御する。</li><li><strong>誤り：</strong>VLAN割当だけでは利用者の本人確認や端末健全性の判定を行わない。</li><li><strong>誤り：</strong>VLANは通信を区分する仕組みで、内容の暗号化は別の統制である。</li></ol></details>
 <h3>第2問</h3>
 <p>ネットワーク区画を越える通信を決める際に最も重要な情報はどれか。</p>
-<ol type="A"><li>必要な業務目的、送信元・宛先、方向、責任者、期限</li><li>各機器の製品色</li><li>全通信を恒久的に許可する前提</li><li>ネットワーク図を作った担当者の役職だけ</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>通信要件と責任を明確にする。</li><li><strong>誤り：</strong>外観は許可条件にならない。</li><li><strong>誤り：</strong>必要最小限の範囲と定期見直しが要る。</li><li><strong>誤り：</strong>役職は通信の必要性や技術統制を示さない。</li></ol></details>
+<ol type="A"><li>業務目的、送信元と宛先、方向、承認者、必要な期限</li><li>直近のフロー量と運用チームが管理しやすい境界装置を記録する</li><li>現行通信を止めないための恒久的な包括許可</li><li>業務責任者の承認済み接続先だけを記したサービス一覧</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>通信要件と責任者をそろえると、最小限のルールを定められる。</li><li><strong>誤り：</strong>量と運用都合は参考になるが、通信の目的や許可範囲を示さない。</li><li><strong>誤り：</strong>恒久的な包括許可は不要な経路まで残す。</li><li><strong>誤り：</strong>接続先だけでは送信元・方向・期限と強制点を定められない。</li></ol></details>
 <h3>第3問</h3>
 <p>複数業務システム間の不要な横方向通信を減らしたい。最も適切な方針はどれか。</p>
-<ol type="A"><li>現状の依存関係を確認し、細かなポリシーを段階的に導入して業務・拒否ログを検証する</li><li>すべての東西通信を無条件で遮断する</li><li>VLANを一つ増やせばアクセス制御は不要とする</li><li>VPN接続者は全サーバへ同じ権限を付与する</li></ol>
+<ol type="A"><li>依存関係を確認し、細かな規則を段階導入して許可・拒否を検証する</li><li>影響評価より先に東西通信を一括遮断し、例外は後日考える</li><li>VLANを追加したら、ルーティングと境界の監視を簡略化する</li><li>VPN認証済み端末には全サーバーへの同一権限を付与する</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>業務要件と影響を確かめながら分割と検証を行う。</li><li><strong>誤り：</strong>業務継続や必要通信を確認していない。</li><li><strong>誤り：</strong>VLANだけでは境界制御・監視を代替しない。</li><li><strong>誤り：</strong>VPN認証は全リソースへの認可を意味しない。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">

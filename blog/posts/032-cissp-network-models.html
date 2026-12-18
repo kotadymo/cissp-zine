@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】OSI・TCP/IPモデルとIPネットワーク｜�
 パーマリンク: 032-cissp-network-models
 検索向け説明文: OSIとTCP/IPのモデルを、IPv4・IPv6や宛先形態、障害観測の例で整理します。層モデルを原因の断定ではなく、仮説と証拠を分ける道具として使います。 CISSPのExam Outline 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワークモデル, ネットワークセキュリティ
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: Domain 4 / 4.1（2024年版・2027年版）
 対応学習項目: Domain 4 / 4.1
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -21,16 +21,18 @@ Bloggerタイトル: 【CISSP】OSI・TCP/IPモデルとIPネットワーク｜�
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
 <h2>任務で起きたこと</h2>
-<p>オービット支援局の状況室に、三つの通信報告が続けて届いた。ひとつは拠点端末が無線LANに参加できない、ひとつは名前から連絡サービスを見つけられない、もうひとつは暗号化された接続が確立した後にアプリの応答が返らないという。現場は「ネットワーク全体が故障」と記載していたが、支援局の監視画面では回線自体は稼働中に見える。</p>
-<p>まきは三つのチケットに、発生時刻、送受信点、サービス、観測元、再現の有無を別々に記入した。回線監視の「稼働」とアプリ利用者の失敗は異なる観測として扱い、共通原因の有無はまだ未判定とした。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<p>合同演習開始まで一時間、三拠点から通信に関する不具合が届いた。ネットワーク班は一括経路切替を提案したが、記録の端末時刻にはずれがあり、報告の同時性も依存先も比較できない。開始時刻は動かせないため、まきは広い変更を保留し、まず計測条件をそろえるよう指示した。</p>
+<p>各班は許可された監視情報から、照会・応答の時刻、観測点、対象サービスを同じ形式で記録する。印象と確認済み事実を分け、利用者への影響と変更判断に必要な証拠を残すことにした。</p>
+<p>演習の開始可否を判断する現場責任者は、連絡基盤が使えることを短時間で確認したい。一方、広い経路切替が誤って対象外の班へ適用されれば、現行の連絡手段や監視をかえって損なう恐れがある。まきは変更の影響範囲、承認者、戻し条件が揃うまで、技術担当だけで一括変更しないと決めた。</p>
+<p>現場責任者は通信状態だけでなく、誰が何を観測したのかを根拠に開始可否を決めたい。記録は別々の端末から送られ、時計基準や観測位置、サービス名の欄がそろっていなかった。まきは、原因や担当を割り当てる前に、確認者が比較できる様式へ整えるよう頼んだ。</p><p>準備時間は短い。誤った経路変更で正常な拠点を止めれば、新しい障害が加わり判断がさらに難しくなる。応急変更を選ぶ場合も、影響範囲、承認者、実施担当、撤回条件を残し、連絡が保たれたかを再確認する段取りを決めた。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>三件の報告は同じ「通信不可」ですが、無線参加、名前解決、アプリ応答では確認点が違います。まず時刻と観測元をそろえ、別々の仮説として扱います。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>OSIモデルは原因を自動で教えるものではないよ。どの層に関係する観測なのかを記録して、依存関係と証拠から仮説を絞ろう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>名前解決の断続は確認できましたが、アプリの遅延はまだ調査中です。別件として残し、同じ原因とは書きません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別が大切だね。層をまたぐプロトコルや共通の依存サービスもあるので、単一の層に担当責任を押し込まず、利用者影響が解消したかまで確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>端末時刻のずれがある記録は、そのまま拠点間の比較に使えません。まず時刻基準と観測点をそろえます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>DNS応答、IP経路、アプリの応答は別の観測だ。層モデルは仮説を整理する助けで、原因や担当を自動で決めるものではないよ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>急いで経路を変えるより、確認済みの事実と未確認の点を分けて記録し、影響を判断できる材料をそろえます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>測定条件、相関ID、変更履歴を揃えよう。次の担当者が判断を再現できる証拠を残すことも大切だ。</p></div></div>
 </div>
-<h2>専門知識を整理する</h2>
+<h2>専門知識を整理する</h2><figure aria-label="OSIとTCP/IPの層ごとの観測図"><figcaption>通信をたどる観測点</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">順に確認</th><th scope="col">観測例</th><th scope="col">次に分かること</th></tr></thead><tbody><tr><th scope="row">リンク・アクセス</th><td>無線参加、リンク状態</td><td>同一ネットワークへ接続できるか</td></tr><tr><th scope="row">IP・トランスポート</th><td>経路、TCP/UDPの到達性</td><td>宛先まで通信できるか</td></tr><tr><th scope="row">アプリケーション</th><td>DNS、HTTP等の応答</td><td>サービスが期待どおり動くか</td></tr></tbody></table></div></figure>
 <h3>モデルは原因を切り分ける地図</h3>
 <p>OSI参照モデルは通信を物理、データリンク、ネットワーク、トランスポート、セッション、プレゼンテーション、アプリケーションの七層で考える概念モデルである。TCP/IPモデルの層数や境界は教材・実装によって表現に差があり、OSIの七層と一対一で厳密に対応するものではない。重要なのは、アプリの要求、トランスポートの接続、IPによる転送、リンクや物理媒体の利用が別の責務を持つと把握することだ。
 
@@ -39,6 +41,7 @@ Bloggerタイトル: 【CISSP】OSI・TCP/IPモデルとIPネットワーク｜�
 <p>IPv4とIPv6はネットワーク層でパケットを宛先へ転送するためのインターネットプロトコルである。IPv4は32ビット、IPv6は128ビットのアドレスを使う。IPv6は単なるIPv4の長い表記ではなく、アドレス表現、近隣探索、拡張ヘッダーなど仕様上の差がある。二つのプロトコルの共存や変換方式を採用する場合、経路・名前解決・フィルタリング・監視が両方の実装を扱えるか確認する。
 
 ユニキャストは一つの送信元から一つの宛先への通信、マルチキャストは関心を持つ受信者群への配送、ブロードキャストは同一の限定されたネットワーク上の複数宛先への配送を指す。IPv4ではブロードキャストが用いられるが、IPv6には同じ形式のブロードキャストはなく、マルチキャスト等を使う。用途を誤ると不要なトラフィックや情報露出が増えるため、必要性に応じて制御する。</p>
+<p>Anycast（エニーキャスト）は、複数のインターフェースで同じ宛先アドレスを使い、ルーティングによって通常は経路上で選ばれた一つの宛先へ届ける方式である。DNSや配信サービスなどで応答先を分散する例があるが、選択は経路・ポリシーに依存し、地理的な近さや特定拠点への到達を保証しない。採用時は経路制御、可用性、監視の前提を確認する。</p>
 <h3>カプセル化と観測点</h3>
 <p>送信側ではアプリケーションデータに各層の制御情報が付加され、受信側では対応する層がそれを解釈する。この見方をカプセル化と呼ぶ。イーサネット等のフレームは隣接区間の配送を支え、IPパケットはネットワーク間の経路選択を支え、TCPやUDPはアプリケーション間の通信特性を担う。物理層で信号が届くことは、上位アプリの動作や利用者の認可を証明しない。
 
@@ -49,25 +52,24 @@ Bloggerタイトル: 【CISSP】OSI・TCP/IPモデルとIPネットワーク｜�
 CISSPの判断では、モデルの暗記より、プロトコルの役割、運用責任、証拠の限界を説明できることが大切である。レイヤー名だけで安全性を断定したり、「アプリ層の問題だからネットワーク担当外」として利用者影響を放置したりしない。業務所有者が定めるサービスレベルと、各チームの運用責任をつなぐ。</p>
 <h3>モデルを診断の仮説へ当てはめる</h3><p>RFC 1122が示すリンク・インターネット・トランスポート・アプリケーションのTCP/IP階層は、OSI七層との学習上の近似であり、一対一の対応ではない。例えばDNSはアプリケーションの名前解決で、問い合わせはUDPまたはTCPを使う。<a href="https://www.rfc-editor.org/rfc/rfc791">IPv4</a>やIPv6の経路、<a href="https://www.rfc-editor.org/rfc/rfc8200">IPv6</a>の近隣探索、TCP接続、アプリ応答は別の観測にする。名前解決の応答がない、TCP接続が成立しない、HTTP応答が403になる、を同じ「ネットワーク故障」にまとめない。ICMPの到達性応答も、アプリ利用や認可を証明しない。層名は調査の仮説整理に使い、RFCと実装の仕様、時刻の揃ったログで確認する。</p><div class="table-scroll"><table><caption>OSIとTCP/IPの学習上の近似対応と観測の限界</caption><thead><tr><th scope="col">OSI参照モデル</th><th scope="col">TCP/IPの層</th><th scope="col">例</th><th scope="col">観測の限界</th></tr></thead><tbody><tr><th scope="row">アプリケーション・プレゼンテーション・セッション（5–7）</th><td>アプリケーション</td><td>HTTP、DNSなど</td><td>サービス応答は、利用者の操作権限を自動で証明しない。</td></tr><tr><th scope="row">トランスポート（4）</th><td>トランスポート</td><td>TCP、UDP、ポート</td><td>接続成立はアプリの正常動作を保証しない。</td></tr><tr><th scope="row">ネットワーク（3）</th><td>インターネット</td><td>IPv4、IPv6、経路</td><td>経路があっても上位サービスが到達可能とは限らない。</td></tr><tr><th scope="row">データリンク・物理（1–2）</th><td>リンク</td><td>Ethernet、Wi-Fi、信号</td><td>リンク状態はエンドツーエンド通信を証明しない。</td></tr></tbody></table></div>
 <h2>ケーススタディ：選択を根拠で支える</h2>
-<p>まきは、三つの報告に共通する「通信が失敗した」という表現を、無線参加、名前解決、アプリ応答に分けた。運用チームは承認された監視画面と変更記録を照合し、対象時刻に名前解決サービスが断続していた事実を確認した。一方、アプリの遅延は別の事象として調査中であり、同じ原因とは断定しない。</p>
-<p>名前解決の断続は承認済みログで確認できたが、発端となる変更や故障原因は未特定のまま。まきは時刻を合わせた照会・応答記録を担当間で比較し、利用者影響が解消したかを確認する責任者を決めた。</p>
+<p>承認済みの監視ログから、演習時間帯にDNS応答が断続していたことは確認できた。一方、アプリ遅延の原因は未特定である。まきはDNS運用責任者に上流照会記録の確認を、アプリ所有者に相関ID付きの応答時間と依存先の調査を割り当てた。運用責任者は両者の証拠と利用者影響を受け取り、経路切替の要否を再判断する。</p>
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>障害報告を分類する際、最も適切な考え方はどれか。</p>
-<ol type="A"><li>「通信不可」なら常に物理層の故障と扱う</li><li>観測された症状と層ごとの仮説を分け、追加の証拠で絞る</li><li>OSI層は実装と完全に一対一なので層名だけで担当を確定する</li><li>ネットワークが稼働中ならアプリも正常と判断する</li></ol>
+<ol type="A"><li>「通信不可」は名前解決の失敗として記録し、他の層は後で調べる</li><li>症状と層ごとの仮説を分け、追加の観測で原因候補を絞る</li><li>主要プロトコルのOSI層を調べ、その層の担当へ直ちに割り当てる</li><li>リンク状態を確認して正常なら、アプリ担当へ調査を引き継ぐ</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>利用者の「通信不可」は多様な原因で起こる。</li><li><strong>正しい：</strong>症状、仮説、観測点を分けて調査する。</li><li><strong>誤り：</strong>モデルは概念整理であり、実装は層をまたぐことがある。</li><li><strong>誤り：</strong>下位の稼働はアプリ動作を保証しない。</li></ol></details>
 <h3>第2問</h3>
 <p>TCP/IPの経路で宛先への配送に中心的に用いられるプロトコル層はどれか。</p>
-<ol type="A"><li>ネットワーク／インターネット層</li><li>プレゼンテーション層</li><li>アプリケーション層</li><li>物理層のみ</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>IPがネットワーク間のパケット転送を担う。</li><li><strong>誤り：</strong>プレゼンテーションはデータ表現に関する概念モデル上の層。</li><li><strong>誤り：</strong>アプリ層はサービス固有の処理を担う。</li><li><strong>誤り：</strong>物理層は信号伝送を担うが経路選択は行わない。</li></ol></details>
+<ol type="A"><li>ネットワーク／インターネット層</li><li>トランスポート層（TCPやUDP）</li><li>アプリケーション層（DNSやHTTP等）</li><li>リンク層（同一ネットワーク内）</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>IPのネットワーク／インターネット層が、宛先アドレスに基づくネットワーク間の転送を担う。</li><li><strong>誤り：</strong>TCPやUDPはトランスポート層で、アプリケーション間の通信特性を扱う。IP経路の選択・配送を担う層ではない。</li><li><strong>誤り：</strong>DNSやHTTPなどはアプリケーション層のサービスで、下位のIP転送を利用する。</li><li><strong>誤り：</strong>リンク層は同じリンク上のフレーム配送を担う。別ネットワークへの転送はIPとルーティングに関係する。</li></ol></details>
 <h3>第3問</h3>
-<p>複数拠点から同じ障害報告があるが、原因は未確定である。まきが次に行うことはどれか。</p>
-<ol type="A"><li>すべての拠点のIPv6を一律停止する</li><li>各報告の時刻、送受信点、サービス、観測元を揃えて依存関係を確認する</li><li>証拠を集める前にアプリの担当者へ責任を確定する</li><li>すべての障害を同一インシデントとして完了扱いにする</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>根拠なしの一律変更は別のリスクを生む。</li><li><strong>正しい：</strong>比較可能な記録をそろえ、共通原因の仮説を検証する。</li><li><strong>誤り：</strong>責任の断定より事実と業務影響の把握が先。</li><li><strong>誤り：</strong>類似症状だけでは同じ原因・インシデントと確定できない。</li></ol></details>
+<p>複数拠点から似た通信症状の報告があるが、根本原因は未確定である。まきが次に行うことはどれか。</p>
+<ol type="A"><li>IPv6経路の優先度を下げ、報告数が減るかを確認する</li><li>時刻、観測点、サービス、端末をそろえ、拠点間の依存関係を比較する</li><li>似た症状を共通障害とみなし、拠点横断で同じ原因として集計する</li><li>上位サービス担当を原因と仮定して調査を依頼し、他の測定は後回しにする</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>根拠なしの一律変更は別のリスクを生む。</li><li><strong>正しい：</strong>比較可能な記録をそろえ、共通原因の仮説を検証する。</li><li><strong>誤り：</strong>似た症状でも原因が同じとは限りません。共通の障害名で先に集計せず、観測を照合してから関連性を判断します。</li><li><strong>誤り：</strong>依存関係や時刻を照合する前に上位サービスを原因と仮定し、他の必要な観測を遅らせています。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>OSI参照モデルとTCP/IPモデルの対応、IPv4とIPv6の違い、ユニキャスト・マルチキャスト・ブロードキャストの宛先形態、カプセル化と各層の役割を、目的・境界・証拠の順に整理できました。どの境界で、誰の通信を、どこまで保護するかを先に決めます。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「暗号化された通信なら全部同じ？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
 </div>
-<h2>参考資料</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1122">IETF RFC 1122: Requirements for Internet Hosts—Communication Layers</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc791">IETF RFC 791: Internet Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8200">IETF RFC 8200: Internet Protocol, Version 6 (IPv6) Specification</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+<h2>参考資料</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1122">IETF RFC 1122: Requirements for Internet Hosts—Communication Layers</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc791">IETF RFC 791: Internet Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8200">IETF RFC 8200: Internet Protocol, Version 6 (IPv6) Specification</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4291">IETF RFC 4291: IPv6 Addressing Architecture</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

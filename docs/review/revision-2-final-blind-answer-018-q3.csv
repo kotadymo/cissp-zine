@@ -1,0 +1,2 @@
+question_id,answer,confidence,reason
+018-3,C,5,"Identify the contracting party, using department, owner, and manager, then assess the actual use and contract before registering the SaaS asset. A pauses expansion but does not complete assessment or registration; B records only a name; D omits internal users and data."

@@ -9,7 +9,7 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対応する学習項目: 2024 Exam Outline 3.2; 2027 Exam Outline 3.2 (effective 2027-04-15)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
-制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
 画像: 未生成（リンクなし）
 -->
@@ -21,6 +21,7 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <p>支援局の新システムには、現地から届く非公開の状況報告と、広く共有するために確認済みの案内文書の両方が保存される。前者は許可されていない人に読まれないことが重要だ。後者は公開前の担当者が勝手に内容を変えず、決められた承認の後に公開されることが重要になる。</p>
 <p>まきは前回、最小権限や多層防御といった設計原則を学んだ。今回の設計会議では、情報を「秘密にする」要求と「正しい状態に保つ」要求を同じ語で扱わないことが課題になった。機密性を高める制御が、完全性や業務の承認手順まで自動的に保証するわけではない。</p>
 <p>設計資料には、閲覧者のクリアランス、文書の分類、更新者と承認者、公開操作の記録が別々の欄に記されている。まきは、それぞれの欄をどのモデルが説明しやすいのか確認し、抽象モデルを実際の役割や手続に結び付けることにした。</p>
+<p>公開前の確認会は夕刻に予定され、広報担当は案内文書の公開を急ぎ、記録管理担当は承認後の内容が変わらない証跡を求めている。まきは「秘密にする」と「正しい手続で変更する」を別の要求として整理した。分類レベルだけで公開権限を決めず、閲覧、編集、承認、公開の役割と状態遷移を表にして、各モデルが説明する範囲を比べる。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>非公開報告を上位の許可レベルの人だけに見せるなら、機密性を中心に考えればよさそうです。でも、文書を公開する承認手続は別ですね。</p></div></div>
@@ -40,20 +41,49 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <p>形式的な保護モデルと、運用のアクセス制御モデルも区別したい。MAC（Mandatory Access Control）は中央で定める分類やラベルを用いて制御する方式、DAC（Discretionary Access Control）は所有者などがアクセス許可を委譲できる方式である。RBAC（Role-Based Access Control）は役割に権限を割り当て、利用者へ役割を付与する。ABAC（Attribute-Based Access Control）は主体、対象、操作、環境などの属性をポリシーで評価する。これらは導入方式であり、Bell-LaPadulaなどの形式モデルと同一の分類ではない。</p>
 <p>モデルを選ぶときは、保護したい性質、情報の分類、更新の手続、主体の役割、職務分離、監査要件を先に整理する。複数モデルの考え方を併用することはあり得るが、ポリシーの矛盾や運用の複雑さが増えないかを確かめる。モデルが抽象的に正しくても、権限表や例外処理が誤っていれば実際の保護は崩れる。</p>
 <h2>モデルを業務の手続に対応させる</h2>
-<div class="table-scroll"><table><caption>代表的なモデルが重視する保護目標</caption><thead><tr><th scope="col">モデル</th><th scope="col">主な焦点</th><th scope="col">典型的な考え方</th><th scope="col">設計時の確認</th></tr></thead><tbody>
-<tr><th scope="row">Bell-LaPadula</th><td>機密性</td><td>no read up / no write down</td><td>分類レベルと情報フロー</td></tr>
-<tr><th scope="row">Biba</th><td>完全性</td><td>no read down / no write up（代表的な規則）</td><td>完全性レベルと信頼度</td></tr>
-<tr><th scope="row">Clark-Wilson</th><td>業務データの完全性</td><td>許可手続、職務分離、監査可能な変更</td><td>承認者・実行者・検証者の分担</td></tr>
-<tr><th scope="row">Brewer-Nash</th><td>利害相反の制御</td><td>アクセス履歴や競合情報群に応じ制限</td><td>競合関係の定義と記録</td></tr>
+<div class="table-scroll"><table><caption>保護モデルとアクセス制御方式の違い</caption><thead><tr><th scope="col">分類</th><th scope="col">例</th><th scope="col">主に答える問い</th></tr></thead><tbody>
+<tr><th scope="row">形式的な保護モデル</th><td>Bell-LaPadula、Biba、Clark-Wilson、Brewer-Nash</td><td>どの情報の性質や業務手続を守るか</td></tr>
+<tr><th scope="row">アクセス制御方式</th><td>MAC、DAC、RBAC、ABAC</td><td>誰に、どの属性や規則で操作を許可するか</td></tr>
 </tbody></table></div>
 <p>支局の公開案内は、内容の正確さを確認する役割、変更を行う役割、公開を承認する役割を分ける。非公開報告は、分類に基づいて閲覧範囲を制御する。まきは、二つのデータ種別に一つのモデルだけを当てはめるのではなく、保護目標と手続ごとの要件を表にする。アクセス制御の実装後には、許可・拒否のテスト、異常時のログ確認、定期的な権限レビューを行う必要がある。</p>
+<figure class="cissp-concept-diagram"><figcaption><strong>保護モデルは守る性質と手続で比べる</strong></figcaption><div class="table-scroll"><table><caption>代表的なモデルの焦点</caption><thead><tr><th scope="col">モデル</th><th scope="col">主な焦点</th><th scope="col">代表的な考え方</th><th scope="col">この例での問い</th></tr></thead><tbody><tr><th scope="row">Bell-LaPadula</th><td>機密性</td><td>no read up、no write down</td><td>非公開報告が下位分類へ流れないか</td></tr><tr><th scope="row">Biba</th><td>完全性</td><td>no read down、no write up</td><td>低信頼データが高完全性記録を変えないか</td></tr><tr><th scope="row">Clark-Wilson</th><td>正当な処理と完全性</td><td>認可手続、職務分離、監査</td><td>公開文書の変更が承認された手続を通るか</td></tr><tr><th scope="row">Brewer-Nash</th><td>利害相反</td><td>アクセス履歴に応じた制限</td><td>競合する情報群への同時アクセスを防ぐか</td></tr></tbody></table></div><p>「上」「下」の意味はモデルが保護する性質によって異なります。モデル名だけでアクセス制御の要件が完成するわけではありません。</p></figure>
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>Bell-LaPadulaモデルの代表的な機密性規則の組み合わせはどれか。</p>
-<ol type="A"><li>no read up、no write down</li><li>no read down、no write up</li><li>すべての利用者に同じ権限を与える</li><li>上位情報を自由に下位へ複製する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>Bell-LaPadulaの代表的な機密性規則として説明される。</li><li><strong>誤り：</strong>これはBibaモデルの代表的な完全性規則として教えられる。</li><li><strong>誤り：</strong>モデルは全員へ同じ権限を与えることを意味しない。</li><li><strong>誤り：</strong>no write downは上位情報の下位への流出を抑える。</li></ol></details>
+<ol type="A">
+<li>no read up、no write down</li>
+<li>no read down、no write up</li>
+<li>認可された処理手続と職務分離を組み合わせる</li>
+<li>利用者が情報の所有者から権限を委譲される</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>Bell-LaPadulaは機密性を扱う代表例で、この組み合わせで説明される。</li>
+<li><strong>誤り：</strong>これはBibaの完全性モデルを説明する代表的な規則である。</li>
+<li><strong>誤り：</strong>これはClark-Wilsonの完全性を支える考え方に近い。</li>
+<li><strong>誤り：</strong>これは裁量的アクセス制御の説明に近く、Bell-LaPadulaの規則ではない。</li>
+</ol></details>
 <h3>第2問</h3><p>承認された業務手続を通じてのみ重要な取引データを変更でき、実行者と確認者を分けたい。最も適した考え方はどれか。</p>
-<ol type="A"><li>Bell-LaPadulaのみを適用する</li><li>Clark-Wilsonの認可された手続と職務分離を設計する</li><li>すべてを公開データとして扱う</li><li>アクセス制御をなくし監査だけで補う</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>主に機密性を扱うモデルであり、業務手続と分離の要求には直接合わない。</li><li><strong>正しい：</strong>許可された変換と職務分離、監査可能性を重視する。</li><li><strong>誤り：</strong>機密性や正当性の要求を無視している。</li><li><strong>誤り：</strong>事後監査だけでは不正な変更を予防できない。</li></ol></details>
+<ol type="A">
+<li>Bell-LaPadulaの機密性ラベルで取引データの変更者を制限する</li>
+<li>Clark-Wilsonの認可手続と職務分離を用いる</li>
+<li>RBACで取引担当と監査担当の役割を分け、全ての更新を記録する</li>
+<li>MACラベルで書込み先を制限し、変更後のレビューを定期的に行う</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
+<li><strong>誤り：</strong>機密性モデルだけでは承認済み取引手続や実行者と確認者の分離を表しにくい。</li>
+<li><strong>正しい：</strong>変更を正当な手続に結び付け、役割分離と監査可能性を設計できる。</li>
+<li><strong>誤り：</strong>役割分離は有効だが、認可された変換・完全性検証手続の設計も問われている。</li>
+<li><strong>誤り：</strong>ラベル制御は機密性管理に寄与するが、正当な取引手続の実行と分離を直接定義しない。</li>
+</ol></details>
 <h3>第3問</h3><p>非公開報告の閲覧制限と公開文書の承認済み変更を同じ「アクセス制御」として扱う場合、最も適切な設計方針はどれか。</p>
-<ol type="A"><li>モデル名を設計書に書けば実装テストは不要とする</li><li>機密性を保護すれば完全性も必ず保証されると考える</li><li>すべての変更権限を一人へ集約する</li><li>機密性と完全性の要求を区別し、対象ごとのモデル・手続・権限を定義する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>モデルを実装した制御とその有効性を検証する必要がある。</li><li><strong>誤り：</strong>機密性と完全性は別の性質であり、一方だけでは他方を保証しない。</li><li><strong>誤り：</strong>単独変更は職務分離や不正防止の要求に反する場合がある。</li><li><strong>正しい：</strong>異なる保護目標を分け、具体的なポリシーと検証に落とし込む。</li></ol></details>
+<ol type="A">
+<li>非公開報告と公開文書の全てに同じ機密性モデルを適用する</li>
+<li>機密性モデルを適用し、変更記録は導入後の監査で補う</li>
+<li>一つの役割体系に統合し、閲覧・編集・公開を同じ権限にまとめる</li>
+<li>機密性と完全性を分け、対象に応じたモデル・手続・権限を定義する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
+<li><strong>誤り：</strong>公開文書の承認済み変更という完全性・手続要件を覆いきれない。</li>
+<li><strong>誤り：</strong>後日の監査だけでは、変更前の承認や完全性統制を実装できない。</li>
+<li><strong>誤り：</strong>単純化はできるが、異なる性質と職務分離の要求が失われる。</li>
+<li><strong>正しい：</strong>保護目標とワークフローを切り分けて設計する。</li>
+</ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Bell-LaPadulaは機密性、BibaやClark-Wilsonは完全性に関係する考え方。業務の承認手続はモデルをそのまま貼るのでなく、権限と記録に落とすんですね。</p></div></div>

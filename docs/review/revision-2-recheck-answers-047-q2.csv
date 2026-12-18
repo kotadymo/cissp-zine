@@ -1,0 +1,2 @@
+question_id,answer,confidence_1_to_5,reason
+047-2,D,5,"申請がpendingであり、承認・実装・検証の記録がないため、送信だけで拡張や完了を認めることはできません。"

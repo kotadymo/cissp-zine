@@ -10,7 +10,7 @@ Bloggerタイトル: 【CISSP】復旧とバックアップ｜バックアップ
 対応学習項目: 7.10, 7.11（ISC2 Exam Outline 2024年版）
 対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
 使用データ: data/services.csv（S01）、data/bia.csv（S01）、data/expected_results.json
-制作ステータス: 執筆・独立校閲・設問監査完了（92/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 アイキャッチ案: 復旧実績と目標を比べるまき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -18,11 +18,7 @@ Bloggerタイトル: 【CISSP】復旧とバックアップ｜バックアップ
 <p><strong>バックアップジョブが成功したとき、必要な業務をいつまでにどこまで戻せるでしょうか。</strong> バックアップ、可用性、復旧、RTO・RPO・MTPDを区別し、サービス要求に沿って復旧を検証します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
-<h2>復旧演習の計測結果</h2>
-<p>支援局が行ったS01の架空の復旧演習で、サービスは3時間で再開した。記録された復旧点は、演習開始時点から1.5時間前だった。報告担当者は「3時間で復旧できた」と要約したが、まきはサービスの目標と復旧点を分けて確認した。</p>
-<p>共通ケースの要求は、S01のMTPDが8時間、RTOが4時間、RPOが1時間である。演習結果だけを見ると、復旧時間は目標を満たした一方、復旧点の差は目標を超えていた。業務サービスを再開できても、必要な情報が失われている可能性を無視できない。</p>
-<p>運用チームはバックアップの成功通知を示したが、取得の成功と復元可能性は別の証拠である。依存するID、通信、データ、代替サイト、担当者がそろわなければ、単独のシステムだけを戻しても業務は動かない。まきは未達を隠さず、影響と改善案を管理責任者へ報告した。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<h2>復旧演習の計測結果</h2><p>支援局が行ったS01の架空の復旧演習で、サービスは3時間で再開した。記録された復旧点は、演習開始時点から1.5時間前だった。報告担当者は「3時間で復旧できた」と要約したが、まきはサービスの目標と復旧点を分けて確認した。</p><p>共通ケースの要求は、S01のMTPDが8時間、RTOが4時間、RPOが1時間である。演習結果だけを見ると、復旧時間は目標を満たした一方、復旧点の差は目標を超えていた。業務サービスを再開できても、必要な情報が失われている可能性を無視できない。</p><p>運用チームはバックアップの成功通知を示したが、取得の成功と復元可能性は別の証拠である。依存するID、通信、データ、代替サイト、担当者がそろわなければ、単独のシステムだけを戻しても業務は動かない。まきは未達を隠さず、影響と改善案を管理責任者へ報告した。</p><p>まきは失われた可能性のある取引記録を誰が照合し、どの業務から再入力するかを、業務所有者に確認するよう提案した。鍵や認証情報の保管先も、許可された訓練で利用可能性を確かめる。会議では「サービス再開」の単一表示を改め、時間目標は達成、復旧点目標は未達と分けて報告する方針になった。取引記録の影響と再入力範囲は、証拠確認まで未確定のまま残る。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>3時間はRTOの4時間以内です。でも、復旧点の差1.5時間はRPOの1時間を超えています。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。RTOは復旧に要する時間の目標、RPOは許容するデータ損失の時間幅を表す。結果は別々に評価する。</p></div></div>
@@ -37,30 +33,34 @@ Bloggerタイトル: 【CISSP】復旧とバックアップ｜バックアップ
 <p>事業影響分析（BIA）で定めたMTPD（Maximum Tolerable Period of Disruption）は、業務の中断が組織に許容できる最大期間を示す。RTO（Recovery Time Objective）はサービスや業務を復旧する目標時間で、通常はMTPDより短く設定する。定義や適用単位は組織の計画で明確にし、関係する業務プロセスと技術サービスを対応付ける。</p>
 <p>RPO（Recovery Point Objective）は、復旧後に許容するデータの時間的な損失幅を表す。RTOを達成しても、復旧点が古ければRPO未達となり得る。復旧後のデータ欠損、重複、整合性、再入力にかかる時間も業務担当者と評価する。時間目標は、必要なデータや取引、依存サービスと結び付けて具体化する。</p>
 <p>バックアップは、データや構成の複製を保持して、消失・破損時の復旧に使う統制である。取得頻度、保持期間、保護、分離、アクセス、暗号鍵、復元手順を管理する。バックアップがオンライン環境と同じ権限・障害にさらされるなら、同時に破壊される可能性を考慮する。真正性と完全性を確認できる保管方法を選ぶ。</p>
-<p>取得処理の成功は復元可能性の証明ではない。定期的な復元試験で、ファイルやサービスの利用可能性、構成、権限、暗号鍵、データ整合性、必要な所要時間を確認する。試験対象は業務の重要性とリスクに応じて選び、実環境の業務を損なわないよう承認と隔離を設ける。試験結果と未達事項は記録し、再試験する。</p>
-<p>高可用性（High Availability）は障害時にサービスを継続・切替し、停止を短縮する設計である。冗長化や複製は可用性を高めるが、論理的破損、誤操作、暗号化、悪意ある変更をリアルタイムに複製するおそれがあり、独立したバックアップや復元手段が必要となる。代替サイトはcold、warm、hotなど準備状態が異なり、コストと復旧速度のトレードオフを持つ。</p>
-<p>復旧計画は、人員、連絡、施設、ネットワーク、認証、供給者、データ、設備などの依存関係を含める。復旧時には状態確認、優先順位、権限、データ検証、利用者への連絡を整理する。復旧したというだけで、全ての原因が除去され、業務が通常状態に戻ったとは限らない。残余リスクや手動代替を明示し、関係する責任者が受け入れる。</p>
+<p>取得処理の成功は復元可能性の証明ではない。定期的な復元試験で、ファイルやサービスの利用可能性、構成、権限、暗号鍵、データ整合性、必要な所要時間を確認する。試験対象は業務の重要性とリスクに応じて選び、実環境の業務を損なわないよう承認と隔離を設ける。試験結果と未達事項は記録し、再試験する。</p><p>バックアップの保管先には、オンサイト、オフサイト、クラウドなどがある。オンサイトは迅速な復元に役立つ一方、同じ施設の火災や停電に影響され得る。オフサイトやクラウドは拠点障害への耐性を高める場合があるが、接続、契約、鍵、利用者側の復元責任を確認する。暗号化は機密性を支え、不変（immutable）設定は定めた保持期間中の変更・削除を制限できるが、認証情報の侵害、誤った保持設定、復元鍵の喪失を自動で解決しない。</p>
+<p>高可用性（High Availability）は障害時にサービスを継続・切替し、停止を短縮する設計である。冗長化や複製は可用性を高めるが、論理的破損、誤操作、暗号化、悪意ある変更をリアルタイムに複製するおそれがあり、独立したバックアップや復元手段が必要となる。代替サイトはcold、warm、hotなど準備状態が異なり、コストと復旧速度のトレードオフを持つ。</p><p>複数の処理拠点や高可用性構成は、故障時にも処理を続ける助けになる。サービス品質（QoS）は共有ネットワーク上で重要通信を優先し、耐障害性（fault tolerance）は構成要素の故障を想定してサービスを維持する設計を指す。拠点間で電源・回線・認証・供給者が共通していないか、切替とデータ整合性を試験する。レプリカには破損や誤操作も伝播し得るため、複数拠点構成も独立バックアップの代替にはならない。</p>
+<p>復旧計画は、人員、連絡、施設、ネットワーク、認証、供給者、データ、設備などの依存関係を含める。復旧時には状態確認、優先順位、権限、データ検証、利用者への連絡を整理する。復旧したというだけで、全ての原因が除去され、業務が通常状態に戻ったとは限らない。残余リスクや手動代替を明示し、関係する責任者が受け入れる。</p><p>平均修復時間（MTTR: mean time to repair/recover）と平均故障間隔（MTBF: mean time between failures）は、運用・復旧実績を比較する指標である。算出対象、期間、故障の定義をそろえ、MTTRで修復・復旧のどちらを測るかも明記する。単独の平均値で重大な長時間停止を隠さない。MTTR/MTBFは実績を理解するために使い、業務上承認されたRTO、RPO、MTPDを置き換えるものではない。</p>
+<div class="table-scroll"><table><caption>復旧方法ごとの役割と確認点</caption><thead><tr><th scope="col">方式</th><th scope="col">期待する効果</th><th scope="col">試験で確かめること</th></tr></thead><tbody>
+<tr><th scope="row">オンサイトのバックアップ</th><td>短い復元経路を確保</td><td>同一施設の災害・電源・権限から分離されているか</td></tr>
+<tr><th scope="row">オフサイト／クラウド保管</th><td>拠点障害への耐性</td><td>接続・契約・鍵・転送時間・復元権限</td></tr>
+<tr><th scope="row">暗号化・不変バックアップ</th><td>機密性や削除耐性を補強</td><td>鍵の回復、保持設定、別経路の管理権限</td></tr>
+<tr><th scope="row">複数拠点・HA・QoS・耐障害性</th><td>拠点切替、重要通信の優先、構成要素故障への耐性</td><td>共通依存、切替、データ整合性、独立した復旧点</td></tr>
+</tbody></table></div>
 <div class="table-scroll"><table><caption>S01の要求と演習結果（共通ケース）</caption><thead><tr><th scope="col">指標</th><th scope="col">基準・要求</th><th scope="col">演習結果</th><th scope="col">判定</th></tr></thead><tbody>
 <tr><th scope="row">MTPD</th><td>8時間</td><td>3時間で再開</td><td>中断は上限内だが他条件も評価</td></tr>
 <tr><th scope="row">RTO</th><td>4時間</td><td>3時間</td><td>達成（4時間以内）</td></tr>
 <tr><th scope="row">RPO</th><td>1時間</td><td>復旧点の差1.5時間</td><td>未達（許容幅を超過）</td></tr>
 <tr><th scope="row">バックアップ</th><td>復元可能性を確認</td><td>取得通知だけでは不十分</td><td>復元試験と整合性確認が必要</td></tr>
 </tbody></table></div>
+<figure aria-labelledby="recovery-timeline-caption"><div class="table-scroll"><table><caption id="recovery-timeline-caption">S01の復旧時間とデータ復旧点</caption><thead><tr><th scope="col">時点</th><th scope="col">T−1.5時間</th><th scope="col">T−1時間</th><th scope="col">T0</th><th scope="col">T＋3時間</th><th scope="col">T＋4時間</th><th scope="col">T＋8時間</th></tr></thead><tbody><tr><th scope="row">意味</th><td>演習で使えた実際の復旧点</td><td>RPO 1時間の許容境界</td><td>中断開始</td><td>サービス復旧（RTO 4時間以内）</td><td>RTOの期限</td><td>MTPDの上限</td></tr></tbody></table></div><figcaption>復旧は3時間でRTOを満たした。一方、実際の復旧点は中断開始より1.5時間前で、許容境界の1時間を30分超えたためRPOは未達。</figcaption></figure>
 <h2>オービット支援局での適用例</h2>
 <p>S01は連絡基盤であり、共通ケースのBIA要求はMTPD 8時間、RTO 4時間、RPO 1時間である。演習の復旧は3時間、復旧点の差は1.5時間だった。従って、時間の目標は達成したが、データの復旧点は要求を満たしていない。二つの結果を一つの「復旧成功」にまとめない。</p>
 <p>業務所有者は、1.5時間の差が対象データや救援活動にどのような影響を持つかを確認する。影響がまだ検証されていない場合は、その不確実性を記録する。必要な追加処理、業務上の照合、データ再入力などは、権限者と担当者が承認済み手順で決める。</p>
 <p>改善計画では、取得間隔、データ転送、保管先の分離、復元手順、担当者の訓練、外部依存を候補として評価する。いずれも費用や複雑さ、可用性への影響があるため、原因を確認してから適切な対策を選ぶ。次回演習ではRTOとRPOを再計測し、前回の未達が解消したかを証拠で確認する。</p>
 <h2>理解度チェック</h2>
-<h3>第1問</h3><p>S01の復旧時間が3時間、復旧点の差が1.5時間だった。要求がRTO 4時間、RPO 1時間の場合の判定はどれか。</p><ol type="A"><li>RTO未達、RPO達成</li><li>RTO達成、RPO未達</li><li>両方達成</li><li>両方未達</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>復旧時間3時間は4時間以内で、復旧点1.5時間は1時間を超える。</li><li><strong>正しい：</strong>RTOは3時間で達成し、RPOは1.5時間で未達となる。</li><li><strong>誤り：</strong>復旧点が要求より古いためRPOを満たさない。</li><li><strong>誤り：</strong>復旧時間はRTOの範囲内である。</li></ol></details>
-<h3>第2問</h3><p>毎日のバックアップジョブが成功していると報告された。復旧可能性を確かめる最も適切な追加策はどれか。</p><ol type="A"><li>実際の復元試験を行い、データ整合性、所要時間、権限や鍵を確認する</li><li>ジョブ成功の通知だけで復旧能力を認定する</li><li>取得ログを削除する</li><li>高可用性の複製だけに依存する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>復元そのものと業務要求を確認できる。</li><li><strong>誤り：</strong>取得処理と復元可能性は異なる。</li><li><strong>誤り：</strong>検証証拠を失う。</li><li><strong>誤り：</strong>複製は破損や誤操作も伝播する可能性がある。</li></ol></details>
-<h3>第3問</h3><p>高可用性のレプリカがある。独立したバックアップを残す理由として最も適切なのはどれか。</p><ol type="A"><li>レプリカがあればバックアップは不要</li><li>バックアップだけで全ての可用性要求を満たせる</li><li>論理破損や誤操作がレプリカへ伝播する場合に別の復旧点を確保できる</li><li>レプリカはデータを保存しない</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>HAとバックアップは役割が異なる。</li><li><strong>誤り：</strong>バックアップ復元は時間を要し、連続可用性の代替とは限らない。</li><li><strong>正しい：</strong>独立した復旧点は複製と異なる障害に備えられる。</li><li><strong>誤り：</strong>レプリカは通常データを複製するが、そのことがバックアップと同義ではない。</li></ol></details>
-<h2>まとめ・次の任務</h2>
+<h3>第1問</h3><p>S01の復旧時間が3時間、復旧点の差が1.5時間だった。要求がRTO 4時間、RPO 1時間の場合の判定はどれか。</p><ol type="A"><li>RTO未達、RPO達成</li><li>RTO達成、RPO未達</li><li>RTOとRPOの両方を達成</li><li>RTOとRPOの両方が未達</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>3時間は4時間のRTO内だが、1.5時間のデータ差は1時間のRPOを超える。</li><li><strong>正しい：</strong>復旧時間はRTO内、復旧点の差はRPOを超える。</li><li><strong>誤り：</strong>RPOの許容幅を超えているため両方達成ではない。</li><li><strong>誤り：</strong>3時間の復旧は4時間以内なのでRTOは達成している。</li></ol></details><h3>第2問</h3><p>毎日のバックアップジョブが成功していると報告された。復旧可能性を確かめる最も適切な追加策はどれか。</p><ol type="A"><li>分離環境で実際に復元し、整合性、所要時間、鍵と権限を確かめる</li><li>取得成功と保持世代を記録し、手順書の完全性を確認する</li><li>復元手順の担当者、文書、費用をレビューする</li><li>保管先の完全性とアクセス制御を確認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>実際の復元を行えば、データの利用可否と業務目標に必要な時間を確かめられる。</li><li><strong>誤り：</strong>取得処理と保存状況は重要だが、復元可能性の試験にはならない。</li><li><strong>誤り：</strong>役割や文書は準備要件であり、実行できる証拠を直接示さない。</li><li><strong>誤り：</strong>保管の完全性・権限は必要だが、復元の成功や所要時間は測れない。</li></ol></details><h3>第3問</h3><p>高可用性のレプリカがある。独立したバックアップを残す理由として最も適切なのはどれか。</p><ol type="A"><li>HA構成があるため独立バックアップは重複となる</li><li>バックアップは停止時間をなくす切替手段になる</li><li>論理破損や誤操作に備え、別の復旧点を保てる</li><li>複製は常に独立領域に保存され、権限も共有しない</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>レプリカにも誤操作や破損が反映され得るため、独立した復旧点が必要となる。</li><li><strong>誤り：</strong>バックアップ復元には時間がかかることがあり、HAの切替と役割が異なる。</li><li><strong>正しい：</strong>独立バックアップは複製とは異なる障害に対する復旧選択肢になる。</li><li><strong>誤り：</strong>複製の分離や権限は構成次第であり、常に独立とは限らない。</li></ol></details><h2>まとめ・次の任務</h2>
 <p>復旧の評価は、RTO達成とRPO達成を分け、実際に使える証拠で確認する。失敗や未達を記録することは、次の演習と投資を正しく決めるために欠かせない。</p>
 <p>次回は復旧技術から業務全体へ視点を広げ、継続計画を演習で確かめる。</p>
 <div class="dialogue" role="group" aria-label="学びのまとめ">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>3時間で戻ったことと、1.5時間分の復旧点差を別々に報告します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>未達を正確に示すことで、業務が必要とする改善へ進めるね。</p></div></div>
 </div><h2>参考資料</h2><ul>
-<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2027年4月15日適用版、Domain 7）</a></li>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a></li>
 </ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

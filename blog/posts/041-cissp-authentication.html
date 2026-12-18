@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 パーマリンク: 041-cissp-authentication
 検索向け説明文: 多要素認証の要素カテゴリ、パスキー、本人確認、回復手順を解説します。認証強度は操作のリスクと利用者の条件を考慮して決めます。 CISSPのExam Outline 5.2, 5.6に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, MFA, パスキー
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: Domain 5 / 5.2, 5.6（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.2, 5.6
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -23,14 +23,14 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 <h2>任務で起きたこと</h2>
 <p>次の現地任務では、連絡先の登録、機密情報の承認、一般的な社内ポータルなど、影響の異なるシステムを同じログイン方式で使う案が出ている。パスワードを定期変更するだけで十分だと考える担当者もいれば、すべての場面に強い生体認証を必須にすべきだという意見もある。まきはアカウントのリスクと利用条件に応じた認証強度を比較する。</p>
 <p>候補の認証方式には、フィッシング耐性や回復手段の違いがある。まきは方式の決定・展開済みという記載を避け、登録時の本人確認、端末喪失、代替認証器、回復後の失効を比較する質問を作った。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<p>訓練の前に選択肢を決め切るよう求められたが、現地では端末を扱える人数や通信状況に差がある。まきは生体認証の強さだけを比べる会議から、どの操作を誰が行うか、端末を失った場合に任務を止めず安全に復旧できるかという問いへ切り替えた。利用者負担を無視した一律導入も、弱い回復経路を残せば期待する効果につながらない。</p><p>方式の候補はまだ選定中で、まきは登録、紛失、回復、再発行を含む受入試験を設ける。支援AIは個人の身元確認を代行せず、要件と制約の比較を手伝う。資産所有者が保証水準を決め、IAM担当が方式と回復処理を確認してから、現場への展開時期を判断する。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機密情報の承認と一般ポータルでは、失敗時の影響が違います。要素の数だけでなく、盗難・フィッシングへの耐性や回復の弱さを考えます。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>パスワードとPINはいずれも知識要素として扱われ、二つを並べても要素カテゴリが増えるわけではない。パスキーも登録・同期・端末・失効と回復を含むライフサイクル管理が必要だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生体認証を一律に強制するのではなく、アクセシビリティと予備の認証器を含む運用を比較して、リスクごとの要件案を作ります。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>本人確認はアカウント発行時の身元確認、認証は利用時の主張検証だ。どちらも回復窓口を弱点にしないよう、証拠・承認・通知を整えよう。</p></div></div>
 </div>
-<h2>専門知識を整理する</h2>
+<h2>専門知識を整理する</h2><figure aria-label="認証要素とアカウント回復の比較"><figcaption>認証器の要素だけでなく、登録と回復も設計する</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">要素カテゴリ</th><th scope="col">一般例</th><th scope="col">ライフサイクル上の確認</th></tr></thead><tbody><tr><th scope="row">知識</th><td>パスワード、PIN</td><td>漏えい時の変更とリセット</td></tr><tr><th scope="row">所持</th><td>認証器、登録端末</td><td>紛失、再登録、失効</td></tr><tr><th scope="row">生体</th><td>端末上の指紋・顔照合</td><td>代替手段、プライバシー、回復</td></tr></tbody></table></div></figure>
 <h3>認証要素とMFA</h3>
 <p>認証要素は典型的に、本人が知っているもの（パスワードやPIN）、本人が持つもの（端末、ハードウェア認証器）、本人の生体的特徴のように分類される。多要素認証（MFA）は異なる要素カテゴリを二つ以上用いる。パスワードと同じ端末に表示される追加コードのように、要素が形式上別でも侵害・紛失の影響が重なる場合はリスクを評価する。
 
@@ -54,15 +54,15 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>パスワードとPINの二つを要求する場合、一般に何が問題となるか。</p>
-<ol type="A"><li>どちらも知識要素であるため、それだけでは異なる要素カテゴリによるMFAにならない</li><li>パスワードは必ず所持要素である</li><li>PINを使えば本人確認は完了する</li><li>二つの要素なら回復手順の評価は不要</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>MFAは異なる要素カテゴリを組み合わせる。</li><li><strong>誤り：</strong>パスワードは知識要素。</li><li><strong>誤り：</strong>PINは認証要素の一つであり身元確認を代替しない。</li><li><strong>誤り：</strong>回復は重要な攻撃経路である。</li></ol></details>
+<ol type="A"><li>パスワードとPINはどちらも知識要素なので、併用だけで異種要素MFAとはならない</li><li>パスワードは所持要素、PINは生体要素として数える</li><li>PINを知っていることだけで利用者の実在身元を確認できる</li><li>MFA導入後に回復経路を設計し、利用実績を見て保証水準を見直す</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>知識カテゴリ同士の組合せは異なる要素によるMFAとは限らない。</li><li><strong>誤り：</strong>パスワードは通常、知識要素として分類される。</li><li><strong>誤り：</strong>PINは認証に使えるが、本人確認や身元登録を代替しない。</li><li><strong>誤り：</strong>回復を後回しにすると、弱い代替経路が認証全体の強度を下げ得る。</li></ol></details>
 <h3>第2問</h3>
 <p>パスキーに関する説明として最も適切なものはどれか。</p>
-<ol type="A"><li>生体情報が必ずサービス提供者へ送信される</li><li>パスキーはすべてのサービスで同一の共有パスワードを使う</li><li>パスキーならアカウント回復を設計しなくてよい</li><li>サービスごとの公開鍵認証を利用し得るが、端末・登録・回復・失効の管理も必要</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>生体確認は端末内で行われる実装もある。</li><li><strong>誤り：</strong>サービスごとの公開鍵方式で、共有秘密を送る方式ではない。</li><li><strong>誤り：</strong>回復と失効は必要。</li><li><strong>正しい：</strong>技術的な方式の利点とライフサイクル管理を両方見る。</li></ol></details>
+<ol type="A"><li>パスキーは秘密鍵をサービスへ送る共有パスワード方式である</li><li>端末を失った利用者には、登録メールのリンクだけで復旧できるようにする</li><li>各サイトで同じ秘密を再利用し、利便性を上げる仕組みである</li><li>公開鍵認証を利用し、登録端末・回復・失効の管理も要する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>パスキーは秘密鍵をサービスへ送る方式ではない。</li><li><strong>誤り：</strong>メール回復の強度や本人確認を別途評価する必要がある。</li><li><strong>誤り：</strong>サービスごとの鍵を使い、共有パスワード再利用を避ける。</li><li><strong>正しい：</strong>技術の特性と登録・端末・回復のライフサイクルを設計する。</li></ol></details>
 <h3>第3問</h3>
 <p>高リスク操作の認証方式を選ぶために最も適切な手順はどれか。</p>
-<ol type="A"><li>すべての利用者に同じ最大負担の方式を強制する</li><li>パスワード変更間隔だけで保証水準を決める</li><li>操作の影響、利用者・端末条件、回復とアクセシビリティを踏まえ保証要件を定める</li><li>認証を強化することで認可審査も省く</li></ol>
+<ol type="A"><li>利用者への負荷を問わず、全操作へ最も強い認証器を一律に求める</li><li>パスワード変更間隔を短くするだけで認証保証の目標を決める</li><li>操作の影響、端末条件、回復、アクセシビリティを踏まえる</li><li>認証強度を高めれば、操作権限の認可確認を省略できる</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>業務負担や代替手段を考慮していない。</li><li><strong>誤り：</strong>変更間隔だけでは認証の盗難耐性を評価できない。</li><li><strong>正しい：</strong>リスクと利用環境を踏まえて必要な強度を決める。</li><li><strong>誤り：</strong>本人確認とアクセス権限は別の管理である。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">

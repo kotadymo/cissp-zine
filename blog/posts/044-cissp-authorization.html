@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】RBAC・ABACと認可ポリシー｜役職だけ�
 パーマリンク: 044-cissp-authorization
 検索向け説明文: RBACとABACを含むアクセス制御モデル、ポリシー決定点（PDP）と強制点（PEP）の役割を、任務・地域・期限の例で比較します。 CISSPのExam Outline 5.4に関連する内容を、オービット支援局の物語と実務例で学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, RBAC, ABAC, 認可
-制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: Domain 5 / 5.4（2024年版・2027年版）
 対応学習項目: Domain 5 / 5.4
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
@@ -23,22 +23,22 @@ Bloggerタイトル: 【CISSP】RBAC・ABACと認可ポリシー｜役職だけ�
 <h2>任務で起きたこと</h2>
 <p>複数の支援案件が並行し、同じ「調整担当」という役職の職員でも、担当地域、任務期間、機密区分、雇用組織が異なることが分かった。既存システムは役職だけでロールを割り当てており、別地域の連絡先まで閲覧できる構成になっている。まきは、ロールを廃止するのではなく、業務に必要な属性や情報所有者の方針と組み合わせる方法を比較する。</p>
 <p>既存ロールの範囲が広く見えても、どの属性値が正本か、いつ更新されるかは分からなかった。まきは属性の発行元、責任者、最終更新、欠落時の処理を一覧にするよう設計担当へ求めた。</p>
-<h2>馬木まきと支援ナビゲーターの会話</h2>
+<p>任務が重なる週に、まきはロールを細分化する案と属性で絞る案の作業量を比較した。ロールを増やせば承認・棚卸しが複雑になり、属性に任せすぎれば古い任務データが誤った許可を生む可能性がある。情報所有者は判断を急ぐが、どのデータが正本かは人事、任務管理、アプリの記録で食い違っていた。</p><p>まきはポリシーの変更を即日反映せず、属性の責任者と更新頻度を決め、正常系と欠落時の両方を試験する計画を示した。AIはモデルの選択肢と影響を比較するが、誰にどのデータを開くかは所有者が承認する。今回の設定上の懸念を、過去に不正閲覧があった証拠として扱わないことも明記した。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>役職だけで全員に同じ権限を与えると、担当外地域の記録も見えてしまいます。ロールの内容と任務期間を組み合わせられるか調べます。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>RBACは役割に対応する権限、ABACは主体・資源・操作・環境の属性と方針に基づく判断だ。属性の正確性と更新責任も統制しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>方針を評価して決定する機能がPDP、決定を実際の経路で強制する要素がPEPと理解しました。ログや属性の正本とは区別します。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別で合っている。許可が強制点まで届くか、属性の欠落時にどう動くか、任務終了時に条件が失効するかを確認しよう。</p></div></div>
 </div>
-<h2>専門知識を整理する</h2>
+<h2>専門知識を整理する</h2><figure aria-label="PDPとPEPを含む認可判断の流れ"><figcaption>認可の判断と、その決定の強制を分けて確認</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">入力・段階</th><th scope="col">役割</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">主体・対象・操作・環境</th><td>属性の正本と要求情報</td><td>方針判断の入力</td></tr><tr><th scope="row">PDP</th><td>方針を評価し決定</td><td>許可・拒否等を返す</td></tr><tr><th scope="row">PEP</th><td>経路上で決定を強制</td><td>資源アクセスを適用・記録</td></tr></tbody></table></div></figure>
 <h3>アクセス制御モデル</h3>
 <p>RBAC（role-based access control）は職務ロールを権限集合に対応付け、利用者にロールを割り当てて管理する。標準業務の権限を整理しやすい一方、ロールが増えすぎる、複数業務を兼務すると過剰権限になる、任務期間や地域の条件を表しづらい等の課題がある。ロールの所有者、割当承認、職務分離、定期的な見直しが重要である。
 
 ABAC（attribute-based access control）は主体、対象、操作、環境の属性と方針を評価してアクセスを決める。たとえば、利用者の所属・任務、データの地域・機密区分、アクセス時間、端末状態を組み合わせられる。柔軟さの一方で属性の正確性、更新、ルールの複雑さ、判定ログの説明可能性が課題となる。RBACとABACを組み合わせ、ロールを入口に、条件属性で最終範囲を制限する方法もある。</p>
-<h3>MACとDAC、規則ベース</h3>
-<p>MAC（mandatory access control）は、中央方針やセキュリティラベルに基づき、主体や所有者が独断でアクセス権を変更できないようにするモデルとして説明される。高い機密性や明確な分類階層が必要な環境で有用だが、分類付与と例外手続を厳格に管理する必要がある。DAC（discretionary access control）は所有者がアクセスを裁量的に委譲できる。柔軟だが、共有の連鎖や意図しない公開を把握しにくくなることがある。
-
-規則ベース制御は時刻、ネットワーク条件、対象操作など明示的な規則を適用する。リスクベース制御は認証強度や端末状態、異常兆候等のリスク情報を判断に使う。これらは独立した完全分類とは限らず、製品によって用語が異なる。適用する方針を明確にし、拒否理由や例外を監査可能にする。</p>
+<h3>MAC・DAC・RuBAC・RAdAC</h3>
+<p>MAC（mandatory access control）は、中央方針やセキュリティラベルに基づき、主体や所有者が独断でアクセス権を変更できないようにするモデルである。高い機密性や明確な分類階層が必要な環境で有用だが、分類付与と例外手続を厳格に管理する。DAC（discretionary access control）は所有者がアクセスを裁量的に委譲できるため柔軟だが、共有の連鎖や意図しない公開を追跡しにくくなることがある。</p>
+<p>RuBAC（rule-based access control）は、時刻、接続元、対象操作など、明示的に定義した規則に要求を照らして許可・拒否を決める。RAdAC（Risk-Adaptable Access Control）は、利用者・端末・資源・状況から評価したリスクに応じ、アクセスや追加認証を適応させる考え方である。いずれもRBACやABACと組み合わせて実装されることがあり、用語の使われ方も資料・製品で差がある。したがって排他的な分類名として暗記せず、判断入力、閾値、強制点、例外、記録を具体的に確認する。</p>
+<p>試験範囲の用語も版別に見る。2024年版の5.4はrule-based access controlとrisk-based access controlの例を挙げ、2027年版はRuBACとRisk-Adaptable Access Control（RAdAC）を明示します。一般的な製品説明で使われる「リスクベース」と、Outlineが示すRAdACという名称を無条件に同一視せず、実際の判断入力と制御動作を確かめてください。</p>
 <h3>PDP・PEPと方針判断</h3>
 <p>Policy Decision Point（PDP）は入力された属性や方針に基づき許可・拒否などの決定を行う論理上の構成要素、Policy Enforcement Point（PEP）はその決定をアクセス経路で強制する要素としてNISTのゼロトラスト資料等で整理される。実装では複数のサービスや製品に機能が分散している場合がある。認可設計では方針を決める人、属性を提供するシステム、判定ロジック、実施点、ログの所在を確認する。
 
@@ -54,15 +54,15 @@ PDPが「許可」と返しても、その決定が古い属性や誤った対�
 <h2>理解度チェック</h2>
 <h3>第1問</h3>
 <p>ABACの特徴を最もよく表すものはどれか。</p>
-<ol type="A"><li>役職名だけを権限の根拠にする</li><li>主体・対象・操作・環境の属性と方針に基づいてアクセスを判断する</li><li>データ所有者が無条件で共有する</li><li>アクセス制御を行わずログだけ残す</li></ol>
-<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>単一の役割だけに基づく考え方。</li><li><strong>正しい：</strong>複数属性と方針を評価する。</li><li><strong>誤り：</strong>DACの説明としても所有者の無条件共有とは異なる。</li><li><strong>誤り：</strong>記録だけでは認可を強制しない。</li></ol></details>
+<ol type="A"><li>ABACは利用者属性のみを参照し、対象や要求操作は評価しない</li><li>主体・対象・操作・環境属性を方針に適用してアクセスを判断する</li><li>DACでは所有者が必ず制約なくすべての利用者へ共有する</li><li>監査ログを記録すれば、アクセス制御の強制も実施したことになる</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>ABACの判断には主体だけでなく、対象、要求操作、環境などの方針関連属性も含まれます。</li><li><strong>正しい：</strong>複数属性と方針を評価する。</li><li><strong>誤り：</strong>DACの説明としても所有者の無条件共有とは異なる。</li><li><strong>誤り：</strong>記録だけでは認可を強制しない。</li></ol></details>
 <h3>第2問</h3>
 <p>あるアプリで、方針に基づき許可・拒否を決める機能と、その決定を通信経路上で強制する機能を区別した。概念上のPEPに当たるのはどれか。</p>
-<ol type="A"><li>利用者属性の正本を維持する人事システム</li><li>方針を評価して決定を返す判定機能</li><li>決定を実際のアクセス経路で強制する要素</li><li>事後に監査報告を作成する監査人</li></ol>
+<ol type="A"><li>属性の正本を管理し、利用者の所属を更新する人事システム</li><li>属性と方針を評価して許可・拒否を返す判定機能</li><li>認可結果をアクセス経路上で実際に適用する要素</li><li>事後に設計とログを独立評価し、報告する監査人</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>属性の供給元であり、強制点とは限らない。</li><li><strong>誤り：</strong>これはPDPの役割に相当する。</li><li><strong>正しい：</strong>PEPは決定をアクセスに適用する。</li><li><strong>誤り：</strong>監査は独立した評価・確認の役割。</li></ol></details>
 <h3>第3問</h3>
 <p>役職が同じ職員でも地域と任務期間が異なる。最も適切な設計検討はどれか。</p>
-<ol type="A"><li>全員に全地域の権限を与える</li><li>ロールの内容を確認し、地域・期間等の属性と所有者承認を組み合わせて評価する</li><li>属性を使わず任務終了後に手作業で思い出して変更する</li><li>過去に許可されたため恒久的な権限とする</li></ol>
+<ol type="A"><li>同じ役職には全員同じ地域・期間の資料閲覧を許可する</li><li>既存ロールを分析し、地域・期間属性と所有者承認を組み合わせる</li><li>任務終了後に人が思い出した場合だけ権限を手動で変更する</li><li>過去に許可された権限は見直さず、恒久ロールとして維持する</li></ol>
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>業務上必要な範囲を超える。</li><li><strong>正しい：</strong>ロールと属性を使い、維持・承認の責任を定める。</li><li><strong>誤り：</strong>不確実な手作業に依存し期限管理がない。</li><li><strong>誤り：</strong>権限は現在の必要性と期限に基づき見直す。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">

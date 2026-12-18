@@ -6,7 +6,7 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 パーマリンク: 010-cissp-bia
 検索向け説明文: 連絡サービスS01の依存関係と業務影響を調べ、MTPD、RTO、RPOを区別して、復旧順序を業務責任者と決める方法を学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, BIA・事業継続・災害復旧
-制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+制作ステータス: 第2稿・独立校閲中・Blogger未投稿
 対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D7）
 対応学習項目: 2024 Outline 1.7, 7.13
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
@@ -22,6 +22,7 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 <p>オービット支援局の継続計画会議で、連絡基盤S01が使えなくなった場合の復旧順序を見直すことになった。技術チームは大型機器から戻す案を出したが、現地の支援担当は、連絡基盤に入れないと承認済みの情報を取り出せないと伝える。局長は、どの業務がどの時点で許容できなくなるのかを把握したい。</p>
 <p>まきは、S01の重要度を高とする資産台帳を確認した。サービス定義ではS01はID管理サービスS02に依存する。S02が使えなければS01自体が動いても利用者が正しく認証できない可能性がある。依存関係を無視した復旧計画は、システムが起動しているという理由だけで、業務が復旧したように見せてしまう。</p>
 <p>業務責任者への聞き取りでは、連絡が止まると活動の調整や安全情報の伝達に影響することが分かった。支援局のBIA台帳にはS01のMTPDが8時間、RTOが4時間、RPOが1時間と設定されている。まきはこれらが互いにどう関係するかを確認し、復旧の実現可能性を技術担当と検討する。</p>
+<p>会議では復旧担当が、設備の起動時間を短縮すれば計画は達成できると説明した。まきは、技術上の復旧と業務が安全に再開できる状態を分け、認証、データの整合性、代替通信、担当者の判断権限も確認項目に加える。MTPDの8時間より前にRTOの4時間を置く意味、RPOの1時間を満たすための復旧点を、各業務責任者と技術チームが実現性の証拠で検証することになった。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RTOを4時間にするなら、4時間以内にサービスを復旧させれば十分ですね。</p></div></div>
@@ -39,14 +40,21 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 <p>復旧要求は、代替手段、復旧要員、バックアップ、予備設備、契約上のSLA、通信手段、手順、訓練によって実現可能性を評価する。復旧に必要な依存サービスが目標時間内に戻らなければ、表面上のRTOを達成しても業務は使えない。RTO/RPOとSLAは役割が異なる。SLAは提供者との契約上のサービス条件を定めることがあり、組織の業務要求に照らして十分か確認する。</p>
 <p>BIAの結果は承認され、変化に合わせて見直される。事業、データ、依存サービス、規制、サプライヤー、要員配置が変わると影響や目標も変化する。バックアップを取っていることは、RTO・RPOを満たした証明ではない。実際の復元・代替運用演習から所要時間、データ整合性、通信可否を記録し、未達ならリスクを報告し、改善案と責任者を定める。2027年版の7.13では事業継続計画の演習が明示されており、机上確認だけでなく、承認された安全な方式で計画の実行可能性を検証する。</p>
 <div class="table-scroll"><table><caption>支援局の初期目標（共通ケースの設定値）</caption><thead><tr><th>項目</th><th>S01連絡基盤</th><th>意味</th></tr></thead><tbody><tr><td>MTPD</td><td>8時間</td><td>業務中断が許容できなくなる最大期間の目安</td></tr><tr><td>RTO</td><td>4時間</td><td>サービス回復の目標時間</td></tr><tr><td>RPO</td><td>1時間</td><td>許容するデータ損失の時間幅</td></tr><tr><td>依存関係</td><td>S01 → S02</td><td>ID管理の回復順序・能力も確認する</td></tr></tbody></table></div>
+<figure aria-labelledby="cissp-010-figure-caption" style="margin:1.25em 0;">
+<figcaption id="cissp-010-figure-caption"><strong>S01の依存関係と復旧判断</strong></figcaption>
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5em;margin-top:0.6em;">
+<div style="flex:1 1 8em;min-width:0;border:1px solid #64748b;padding:0.7em;"><strong>業務利用</strong><br>担当者が安全情報を確認</div><div aria-hidden="true" style="align-self:center;padding:0.2em;">←</div>
+<div style="flex:1 1 8em;min-width:0;border:1px solid #64748b;padding:0.7em;"><strong>S01</strong><br>連絡基盤</div><div style="align-self:center;padding:0.2em;">依存 ↓</div>
+<div style="flex:1 1 8em;min-width:0;border:1px solid #64748b;padding:0.7em;"><strong>S02</strong><br>ID管理</div>
+</div><p>依存先S02の認証が戻ってからS01の業務利用を検証する。S01の目標はMTPD 8時間、RTO 4時間、RPO 1時間であり、図は実際の復旧結果を示すものではない。</p></figure>
 <h2>復旧順序と分析記録をつくる</h2>
 <p>まきは業務責任者に、S01が停止した場合に何分・何時間ごとにどの影響が生じるか、どの情報を代替手段で渡せるかを尋ねる。データ所有者には、どの記録が復旧対象で、復旧後に整合性をどう確認するかを確認する。運用者にはバックアップや代替環境、復元の手順と実際の所要時間を聞く。</p>
 <p>S01の依存先であるS02の台帳にはMTPD 4時間、RTO 2時間、RPO 0.5時間と記載される。BIAの目標値を機械的に足したり、依存サービスだけを先に戻したと宣言したりせず、S01の利用者が認証できる状態までの経路を確認する。具体的な順序は担当者と業務所有者が演習で検証する。</p>
 <p>復旧計画には、責任者、連絡先、代替業務、必要なアクセス権、復旧判断の基準、データ検証、関係者への通知を含める。実際に目標を満たせないと判明したら、数値だけ書き換えて成功に見せず、能力不足のリスクと改善期限を権限者へ報告する。</p>
 <h2>理解度チェック</h2>
-<h3>第1問</h3><p>S01のRTOが4時間、RPOが1時間である。RPOの意味として最も適切なのはどれか。</p><ol type="A"><li>サービスを4時間以内に使えるようにする目標</li><li>障害後に許容するデータ損失の時間幅に関する目標</li><li>業務中断が最大8時間まで必ず安全という保証</li><li>復旧演習を1時間ごとに行う計画</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>これはRTOの説明。</li><li><strong>正しい：</strong>RPOはデータ復旧点と許容損失の時間幅を表す。</li><li><strong>誤り：</strong>MTPDの目安であり、安全の保証ではない。</li><li><strong>誤り：</strong>訓練頻度とは異なる。</li></ol></details>
-<h3>第2問</h3><p>S01のBIAで復旧計画に含めるべき視点として最も適切なのはどれか。</p><ol type="A"><li>ハードウェア価格だけで復旧順序を決める</li><li>依存先S02の状態を無視してS01の電源だけを入れる</li><li>業務影響、S01からS02への依存、復旧能力、目標を合わせて評価する</li><li>バックアップがあるため実演習は不要とする</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>資産価格だけでは業務上の優先順位を判断できない。</li><li><strong>誤り：</strong>認証依存を無視するとサービスを使える状態にできない。</li><li><strong>正しい：</strong>BIAと依存関係、能力を合わせて検討している。</li><li><strong>誤り：</strong>バックアップの整合性や復元時間は演習で確認する。</li></ol></details>
-<h3>第3問</h3><p>業務影響分析においてMTPDとRTOの関係を最も適切に説明しているものはどれか。</p><ol type="A"><li>MTPDは目標復旧時間で、RTOはデータ損失の許容幅である</li><li>両者は同じ値でなければならない</li><li>MTPDの値があれば、復旧能力や依存関係は確認しなくてよい</li><li>RTOはサービス回復の目標、MTPDは業務中断が許容できなくなる最大期間の目安であり、両者を整合させる</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>定義が入れ替わり、RPOも混同している。</li><li><strong>誤り：</strong>組織要件によって異なるが、通常は余裕を持たせる。</li><li><strong>誤り：</strong>目標値だけでは実現性を証明できない。</li><li><strong>正しい：</strong>概念と関係を正しく説明し、能力評価を前提にできる。</li></ol></details>
+<h3>第1問</h3><p>S01のRTOが4時間、RPOが1時間である。RPOの意味として最も適切なのはどれか。</p><ol type="A"><li>障害後、合意した業務機能を復旧させるまでに要する目標時間</li><li>障害後に許容するデータ損失の時間幅に関する目標</li><li>業務中断が許容範囲を超えるまでの最大期間を示す影響分析上の目安</li><li>復旧演習を1時間ごとに行う計画</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>これはRTOの説明。</li><li><strong>正しい：</strong>RPOはデータ復旧点と許容損失の時間幅を表す。</li><li><strong>誤り：</strong>MTPDの目安であり、安全の保証ではない。</li><li><strong>誤り：</strong>訓練頻度とは異なる。</li></ol></details>
+<h3>第2問</h3><p>S01のBIAで復旧計画に含めるべき視点として最も適切なのはどれか。</p><ol type="A"><li>機器価格と交換時期を先に比較し、業務の優先度は技術担当が後で決める</li><li>依存先S02の復旧は独立作業として扱い、S01が起動すれば復旧と判定する</li><li>業務影響、依存関係、復旧能力と各目標を合わせて順序と実現性を評価する</li><li>バックアップ媒体の有無を確認し、復元時間や業務の再開条件は省略する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>資産価格だけでは業務上の優先順位を判断できない。</li><li><strong>誤り：</strong>認証依存を無視するとサービスを使える状態にできない。</li><li><strong>正しい：</strong>BIAと依存関係、能力を合わせて検討している。</li><li><strong>誤り：</strong>バックアップの整合性や復元時間は演習で確認する。</li></ol></details>
+<h3>第3問</h3><p>業務影響分析においてMTPDとRTOの関係を最も適切に説明しているものはどれか。</p><ol type="A"><li>RTOはデータ損失の許容幅、MTPDはサービスの復旧目標時間を示す</li><li>二つは同じ時間を指定する別名であり、別々に設定する必要はない</li><li>MTPDを定めれば、復旧能力や依存関係の検証は計画に含めなくてよい</li><li>RTOはサービス回復目標、MTPDは業務中断の許容上限の目安で、能力と整合させる</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>定義が入れ替わり、RPOも混同している。</li><li><strong>誤り：</strong>組織要件によって異なるが、通常は余裕を持たせる。</li><li><strong>誤り：</strong>目標値だけでは実現性を証明できない。</li><li><strong>正しい：</strong>概念と関係を正しく説明し、能力評価を前提にできる。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RTOやRPOは数字だけでなく、どの業務と依存関係を復旧させるかを表しているんですね。</p></div></div>
