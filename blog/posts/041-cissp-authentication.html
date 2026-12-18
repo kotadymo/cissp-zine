@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 041
+Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パスワードだけで本人だといえますか？【041】
+ファイル名: 041-cissp-authentication.html
+パーマリンク: 041-cissp-authentication
+検索向け説明文: 多要素認証の要素カテゴリ、パスキー、本人確認、回復手順を解説します。認証強度は操作のリスクと利用者の条件を考慮して決めます。 CISSPのExam Outline 5.2, 5.6に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, MFA, パスキー
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+対応ドメイン: Domain 5 / 5.2, 5.6（2024年版・2027年版）
+対応学習項目: Domain 5 / 5.2, 5.6
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 次の現地任務では、連絡先の登録、機密情報の承認、一般的な社内ポータルなど、影響の異なるシス
+アイキャッチ予定: cissp/images/cissp-041.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>パスワードだけで本人だといえますか？</strong> MFA、パスキー、本人確認の違いを理解し、操作の影響と利用者の条件に応じた認証強度を考えます。登録、紛失、回復まで含むライフサイクルを確認します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>次の現地任務では、連絡先の登録、機密情報の承認、一般的な社内ポータルなど、影響の異なるシステムを同じログイン方式で使う案が出ている。パスワードを定期変更するだけで十分だと考える担当者もいれば、すべての場面に強い生体認証を必須にすべきだという意見もある。まきはアカウントのリスクと利用条件に応じた認証強度を比較する。</p>
+<p>候補の認証方式には、フィッシング耐性や回復手段の違いがある。まきは方式の決定・展開済みという記載を避け、登録時の本人確認、端末喪失、代替認証器、回復後の失効を比較する質問を作った。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機密情報の承認と一般ポータルでは、失敗時の影響が違います。要素の数だけでなく、盗難・フィッシングへの耐性や回復の弱さを考えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>パスワードとPINはいずれも知識要素として扱われ、二つを並べても要素カテゴリが増えるわけではない。パスキーも登録・同期・端末・失効と回復を含むライフサイクル管理が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生体認証を一律に強制するのではなく、アクセシビリティと予備の認証器を含む運用を比較して、リスクごとの要件案を作ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>本人確認はアカウント発行時の身元確認、認証は利用時の主張検証だ。どちらも回復窓口を弱点にしないよう、証拠・承認・通知を整えよう。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>認証要素とMFA</h3>
+<p>認証要素は典型的に、本人が知っているもの（パスワードやPIN）、本人が持つもの（端末、ハードウェア認証器）、本人の生体的特徴のように分類される。多要素認証（MFA）は異なる要素カテゴリを二つ以上用いる。パスワードと同じ端末に表示される追加コードのように、要素が形式上別でも侵害・紛失の影響が重なる場合はリスクを評価する。
+
+複数のパスワードを要求しても、同じ「知識」要素を二つ使うだけでMFAとはいえない。認証強度は要素の数だけではなく、盗難耐性、フィッシング耐性、回復手順、端末の保護、チャネルの信頼性、利用者の状況を含めて考える。高い保証が必要な場面では、本人確認のプロセスとログイン時の認証を分けて設計する。</p>
+<h3>パスキーと公開鍵認証</h3>
+<p>パスキーはFIDO認証の公開鍵暗号方式を使う認証情報であり、サービスごとに異なる公開鍵・秘密鍵の組を使ってログインを行う。秘密鍵は認証器やプラットフォームの保護下にあり、一般に利用者が共有秘密のパスワードをサーバへ送る仕組みとは異なる。実装・同期方式・回復方法はサービスによって差があるので、導入する環境の仕様を確認する。
+
+フィッシングへの耐性を高める設計が可能でも、端末の安全性、アカウント回復、同期、登録時の本人確認、紛失後の失効を管理する必要がある。利用者が新しい認証器を登録するとき、既存の強い認証や承認済みサポート手順を要求する。生体認証は端末内のローカル確認に使われることが多く、サーバへ生体情報そのものを送ることと同じではない。</p>
+<h3>適応型認証とリスク判断</h3>
+<p>認証システムは、アクセスする資産の機密度、利用端末の状態、場所や時間、要求操作、異常兆候などに基づき、追加認証やアクセス制限を求める場合がある。これを適応型・リスクベースの認証として説明することがある。判断モデルは誤検知や見逃しがあり、属性の取得・利用に関するプライバシー影響も考慮する。
+
+認証の摩擦を増やしすぎると、利用者が回避行動を取ったり、支援窓口が過剰な本人確認例外を発行したりする恐れがある。一方、リスクが高い操作に弱い要素を一律に適用すれば重要情報が危険にさらされる。業務所有者が必要な保証水準と障害時の代替を定め、セキュリティ担当が脅威とコストの根拠を示す。</p>
+<h3>本人確認・認証・回復</h3>
+<p>本人確認（identity proofing）は、アカウントを発行する前に申請者の身元や資格を確認するプロセスで、認証とは目的が異なる。確認手段は本人がいる場所、法域、対象となるアカウントの保証レベルに応じて選ぶ。公的IDの確認、組織の職員記録、管理者の承認など、利用可能な証拠と適用条件を明示する。
+
+アカウント回復は攻撃者が認証を弱める経路になり得るため、忘れたパスワードをリセットする手順、認証器を紛失した場合、新端末への移行時にどの証拠を必要とするか決める。問い合わせ窓口が本人の申告だけで強い認証を解除しないよう、承認者、証跡、二者確認、通知、回復後の監視を整備する。</p>
+<h3>パスキーの耐性と回復経路を一緒に見る</h3><p>パスキーはサービス側の公開鍵と利用者側の秘密鍵を使う公開鍵認証で、適切に実装されると認証情報を偽サイトへ入力させるフィッシングを抑えやすい。利用者確認に生体認証や端末PINを使う場合、それは認証器上の操作であり、組織が二つの独立した要素を常に観測しているという意味ではない。同期型か端末に結び付くか、端末ロック、予備認証器、登録・回復の本人確認、失効、アカウント乗っ取り通知を採用サービスで検証する。NIST SP 800-63B-4の認証要件と<a href="https://fidoalliance.org/passkeys/">FIDO Allianceのパスキー情報</a>を参照し、製品名や「生体対応」という表示だけで保証水準を断定しない。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">要素</th><td>知識・所持・生体のカテゴリを区別し、独立性を評価。</td></tr><tr><th scope="row">強度</th><td>資産・操作のリスク、フィッシング耐性、回復手順、端末状態を考慮。</td></tr><tr><th scope="row">運用</th><td>登録・失効・紛失・サポート回復と利用者の負担を検証。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきはアカウントごとの影響度、利用場所、端末、本人確認の根拠を一覧にし、機密情報の承認にはフィッシング耐性を考慮した認証を候補にした。生体認証を一律に強制するのではなく、利用者のアクセシビリティ、予備認証器、復旧手順も比較する。具体的な保証要件は資産所有者が決めるため、設計案と残るリスクを提示した。</p>
+<p>試行案では、登録、端末・認証器の紛失、予備認証器、回復後の失効を、承認済み端末と利用者で確認する。アクセシビリティとサポート能力を評価してから適用範囲を広げ、必要な保証水準は資産所有者の承認事項として残した。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>パスワードとPINの二つを要求する場合、一般に何が問題となるか。</p>
+<ol type="A"><li>どちらも知識要素であるため、それだけでは異なる要素カテゴリによるMFAにならない</li><li>パスワードは必ず所持要素である</li><li>PINを使えば本人確認は完了する</li><li>二つの要素なら回復手順の評価は不要</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>MFAは異なる要素カテゴリを組み合わせる。</li><li><strong>誤り：</strong>パスワードは知識要素。</li><li><strong>誤り：</strong>PINは認証要素の一つであり身元確認を代替しない。</li><li><strong>誤り：</strong>回復は重要な攻撃経路である。</li></ol></details>
+<h3>第2問</h3>
+<p>パスキーに関する説明として最も適切なものはどれか。</p>
+<ol type="A"><li>生体情報が必ずサービス提供者へ送信される</li><li>パスキーはすべてのサービスで同一の共有パスワードを使う</li><li>パスキーならアカウント回復を設計しなくてよい</li><li>サービスごとの公開鍵認証を利用し得るが、端末・登録・回復・失効の管理も必要</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>生体確認は端末内で行われる実装もある。</li><li><strong>誤り：</strong>サービスごとの公開鍵方式で、共有秘密を送る方式ではない。</li><li><strong>誤り：</strong>回復と失効は必要。</li><li><strong>正しい：</strong>技術的な方式の利点とライフサイクル管理を両方見る。</li></ol></details>
+<h3>第3問</h3>
+<p>高リスク操作の認証方式を選ぶために最も適切な手順はどれか。</p>
+<ol type="A"><li>すべての利用者に同じ最大負担の方式を強制する</li><li>パスワード変更間隔だけで保証水準を決める</li><li>操作の影響、利用者・端末条件、回復とアクセシビリティを踏まえ保証要件を定める</li><li>認証を強化することで認可審査も省く</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>業務負担や代替手段を考慮していない。</li><li><strong>誤り：</strong>変更間隔だけでは認証の盗難耐性を評価できない。</li><li><strong>正しい：</strong>リスクと利用環境を踏まえて必要な強度を決める。</li><li><strong>誤り：</strong>本人確認とアクセス権限は別の管理である。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>MFA、知識・所持・生体、パスキー、認証強度、本人確認を、目的・境界・証拠の順に整理できました。本人確認の強さを決めても、認証後のセッションをどう守り、終わらせるかが続きます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「ログインした後も安全ですか？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4: Authentication and Authenticator Management</a></li><li><a href="https://fidoalliance.org/passkeys/">FIDO Alliance: Passkeys</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/63/a/4/final">NIST SP 800-63A-4: Identity Proofing and Enrollment</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

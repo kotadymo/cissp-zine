@@ -1,0 +1,82 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 065
+Bloggerタイトル: 【CISSP】取得ソフトウェアのセキュリティ審査｜購入したソフトも安全性を確認しよう！【065】
+ファイル名: 065-cissp-software-acquisition.html
+パーマリンク: 065-cissp-software-acquisition
+検索向け説明文: COTS、OSS、委託・SaaSの供給連鎖を評価し、契約、SBOM、保守、継続監視と終了条件を考えます。
+ラベル: CISSP, 情報セキュリティ, サプライチェーン, SCRM, SBOM, 委託管理
+対応ドメイン: D8 Software Development Security（2024・2027）、D1 Security Governance and Risk Management（2027）
+対応学習項目: 8.4, 1.11（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: 供給者審査の証拠と未解決条件を確認する会議
+-->
+<article class="cissp-series-article">
+<p><strong>購入したソフトウェアなら、製造元が安全性を保証してくれるのでしょうか。</strong>自社開発以外のソフトウェアにも、部品、保守、契約、運用、終了時のリスクがあります。供給者の審査を、納入時の書類確認だけで終わらせない方法を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>更新版を受け取ったが審査は未完了</h2>
+<p>支援局は任務支援システムS03に使うソフトウェアの更新を検討している。供給者SUP01は、更新を適用すれば保守が容易になり、新しい機能も使えると説明した。契約案と部品一覧は提出されたが、更新の署名と検証方法、脆弱性への連絡期限、サポート終了時の移行支援は資料の追加確認中だった。</p>
+<p>まきが台帳を確認すると、SUP01のレビュー状態は「pending」、関連リスクR03も「open」と記録されている。書類が届いたことは、審査の完了や受入れ承認を意味しない。更新を急ぐ運用担当者は、保守期限が近いと伝えた。システムを古いまま使う危険と、証拠不足の更新を導入する危険の両方を検討する必要がある。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>有名な供給者の製品ですから、契約に従って更新を入れれば大丈夫だと思っていました。契約だけで技術や運用の確認は不要になりますか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>契約は責任、通知、保守、監査、退出などの条件を定める重要な統制だが、実装や履行の証拠を自動で生み出すものではない。提供形態と業務リスクに合わせて確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>供給者が出した証明書を一つ確認して終わり、ではなく、サービスが続く間の変更や障害も見ないといけないのですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。重要な機能が止まった場合の代替策や、契約終了後のデータ返却・消去も含め、調達から終了まで責任を定める必要がある。</p></div></div>
+</div>
+<h2>取得する形態によって確認の焦点が変わる</h2>
+<p>市販ソフトウェア（COTS）、オープンソース（OSS）、開発委託、サービスとしてのソフトウェア（SaaS）は、調達・運用の形が異なる。COTSでは製品の更新、サポート期間、設定、ライセンスを確認する。OSSではライセンスと依存部品、保守者や脆弱性対応の状況、組織内での利用方法に注意する。委託開発では要求・受入条件、知的財産、ソースや成果物の引渡し、変更管理を定める。SaaSでは提供者の統制だけでなく、利用者側の設定、ID、データ取扱い、連携、契約上の役割分担が重要になる。</p>
+<p>サプライチェーンリスク管理（SCRM）は、製品やサービスの設計、開発、流通、提供、保守に関わる組織と依存関係に伴うリスクを組織的に扱う。リスクの重大性は供給者の知名度だけでは決まらない。扱う情報、サービスの重要度、代替可能性、依存する下請け、地理・法域、変更頻度、障害時の影響、契約条件などから評価する。</p>
+<p>供給者審査は調達前だけで完了しない。契約・合意では、責任境界、セキュリティ要求、インシデント通知、更新・脆弱性対応、データの保管場所と利用条件、監査・保証の範囲、可用性目標、サブプロセッサの扱い、バックアップ、変更通知、終了時の支援とデータ処理を明確にする。利用期間中は、重要な前提変更、評価資料、サービス報告、インシデント、改善状況を見直す。</p>
+<p>ソフトウェア部品表（SBOM）は、成果物が含むソフトウェア部品の把握を支援する。SBOMがあっても、部品が完全に特定されたこと、使い方が安全であること、脆弱性がないこと、供給者が対応を続けることまでは保証しない。フォーマットや版、生成主体、対象の成果物、更新時点を確認し、自組織の資産台帳や脆弱性対応の流れに結び付ける。</p>
+<p>セキュリティ保証資料も範囲を確認する。独立監査や認証があっても、評価対象、期間、拠点、除外事項、前提条件が自分たちの利用条件に合うとは限らない。証明書の有効期限と対象サービスを確かめ、必要な場合は追加証拠や補完統制を求める。供給者が「安全」と述べたことは、受け手がリスクを評価する責任をなくさない。</p>
+<h2>SUP01の審査を具体化する</h2>
+<p>まきはSUP01の資料を、受入可否を決めるための条件と追加証拠に分けて整理した。更新の出所と署名検証、サポート期間、障害時連絡、脆弱性修正、使用する下請け、S03とのデータ連携、更新の試験方法を確認項目に置く。台帳上のレビュー状態は引き続きpendingであり、審査が完了するまでは承認済みとして扱わない。</p>
+<div class="table-scroll"><table><caption>購入・委託ソフトウェアの審査表</caption><thead><tr><th scope="col">観点</th><th scope="col">確認する証拠</th><th scope="col">証拠だけで結論できないこと</th></tr></thead><tbody><tr><th scope="row">提供元・依存関係</th><td>供給者、下請け、SBOM、更新経路</td><td>全依存部品の安全性・将来の対応</td></tr><tr><th scope="row">契約・法務</th><td>データ利用、通知、監査範囲、責任、終了条件</td><td>契約文言どおりの運用実績</td></tr><tr><th scope="row">運用・保守</th><td>サポート期間、脆弱性対応、復旧、連絡体制</td><td>障害時の完全な可用性</td></tr><tr><th scope="row">受入れ</th><td>版の特定、検証、設定、所有者の承認</td><td>全てのリスクが消えたこと</td></tr></tbody></table></div>
+<p>緊急性が高い場合も、審査そのものをなかったことにしない。現在の版に残るリスク、更新の未確認条件、代替運用、期限と影響を比較し、必要な責任者へ提示する。承認された暫定措置があるなら、対象・範囲・期間・監視・見直し日を記録する。セキュリティ担当者やAIが、供給者の採用やリスク受容を独断で決めてはいけない。</p>
+<p>調達の終わりも計画する。供給者を切り替える時にデータを標準形式で移せるか、アカウントや鍵を失効できるか、バックアップをどのように扱うか、複製・ログ・一時ファイルが残らないことをどう確認するかを確認する。契約終了後も法的保留や保持義務がある場合があるため、データ消去の範囲と証跡は法務・資産所有者の判断と整合させる。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>SBOMの役割として最も適切な説明はどれか。</p>
+<ol type="A">
+<li>含まれるソフトウェア部品を識別し、影響範囲の調査を助ける</li>
+<li>供給者の審査を自動で承認する</li>
+<li>全ての部品が安全であることを保証する</li>
+<li>契約や保守条件を代替する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>部品の把握は脆弱性・依存関係の対応に役立つ。</li>
+<li><strong>誤り：</strong>承認は組織の権限者が証拠とリスクを基に行う。</li>
+<li><strong>誤り：</strong>一覧は安全性や無脆弱性の保証ではない。</li>
+<li><strong>誤り：</strong>契約・保守の責任は別に定める。</li>
+</ol></details>
+<h3>第2問</h3><p>SaaSの保証報告書を受け取った。自組織に適用できるかを判断する上で重要なのはどれか。</p>
+<ol type="A">
+<li>評価範囲、期間、除外事項、サービスと利用条件の一致を確認する</li>
+<li>報告書を受け取った日をそのまま審査完了日とする</li>
+<li>表紙に有名な監査法人名があるかだけを見る</li>
+<li>自組織の設定責任をすべて提供者へ移す</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>報告書の保証範囲が実際の利用に及ぶか確認する。</li>
+<li><strong>誤り：</strong>適用性と証拠を評価する必要がある。</li>
+<li><strong>誤り：</strong>発行者の名前だけでは対象範囲を判断できない。</li>
+<li><strong>誤り：</strong>利用者側に残る責任もある。</li>
+</ol></details>
+<h3>第3問</h3><p>SUP01は更新資料を提出したが、契約・技術条件の確認は完了していない。最も適切な対応はどれか。</p>
+<ol type="A">
+<li>供給者の評判だけで全ての条件を満たしたとみなす</li>
+<li>未解決条件と運用リスクを整理し、必要な責任者へ提示して承認または追加確認を判断する</li>
+<li>すべての供給者接続を恒久的に遮断する</li>
+<li>資料が届いたので承認済みへ変更する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
+<li><strong>誤り：</strong>評判は個別の契約・技術条件の証拠ではない。</li>
+<li><strong>正しい：</strong>pendingの状態を保ち、証拠に基づく権限者判断につなげる。</li>
+<li><strong>誤り：</strong>業務影響や代替策を評価していない。</li>
+<li><strong>誤り：</strong>提出と審査完了・承認は異なる状態。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SUP01の資料は審査の材料で、承認ではありません。更新の技術、契約、運用、終了までをつないで確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、アプリの入力や出力をどう扱えば、予期しない値を危険な命令として処理しないか考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final">NIST SP 800-161 Rev. 1 Update 1, Cybersecurity Supply Chain Risk Management Practices</a></li><li><a href="https://www.ntia.gov/page/software-bill-materials">NTIA: Software Bill of Materials (SBOM)</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。供給者、契約、法域、サービスの具体的条件を確認してください。</p>
+</article>

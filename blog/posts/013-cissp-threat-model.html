@@ -1,0 +1,62 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 013
+Bloggerタイトル: 【CISSP】脅威モデリングと信頼境界｜設計図から危険を見つけよう！【013】
+ファイル名: 013-cissp-threat-model.html
+パーマリンク: 013-cissp-threat-model
+検索向け説明文: 新しい連絡サービスの設計会議を通して、資産、データフロー、信頼境界、STRIDE分類、対策候補を整理し、脅威モデルを設計改善に使う方法を学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 脅威モデリング・安全設計
+制作ステータス: 執筆・独立校閲・設問監査完了（93/100）・Blogger未投稿
+対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D3）
+対応学習項目: 2024 Outline 1.10, 3.1
+対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
+使用データ: 該当する共通ケース数値は未使用。架空の業務事例のみ
+アイキャッチ案: 抽象化されたデータフローと信頼境界を設計者と確認する場面。
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>システムの設計図は、攻撃者を想像するためだけのものでしょうか。</strong> 新しい連絡サービスの設計会議を通して、資産、データフロー、信頼境界、STRIDE分類、対策候補を整理し、脅威モデルを設計改善に使う方法を学びます。</p>
+<p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>設計レビューの前に描く一枚の図</h2>
+<p>オービット支援局では、新しい連絡支援サービスの要件整理が始まった。画面案や業務フローはできていたが、利用者、外部委託先、ID管理、保管領域の間でデータがどう動くかは一枚の図になっていない。セキュリティレビューの依頼には「ネットワークは安全にする」とだけ書かれていた。</p>
+<p>まきは、過去の指摘を思い出し、最も強い暗号を選べばよいと考えた。しかし設計の問題は暗号だけではない。誰が資料を作成し、誰が承認し、誰が受け取るのか。外部サービスとの接点や管理者の権限、バックアップの保存先はどこか。利用者の操作とシステム間通信が分からなければ、必要な保護を選べない。</p>
+<p>チームは業務担当と設計者を交え、資産、データの流れ、信頼境界、外部依存を抽象化して図にした。図の目的は危険な操作を説明することではなく、設計上の前提と防御要件を明らかにすることだ。未決事項はリスクとして記録し、設計の所有者が優先順位を判断する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>すべての接続を図にしたら複雑になりそうです。どこまで描けばいいですか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保護したい資産、主要な処理、データの移動、信頼境界、管理者・外部サービスの関係を、レビューに必要な粒度で表す。詳細が決まっていない部分は仮定として示そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>STRIDEは、見つかった脅威を優先順位順に並べる点数表ですか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>分類のための記憶補助として使えるが、点数や結論を自動で出すものではない。各脅威が現実の資産・設計・業務に該当するかを判断し、影響、可能性、既存統制で評価する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対策案も図と一緒に記録すれば、後で設計に反映されたか追えますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。脅威、要求、設計決定、検証項目を結ぶ。モデルを作っただけで安全が証明されたと思わず、変更後も見直そう。</p></div></div>
+</div>
+<h2>脅威モデリングの基本手順</h2>
+<p>脅威モデリング（threat modeling）は、システムや業務を構造化して、保護対象、信頼境界、想定される脅威、リスク、対策候補を体系的に考える活動である。初期設計や要求定義で行うと、対策を後付けするより選択肢が広い。変更、外部接続追加、認証方式変更、データ分類変更などでも更新する。モデルは実環境の完全な写しではなく、明示した前提の範囲で使う道具である。</p>
+<p>最初に目的と範囲を決める。業務目標、重要な情報・サービス、利用者、管理者、外部依存、対象外の要素、法令・契約上の要件、データ保持条件を確認する。次に、コンテキスト図やデータフロー図（DFD）を作り、主体、プロセス、データストア、データフロー、外部システムを描く。信頼境界は、主体や管理ドメインが変わり、認証・権限・管理責任が異なる箇所を示す。</p>
+<p>モデルの粒度は意思決定に必要な範囲に合わせる。攻撃手順を列挙したり、実在システムへ試行したりする必要はない。設計図の曖昧な箇所を可視化することで、未決のデータ保存先、責任分界、ログの保護、鍵の管理、障害時の代替などを質問できる。図の凡例、版、作成者、承認者、前提、更新日を記す。</p>
+<p>STRIDEは、Spoofing（なりすまし）、Tampering（改ざん）、Repudiation（否認）、Information Disclosure（情報開示）、Denial of Service（サービス妨害）、Elevation of Privilege（権限昇格）という脅威分類の頭字語である。各要素や境界に対して該当する可能性を問い、設計上の問題と必要な統制を検討する。すべてのシステムに六分類が等しく当てはまるわけではなく、STRIDE自体は発生可能性や影響を計算する公式ではない。</p>
+<p>発見した脅威候補は、資産と業務影響、発生可能性、既存統制、露出範囲、法令・安全への影響を基に優先する。検証可能な要件へ変換すると、例えば「承認された相手だけが分類済み文書を受け取る」「変更は認可と記録を伴う」「監査記録は保護された保管先に送る」といった設計・試験条件にできる。具体的な対策は環境とリスクに合わせて選ぶ。</p>
+<p>脅威モデリングの成果は、図、前提、脅威記録、評価、対策候補、決定事項、未解決事項、要求と検証項目の対応である。製品や実装が変われば脅威も変わる。レビュー担当は、対策が設計に取り込まれたか、実装後のテストで確認できるか、残余リスクが受容されているかを追跡する。リスク受容や法務判断はモデル作成者が独断で行わない。</p>
+<div class="table-scroll"><table><caption>抽象化したデータフローの例</caption><thead><tr><th>構成要素</th><th>データ・責任の移動</th><th>設計レビューの問い</th></tr></thead><tbody><tr><td>職員</td><td>認可された端末から依頼を登録</td><td>本人と任務上の役割をどう確認するか</td></tr><tr><td>S01連絡サービス</td><td>情報を処理し、権限に応じて表示</td><td>承認、変更記録、可用性はどう保つか</td></tr><tr><td>S02 ID管理</td><td>S01の認証を支援</td><td>依存障害や権限変更をどう扱うか</td></tr><tr><td>外部の連絡先</td><td>必要最小限の承認済み情報を受領</td><td>契約、信頼境界、記録・削除要件は何か</td></tr><tr><td>保管領域</td><td>業務記録・バックアップを保存</td><td>分類、暗号、鍵、保持、復旧責任は明確か</td></tr></tbody></table></div>
+<h2>モデルから対策候補と検証条件を導く</h2>
+<p>レビュー担当者は、図の各データフローに「分類」「送信元と受信先」「認証・認可の責任」「必要な完全性・可用性」「記録・保持条件」を付けた。信頼境界を越える箇所では、受領者の確認、暗号化、検証可能な変更記録、処理失敗時の扱いなどを候補として挙げる。適切な方式は設計・リスク評価を経て選ぶ。</p>
+<p>STRIDEの分類をきっかけに、権限の不適切な引継ぎ、承認後の変更、記録の欠落、過負荷時の優先順位などを検討した。危険の名前を列挙しただけで終わらず、どの要素・境界・業務影響に結び付くのかを書き添える。該当しない項目は理由を記録し、ただ埋めるために問題を作らない。</p>
+<p>対策候補ごとに、設計要求、所有者、実装担当、検証方法、未解決リスクを結ぶ。新しい接続先や保管方法が追加されたら、モデルの前提を確認して再レビューする。図が完成したことではなく、判断可能な条件が明らかになり、設計とテストへ引き継がれたことを成果とする。</p>
+<p>例えば図の「S01から承認済みの外部連絡先へ概要を送る」矢印では、まきたちは受領者を誰が承認するか、送信前に情報の範囲を誰が確認するか、変更や不達をどの記録で追えるかを問いにする。その回答を、権限テスト、送信記録の確認、障害時の連絡確認のような検証条件へ結ぶ。未決の受領先や責任者は「安全」と推測で埋めず、設計上の前提または未解決リスクとして所有者へ戻す。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>脅威モデリングを設計初期に実施する主な価値はどれか。</p><ol type="A"><li>実装前の構造や前提を見て、保護要求と対策の選択肢を検討できる</li><li>設計が完成した後は変更が不要になる</li><li>すべての将来の事故を予測して防止できる</li><li>リスクの受容を技術者が自動で決められる</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>設計上の課題を早期に見つけ、要件へ反映しやすい。</li><li><strong>誤り：</strong>モデルは変更や運用変化に合わせて更新が必要。</li><li><strong>誤り：</strong>モデルは前提に基づく分析で、すべての事象を予測できない。</li><li><strong>誤り：</strong>リスク受容は権限ある責任者の判断。</li></ol></details>
+<h3>第2問</h3><p>STRIDEの位置付けとして最も適切なのはどれか。</p><ol type="A"><li>組織の許容リスクを定める承認制度</li><li>発生可能性を自動計算する定量式</li><li>脅威候補を分類して検討を促す方法</li><li>暗号化方式の強度を比較する標準</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>承認制度ではない。</li><li><strong>誤り：</strong>自動計算式ではない。</li><li><strong>正しい：</strong>設計上の脅威候補を考える分類法。</li><li><strong>誤り：</strong>暗号強度評価の基準ではない。</li></ol></details>
+<h3>第3問</h3><p>設計レビューで外部委託サービスとの接続が見つかった。最も適切な次の作業はどれか。</p><ol type="A"><li>接続を図から隠し、スコープ外と記録する</li><li>データ、管理責任、信頼境界、契約条件を確認して対策候補を評価する</li><li>委託先が有名なら無条件に信頼する</li><li>調査前に実在のサービスへ無断で侵入テストを行う</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>図から除外するとリスクを見落とす。</li><li><strong>正しい：</strong>境界と責任を明確にし、承認・契約・保護要件を検討する。</li><li><strong>誤り：</strong>評判だけでは現在の管理状況や契約を確認できない。</li><li><strong>誤り：</strong>テストは権限と合意された範囲が必要。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計図は危険を断定するものではなく、前提と責任の抜けを見つけて検証可能な要求にする道具でした。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はシステムの境界の外にある取引先も含めて考える。調達と継続的な確認が鍵になるよ。</p></div></div>
+</div>
+<h2>参考資料</h2><ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP Threat Modeling Cheat Sheet</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 Rev. 1</a></li>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2027 English PDF（2027年4月15日適用）</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2024 English PDF（2024年4月15日適用）</a></li></ul><p>参照日：2026年12月17日。本文の項目番号は2024年4月15日適用版に対応します。2027年4月15日適用版の公式PDF全文も確認済みです。同版は8ドメイン・62サブドメイン番号を維持しますが、Domain 1はSecurity and Risk Management（16%）からSecurity Governance and Risk Management（13.6%）へ改称・比率変更され、一部の下位項目文言も更新されています。本稿では2024年版の対応番号を示し、2027年版で該当する変更は本文に反映しています。受験日に適用される版はISC2公式Outlineで確認してください。</p>
+</article>

@@ -6,8 +6,10 @@ Bloggerタイトル: 【CISSP】インシデント対応 検知・分析・封�
 パーマリンク: 057-cissp-incident-response
 検索向け説明文: 未確認の異常イベントを起点に、証拠保全、対応権限、業務影響、復旧と事後改善を状況判断として学びます。
 ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, インシデント対応, SOC, 証拠保全, NIST CSF
-ステータス: P2代表試作第1稿・独立校閲待ち・Blogger未投稿
-対応学習項目: 7.6（2024年版）
+制作ステータス: 執筆・独立校閲・設問監査完了（92/100）・Blogger未投稿
+対応ドメイン: Domain 7: Security Operations
+対応学習項目: 7.6（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
 使用データ: data/events.csv（EV03）、data/evidence.csv（E03）、data/services.csv（S01）
 アイキャッチ案: 青い監視室で未確認アラートを検討する馬木まき。疑いと確認済みを分けた表示。
 アイキャッチ予定: cissp/images/cissp-057.webp（未生成）
@@ -61,7 +63,7 @@ Bloggerタイトル: 【CISSP】インシデント対応 検知・分析・封�
 
 <h2>理解度チェック</h2>
 <h3>第1問</h3><p>EV03は異常報告だが証拠の状態は未確認である。現時点で最も適切な記述はどれか。</p>
-<ol type="A"><li>情報漏えいが確定した</li><li>誤検知と確定した</li><li>異常が報告され、影響と原因を評価中である</li><li>対応の必要はない</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>漏えいを示す確定証拠がない。</li><li><strong>誤り：</strong>誤検知と判断する根拠もない。</li><li><strong>正しい：</strong>事実と不確実性を区別している。</li><li><strong>誤り：</strong>未確認でも評価と必要な対応が求められる。</li></ol></details>
+<ol type="A"><li>情報漏えいが確定した</li><li>誤検知と確定した</li><li>対応の必要はない</li><li>異常が報告され、影響と原因を評価中である</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>漏えいを示す確定証拠がない。</li><li><strong>誤り：</strong>誤検知と判断する根拠もない。</li><li><strong>誤り：</strong>未確認でも評価と必要な対応が求められる。</li><li><strong>正しい：</strong>事実と不確実性を区別している。</li></ol></details>
 <h3>第2問</h3><p>進行中の重大な危険があり、緊急措置が必要と判断された。担当者の適切な行動はどれか。</p>
 <ol type="A"><li>既定の権限と緊急手順に従い、必要な対応と記録を行う</li><li>証拠の全確認が終わるまで必ず何もしない</li><li>記録を残さずに独断で全サービスを停止する</li><li>公開SNSで未確認の原因を発表する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>安全・被害抑制と権限・証跡を両立する。</li><li><strong>誤り：</strong>必要な措置が遅れる可能性がある。</li><li><strong>誤り：</strong>範囲、権限、業務影響、記録を無視している。</li><li><strong>誤り：</strong>不正確な情報の外部公開は適切でない。</li></ol></details>
 <h3>第3問</h3><p>インシデントから復旧した後の最善の対応はどれか。</p>
@@ -74,6 +76,6 @@ Bloggerタイトル: 【CISSP】インシデント対応 検知・分析・封�
 <div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対応したつもりで別の障害を起こさないように、変更の判断と検証も学びます。</p></div></div>
 </div>
 
-<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（7.6）</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev.3 Incident Response</a></li><li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a></li></ul><p>参照日：2026年12月17日。試験範囲・規格・法令は適用時点を確認してください。</p>
+<h2>参考資料</h2><ul><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline（2024年4月15日適用版、7.6）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline（2027年4月15日適用版、7.6）</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev.3 Incident Response</a></li><li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a></li></ul><p>参照日：2026年12月17日。本文の項目番号は2024年4月15日適用版に対応し、2027年版の公式PDFでも対応項目を確認しています。受験日に適用される版を参照してください。</p>
 
 </article>

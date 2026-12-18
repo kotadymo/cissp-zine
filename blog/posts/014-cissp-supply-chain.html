@@ -1,0 +1,62 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 014
+Bloggerタイトル: 【CISSP】サプライチェーンリスク管理｜取引先の安全も私たちの任務です！【014】
+ファイル名: 014-cissp-supply-chain.html
+パーマリンク: 014-cissp-supply-chain
+検索向け説明文: 審査中の供給者SUP01を題材に、供給者リスク評価、SBOM、契約、SLA、真正性確認、導入前の承認と継続監視を学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, サプライチェーン・供給者管理
+制作ステータス: 執筆・独立校閲・設問監査完了（93/100）・Blogger未投稿
+対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D8）
+対応学習項目: 2024 Outline 1.11, 8.4
+対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
+使用データ: 該当する共通ケース数値は未使用。架空の業務事例のみ
+アイキャッチ案: 供給者評価票、SBOM、契約条項を比較する審査会。
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>取引先が安全だと言えば、委託した後の確認は不要でしょうか。</strong> 審査中の供給者SUP01を題材に、供給者リスク評価、SBOM、契約、SLA、真正性確認、導入前の承認と継続監視を学びます。</p>
+<p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>審査中のSUP01から届いた提案</h2>
+<p>支援局では、連絡サービスの運用支援を一部委託する案が検討されていた。候補のSUP01は、迅速な立ち上げと最新機能を提案したが、契約案には保存場所、再委託、インシデント通知、アクセス停止、監査協力、サービス終了時のデータ返却・削除が明確でない。サプライヤー資料にはコンポーネント一覧も添付されている。</p>
+<p>まきは一覧が提出されているなら、ソフトウェア構成と安全性も保証されたと考えた。支援ナビゲーターは、SBOMは構成要素の識別や脆弱性影響の調査を助けるが、すべての部品が安全である証明や供給者の運用能力の保証ではないと説明する。作成方法、版、網羅範囲、更新頻度、署名や真正性も確認が必要だ。</p>
+<p>調達責任者によると、SUP01は評価依頼を受けた段階で、承認済みの委託先ではない。まきは事実としてその状態を記録し、重要資産への接続やデータ提供を開始しないよう伝えた。サービス所有者、法務、調達、運用、セキュリティが契約条件とリスクを一緒に審査する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>委託先の管理策が整っていれば、私たちのリスクは委託先に移るのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>作業は外部に移せても、組織の責任や業務影響がすべてなくなるわけではない。委託先が担う役割、こちらが保持する統制、契約で分担する義務を確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SBOMがあれば脆弱な部品を全部検出できますか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>部品の識別情報が正確で、網羅され、更新されていれば影響調査を助ける。動作中の構成や設定、運用プロセスまでSBOMだけで確認できるわけではないよ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>契約で通知義務や監査協力を定めても、利用中の状態を見続ける必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのとおり。リスクは導入後も変わる。重要度に応じた継続監視、再評価、終了・代替計画まで用意しよう。</p></div></div>
+</div>
+<h2>サプライチェーンリスクをライフサイクルで管理する</h2>
+<p>サプライチェーンリスク管理（SCRM）は、製品・サービスの設計、開発、調達、配備、保守、運用、終了に関わる供給者や関係者から生じるリスクを、組織のリスク管理へ統合する活動である。直接の供給者だけでなく、下位の再委託先、ソフトウェア部品、運用拠点、更新経路、クラウド基盤、サポート要員などを考慮する。</p>
+<p>評価は供給者の規模や宣伝文句だけで判断しない。提供サービスの重要度、扱う情報、接続する資産、権限、停止時の代替性、法域、契約、脅威環境、供給元の依存度などから深さを決める。自己申告の質問票、独立評価、監査報告、認証、技術資料、事故履歴などはそれぞれ限界があり、証拠の対象範囲と鮮度を確認する。</p>
+<p>第三者評価の報告書も、表紙に供給者名があるだけでは十分とは限らない。対象サービス、評価期間、対象拠点・再委託先、除外事項、利用組織側に求められる補完統制を読み、SUP01が実際に提供するサービスへ当てはまるか確認する。条件が外れている場合、その資料は参考情報として扱い、追加の証拠や契約条件を求める。</p>
+<p>契約には、セキュリティ要求、利用目的とデータの範囲、サブプロセッサの事前通知・承認、アクセス制御、脆弱性・変更管理、事故通知、記録保持、監査協力、復旧水準、再委託、知的財産、保険・責任分担、契約終了時の返却・削除などを含めることがある。具体的な条項は法務と調達が法域・契約関係に応じて定める。SLAは可用性や応答などサービス条件を測るための合意であり、それだけで全ての安全要件や有効性を証明しない。</p>
+<p>ソフトウェア部品表（SBOM）は、製品やソフトウェアに含まれる構成要素と関係を識別するための情報である。既知の脆弱性や供給部品変更の影響調査、調達・保守の透明性を助ける。部品名、版、依存関係、作成者、生成時点、対象リリース、データ形式などの品質を確かめる。SBOMが存在しても、未登録依存、ビルド過程、悪意ある変更、設定不備がないことを保証しない。</p>
+<p>真正性確認では、受け取ったソフトウェアや更新が期待する供給元・版から来たか、改変されていないかを承認済みの方法で検証する。署名、検証可能な配布元、ビルド来歴、変更承認、ハッシュ参照などを組み合わせ得る。検証情報の保護や鍵管理も必要であり、検証に失敗した場合は導入を停止して適切な責任者へ連絡する。</p>
+<p>継続監視はリスクに応じて行う。契約更新、供給者や再委託先の変更、脆弱性情報、重大事故、サービス拠点の変更、所有権変更、財務や評判上の懸念などを再評価のトリガーにできる。契約上の権利、可搬性、データ返却・消去、代替運用、終了支援を事前に決めておけば、供給者を切り替える際の継続性と証拠保全を助ける。</p>
+<div class="table-scroll"><table><caption>供給者評価票に記録する項目</caption><thead><tr><th>評価軸</th><th>確認例</th><th>状態</th></tr></thead><tbody><tr><td>業務・データ</td><td>サービス重要度、情報分類、利用目的、保存場所</td><td>必要性と範囲を所有者が確認</td></tr><tr><td>アクセス・運用</td><td>権限、サポート、脆弱性・変更・障害管理</td><td>証拠の対象範囲を審査</td></tr><tr><td>供給連鎖</td><td>再委託先、SBOM、更新・ビルド来歴</td><td>完全性や鮮度を検証</td></tr><tr><td>契約・継続性</td><td>通知、SLA、監査、終了・削除、代替策</td><td>法務・調達と条件を合意</td></tr><tr><td>承認</td><td>残余リスク、期限、責任者</td><td>SUP01は審査中、未承認</td></tr></tbody></table></div>
+<h2>SUP01の評価票と承認状態を保つ</h2>
+<p>まきは、依頼されたデータ、必要な機能、接続先、サポート担当、再委託先、運用場所を整理した。セキュリティ資料は質問票の回答だけでなく、更新日時、適用するサービス範囲、第三者保証報告の対象、例外事項を確認する。SUP01の評価は開始済みだが、承認条件を満たしたかはまだ決まっていない。</p>
+<p>SBOMについては、対象リリースと生成時点、使用形式、依存関係の網羅性、署名や改変検証、更新時の受領方法を尋ねる。既知の部品情報と脆弱性情報を照合しても、脆弱性の存在だけで実際の影響を断定せず、構成・使用条件・緩和策を技術担当が評価する。</p>
+<p>委員会は必要な証拠を確認し、接続範囲、データの最小化、再委託条件、事故通知、SLA、終了時のデータ返却・消去、継続監視を検討する。承認前は機微情報の本番提供や権限付与を行わない。契約締結後も評価を閉じず、変更とリスクのトリガーを追跡する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>SBOMの役割を最も適切に説明しているものはどれか。</p><ol type="A"><li>製品内の部品情報を示し、影響調査や保守を助ける</li><li>すべての部品が安全であることを自動保証する</li><li>供給者の契約上の責任を置き換える</li><li>利用中の設定と運用状態を完全に示す</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>構成部品の可視化を助けるが、品質・網羅範囲の確認が必要。</li><li><strong>誤り：</strong>SBOMは安全性の認証ではない。</li><li><strong>誤り：</strong>契約や責任分担を置き換えない。</li><li><strong>誤り：</strong>実環境の設定や運用は別途評価する。</li></ol></details>
+<h3>第2問</h3><p>供給者評価に関する適切な進め方はどれか。</p><ol type="A"><li>会社の知名度が高ければ審査を省略する</li><li>契約締結後は変化があっても評価を更新しない</li><li>重要度や扱うデータに応じて証拠を確認し、利用中もリスクを監視する</li><li>SLAがあれば安全面の条件は全て満たされる</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>知名度は個別の管理策やサービスを証明しない。</li><li><strong>誤り：</strong>状態変化や新たなリスクに応じた見直しが必要。</li><li><strong>正しい：</strong>リスクに比例した評価と継続監視を組み合わせる。</li><li><strong>誤り：</strong>SLAはサービス条件の一部であり、包括的な安全保証ではない。</li></ol></details>
+<h3>第3問</h3><p>SUP01がセキュリティ審査中である。最も適切な扱いはどれか。</p><ol type="A"><li>審査中なので、承認済み委託先として本番資料を提供する</li><li>承認状態を未承認と記録し、必要な証拠・契約条件・リスク判断が完了するまで本番接続を保留する</li><li>SBOM受領をもって全ての審査完了とする</li><li>評価を進めず、無期限に候補として運用する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>審査中と承認済みは状態が違う。</li><li><strong>正しい：</strong>状態を正確に保ち、承認条件が揃うまで本番利用を控える。</li><li><strong>誤り：</strong>SBOMは評価の一要素に過ぎない。</li><li><strong>誤り：</strong>意思決定を先送りし続け、責任や期限が不明になる。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>供給者を使う時も、私たちの資産と説明責任は残ります。審査中の状態を崩さず、契約・技術・運用の証拠を一緒に確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は人がどうすればその仕組みを正しく使えるか、教育と訓練の効果を考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1-upd1.pdf">NIST SP 800-161 Rev. 1, Update 1, Cybersecurity Supply Chain Risk Management Practices</a></li>
+<li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a></li>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2027 English PDF（2027年4月15日適用）</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2024 English PDF（2024年4月15日適用）</a></li></ul><p>参照日：2026年12月17日。本文の項目番号は2024年4月15日適用版に対応します。2027年4月15日適用版の公式PDF全文も確認済みです。同版は8ドメイン・62サブドメイン番号を維持しますが、Domain 1はSecurity and Risk Management（16%）からSecurity Governance and Risk Management（13.6%）へ改称・比率変更され、一部の下位項目文言も更新されています。本稿では2024年版の対応番号を示し、2027年版で該当する変更は本文に反映しています。受験日に適用される版はISC2公式Outlineで確認してください。</p>
+</article>

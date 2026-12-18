@@ -1,0 +1,67 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 029
+Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても安心できない？【029】
+ファイル名: 029-cissp-crypto-risk.html
+パーマリンク: 029-cissp-crypto-risk
+検索向け説明文: サイドチャネル、中間者、認証情報保護、ランサムウェアなどを例に、暗号の実装・運用リスクと防御策を学びます。
+ラベル: CISSP, 情報セキュリティ, 暗号, サイドチャネル, 中間者攻撃, ランサムウェア
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.7; 2027 Exam Outline 3.7 (effective 2027-04-15)
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+-->
+<article class="cissp-series-article">
+<p><strong>強い暗号アルゴリズムを使っているのに、なぜ情報が危険にさらされるのでしょうか。</strong> 暗号解析、実装上の欠陥、サイドチャネル、中間者、認証情報、ランサムウェアを、防御の設計と判断の視点から学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>暗号レビューで見つかった疑問</h2>
+<p>支援局の技術レビューでは、連絡データに標準的な暗号ライブラリを使う設計が確認された。設計書には「強度の高い暗号を採用」とある一方、古い互換設定を許可する理由、鍵を読み取れる運用者、証明書の検証動作、端末のロック方針が別々の資料に分かれていた。</p>
+<p>まきは、アルゴリズムの名前が正しいなら暗号化した情報は安全だと考えかけた。しかし、端末で平文を表示したままなら画面やメモリから情報が見える。秘密鍵が漏れたり、通信相手の身元を確認しなかったりすれば、暗号処理自体が成功していても、相手やデータを取り違える可能性がある。</p>
+<p>チームはレビュー記録に「暗号の強さ」だけでなく、鍵、実装、プロトコル、端末、更新、利用者行動の確認項目を追加した。調査や検証は支局の承認済み環境に限定し、実在システムの侵入方法を教材化しないことも確認する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>規格に沿った暗号を使っても、秘密鍵を管理者全員が読める状態なら危険ですね。安全性はアルゴリズム一つで決まらない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。アルゴリズム、実装、鍵、プロトコル、端末と運用を分けて評価しよう。強い設計と正しい実装は別の確認事項だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>サイドチャネルは、暗号の計算結果ではなく、処理時間や電力など周辺の情報から秘密が推測されるリスクですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。対策は脅威モデルと実装に応じて評価する。利用環境の権限や物理的な保護も関係するため、アルゴリズムの更新だけでは解決しない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>中間者のリスクには、通信を暗号化するだけでなく、証明書と相手の検証が要ります。リンクの警告を無視させる運用も改めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい視点だ。発生した事実を示す証拠がない間は、疑いと確認済みの侵害を分けて報告しよう。問題を想定した演習も、許可範囲と安全を定めて実施する。</p></div></div>
+</div>
+<h2>暗号解析と実装リスクを分ける</h2>
+<p><strong>暗号解析（cryptanalysis）</strong>は、暗号方式や暗号化されたデータを研究し、その安全性の前提、限界、弱点を評価する分野である。CISSPの学習では、暗号の目的、設計上の性質、鍵長やアルゴリズムの選択が、脅威や標準の変化にどう関係するかを理解することが重要だ。組織の防御担当者は、専門的な暗号評価や標準化状況を参照し、独自の暗号方式を作ったり、許可なく実システムを試験したりしない。</p>
+<p>暗号の問題には複数の層がある。アルゴリズムや鍵長の選択が時代遅れである、モードやノンスの扱いが仕様に沿っていない、乱数が予測可能、鍵を用途間で使い回す、暗号化した後に平文を安全に扱えない、といった例だ。原因が異なるため、「アルゴリズムを強くする」だけで直るとは限らない。</p>
+<p><strong>実装上のリスク</strong>には、検証を省いた独自実装、ライブラリの誤用、初期化値や鍵の再利用、証明書検証の無効化、不適切なエラー処理、古い設定の許容などがある。標準ライブラリを使用する場合も、サポート状況、設定、バージョン、既知の欠陥、更新手続を管理する。テストでは正常系だけでなく、無効な入力、期限切れ証明書、鍵のローテーション、失効情報の取得失敗など、想定した状態を確認する。</p>
+<p><strong>サイドチャネル（side-channel）</strong>は、暗号演算の出力だけでなく、処理時間、電力消費、電磁的な放射、メモリやキャッシュの挙動、エラーメッセージといった副次的な情報が秘密を推測する手掛かりになり得る問題である。具体的な危険度は、攻撃者の位置や能力、機器、実装、鍵の価値によって異なる。一定時間処理、実装レビュー、専用ハードウェア、物理的保護、鍵の権限分離などが防御策候補となるが、それらの効果は脅威モデルに基づき評価する。</p>
+<p><strong>中間者（man-in-the-middle）</strong>は、通信の両端が相手を正しく確認できない場合に、通信経路の途中にいる存在が内容の盗み見や改変に関与するリスクを指す。暗号化された接続を使うだけでは、接続先の証明書や名前の検証が適切でなければ相手を誤認する可能性がある。安全なプロトコル、証明書検証、信頼ルートの管理、利用者への警告表示、鍵更新、通信経路の監視を組み合わせる。</p>
+<p>古い暗号設定への互換性を残す場合、暗号ダウングレードのリスクや、どの相手に例外を許すかを検討する。利用者に警告を回避させる手順が常態化すれば、正しい検証が行われなくなる。例外が業務上必要なら、対象、理由、期限、責任者、監視、廃止計画を記録する。</p>
+<p><strong>認証情報の保護</strong>には、パスワードやトークンの保存・送信、鍵の保管、セッション管理、リセット、失効、フィッシング耐性が関係する。認証に成功したことだけで、セッション中の全ての操作が許可されるわけではない。最小権限、追加認証が必要な高リスク操作、異常な利用の検知、短期トークンや失効処理などを、利便性とリスクに応じて設計する。秘密情報をコードやログ、共有文書へ露出させない。</p>
+<p><strong>ランサムウェア</strong>は、情報の可用性を損ない、復旧や金銭要求を伴う脅威の一つである。防御では、資産と脆弱性の管理、最小権限、多層防御、ネットワーク分離、メールや端末の保護、利用者教育、監視、保護されたバックアップ、事業継続・インシデント対応の演習が重要となる。バックアップがあるだけで復旧できるとは限らず、隔離、改ざん耐性、復元時間、データ損失、手順と連絡先を試験する。</p>
+<p>AIを含む情報処理では、モデルやデータの供給元、入力に含まれる機密情報、誤った出力の検証、権限の過大化、外部サービスとの接続を防御側から評価する。特定の脅威名だけを覚えるのではなく、信頼境界、入力・出力、意思決定への影響、監督と記録を整理する。モデルが提案した内容も、証拠と責任者による確認が必要だ。</p>
+<h2>レビューで確認する防御項目</h2>
+<div class="table-scroll"><table><caption>問題の層と防御の例</caption><thead><tr><th scope="col">リスクの層</th><th scope="col">問い</th><th scope="col">防御・確認例</th></tr></thead><tbody>
+<tr><th scope="row">方式・設定</th><td>標準と用途に合った暗号・鍵長か</td><td>暗号資産の棚卸し、承認済み設定、移行計画</td></tr>
+<tr><th scope="row">実装・依存関係</th><td>ライブラリ、乱数、更新は適切か</td><td>レビュー、テスト、脆弱性管理、更新記録</td></tr>
+<tr><th scope="row">通信相手</th><td>証明書と名前を検証しているか</td><td>信頼ルート、期限・失効、警告処理</td></tr>
+<tr><th scope="row">鍵・認証情報</th><td>誰がどの用途で使えるか</td><td>保護、最小権限、分離、ローテーション、失効</td></tr>
+<tr><th scope="row">端末・運用</th><td>平文、セッション、障害時の動きは適切か</td><td>端末保護、監視、バックアップ、演習</td></tr>
+</tbody></table></div>
+<p>まきは、レビューの指摘を「暗号が弱い」と一括りにせず、証拠に基づいて分類した。互換設定はシステム所有者が必要性を確認し、期限を決めて例外申請する。鍵保管の権限は複数役割に分け、鍵の更新と復旧をテストする。証明書検証はテスト環境で設定確認を行い、利用者教育の資料には警告を回避させない説明を追加する。</p>
+<p>異常ログが見つかっても、直ちに機密情報が漏えいしたと断定しない。調査範囲を承認し、証拠の保全と影響評価を行う。もしランサムウェアが疑われるなら、事業継続と人命・安全に配慮し、組織のインシデント手順に従って適切な担当へ連絡する。復旧後は技術だけでなく、権限、供給者、手順、訓練の改善を検討する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>暗号アルゴリズムを変更せずに機密性を損なう可能性がある実装上の問題はどれか。</p>
+<ol type="A"><li>通信内容を保護する標準ライブラリをサポート済み版で利用する</li><li>秘密鍵を広い範囲の運用者が読み出せ、用途も分離されていない</li><li>アクセス権限と鍵の利用記録を定期的に確認する</li><li>暗号資産の所有者と更新責任者を台帳に記録する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>適切に設定・保守された標準ライブラリの利用は防御策の一部である。</li><li><strong>正しい：</strong>鍵への過剰なアクセスや用途混在は、アルゴリズムの強さとは別のリスクとなる。</li><li><strong>誤り：</strong>権限と利用記録の確認は管理策となる。</li><li><strong>誤り：</strong>所有者・責任者の把握はライフサイクル管理を助ける。</li></ol></details>
+<h3>第2問</h3><p>証明書を使う暗号化通信で、相手の誤認を防ぐために重要な確認はどれか。</p>
+<ol type="A"><li>どの証明書でも同じルートを信頼するよう設定する</li><li>暗号化されているかだけ確認し、証明書警告は常に無視する</li><li>公開鍵を取得できたら通信相手の確認は不要とする</li><li>証明書チェーン、対象名、用途、有効性などを適切に検証する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>信頼ルートは組織のポリシーで管理する。</li><li><strong>誤り：</strong>暗号化は接続先の身元確認を自動で保証しない。</li><li><strong>誤り：</strong>公開鍵と通信相手との結び付きを確かめる必要がある。</li><li><strong>正しい：</strong>信頼できる相手・用途への対応を検証する必要がある。</li></ol></details>
+<h3>第3問</h3><p>ランサムウェアに備える支局の改善案として最も適切なのはどれか。</p>
+<ol type="A"><li>バックアップの有無だけを確認し、復元試験は省く</li><li>全ての端末を管理者権限で使い、復旧作業を速める</li><li>バックアップ保護、分離、復元試験、役割と連絡手順を含む準備を行う</li><li>検知後に証拠を消し、原因を確認せず通常運用へ戻す</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>復元できるかや目標時間を試験していない。</li><li><strong>誤り：</strong>権限の過大化が被害範囲を広げ得る。</li><li><strong>正しい：</strong>予防、復旧、組織対応の複数面を備え、実効性を確認できる。</li><li><strong>誤り：</strong>証拠保全と原因確認を損ない、再発防止を妨げる。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号の安全性は方式・実装・鍵・相手の検証・端末・運用の組み合わせで決まると分かりました。レビューの疑いは証拠で分類します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は通信ではなく施設自体を守る方法だ。データセンターの立地、電源、空調、防火、物理区画を業務要求から考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>技術的な強度だけでなく、環境と人の安全も設計の一部ですね。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.7）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines">NIST Cryptographic Standards and Guidelines</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。暗号・脆弱性・規制の最新状況を運用開始時に確認してください。</p>
+</article>

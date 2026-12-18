@@ -1,0 +1,63 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 008
+Bloggerタイトル: 【CISSP】調査・証拠保全・権限｜証拠を集めれば何をしてもいい？【008】
+ファイル名: 008-cissp-investigation.html
+パーマリンク: 008-cissp-investigation
+検索向け説明文: 不審報告を調査する際に、社内・規制・民事・刑事の目的や権限、プライバシー、証拠の保全と来歴をどのように確認するか学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 調査・証拠保全・インシデント対応
+制作ステータス: 執筆・独立校閲・設問監査完了（93/100）・Blogger未投稿
+対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D7）
+対応学習項目: 2024 Outline 1.5, 7.1
+対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
+使用データ: 該当する共通ケース数値は未使用。架空の業務事例のみ
+アイキャッチ案: 承認済みの証拠保全記録を確認し、範囲を決める初動会議。
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>疑わしいログを見つけたら、すぐに広くコピーしてよいのでしょうか。</strong> 不審報告を調査する際に、社内・規制・民事・刑事の目的や権限、プライバシー、証拠の保全と来歴をどのように確認するか学びます。</p>
+<p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>不審な報告、まだ始まっていない調査</h2>
+<p>支援局の監視担当から、任務支援サービスに不自然な記録があるという通知が届いた。通知には検知日時とサービス識別子があるが、事象の原因、情報へのアクセス、外部への送信は確認されていない。局長は事実を急いで知りたいと言い、別部門の職員は関連する利用者の端末を広く確認する案を出した。</p>
+<p>まきはすぐ全ログを取得して関係者へ配布すればよいと思った。しかし、ログには個人情報や機微な業務情報が含まれる可能性がある。目的や権限を定めずに収集すれば、証拠の真正性を損ねたり、プライバシーを侵害したりするおそれがある。調査の種類や法務関与も確認されていない。</p>
+<p>支援ナビゲーターは、まずインシデント対応と調査を切り分けるよう促した。安全確保や被害拡大の抑制が必要でも、証拠に触れる範囲、取得方法、保管先、保全担当を定める。組織は法務・人事・プライバシー・必要な公的機関と連携し、適法な権限の下で調査を進める。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>事実を急ぐ気持ちはあります。でも、全ログを複製してしまうと、調査の範囲を越えるかもしれません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>調査目的と権限、対象データ、扱える人、記録・保管の方法を先に確認しよう。状況の封じ込めは必要でも、無断で人の端末を調べる許可にはならない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ログの値を見て不審と感じても、侵害確定とは言えませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのとおり。検知結果、検証済みの事実、仮説、結論を分ける。証拠の取得時刻、取得者、保管・移送、アクセス、分析手順を記録し、元データを保護する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>刑事事件になるか、社内規律の調査になるかでも手続が違いますか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>目的や法域、権限によって必要な専門家や証拠基準は変わる。法務と調査責任者に相談し、必要なら公的機関との連携も定められた経路で進めよう。</p></div></div>
+</div>
+<h2>調査目的と証拠の品質を同時に守る</h2>
+<p>調査は、社内規則違反の確認、民事紛争、刑事事件、規制当局への報告、事故原因の分析など、目的によって必要な権限・専門性・証拠要件が異なる。複数の目的が並行する場合、情報の利用範囲や特権、通知義務、開示先に影響することがある。法域や組織規程を確認し、法務、プライバシー、人事、情報セキュリティ、公的機関などの役割を調整する。</p>
+<ul><li><strong>社内調査：</strong>組織の規則や雇用・契約上の責任、統制改善を確認する。職場データの調査にも権限、目的、プライバシー上の条件が必要。</li><li><strong>民事調査：</strong>紛争当事者の主張や損害に関する事実を扱う。訴訟や請求が予想される場合の保全・開示義務は、法務が手続と法域に沿って確認する。</li><li><strong>刑事調査：</strong>犯罪の疑いを公的な捜査機関が扱う。組織は適法な要請と権限を確認し、証拠の受渡しを定められた窓口で調整する。</li><li><strong>行政調査：</strong>行政機関が法令上の権限に基づいて事実を確認する場合がある。調査範囲や提出要請への対応は、法務と責任者が確認する。</li><li><strong>規制対応・調査：</strong>監督機関への通知、照会、検査など、業界や法令に応じた義務が関わる。行政手続と重なることもあるため、期限や提出範囲を個別に確認する。</li></ul><p>これらは互いに排他的な分類ではない。一つの事象について、社内の原因分析と規制当局への通知、民事上の保全が同時に必要になることもある。目的ごとの権限、利用範囲、保管・開示条件を整理し、同じ証拠を別目的へ無条件に流用しない。</p>
+<p>インシデント対応は、影響の把握、被害の抑制、復旧、関係者への連絡などを行う組織的な活動である。調査は、何が起きたか、どの範囲か、原因や責任は何かを証拠に基づき確認する作業を含む。対応を遅らせないための措置と、後の検証に必要な証拠の保全を調整する。証拠の取得を理由に人命や継続業務を危険にさらしてはいけない。</p>
+<p>証拠の来歴（chain of custody）は、証拠の識別、取得、保管、移送、アクセス、分析の経過を記録する考え方である。誰が、いつ、どの権限で、何を、どの手段で取得し、その後どう保管・移送したかを記録する。改ざん防止やアクセス制御、取得物の識別、時刻同期、検証可能なハッシュ値などを、適切な方法と組織手順で用いる。ハッシュが一致しても、最初の取得が適法だったことや内容が真実であることを単独では証明しない。</p>
+<p>データは必要最小限にし、原本または取得時点の状態を保護し、分析用の複製を使うことがある。具体的な方法は組織の承認済み手順と法的要件に従う。証拠へのアクセスは役割に限定し、保管・移送時の封印や記録、暗号化、監査を行う。時刻やシステム設定の信頼性、ログの欠落、保持期限、プライバシー上の制約も評価する。</p>
+<p>不審な通知、確認済みイベント、侵害の結論は状態が異なる。事象が未確認であれば「未確認」と書き、証拠が支える範囲を超えて漏えい・犯人・動機を断定しない。結論を変更する際は新たな証拠、分析者、承認、日付を追記し、以前の状態を消さずに履歴を残す。</p>
+<p>インタビューや従業員調査を行う場合、組織の規程、法的制約、労務・プライバシー保護、必要な通知、記録方法を確認する。調査担当者が関係当事者である場合は利益相反を管理する。権限外の監視、認証回避、無断のデータ取得、証拠の改変や破壊を行わず、認可された机上・フォレンジック手順を使う。</p>
+<div class="table-scroll"><table><caption>初期調査の記録に含める要素</caption><thead><tr><th>要素</th><th>記録例</th><th>注意点</th></tr></thead><tbody><tr><td>目的と権限</td><td>調査番号、依頼者、適用規程、承認者</td><td>目的外利用を防ぐ</td></tr><tr><td>対象と範囲</td><td>システム、期間、データ種別、除外範囲</td><td>必要最小限にする</td></tr><tr><td>取得と来歴</td><td>取得者、日時、方法、識別子、検証記録</td><td>手続と環境の限界を残す</td></tr><tr><td>保管とアクセス</td><td>保管場所、管理者、移送・閲覧履歴</td><td>改変・漏えいから保護する</td></tr><tr><td>状態と結論</td><td>検知・未確認・検証済み・結論の根拠</td><td>推測を事実と混同しない</td></tr></tbody></table></div>
+<h2>不審報告を安全に初動へつなぐ</h2>
+<p>まきは通知の原文と時刻、発信元、検知対象、証拠状態を記録し、未確認の事象としてインシデント責任者へ連絡した。現時点で漏えいを示す証拠がないことも明記する。人の安全や業務への影響があれば、定められた緊急連絡経路で業務責任者と連携する。</p>
+<p>調査責任者は法務とプライバシー担当に相談し、ログの種類、目的、期間、取得権限、分析担当、保管条件を決める。システム運用者は承認済み手順の範囲で証拠を保全し、分析者は複製を用いて結果と限界を記録する。幅広い従業員端末の収集は必要性と権限を確認するまで実施しない。</p>
+<p>会議でまきは、通知の識別子、検知時刻、発信元、現時点で分かる影響を一枚の初動記録にまとめ、未確認事項を別欄にした。調査責任者はその記録をもとに、保全対象と期間、担当者、保管先を権限ある手続で確定してから運用担当へ依頼する。これなら事実確認を止めずに、関係のない利用者データまで集めることを避けられる。侵害や漏えいの判定、外部への通知は、追加の証拠と責任者の判断が揃うまで未確定のまま残す。</p>
+<p>外部機関への連絡や規制当局への通知は、組織の方針と法的要件に従い、適切な権限者が法務等と協議して決定する。新しい証拠が得られたら状態を更新し、誰がどの根拠で結論を変えたか追跡できるようにする。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>不審なログ通知はあるが、侵害や情報漏えいは確認されていない。報告上の適切な表現はどれか。</p><ol type="A"><li>情報漏えいが確定した</li><li>特定の人物が犯人と判明した</li><li>不審な通知を受け、事象は未確認である</li><li>調査を始めないので通知自体を記録しない</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>証拠がない状態で確定と断定している。</li><li><strong>誤り：</strong>責任や犯人を示す証拠は提示されていない。</li><li><strong>正しい：</strong>現在の証拠状態を正確に表している。</li><li><strong>誤り：</strong>通知を記録しなければ初動や追跡が困難になる。</li></ol></details>
+<h3>第2問</h3><p>証拠の来歴記録が最も直接的に支えるものはどれか。</p><ol type="A"><li>証拠の取得・保管・移送・アクセスの経過を追跡すること</li><li>証拠に含まれるすべての内容が真実であること</li><li>調査目的にかかわらずデータを複製できること</li><li>調査担当者の権限を事後的に作り出すこと</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>来歴記録の主要な役割。</li><li><strong>誤り：</strong>来歴は内容の真実性を自動的に保証しない。</li><li><strong>誤り：</strong>取得範囲や目的の制限は別途必要。</li><li><strong>誤り：</strong>必要な権限は調査前に確認する。</li></ol></details>
+<h3>第3問</h3><p>社内の不審事象を調査する初期対応として最も適切なのはどれか。</p><ol type="A"><li>関連しそうな全職員の端末を許可なく調べる</li><li>目的、権限、対象範囲を確認し、承認済み手順で必要な証拠を保全する</li><li>ログの一部を削除し、誤解を避ける</li><li>疑いだけで外部に犯人名を公表する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>必要性や権限、プライバシーを無視する。</li><li><strong>正しい：</strong>目的・権限・範囲を確立し証拠を保全する。</li><li><strong>誤り：</strong>証拠を損ない調査を妨げる。</li><li><strong>誤り：</strong>証拠がなく、誤認や名誉・法的問題を生じさせる。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>証拠は集める量より、正当な権限で必要なものを正確に扱うことが大切なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。次回は、組織の方針、標準、手順、ガイドラインがどう役割分担するかを見ていこう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a></li>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2027 English PDF（2027年4月15日適用）</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2024 English PDF（2024年4月15日適用）</a></li></ul><p>参照日：2026年12月17日。本文の項目番号は2024年4月15日適用版に対応します。2027年4月15日適用版の公式PDF全文も確認済みです。同版は8ドメイン・62サブドメイン番号を維持しますが、Domain 1はSecurity and Risk Management（16%）からSecurity Governance and Risk Management（13.6%）へ改称・比率変更され、一部の下位項目文言も更新されています。本稿では2024年版の対応番号を示し、2027年版で該当する変更は本文に反映しています。受験日に適用される版はISC2公式Outlineで確認してください。</p>
+</article>

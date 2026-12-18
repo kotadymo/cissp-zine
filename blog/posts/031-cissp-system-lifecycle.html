@@ -1,0 +1,71 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 031
+Bloggerタイトル: 【CISSP】システムライフサイクル｜完成した後も設計は終わらない！【031】
+ファイル名: 031-cissp-system-lifecycle.html
+パーマリンク: 031-cissp-system-lifecycle
+検索向け説明文: セキュリティ要求、設計、実装、統合、検証・妥当性確認、移行、運用、廃止の審査ゲートを学びます。
+ラベル: CISSP, 情報セキュリティ, システムライフサイクル, V&V, セキュリティ設計
+対応ドメイン: D3 Security Architecture and Engineering; related: D8 8.1 (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.10, 8.1; 2027 Exam Outline 3.10, 8.1 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>機能が完成したシステムは、すぐに本番へ導入してよいでしょうか。</strong> 支援局の任務支援システムの導入審査を通じて、要求定義から廃止までのライフサイクルと、検証・妥当性確認（V&amp;V）を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>導入審査に足りない証拠</h2>
+<p>オービット支援局では、任務支援システムの次期版が機能試験を終え、本番導入の日程が提案された。デモでは利用者の検索、文書共有、承認操作が動作している。しかし、権限の例外、負荷時の可用性、復旧、記録保持、運用担当の教育については、確認記録が一部不足していた。</p>
+<p>プロジェクト担当者は「開発は完了した」と述べる。まきは、前回の施設設計で学んだ通り、構成要素が存在することと、事業の要求を満たすことを分けた。確認すべきなのは、利用者の必要性から導いた要求が設計と実装に反映され、試験され、運用できる状態かどうかである。</p>
+<p>支援ナビゲーターは、導入を一つの承認欄で決めるのではなく、要求、設計、統合、検証、移行、運用準備、廃止計画をつなぐ審査ゲートを示した。ゲートごとに必要な証拠、未解決事項、判断者を明確にすれば、作業の遅れを隠さず、リスクに応じた導入を検討できる。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能試験は完了しています。ですが、現場が使う条件や運用時の記録まで要求どおりか、独立して確認した証拠がありません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>「作ったものが仕様どおりか」と「利用者が必要とする問題を解決するか」を分けて確認しよう。検証と妥当性確認は関連するが、同じ問いではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>アクセス権の例外が残っているなら、導入前に所有者と期限を確認します。残るリスクを私が勝手に受容することもできません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。影響度、緩和策、期限、監視、撤回条件を示し、承認権を持つ責任者に判断してもらおう。重大な証拠欠落は未完了として記録する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>移行手順、旧システムへ戻す条件、利用者への説明、運用チームの訓練もゲートの対象ですね。稼働後に所有者が不明にならないようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>運用中の変更、脆弱性、契約、データ保持、最終的な廃止まで含めて計画しよう。ライフサイクルは本番投入で終わらない。</p></div></div>
+</div>
+<h2>ライフサイクルで要求を引き継ぐ</h2>
+<p>システム開発・調達のライフサイクル（system development life cycle、SDLC）は、組織の要求を把握し、システムの設計、構築・取得、試験、配備、運用、変更、廃止までを管理する流れである。手法はウォーターフォール、反復型、アジャイル、DevSecOpsなど組織や製品の事情で異なるが、セキュリティ要求を後工程へ丸投げしないという目的は共通する。</p>
+<p><strong>企画・要求定義</strong>では、業務目標、利用者、情報資産、分類、法令・契約、脅威、リスク許容度、可用性や安全要求を明確にする。機能要件だけでなく、認証、認可、監査、復旧、データ保持、プライバシーなどの非機能要件も定める。要求は誰が所有し、どの条件で変更するかを記録する。</p>
+<p><strong>設計</strong>では、要求をアーキテクチャ、データフロー、信頼境界、権限、暗号、監視、バックアップ、運用手順に対応させる。脅威モデリングや設計レビューは、変更が比較的容易な段階で問題を発見する方法の一つである。設計決定と代替案、残余リスク、承認者を記録し、作り込みを始める前に重大な疑問を解消する。</p>
+<p><strong>実装・取得</strong>では、安全な開発基準、レビュー、構成管理、依存関係の管理、供給者の評価、秘密情報の保護、変更記録を用いる。外部から製品やサービスを調達する場合は、組織がコードを直接書かなくても、要求・契約・設定・受け入れ・監視の責任を担う。開発者の役割と承認権を分離し、レビュー証跡を残す。</p>
+<p><strong>統合</strong>では、個々のコンポーネントとインターフェース、認証連携、ログ、データ保護、エラー処理が組み合わせた状態で機能するかを見る。単体の試験が成功していても、構成の組み合わせや外部依存先との連携で問題が起こることがある。統合されたシステムの責任者と変更管理の手続を明らかにする。</p>
+<p><strong>検証（verification）</strong>は、一般に、製品や成果物が定めた仕様・設計・基準に適合しているかを確かめる問い、すなわち「正しく作られているか」を扱う。要求トレーサビリティ、コードレビュー、テスト、構成確認、文書確認などが証拠となる。どの試験をいつ誰が実施したか、結果と不具合の状態を保存する。</p>
+<p><strong>妥当性確認（validation）</strong>は、一般に、完成品が利用者や事業の実際の必要を満たすか、すなわち「必要なものを作ったか」を扱う。利用者受け入れ、業務シナリオ、現場条件での試験、運用準備の確認などが含まれる。検証と妥当性確認は重なる活動もあるが、仕様適合だけで業務上有用と証明されるわけではない。適用する標準、開発手法、組織手順に合わせて用語と役割を定める。</p>
+<p><strong>移行・配備</strong>では、データ変換、利用者教育、変更窓、ロールバック、連絡経路、監視、サポート、権限移行、旧システムの停止条件を確認する。段階導入やパイロットは影響を制限する手段となり得るが、対象・合格条件・停止条件を定めて実施する。切替を急いでも、必要なバックアップや復旧計画を省略しない。</p>
+<p><strong>運用・保守</strong>では、構成、権限、脆弱性、インシデント、変更、バックアップ、可用性、供給者、法令の変化を継続的に確認する。要求や脅威が変われば設計も見直す。システムの所有者、運用担当、承認者、監査人の独立性を維持し、運用時の観測結果を次の改善へ戻す。</p>
+<p><strong>廃止</strong>では、サービス停止だけでなく、データの移行・保持・削除、鍵の廃棄、アカウント失効、契約終了、物理機器の再利用・廃棄、証拠や法的保留、記録の保存、関係者通知を扱う。A03のように法的保留対象となった資産を、一般の廃棄手順で消去してはならない。法務・資産所有者の指示を確認し、作業の証跡を残す。</p>
+<p>開発モデルが反復型でも、セキュリティ活動は最後の監査だけに集中させない。小さな変更を短いサイクルで行う場合も、各変更に要求、レビュー、試験、承認、監視の適切な範囲を設定できる。重要度やリスクに応じて審査の深さを調整し、形式的なゲートが価値を生まない場合は改善する。</p>
+<h2>審査ゲートで証拠と判断者をそろえる</h2>
+<div class="table-scroll"><table><caption>システムライフサイクルの代表的な審査ゲート</caption><thead><tr><th scope="col">段階</th><th scope="col">確認する証拠</th><th scope="col">主な判断・責任</th></tr></thead><tbody>
+<tr><th scope="row">要求・企画</th><td>業務目的、資産、法的条件、セキュリティ要求</td><td>所有者が要求・優先順位を確認</td></tr>
+<tr><th scope="row">設計</th><td>構成図、脅威、権限、残余リスク、運用案</td><td>設計責任者とセキュリティ担当がレビュー</td></tr>
+<tr><th scope="row">構築・統合</th><td>変更記録、依存関係、レビュー、統合結果</td><td>開発・取得責任者が証拠を提出</td></tr>
+<tr><th scope="row">V&amp;V</th><td>仕様試験、利用者シナリオ、欠陥と未解決事項</td><td>独立性のある試験担当と利用者が結果を評価</td></tr>
+<tr><th scope="row">移行・運用準備</th><td>切替・復旧、監視、教育、権限、サポート</td><td>運用責任者が受入可能性を確認</td></tr>
+<tr><th scope="row">本番稼働</th><td>重大指摘、例外、リスク、停止・撤回条件</td><td>委任された責任者が承認・受容を判断</td></tr>
+<tr><th scope="row">運用・廃止</th><td>継続監視、変更、保持、削除、契約終了</td><td>所有者・法務・運用が役割に応じて確認</td></tr>
+</tbody></table></div>
+<p>まきは、導入審査の不足を「未完了」として表に残した。アクセス権限の例外は資産所有者に確認し、実装後に期限、記録、撤回条件を設ける。運用チームは復旧試験と障害時の連絡先を準備し、利用者は任務シナリオで機能が必要に応えるか評価する。重大な試験が未実施であることを、平均点や作業完了率で隠さない。</p>
+<p>安全性を高めるために導入を延期するか、限定範囲で段階導入するかは、残るリスク、代替策、任務の期限、要件に基づく意思決定である。まきは判断材料を整えるが、リスク受容の権限は組織の責任者にある。承認された例外は、いつまで有効か、誰が監視するか、どの条件で撤回するかを記録する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>検証（verification）と妥当性確認（validation）の違いを最も適切に表すものはどれか。</p>
+<ol type="A"><li>どちらも同じ作業なので使い分ける必要はない</li><li>検証は法務確認、妥当性確認はバックアップだけを指す</li><li>検証は仕様・設計への適合、妥当性確認は利用者や事業の必要への適合を確認する</li><li>妥当性確認は、機能試験が合格した後なら省略できる</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>目的が異なるため、両方の観点を確認する。</li><li><strong>誤り：</strong>いずれもシステム成果物や利用要求に関する評価である。</li><li><strong>正しい：</strong>一般的に、仕様どおりかと本当に必要な成果かという別の問いを扱う。</li><li><strong>誤り：</strong>仕様適合だけでは利用者の必要を満たすとは限らない。</li></ol></details>
+<h3>第2問</h3><p>システムの本番移行前に用意する項目として最も適切なのはどれか。</p>
+<ol type="A"><li>開発担当が完了と報告したため、復旧・教育・監視の計画を省く</li><li>重大な未解決事項を記録せず、進捗率に含める</li><li>導入後に権限と所有者を決める</li><li>切替条件、データ移行、ロールバック、運用責任、利用者教育と監視を確認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>開発完了だけで運用準備や回復可能性を証明しない。</li><li><strong>誤り：</strong>未解決事項は透明に記録してリスク判断に使う。</li><li><strong>誤り：</strong>所有者や権限は設計・移行前に明確にする。</li><li><strong>正しい：</strong>移行・運用の手順と責任、復旧を含めて受入を判断する。</li></ol></details>
+<h3>第3問</h3><p>導入審査の時点で、重要な利用者シナリオの試験結果が不足している。最も適切な対応はどれか。</p>
+<ol type="A"><li>未実施試験と影響を記録し、追加試験または限定導入の条件を責任者に提示する</li><li>デモが動作しているため全範囲で本番導入を承認する</li><li>試験結果を推測して合格と記載する</li><li>AIに残余リスクを受容させ、記録を閉じる</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>欠落の影響を可視化し、追加検証や条件付き判断の材料にする。</li><li><strong>誤り：</strong>デモは重要なシナリオ全体の証拠にならない。</li><li><strong>誤り：</strong>未実施の試験を合格として扱うのは証拠の捏造となる。</li><li><strong>誤り：</strong>AIは組織の承認・リスク受容の権限を持たない。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>システムは完成した瞬間に安全になるのではなく、要求から廃止まで責任と証拠を引き継ぐ。未確認の試験は未完了として扱います。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は通信とネットワークの領域だ。データがどの層を通り、どこで保護されるかを整理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>システムの境界を理解したうえで、通信経路の信頼と分離を学びます。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.10）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final">NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems</a></li><li><a href="https://csrc.nist.gov/projects/cybersecurity-framework">NIST Cybersecurity Framework</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。契約、規制、社内開発・受け入れ手順はシステムごとに確認してください。</p>
+</article>

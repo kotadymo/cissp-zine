@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 034
+Bloggerタイトル: 【CISSP】ネットワーク分割と信頼境界｜一つのネットワークに全部つなげていい？【034】
+ファイル名: 034-cissp-network-segmentation.html
+パーマリンク: 034-cissp-network-segmentation
+検索向け説明文: VLAN、VPN、VRF、マイクロセグメンテーションと信頼境界の違いを学びます。区画の作成と、区画を越える通信の許可・検証を分けて考えます。 CISSPのExam Outline 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワークセキュリティ, セグメンテーション
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+対応ドメイン: Domain 4 / 4.1（2024年版・2027年版）
+対応学習項目: Domain 4 / 4.1
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 海外支援拠点から、救援調整端末、来訪者用Wi-Fi、設備監視機器、管理用端末を同じネットワ
+アイキャッチ予定: cissp/images/cissp-034.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>一つのネットワークに全部つなげていい？</strong> VLAN、VPN、VRF、マイクロセグメンテーションは異なる境界を作ります。必要な通信だけを通し、区画の作成と区画間制御・検証を分ける設計を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>海外支援拠点から、救援調整端末、来訪者用Wi-Fi、設備監視機器、管理用端末を同じネットワークに接続したいと提案が届いた。現場の担当者は「パスワードがあれば安全」と説明するが、各端末が必要とする通信や、侵害時に影響が広がる範囲は整理されていない。任務を止めずに支援を続けるため、まきは許可する通信と分離境界の案を作る。</p>
+<p>まきは拠点管理者と業務所有者へ、設備センサーが調整サービスへ送る状態通知と、来訪者が必要とするインターネット閲覧を別々に確認した。開始元・宛先・方向が特定されるまで、VLANの追加だけで分離できるという案は審査保留にした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>VLANは論理的な区分を作りますが、区画間通信を自動で全て遮断するわけではありません。どの業務が境界を越えるかを確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。ルーティング、ファイアウォール、クラウド設定などを含め、許可経路と強制点を確認しよう。利用者の認証やデータ暗号化も別の統制だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>来訪者端末から管理区画への経路は業務上不要だと担当者が確認しました。切替前に依存関係と、拒否された場合の業務影響を試験します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>変更を段階的に適用し、必要な通信が動くことと不要な通信が止まることを両方確認しよう。誤った許可・拒否ログも監視し、所有者承認の例外には期限を付ける。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>セグメンテーションの目的</h3>
+<p>ネットワーク分割は、信頼境界を設け、必要な通信だけを許可し、侵害や誤設定の影響範囲を小さくする設計である。物理分離は設備や媒体を分ける。論理分離は共有基盤上でVLAN、VRF、仮想ネットワーク、アクセス制御を使い、通信範囲を分ける。どちらも適切な構成管理、管理者権限、監視、変更手順が必要で、境界があるだけで攻撃や誤操作が必ず止まるわけではない。
+
+VLANはレイヤー2のブロードキャストドメインを分割する仕組みだが、異なるVLAN間の通信にはルーティングや制御が関わる。VLANタグだけで完全な安全境界と見なさず、機器の設定、管理面、仮想化環境の接続、許可ルール、誤接続の検知を確認する。VRFは同じルータ等で複数の経路表を分離する仕組みであり、経路の混合を抑えられるが、適切なルート共有制御なしに機密性を保証するものではない。</p>
+<h3>VPN・マイクロセグメンテーション</h3>
+<p>VPNは公衆網等の上に論理的な保護通信を構成する技術群で、利用者や拠点の認証、端点の状態、接続後の権限を別に管理する必要がある。VPNに接続できたことは、接続先のすべてへアクセスしてよいという意味ではない。端末が侵害されている場合、広い範囲のVPN権限はリスクを運び込む可能性がある。
+
+マイクロセグメンテーションは、ワークロードやアプリケーション単位等で細かな通信方針を適用し、横方向の移動（east-west traffic）を制限する考え方である。利用者からデータセンター等へのnorth-south通信だけでなく、同じ環境内のサービス間通信も把握する。細分化しすぎると運用の複雑さや誤ブロックが増えるため、アプリ依存関係を確認し、段階的に導入して変更を検証する。</p>
+<h3>通信許可リストを作る</h3>
+<p>区画を考える際は、資産、所有者、機密性、業務目的、通信の開始元・宛先、ポートやプロトコル、方向、時間帯、認証、記録要件を整理する。「全社LANから基幹へ許可」のような広い規則は、業務上必要な主体やサービスを識別できない。アプリケーションの所有者に必要な依存通信を確認し、標準ルールと例外を分けて承認する。
+
+ネットワーク図には、データの流れだけでなく管理プレーンや第三者接続も示す。制御点が単一で冗長性を持たないと、セキュリティ強化が可用性を損なうことがある。通信拒否時に安全側へ倒す方式と、救援業務のために限定的な継続経路を確保する方式は、影響を踏まえて責任者が選ぶ。</p>
+<h3>継続評価</h3>
+<p>ゼロトラストは「どの通信も信用しない」という単純な製品や一回の導入ではなく、明示的な認証・認可、端末や利用状況の評価、継続的な監視を通じてアクセスを判断する設計方針である。ネットワークの場所だけで信頼を決めず、利用者、端末、リソース、セッションの条件を考慮する。
+
+ルールを作った後は、実際に許可・拒否された通信、未使用ルール、例外の期限、変更履歴、業務の失敗を測定する。分離が意味を持つのは、境界を越える経路が明確で、誰が変更し、どの証拠で確認できるかが管理されているときである。</p>
+<h3>通信フローをルールへ変換する</h3><p>フロー表には、送信元の役割・資産、宛先、開始方向、必要なプロトコル・ポート、業務目的、所有者、認証、期限、監視を記す。例えば来訪者端末から管理用APIへの通信は不要と確認できる一方、設備センサーから承認済み収集先への特定通知は必要かもしれない。後者も宛先や送信方向を確認してから限定ルールにする。VLANやVRFは論理的な分離を助けるが、ルーティング、IPv4/IPv6双方の規則、管理プレーン、クラウド接続に制御漏れがないか試験する。NISTの<a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">ファイアウォール方針ガイド</a>と<a href="https://csrc.nist.gov/pubs/sp/800/207/final">ゼロトラスト指針</a>も、製品名ではなく通信要件・ポリシーの設計根拠として参照する。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">目的</th><td>業務上必要な接続と保護すべき情報・設備を定義する。</td></tr><tr><th scope="row">境界</th><td>VLAN/VRF/VPN等の論理分離と制御点、管理アクセスを図示する。</td></tr><tr><th scope="row">検証</th><td>許可・拒否の記録、未使用例外、可用性・業務影響を再確認する。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは用途ごとに救援調整、来訪者、設備監視、管理の区画を図示し、アプリ担当者に必要な宛先と方向を確認した。来訪者の端末から管理区画へ直接到達する経路は不要と提案された。現時点で新しいルールの実装や侵害があったとは扱わず、ネットワーク責任者の設計審査と、移行後の疎通・拒否ログ確認を次の承認条件として整理した。</p>
+<p>フロー表では、来訪者から管理区画への経路は業務要件なし、設備通知の宛先と必要サービスは追加確認中と分けた。誰が設定を変更し、どのログで許可・拒否を再確認するかをネットワーク責任者へ返し、実装前の設計審査を待つ。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>VLANについて適切な説明はどれか。</p>
+<ol type="A"><li>VLANを設定すれば異なる区画間の通信は絶対に起きない</li><li>VLANは利用者の身元確認を代替する</li><li>VLANは論理的にブロードキャスト範囲を分けるが、境界の安全性には経路・制御設定も関わる</li><li>VLANは通信を暗号化する方式である</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>経路や設定によって区画間通信は可能。</li><li><strong>誤り：</strong>本人認証を提供しない。</li><li><strong>正しい：</strong>VLANは分割の一要素で、許可経路を別途管理する。</li><li><strong>誤り：</strong>暗号化機能ではない。</li></ol></details>
+<h3>第2問</h3>
+<p>ネットワーク区画を越える通信を決める際に最も重要な情報はどれか。</p>
+<ol type="A"><li>必要な業務目的、送信元・宛先、方向、責任者、期限</li><li>各機器の製品色</li><li>全通信を恒久的に許可する前提</li><li>ネットワーク図を作った担当者の役職だけ</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>通信要件と責任を明確にする。</li><li><strong>誤り：</strong>外観は許可条件にならない。</li><li><strong>誤り：</strong>必要最小限の範囲と定期見直しが要る。</li><li><strong>誤り：</strong>役職は通信の必要性や技術統制を示さない。</li></ol></details>
+<h3>第3問</h3>
+<p>複数業務システム間の不要な横方向通信を減らしたい。最も適切な方針はどれか。</p>
+<ol type="A"><li>現状の依存関係を確認し、細かなポリシーを段階的に導入して業務・拒否ログを検証する</li><li>すべての東西通信を無条件で遮断する</li><li>VLANを一つ増やせばアクセス制御は不要とする</li><li>VPN接続者は全サーバへ同じ権限を付与する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>業務要件と影響を確かめながら分割と検証を行う。</li><li><strong>誤り：</strong>業務継続や必要通信を確認していない。</li><li><strong>誤り：</strong>VLANだけでは境界制御・監視を代替しない。</li><li><strong>誤り：</strong>VPN認証は全リソースへの認可を意味しない。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>物理・論理分離、VLAN、VPN、VRF、マイクロセグメンテーション、東西・南北通信を、目的・境界・証拠の順に整理できました。区画を引くだけではなく、その境界を越える通信を誰が許可し、どう検証するかが残ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「通信機器も管理対象です！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4301">IETF RFC 4301: Security Architecture for the Internet Protocol</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

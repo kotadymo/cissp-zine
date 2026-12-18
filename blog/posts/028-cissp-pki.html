@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 028
+Bloggerタイトル: 【CISSP】PKIと鍵管理｜その証明書、本当に信用できますか？【028】
+ファイル名: 028-cissp-pki.html
+パーマリンク: 028-cissp-pki
+検索向け説明文: PKI、証明書チェーン、失効確認、鍵ライフサイクル、HSM、暗号敏捷性と量子耐性の概念を学びます。
+ラベル: CISSP, 情報セキュリティ, PKI, デジタル証明書, 鍵管理, 暗号敏捷性
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.6; 2027 Exam Outline 3.6 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>期限が近い証明書を見つけたとき、更新ボタンを押せば終わりでしょうか。</strong> 公開鍵基盤（PKI）の信頼、証明書チェーン、失効、鍵管理と、暗号方式を将来変更できる設計を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>証明書期限の警告</h2>
+<p>支援局の連絡基盤では、組織間通信に使う証明書の有効期限が近づいていた。監視システムは期限の警告を出したが、担当者は「証明書を更新する」作業だけではなく、鍵の所有者、利用先、停止時の影響、検証する側の設定、関係者への切替時刻まで確認する必要がある。</p>
+<p>まきは前回、通信相手の公開鍵が本当に想定した相手のものか確かめるには、暗号処理だけでは足りないと学んだ。証明書が存在することと、現在の用途で信頼できることも同じではない。証明書の発行者を信頼しているか、有効期間内か、名前や用途が一致するか、失効状態ではないか、秘密鍵が守られているかを組み合わせて検証する。</p>
+<p>支援ナビゲーターは、更新計画に証明書の台帳と鍵ライフサイクルを加えた。まきは、期限切れを防ぐ自動通知だけでなく、鍵漏えいや誤発行、担当者交代が起きた場合の失効と再発行も確認することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>発行元の名前が表示されていて、期限もまだ先なら、信頼できる証明書と考えてよいですか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>発行者の署名と信頼チェーン、対象名、用途、有効期間、失効情報、鍵の保護を確認しよう。チェーンが検証できても、組織がその認証局を信頼すべきとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>証明書は公開鍵と識別情報を結び付けますが、秘密鍵を安全に保つのは鍵管理の役割ですね。更新や失効の責任者も決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。鍵の生成、保管、使用、更新、失効、廃棄まで一連のライフサイクルで管理する。機能の重要度に応じて、承認と記録を組み合わせる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>将来の暗号方式変更にも備えたいです。鍵や証明書を直接アプリに埋め込まず、用途や依存箇所を把握できるようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それが暗号敏捷性の考え方につながる。量子耐性の検討では、標準の状況、移行対象、相互運用性を調べよう。QKDの話と公開鍵暗号の移行は混同しないでね。</p></div></div>
+</div>
+<h2>PKIは鍵と身元の信頼を運用する</h2>
+<p><strong>公開鍵基盤（Public Key Infrastructure、PKI）</strong>は、公開鍵と主体の識別情報などを証明書で結び付け、発行、配布、検証、失効、鍵管理を支える仕組みと運用の総称である。公開鍵暗号の数学的性質だけでは、手元の公開鍵が正しい相手に属するか分からない。PKIは誰がどの手続で証明書を発行し、どの認証局を信頼し、いつ信頼を撤回するかを管理する。</p>
+<p><strong>デジタル証明書</strong>は、発行者が対象主体の公開鍵などを含む情報に署名したデータである。利用側は発行者の署名を検証し、信頼の起点から対象証明書までのチェーン、証明書の有効期間、対象名、用途、ポリシーなどを確かめる。チェーン検証が成功することは署名者の身元や用途が正しいことの証明だけではない。対象名や用途、想定した通信相手が一致するか確認する。</p>
+<p>公開鍵基盤では、信頼の起点となるルート認証局（root CA）と、その下位の中間認証局、エンドエンティティ証明書などの階層を設計できる。ルート鍵の侵害や誤発行は広い範囲に影響するため、保護、監査、信頼ストアの管理が重要だ。信頼アンカーは検証側に設定される前提であり、どの認証局を信頼するかは組織のポリシーで決める。</p>
+<p><strong>有効期間と失効</strong>を確認する。証明書には開始・終了時刻があり、期限切れは、鍵が漏れた、主体が変わった、用途を終えたといった個別理由とは別の状態である。発行者や利用者は、必要に応じて有効期限前に更新する。失効確認には、証明書失効リスト（CRL）やオンライン証明書状態プロトコル（OCSP）などが使われることがある。確認方法、更新のキャッシュ、接続不能時の扱い、利用者への影響はシステム設計や規格に応じて定める。</p>
+<p>失効情報を取得できないとき、常に通信を許可する、常に拒否する、のいずれが適切かは用途、リスク、可用性要求、実装に依存する。機密性の高い管理接続と、救援に必要な連絡では障害影響が異なる。緊急例外を設定するなら、権限者、適用範囲、期限、記録、再確認を設計し、無期限の迂回策にしない。</p>
+<p><strong>鍵管理</strong>は、鍵の生成、登録、保管、配布、利用、バックアップ、更新、失効、破棄を含む。秘密鍵へアクセスできる主体を制限し、鍵の用途を分け、重要操作は複数人の承認や職務分離で守る。秘密鍵を失えば正当な通信や復号ができなくなる場合があり、漏えいすれば第三者が署名や復号を行う危険がある。鍵回復、バックアップ、証拠記録、緊急対応は、保護対象と適用要件に応じて計画する。</p>
+<p><strong>HSM（Hardware Security Module）</strong>は、鍵の生成・保存・暗号処理などを保護する専用のハードウェア装置・サービスである。鍵を一般サーバのファイルへ置く場合より強い保護策を提供できることがあるが、正しい設定やアクセス管理が前提になる。利用する機能、管理者の分離、鍵バックアップと復旧、監査記録、障害時の可用性を確認する。HSMを導入しただけで、証明書の誤発行や誤った権限設定が解消するわけではない。</p>
+<p><strong>暗号敏捷性（cryptographic agility）</strong>は、要件や脅威、規格の変化に応じて暗号アルゴリズムや鍵・証明書を管理された方法で更新できる能力を指す。利用している暗号の一覧、アプリやプロトコルの依存箇所、暗号資産の所有者、互換性と性能、ロールバック、移行試験を把握する。暗号方式を切り替えやすくする抽象化や設定は役立つ一方、自由な変更が安全とは限らず、認可済みの方式と変更管理が必要になる。</p>
+<p><strong>量子耐性（post-quantum cryptographyへの移行）</strong>は、将来の量子計算機が現在の公開鍵暗号に与える可能性のある影響を踏まえ、標準化された耐量子暗号などへの移行を計画する概念である。長期間秘密を保護するデータや、長期稼働する機器、証明書・署名の依存関係を棚卸しし、標準・製品サポート・相互運用性を確認する。特定時期までに全組織が同じ構成へ移行すべきと根拠なく断定しない。</p>
+<p><strong>量子鍵配送（QKD）</strong>は、量子通信の性質を用いて鍵素材の共有を行う方式群で、耐量子公開鍵暗号とは異なる仕組みである。QKDは、認証、エンドポイント、通信路、実装、コスト、距離、可用性を含むシステム全体の問題を自動で解決するものではない。公開鍵暗号を移行する計画と同一の対策として説明しない。</p>
+<h2>鍵・証明書のライフサイクル</h2>
+<div class="table-scroll"><table><caption>ライフサイクルごとの責任・確認例</caption><thead><tr><th scope="col">段階</th><th scope="col">主な確認事項</th><th scope="col">証拠・管理策の例</th></tr></thead><tbody>
+<tr><th scope="row">発行・生成</th><td>所有者、用途、本人確認、承認</td><td>申請記録、発行ポリシー、監査証跡</td></tr>
+<tr><th scope="row">配布・利用</th><td>信頼チェーン、相手、権限、鍵保護</td><td>構成台帳、アクセス記録、HSM管理</td></tr>
+<tr><th scope="row">更新・移行</th><td>期限、相互運用、切替、旧鍵の扱い</td><td>更新計画、試験、依存関係一覧</td></tr>
+<tr><th scope="row">失効・事故</th><td>漏えい・誤発行時の判断と通知</td><td>CRL/OCSP等の確認、対応記録、代替</td></tr>
+<tr><th scope="row">保管・廃棄</th><td>バックアップ、分掌、残存コピー</td><td>鍵の復旧試験、承認、廃棄記録</td></tr>
+</tbody></table></div>
+<p>まきは証明書ごとに所有者、利用システム、用途、発行者、期限、更新担当、秘密鍵保護方式、失効確認方法、依存関係を記録する。自動発行や自動更新を使う場合も、対象範囲、鍵生成の主体、失敗通知、記録、ロールバックが必要だ。期限が過ぎる前に更新できる余裕を持ち、旧証明書を使う依存システムが残っていないか確認する。</p>
+<p>設計や運用の変更は、秘密鍵を持つすべての担当者だけで承認せず、所有者と運用責任者が分担する。緊急の失効は、影響の広がりと代替通信の安全を評価し、権限者が決定する。まきの表は更新作業の完了を示すだけでなく、信頼関係が維持されているかを継続的に確認する運用の入口となった。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>証明書チェーンの検証が成功した後も確認すべきこととして最も適切なのはどれか。</p>
+<ol type="A"><li>証明書の署名が検証できれば、その主体が必ず善意であること</li><li>対象名、用途、有効期間、失効状態が通信相手と要求に適合するか</li><li>期限内なら秘密鍵が絶対に漏えいしていないこと</li><li>チェーンが成立したら組織の信頼ポリシーは不要であること</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>証明書は主体の善意や行動を保証しない。</li><li><strong>正しい：</strong>名前、用途、期限、失効など用途に必要な検証が続く。</li><li><strong>誤り：</strong>有効期間内でも鍵侵害や失効が起こり得る。</li><li><strong>誤り：</strong>どの認証局を信頼するかは組織のポリシーで決める。</li></ol></details>
+<h3>第2問</h3><p>HSMを利用する場合の適切な説明はどれか。</p>
+<ol type="A"><li>HSM導入後は鍵の権限、監査、バックアップを考える必要がない</li><li>証明書の対象名が誤っていてもHSMが自動で正す</li><li>秘密鍵の保護や暗号操作を支援するが、構成・管理者分離・復旧を含む運用が必要</li><li>HSMがあれば全ての通信で同じ鍵を永久に使用できる</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>装置の導入で鍵の運用責任や監査がなくなるわけではない。</li><li><strong>誤り：</strong>HSMは証明書内容や本人確認の誤りを自動修正しない。</li><li><strong>正しい：</strong>HSMは保護機能の一部であり、利用・復旧・管理を設計する。</li><li><strong>誤り：</strong>鍵の用途分離と更新・失効が必要である。</li></ol></details>
+<h3>第3問</h3><p>組織の長期保護データで将来の暗号移行に備える際、最も適切な対応はどれか。</p>
+<ol type="A"><li>全ての暗号を直ちに独自方式へ置き換える</li><li>量子計算の影響は将来のため、長期保護データも評価しない</li><li>量子鍵配送があれば鍵管理や通信相手の認証を省略する</li><li>暗号資産と依存関係を棚卸しし、標準や製品対応、影響、試験を確認した移行計画を作る</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>独自方式への置換は検証性や相互運用性を損ねる。</li><li><strong>誤り：</strong>長期機密性に関わる資産は脅威と保護期間を踏まえ評価する。</li><li><strong>誤り：</strong>QKDも認証やエンドポイントなど全体の管理を自動解決しない。</li><li><strong>正しい：</strong>暗号敏捷性を高め、標準に基づく管理された移行を準備する。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>証明書の期限管理だけでなく、信頼チェーン、失効、秘密鍵、所有者と依存先まで追う必要があります。鍵の更新と失効の責任も決めました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、正しい暗号方式を選んでも実装・運用の弱点が残る理由を確認しよう。強い暗号だけで全てを守れるわけではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>鍵の信頼があっても、通信相手の確認や端末の扱いが必要ですね。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.6）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management</a></li><li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST Post-Quantum Cryptography Project</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。暗号標準、証明書ポリシー、法令の更新と適用条件を利用時に確認してください。</p>
+</article>

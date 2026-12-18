@@ -1,0 +1,82 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 066
+Bloggerタイトル: 【CISSP】安全なコーディングの基本｜入力を信じすぎると何が起こる？【066】
+ファイル名: 066-cissp-secure-coding.html
+パーマリンク: 066-cissp-secure-coding
+検索向け説明文: 入力検証、出力処理、認可、秘密管理、APIの設計を通じて安全な実装とレビューを学びます。
+ラベル: CISSP, 情報セキュリティ, セキュアコーディング, OWASP, API
+対応ドメイン: D8 Software Development Security（2024・2027）
+対応学習項目: 8.5（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: 入力条件と認可要件をコードレビューで照合する場面
+-->
+<article class="cissp-series-article">
+<p><strong>利用者が入力した値を画面に表示するだけなら、そのまま使っても問題ないでしょうか。</strong>入力検証、出力時の処理、認可、秘密情報の保護、APIの設計とレビューを通じて、欠陥を予防し、修正を確認する考え方を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>住所欄の入力をそのまま記録するのか</h2>
+<p>任務支援アプリのレビュー会で、開発者は現場から届いた連絡先を保存する画面を説明していた。形式が異なる入力を受け付けるため、値をそのまま処理し、確認画面にも表示する設計になっている。利用者からは柔軟で便利だが、設計書には文字数、許容形式、保存先、出力先、誰が更新できるかが具体的に書かれていない。</p>
+<p>まきは「利用者の入力を検証しましょう」とだけ伝えても不十分だと考えた。入力欄ごとに、業務で必要な値と範囲を所有者に確認する必要がある。値がデータベースへ保存されるのか、画面へ表示されるのか、別サービスへ送られるのかによって、追加する保護が異なるためだ。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>危険な入力を拒否するルールを一つ決めれば、あとはどこへ渡しても安全でしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務上必要な形式と、値を利用する文脈をそれぞれ確認しよう。データベース、HTML画面、ログ、別サービスでは保護方法が異なる。入力段階と出力段階の両方を設計する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>値が形式に合っていることと、その利用者に変更権限があることも別ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。認証された利用者であっても、すべての記録を変更できるとは限らない。対象、操作、属性、業務目的に応じた認可を毎回確認する。</p></div></div>
+</div>
+<h2>入力検証だけに頼らない</h2>
+<p>入力検証は、期待する値の種類、長さ、範囲、形式、関連条件を確認する。例えば地域コードの欄なら、業務上認めるコードと長さを定め、空欄を許すかも決める。多くの入力では、許可する形式を明示する方式が役立つ。一方、業務上妥当な値は利用文脈で変わるため、許可リストだけで全てのリスクが消えるとは限らない。サーバー側でも検証し、ブラウザー側の表示や入力制御だけに依存しない。</p>
+<p>検証を通った値も、別の文脈に出力する際には安全に扱う。画面に表示する文字列にはHTMLの文脈に応じた出力エンコードを用いる。データベースの問い合わせは値をSQL文字列へ連結せず、パラメータ化された問い合わせなどの安全な機能を使う。OSコマンドやテンプレートへ値を渡す場合にも、それぞれの安全なAPIと設計を選ぶ。万能な文字置換や、危険そうな記号の削除だけでは、利用先が変わった時に防御できない。</p>
+<p>認証、認可、検証は別の概念である。認証は誰または何であるかを確認する。認可は、その主体に特定の対象への操作を許すか決定する。入力検証は受け取った値が期待する条件に合っているかを確認する。利用者が正常にログインできても、他人の記録を閲覧・変更できる権限が自動的に生じるわけではない。サーバー側で、重要な操作ごとに所有者・役割・目的・対象の関係を確認する。</p>
+<p>APIでは、各エンドポイントの認証と認可、要求の形式、応答データの最小化、レートや資源の制約、ログ、バージョン管理を設計する。APIを利用するクライアントが正規のアプリケーションであるという前提だけでは十分でない。相互認証やサービスIDを使う場合も、鍵の保護、ローテーション、失効、責任者の管理が必要になる。</p>
+<p>秘密情報はソースコード、テストデータ、ログ、エラーメッセージ、生成AIへの入力などへ不用意に露出させない。保管は専用の秘密管理機能やアクセス制御された仕組みを利用し、必要最小限の担当者・サービスへ限定する。誤って公開した可能性がある場合は、記録を消して終わりにせず、手順に従って影響評価、資格情報の失効・更新、原因分析、通知や改善を行う。ログには調査に必要な情報を残しつつ、不要な個人情報や秘密値を含めない。</p>
+<h2>安全なレビューで欠陥を予防する</h2>
+<p>オービット支援局のレビューでは、仕様を先に確認する。どの値を受け取り、どこへ保存し、どの利用者がどの操作を行えるかをデータフローに示す。その後、各境界で入力の妥当性、出力文脈、認可、秘密情報、エラー処理、監査記録を確認する。レビューは、レビュー対象と観点を記録し、重要な判断を追跡できるようにする。</p>
+<div class="table-scroll"><table><caption>実装上の保護と確認例</caption><thead><tr><th scope="col">リスク</th><th scope="col">設計上の対応</th><th scope="col">レビュー・試験の確認例</th></tr></thead><tbody><tr><th scope="row">想定外の値</th><td>業務要件に基づく長さ・形式・範囲確認</td><td>境界値、空欄、異常な型の扱い</td></tr><tr><th scope="row">出力文脈の誤処理</th><td>HTML、SQL等の用途に合う安全なAPI</td><td>値が意図しない構文として処理されないか</td></tr><tr><th scope="row">権限越境</th><td>操作・対象ごとのサーバー側認可</td><td>役割と所有者が異なる場合の拒否と記録</td></tr><tr><th scope="row">秘密情報の露出</th><td>安全な保管、最小権限、ログの最小化</td><td>設定・例外・診断記録に秘密値が残らないか</td></tr></tbody></table></div>
+<p>OWASPのガイドやチートシートは、実装者が確認する観点を整理する助けになる。ただし、公開資料を読んだだけではそのアプリが準拠したと証明できない。組織は自分たちの開発言語、フレームワーク、データ分類、法務・契約条件に合う標準を定め、レビュー、テスト、変更記録を使って適用状況を評価する。記述や設計に疑問があれば、仕様担当と実装担当の双方に根拠を確認する。</p>
+<p>欠陥が見つかったら、再現条件と影響を記録し、承認された修正、レビュー、検査、回帰試験を行う。緊急に修正する場合も、適切な変更管理と事後確認を確保する。セキュリティ担当者が業務要件を勝手に書き換えたり、開発者が残余リスクを承認したりせず、所有者・技術担当・リスク責任者の役割を保つ。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>複数の場所に出力される入力値を安全に扱う考え方として最も適切なのはどれか。</p>
+<ol type="A">
+<li>画面の入力欄で制限すればサーバー側確認は不要</li>
+<li>すべての記号を一律に削除して再利用する</li>
+<li>入力時の検証に加え、出力先の文脈に応じた安全な処理を行う</li>
+<li>一度データベースに保存した値は信頼できるとみなす</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A">
+<li><strong>誤り：</strong>クライアント側の制御は迂回・変更されうる。</li>
+<li><strong>誤り：</strong>一律の置換は文脈ごとの危険を適切に防げない。</li>
+<li><strong>正しい：</strong>入力条件と出力文脈の両方を考慮する。</li>
+<li><strong>誤り：</strong>保存済みでも出力時の安全処理が必要。</li>
+</ol></details>
+<h3>第2問</h3><p>利用者がログイン後、他部署の記録を編集できる問題を防ぐために最も直接的な統制はどれか。</p>
+<ol type="A">
+<li>各操作で主体・対象・業務権限をサーバー側で認可する</li>
+<li>利用者の認証を強化するだけにする</li>
+<li>画面から編集ボタンを隠す</li>
+<li>データを圧縮して転送する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>対象と操作ごとに権限を評価する。</li>
+<li><strong>誤り：</strong>本人確認ができても、他部署の記録への権限は導かれない。</li>
+<li><strong>誤り：</strong>表示制御だけではサーバー側の認可にならない。</li>
+<li><strong>誤り：</strong>圧縮は認可を実現しない。</li>
+</ol></details>
+<h3>第3問</h3><p>レビュー担当者がエラー記録に秘密値が含まれる可能性を見つけた。最も適切な対応はどれか。</p>
+<ol type="A">
+<li>公開前にログをすべて消去し、修正を記録しない</li>
+<li>今後も調査できるよう、ログへ完全な秘密値を残す</li>
+<li>秘密値を全職員へ共有して異常がないか尋ねる</li>
+<li>影響する記録と保管範囲を適切な権限で確認し、秘密の保護・更新と原因改善を手順に沿って行う</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
+<li><strong>誤り：</strong>証拠や記録保持の要件を壊し、原因改善も失われる。</li>
+<li><strong>誤り：</strong>調査の便宜だけで秘密値の保存を正当化できない。</li>
+<li><strong>誤り：</strong>不要な拡散で影響を増やす。</li>
+<li><strong>正しい：</strong>必要な調査と封じ込めを権限・手順・記録に沿って行う。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>入力が正しい形式か、出力先に合った処理か、操作できる権限かは別々に確認する。秘密をログや開発資料へ残さない設計も見直します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は支援AIが提案したコードを、どんな根拠と責任で受け入れるかを考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">OWASP Input Validation Cheat Sheet</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP Authorization Cheat Sheet</a></li><li><a href="https://owasp.org/projects/api-security-project">OWASP API Security Project</a></li></ul><p>参照日：2026年12月17日。実装方式やライブラリは対象言語・環境の公式文書を確認してください。</p>
+</article>

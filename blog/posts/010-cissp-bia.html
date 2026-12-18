@@ -1,0 +1,61 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 010
+Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止まったら何を優先しますか？【010】
+ファイル名: 010-cissp-bia.html
+パーマリンク: 010-cissp-bia
+検索向け説明文: 連絡サービスS01の依存関係と業務影響を調べ、MTPD、RTO、RPOを区別して、復旧順序を業務責任者と決める方法を学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, BIA・事業継続・災害復旧
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）（関連：D7）
+対応学習項目: 2024 Outline 1.7, 7.13
+対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
+使用データ: data/services.csv（S01→S02）、data/bia.csv（S01・S02）
+アイキャッチ案: 業務依存関係図にS01とS02の目標時間を書き込む場面。
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>システムを復旧する順番は、機器の価格だけで決められるでしょうか。</strong> 連絡サービスS01の依存関係と業務影響を調べ、MTPD、RTO、RPOを区別して、復旧順序を業務責任者と決める方法を学びます。</p>
+<p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>停止シナリオから業務をたどる</h2>
+<p>オービット支援局の継続計画会議で、連絡基盤S01が使えなくなった場合の復旧順序を見直すことになった。技術チームは大型機器から戻す案を出したが、現地の支援担当は、連絡基盤に入れないと承認済みの情報を取り出せないと伝える。局長は、どの業務がどの時点で許容できなくなるのかを把握したい。</p>
+<p>まきは、S01の重要度を高とする資産台帳を確認した。サービス定義ではS01はID管理サービスS02に依存する。S02が使えなければS01自体が動いても利用者が正しく認証できない可能性がある。依存関係を無視した復旧計画は、システムが起動しているという理由だけで、業務が復旧したように見せてしまう。</p>
+<p>業務責任者への聞き取りでは、連絡が止まると活動の調整や安全情報の伝達に影響することが分かった。支援局のBIA台帳にはS01のMTPDが8時間、RTOが4時間、RPOが1時間と設定されている。まきはこれらが互いにどう関係するかを確認し、復旧の実現可能性を技術担当と検討する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RTOを4時間にするなら、4時間以内にサービスを復旧させれば十分ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務を支える依存関係も回復して初めて利用できる。S02の復旧目標や人員、通信経路、バックアップも確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RPOが1時間なら、復旧にかける時間が1時間という意味ですか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>違う。RPOは障害後に許容できるデータ損失の時間幅、RTOはサービス回復までの目標時間だ。MTPDは業務中断が許容できなくなる上限として扱われる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、現場にとって何が止まるか、どこまでのデータを戻せるかを一緒に考えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう。目標値を宣言するだけでなく、依存関係、復旧能力、演習結果、承認者を合わせて確認しよう。</p></div></div>
+</div>
+<h2>BIAはシステムではなく業務影響から始める</h2>
+<p>事業影響分析（Business Impact Analysis, BIA）は、重要な業務プロセス、支援サービス、依存関係を特定し、中断時間が経過するにつれて生じる影響を分析する。影響には、人の安全、使命・救援活動、法令・契約、金銭、評判、情報の保護などが含まれる。BIAの目的は単に機器を重要度順に並べることではなく、許容できる停止と復旧上の優先順位を事業側の要件から導くことにある。</p>
+<p>MTPD（Maximum Tolerable Period of Disruption）は、業務中断が組織にとって耐え難い結果をもたらすまでの最大許容期間を示す目安である。RTO（Recovery Time Objective）は、重要な機能やサービスを復旧させる目標時間であり、通常はMTPDより短く設定して余裕を確保する。用語や測定の基準は組織の継続計画で定義する。サービス再開と業務の完全な復旧を混同しない。</p>
+<p>RPO（Recovery Point Objective）は、障害後に復旧できるデータの時点に関する目標で、許容できるデータ損失の時間幅を表す。RPOが1時間なら、必要な復旧点は概念上、障害時点から遡って最大1時間以内に置く。RPOは復旧にかかる時間ではない。バックアップ頻度だけで実際のRPOを保証できず、レプリケーション、整合性、復元手順、保管場所、演習で検証する必要がある。</p>
+<p>BIAでは、業務プロセスとそれを支える人、施設、データ、アプリケーション、通信、供給者、ID基盤などを依存関係として記録する。サービス間の依存が循環していないか、共有基盤に単一障害点がないか、代替運用が安全かを確認する。優先順位は機器価格や管理者の意見だけではなく、業務上の影響、必要人員、再開条件、回復可能性を踏まえて決める。</p>
+<p>復旧要求は、代替手段、復旧要員、バックアップ、予備設備、契約上のSLA、通信手段、手順、訓練によって実現可能性を評価する。復旧に必要な依存サービスが目標時間内に戻らなければ、表面上のRTOを達成しても業務は使えない。RTO/RPOとSLAは役割が異なる。SLAは提供者との契約上のサービス条件を定めることがあり、組織の業務要求に照らして十分か確認する。</p>
+<p>BIAの結果は承認され、変化に合わせて見直される。事業、データ、依存サービス、規制、サプライヤー、要員配置が変わると影響や目標も変化する。バックアップを取っていることは、RTO・RPOを満たした証明ではない。実際の復元・代替運用演習から所要時間、データ整合性、通信可否を記録し、未達ならリスクを報告し、改善案と責任者を定める。2027年版の7.13では事業継続計画の演習が明示されており、机上確認だけでなく、承認された安全な方式で計画の実行可能性を検証する。</p>
+<div class="table-scroll"><table><caption>支援局の初期目標（共通ケースの設定値）</caption><thead><tr><th>項目</th><th>S01連絡基盤</th><th>意味</th></tr></thead><tbody><tr><td>MTPD</td><td>8時間</td><td>業務中断が許容できなくなる最大期間の目安</td></tr><tr><td>RTO</td><td>4時間</td><td>サービス回復の目標時間</td></tr><tr><td>RPO</td><td>1時間</td><td>許容するデータ損失の時間幅</td></tr><tr><td>依存関係</td><td>S01 → S02</td><td>ID管理の回復順序・能力も確認する</td></tr></tbody></table></div>
+<h2>復旧順序と分析記録をつくる</h2>
+<p>まきは業務責任者に、S01が停止した場合に何分・何時間ごとにどの影響が生じるか、どの情報を代替手段で渡せるかを尋ねる。データ所有者には、どの記録が復旧対象で、復旧後に整合性をどう確認するかを確認する。運用者にはバックアップや代替環境、復元の手順と実際の所要時間を聞く。</p>
+<p>S01の依存先であるS02の台帳にはMTPD 4時間、RTO 2時間、RPO 0.5時間と記載される。BIAの目標値を機械的に足したり、依存サービスだけを先に戻したと宣言したりせず、S01の利用者が認証できる状態までの経路を確認する。具体的な順序は担当者と業務所有者が演習で検証する。</p>
+<p>復旧計画には、責任者、連絡先、代替業務、必要なアクセス権、復旧判断の基準、データ検証、関係者への通知を含める。実際に目標を満たせないと判明したら、数値だけ書き換えて成功に見せず、能力不足のリスクと改善期限を権限者へ報告する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>S01のRTOが4時間、RPOが1時間である。RPOの意味として最も適切なのはどれか。</p><ol type="A"><li>サービスを4時間以内に使えるようにする目標</li><li>障害後に許容するデータ損失の時間幅に関する目標</li><li>業務中断が最大8時間まで必ず安全という保証</li><li>復旧演習を1時間ごとに行う計画</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>これはRTOの説明。</li><li><strong>正しい：</strong>RPOはデータ復旧点と許容損失の時間幅を表す。</li><li><strong>誤り：</strong>MTPDの目安であり、安全の保証ではない。</li><li><strong>誤り：</strong>訓練頻度とは異なる。</li></ol></details>
+<h3>第2問</h3><p>S01のBIAで復旧計画に含めるべき視点として最も適切なのはどれか。</p><ol type="A"><li>ハードウェア価格だけで復旧順序を決める</li><li>依存先S02の状態を無視してS01の電源だけを入れる</li><li>業務影響、S01からS02への依存、復旧能力、目標を合わせて評価する</li><li>バックアップがあるため実演習は不要とする</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>資産価格だけでは業務上の優先順位を判断できない。</li><li><strong>誤り：</strong>認証依存を無視するとサービスを使える状態にできない。</li><li><strong>正しい：</strong>BIAと依存関係、能力を合わせて検討している。</li><li><strong>誤り：</strong>バックアップの整合性や復元時間は演習で確認する。</li></ol></details>
+<h3>第3問</h3><p>業務影響分析においてMTPDとRTOの関係を最も適切に説明しているものはどれか。</p><ol type="A"><li>MTPDは目標復旧時間で、RTOはデータ損失の許容幅である</li><li>両者は同じ値でなければならない</li><li>MTPDの値があれば、復旧能力や依存関係は確認しなくてよい</li><li>RTOはサービス回復の目標、MTPDは業務中断が許容できなくなる最大期間の目安であり、両者を整合させる</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>定義が入れ替わり、RPOも混同している。</li><li><strong>誤り：</strong>組織要件によって異なるが、通常は余裕を持たせる。</li><li><strong>誤り：</strong>目標値だけでは実現性を証明できない。</li><li><strong>正しい：</strong>概念と関係を正しく説明し、能力評価を前提にできる。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RTOやRPOは数字だけでなく、どの業務と依存関係を復旧させるかを表しているんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は、システム上の権限が人の役割と一致しているかを見ていこう。異動の記録とアクセス権の確認がつながるよ。</p></div></div>
+</div>
+<h2>参考資料</h2><ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final">NIST SP 800-160 Vol. 2 Rev. 1</a></li>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2027 English PDF（2027年4月15日適用）</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2024 English PDF（2024年4月15日適用）</a></li></ul><p>参照日：2026年12月17日。本文の項目番号は2024年4月15日適用版に対応します。2027年4月15日適用版の公式PDF全文も確認済みです。同版は8ドメイン・62サブドメイン番号を維持しますが、Domain 1はSecurity and Risk Management（16%）からSecurity Governance and Risk Management（13.6%）へ改称・比率変更され、一部の下位項目文言も更新されています。本稿では2024年版の対応番号を示し、2027年版で該当する変更は本文に反映しています。受験日に適用される版はISC2公式Outlineで確認してください。</p>
+</article>

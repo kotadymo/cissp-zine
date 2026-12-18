@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 038
+Bloggerタイトル: 【CISSP】遠隔会議・音声映像・第三者接続の保護｜遠隔会議にも守るべき情報がある！【038】
+ファイル名: 038-cissp-communication.html
+パーマリンク: 038-cissp-communication
+検索向け説明文: 遠隔会議、VoIP、第三者アクセスを、通信路だけでなく参加者、録画、保存、保持と契約まで含む情報ライフサイクルで評価します。 CISSPのExam Outline 4.3, 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, リモートアクセス, 通信セキュリティ
+制作ステータス: 執筆・独立校閲・設問監査完了（94/100）・Blogger未投稿
+対応ドメイン: Domain 4 / 4.3, 4.1（2024年版・2027年版）
+対応学習項目: Domain 4 / 4.3, 4.1
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 豪雨で現地入りできない支援チームが、遠隔会議、図面共有、保守担当者のリモート接続をまとめて
+アイキャッチ予定: cissp/images/cissp-038.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>遠隔会議にも守るべき情報がある！</strong> 遠隔会議や第三者接続では、通信路以外に参加者、共有、録画、保存、削除も管理します。会議、ファイル共有、遠隔保守を別の情報経路として評価します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>豪雨で現地入りできない支援チームが、遠隔会議、図面共有、保守担当者のリモート接続をまとめて許可してほしいと依頼した。接続案には第三者の通訳者や通信事業者も関わるが、会議録画、ファイル共有、画面制御、接続終了後のデータ保管、障害時の連絡方法は決まっていない。まきはチャネルごとに情報と参加者を整理する。</p>
+<p>提案資料にはゲスト参加、録画、文字起こしの設定があるが、既定値、保存先、削除時期、運用者の閲覧範囲は未確認だった。まきは会議の品質と、参加者・記録・第三者によるデータ処理を別の審査事項として並べた。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機密資料を画面共有する場合、会議に参加できることと、その資料を見る権限があることは同じではありません。録画やチャットも対象に含めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>遠隔接続では相手、端末、時間、対象資産を限定しよう。録画や文字起こしは新たな保存物になるので、目的・保存先・期限・閲覧者を定める必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>外部保守者の接続は、作業承認後に必要な時間だけ開き、作業終了後はセッションと権限の失効を記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>代替チャネルも平時に選定・承認して演習しよう。障害時に未審査アプリを使わず、必要な情報だけを安全に共有できるか確認する。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>会議の通信と情報ライフサイクル</h3>
+<p>音声・映像会議はリアルタイムのメディア伝送に加え、参加者認証、招待、画面共有、チャット、録画、文字起こし、ファイル保管、管理者機能を伴う。通信中の暗号化だけを確認しても、録画や会議資料がどこに保存され、誰がアクセスできるかが分からない。会議主催者が参加者を確認し、機密度に応じた録画・共有・保管方針を適用する。
+
+共同作業ツールは、情報のコピー、外部共有、編集権、リンクの有効期間、ゲスト参加、通知、キャッシュなど複数の経路を作る。情報所有者の承認、データ分類、必要な参加者、保存地域、保持期間、削除証跡、外部事業者の契約条件を確認する。緊急時の円滑な連絡を妨げないよう、事前に承認済みの代替チャネルを用意する。</p>
+<h3>遠隔アクセスと第三者接続</h3>
+<p>遠隔アクセスはVPN、ゼロトラストアクセス、リモートデスクトップ等の方式を用いる場合がある。実際の仕組みは製品ごとに異なるが、強い利用者認証、管理対象端末、接続元条件、最小限の宛先・時間、操作ログ、セッション終了、例外承認が共通の検討点となる。外部サポート会社が接続する場合、支援局の担当者が作業を承認し、接続中に必要な範囲を監督する。</p>
+
+<p>VoIPは音声をIPネットワーク上で扱う技術の総称で、会議サービスの呼制御と音声・映像のメディアが別の経路・ポートになる構成がある。通訳参加や外部保守のために経路を追加するときも、通信相手、必要なプロトコル、接続時間、許可するデータを明らかにし、サービスの構成資料と照合する。プロトコル名や暗号化の表示だけで、参加者認証、保存データ、端末の安全性まで確認したことにはならない。</p>
+<h3>契約と責任分担</h3>
+<p>第三者回線やクラウド会議サービスを利用する際は、事業者の可用性、データ処理、暗号化、ログ閲覧、保存期間、サポート時間、通知期限、下請け利用、データ返却・削除、障害時の責任を契約と運用記述で確認する。ベンダーが「暗号化を提供」と説明しても、エンドツーエンド暗号化か、サービス中継点で復号されるか、録画機能が保護範囲を変えるかを確かめる。
+
+法域や契約によってデータ移転・記録・通知の要件が異なる場合があるため、適用地域は法務・プライバシー担当が判断する。会議で扱う情報の所有者は、参加者の範囲と目的を決める。ネットワーク担当は接続制御を実施し、監査担当は独立した記録を確認する。それぞれの責任を一人やAIに集約しない。</p>
+<h3>安全で使えるチャネル設計</h3>
+<p>利用者は緊急時に慣れたツールを選びがちである。事前承認された通信チャネルは、操作しやすさ、利用場所、通信品質、障害時の代替、訓練とサポート、記録・プライバシーのバランスで選ぶ。あまりに複雑な手順は回避行動や誤送信につながるため、実利用者で使いやすさも評価する。
+
+「会議が暗号化されているから機密会話をしてよい」と短絡せず、参加者の本人確認、会議室のプライバシー、周囲の聞き取り、端末の画面録画、共有リンク、字幕サービス、録画の所在を確認する。遠隔支援は任務を継続する手段だが、人の安全と情報保護を両立する運用ルールが必要である。</p>
+<h3>会議・共有・遠隔操作の経路を分けて審査する</h3><p>VoIPで<a href="https://www.rfc-editor.org/rfc/rfc3261">SIP</a>等の呼制御と<a href="https://www.rfc-editor.org/rfc/rfc3550">RTP</a>等のメディアが別フローとなる構成では、片方だけの疎通確認では会議品質も保護も分からない。採用する製品の構成資料から、呼制御、音声・映像、ファイル共有、録画・文字起こしの各経路と暗号化の終端を図にする。必要な宛先・ポート、遅延・損失、障害時の代替を試験し、会議サービスや中継サーバーがどの情報を処理できるかを確かめる。暗号化の範囲によって録画・検索等の機能が制限される場合があるため、製品名や「暗号化」の表示のみで判断しない。</p><p>遠隔保守の承認は会議参加の招待とは別に行う。保守チケットに作業者の本人確認、管理対象端末、接続先の資産名、許可する操作、開始・終了時刻、監督者を記録し、必要なら中継用の踏み台を介して対象機器だけに到達させる。読み取りと変更操作の権限を分け、作業終了時にセッションと一時権限が失効すること、操作記録を担当者が確認できることを試験する。接続先や作業範囲が曖昧な場合は、利便性を理由に広い恒久アクセスを許可せず保留する。</p><p>第三者会議サービスの審査では、参加者ごとの会議権限、外部共有リンクの期限、録画の初期設定、保存先と削除方法、事業者のサポート担当者が扱うログ、再委託先、障害・事故の通知経路を確認する。接続性とデータ処理条件の両方を満たし、所有者が共有範囲を承認し、運用担当が試験結果を記録した時点で、本番利用の可否を改めて判断する。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">参加者</th><td>利用者本人確認、招待、ゲスト・通訳の範囲と終了時刻。</td></tr><tr><th scope="row">情報</th><td>会議中の共有、録画、チャット、保存、削除、地域。</td></tr><tr><th scope="row">接続</th><td>遠隔管理の宛先・時間・操作ログ、第三者・回線の責任分界。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは会議、ファイル共有、遠隔管理を別々のチャネル項目として記録し、主催者、参加者、情報区分、録画、保存、第三者、接続時間、失効条件を比較した。会議では招待された参加者だけを入室させ、図面は所有者が承認した資料単位で共有し、保守者は別の作業チケットと期限付きセッションで対象機器に接続する案を示した。通訳者が必要な範囲だけ参加できるよう、資産所有者が共有対象を承認するまで機密資料は表示しない。接続の設定と承認はそれぞれの責任者に委ねた。</p><p>本番接続の判断条件として、招待されたゲストが承認外の図面へ到達できないこと、録画・文字起こしの既定値と保存先を把握できること、保守者の接続先・操作・時間が作業票と一致すること、終了時に権限が失効しログが残ることを挙げた。さらに事業者の再委託先、障害通知、保存・削除の責任を契約で確認する。これは提案した受入条件であり、確認作業はまだ完了していない。</p>
+<p>機密資料は参加者の承認が取れるまで共有しない案とした。録画・文字起こしは必要性、保存先、期限、削除確認を条件に検討し、初期無効化を提案した。提供者の記録処理、会議品質、障害通知の条件は未確認のため、採用と本番接続は未決である。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>遠隔会議を機密情報に利用するか評価するとき、適切な確認はどれか。</p>
+<ol type="A"><li>通信暗号化の有無だけ</li><li>通訳者を含む外部参加者は常に無制限に招待する</li><li>会議の参加人数だけ</li><li>参加者認証、共有・録画、保存先、事業者処理、保持期間を含む情報ライフサイクル</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>会議後の録画・保存・共有が未評価。</li><li><strong>誤り：</strong>必要範囲と承認を限定する。</li><li><strong>誤り：</strong>人数のみでは権限やデータ処理が不明。</li><li><strong>正しい：</strong>通信前後を含む情報の扱いを確認する。</li></ol></details>
+<h3>第2問</h3>
+<p>外部保守者のリモート接続を管理する方針として最も適切なのはどれか。</p>
+<ol type="A"><li>恒久的な広範囲のアクセスを付与する</li><li>作業承認、本人認証、宛先・時間の制限、監督・記録、終了時の失効を定める</li><li>作業後にログの削除を委託先へ依頼する</li><li>接続が暗号化されていれば相手の確認は不要</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>不要な長期権限を残す。</li><li><strong>正しい：</strong>必要性と責任、監査証跡を制御する。</li><li><strong>誤り：</strong>ログ削除は証跡を損ないうる。</li><li><strong>誤り：</strong>暗号化と相手の認証は別の要件。</li></ol></details>
+<h3>第3問</h3>
+<p>通信事業者の回線障害時にも任務を続ける計画の準備として最もよいのはどれか。</p>
+<ol type="A"><li>承認済み代替チャネルと切替条件、連絡先、情報の取扱いを事前に演習する</li><li>障害が起きるまで誰も代替手順を知らなくてよい</li><li>最も安全そうなアプリを現地で独断利用する</li><li>すべての会議を録画しておく</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>事前に承認・訓練された代替が継続性を支える。</li><li><strong>誤り：</strong>緊急時に混乱や未承認利用を招く。</li><li><strong>誤り：</strong>組織の承認と情報条件を飛ばしている。</li><li><strong>誤り：</strong>録画は新たな情報保護・プライバシーリスクを生む。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>音声・映像・共同作業、遠隔アクセス、第三者接続、VoIP等を、目的・境界・証拠の順に整理できました。通信チャネルを選んでも、サービス品質が任務の制約を満たすかを測る必要があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「安全でも遅すぎたら任務は失敗？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/46/r2/final">NIST SP 800-46 Rev. 2: Guide to Enterprise Telework, Remote Access, and BYOD Security</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3261">IETF RFC 3261: SIP: Session Initiation Protocol</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3550">IETF RFC 3550: RTP: A Transport Protocol for Real-Time Applications</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

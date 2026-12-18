@@ -1,0 +1,66 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 022
+Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計は後付けできません！【022】
+ファイル名: 022-cissp-secure-design.html
+パーマリンク: 022-cissp-secure-design
+検索向け説明文: 最小権限、多層防御、安全な初期設定、フェイルセキュア、ゼロトラスト、プライバシー設計を物語と演習で学びます。
+ラベル: CISSP, 情報セキュリティ, セキュリティ設計, 最小権限, ゼロトラスト
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.1; 2027 Exam Outline 3.1 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>安全なシステムは、完成後に設定を足せば十分でしょうか。</strong> 新しい任務支援システムの設計レビューを通じて、最小権限、多層防御、安全な初期設定、フェイルセキュア、ゼロトラスト、プライバシー設計を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>レビュー会議に届いた二つの案</h2>
+<p>オービット支援局は、国際救援活動の連絡と状況共有を支える新システムの設計を検討している。利用者は現地連絡員、調整担当、医療・物流の専門家など幅広い。まきは前の部で情報資産の分類と取扱いを学び、今はその要求を設計に反映する段階に入った。</p>
+<p>レビューに並んだ案は二つだった。一つは、短い開発期間を優先して全職員に広い閲覧権を与え、公開後に細かな制限を追加する案。もう一つは、役割ごとに最初から使える機能を絞り、例外申請や緊急時のアクセス経路も準備する案だ。後者は設計に時間がかかるが、現場で不要な情報が見えたり、意図しない変更が広がったりする危険を早く減らせる。</p>
+<p>現地担当からは、「接続が不安定な場所でも救援計画を見たい。だが、許可を待つために人の安全を損ねる設計にはしないでほしい」という声が上がった。セキュリティと業務を単純な二択にせず、どの情報を誰が、どの条件で使うかを要求として確認する必要がある。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>公開後に権限を狭める案は早く作れます。でも、その間に広すぎる権限が使われるかもしれません。利用者の仕事と情報の分類を、設計前に確かめるべきですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。最小権限は「何もさせない」ことではなく、役割に必要な操作だけを与えること。現地の安全要求や緊急時の手順も、同じ設計レビューで確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>接続に失敗したときは、情報を出さない状態にすれば安全そうです。ただ、救援の判断が止まるサービスまで一律に閉じるのは危険かもしれません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その懸念が大切だね。フェイルセキュアは保護対象へのアクセスが失敗時に無制限にならない設計を指す。安全上の機能まで止めてよいかは、業務影響と人命を含めて責任者が決める。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、初期設定は権限を絞り、必要な人が申請できる道を作る。非常時の代替手順も訓練して、誰が例外を承認するか決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>加えて、誰を信頼するかをネットワークの場所だけで決めない設計にしよう。アクセスごとに主体、端末、対象、状況を確かめるゼロトラストの考え方が役立つ。</p></div></div>
+</div>
+<h2>設計原則は要件を具体化する道具</h2>
+<p>セキュア設計は、後の監査で問題を探して設定を追加するだけの作業ではない。目的、脅威、法的義務、情報分類、業務の安全・可用性要求を要求段階で確認し、アーキテクチャ、実装、試験、運用の各段階へ引き継ぐ活動である。設計レビューでは「対策を入れたか」だけでなく、「どのリスクや要求に対する対策か」「運用できるか」「失敗時に何が起きるか」を追跡する。</p>
+<p><strong>最小権限（least privilege）</strong>は、利用者・プロセス・サービスに、その役割を果たすために必要な最小限の権限を必要な期間だけ与える原則である。閲覧、更新、承認、管理などの操作を分け、特権を恒常的に付与しない。職務分離（separation of duties）は重要な処理を複数の役割に分けて一人だけで完結しないようにする仕組みで、最小権限と関連するが同じ概念ではない。運用上は、例外の期限、所有者、承認者、ログ、定期的な権限レビューも必要になる。</p>
+<p><strong>多層防御（defense in depth）</strong>は、異なる種類の予防・検知・対応・復旧策を組み合わせ、一つの統制が失敗しても被害が直ちに全体へ広がらないようにする考え方である。認証、端末保護、ネットワーク分離、データ保護、監視、バックアップなどを重ねる。ただし、同じ前提や同じ管理面に依存する統制だけを重ねても独立した防御にならない。共通の資格情報や一つの管理者アカウントが全層を支配していないか確認する。</p>
+<p><strong>フェイルセキュア（fail secure）</strong>は、制御機構の失敗で許可範囲を広げたり保護対象を露出させたりしないようにする原則として用いられる。アクセス制御の判定サービスが使えないとき、機密データの閲覧を自動的に許可しない設計が例である。一方、火災報知、医療、避難、救援連絡のような安全機能では、停止そのものが危険を増す場合がある。「フェイルクローズ」か「フェイルオープン」かという技術用語だけで結論を出さず、情報保護と安全要求を同時に分析し、代替経路・手動手順・監視を設計する。</p>
+<p><strong>セキュアな初期設定（secure defaults）</strong>では、初期状態で不要な機能、公開範囲、権限を有効にしない。初期パスワードを共有したままにしない、サンプル機能を本番で残さない、ログや保護機能を明示的に無効化しないといった設計が含まれる。安全な設定が複雑すぎて利用者が回避するなら、設定手順やユーザー体験も見直す。設定の基準値、変更管理、例外承認、構成監視を運用と結び付ける。</p>
+<p><strong>ゼロトラスト（zero trust）</strong>は、社内ネットワークにいることだけを信頼の根拠にしないアーキテクチャの考え方である。アクセス要求ごとに、主体と端末の状態、要求対象、環境、ポリシーを確認し、認証・認可を明示的に行う。ネットワークを分けることだけでも、すべての通信を毎回同じ方法で再認証することだけでもゼロトラスト全体とは言えない。NIST SP 800-207は、保護対象とポリシー判断、実施点などの概念を説明する。導入範囲や方法は組織のリスクと既存構成に合わせる。</p>
+<p><strong>プライバシー・バイ・デザイン（privacy by design）</strong>では、個人データを集めた後に対策を考えるのではなく、目的、必要性、最小化、保持期間、利用者への説明、アクセス、削除、委託先との責任を設計へ組み込む。プライバシー上の選択肢と業務要件が衝突する場合は、適用法域を法務・プライバシー担当に確認し、目的に必要な最小データで実現できるか検討する。技術的に収集できることは、収集する必要性や法的根拠を意味しない。</p>
+<p>安全な設計は複数の原則を機械的に並べることではない。制御の便益、費用、利用可能性、運用能力、障害時の影響を比較し、残るリスクを説明可能にする。AIを含む自動化機能についても、判断根拠、入力データの制限、説明・監督、誤り時の停止または引継ぎを設計に含める。AI自身に例外を承認させたり、リスクを受容させたりしてはならない。</p>
+<h2>設計レビューで作るトレードオフ表</h2>
+<div class="table-scroll"><table><caption>要求を設計判断に結び付ける例</caption><thead><tr><th scope="col">原則</th><th scope="col">設計上の問い</th><th scope="col">確認する条件</th></tr></thead><tbody>
+<tr><th scope="row">最小権限</th><td>業務ごとに必要な閲覧・更新・承認は何か</td><td>所有者、承認、期限、緊急時の手順</td></tr>
+<tr><th scope="row">多層防御</th><td>一つの対策が失敗したとき何が残るか</td><td>統制の独立性、検知、復旧、共通依存</td></tr>
+<tr><th scope="row">フェイルセキュア</th><td>判定不能時に情報や操作をどう扱うか</td><td>人命・安全、可用性、代替運用</td></tr>
+<tr><th scope="row">安全な初期設定</th><td>初期状態で不要な公開や機能がないか</td><td>利用者の操作負荷、構成監視、例外</td></tr>
+<tr><th scope="row">ゼロトラスト</th><td>アクセスごとにどの情報で判断するか</td><td>主体、端末、対象、状況、ポリシー</td></tr>
+<tr><th scope="row">プライバシー設計</th><td>目的に本当に必要なデータは何か</td><td>法域、目的、保持、開示、委託</td></tr>
+</tbody></table></div>
+<p>まきは、提案書の「全員がどこからでも使える」という表現を、実際の役割と任務の条件に分解した。現地チームが必要とする情報、調整担当の承認範囲、緊急アクセスの期間、端末を紛失したときの失効手順を一覧化する。設計者は各要求に対して対策と検証方法を記録し、資産所有者と運用責任者がレビューする。設計表は承認済みのリスク受容を意味しない。残余リスクは権限を持つ人が判断する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>新しい業務システムの初期設定として最も適切なのはどれか。</p>
+<ol type="A"><li>必要な役割に必要な操作だけを割り当て、不要機能は初期状態で無効にする</li><li>利用開始を早めるため全職員に管理者権限を与える</li><li>例外が起きないよう全データを暗号化せず公開する</li><li>監査ログを容量節約のため標準で停止する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>必要な権限と機能に絞り、安全な初期状態を作る。</li><li><strong>誤り：</strong>広い権限は最小権限の原則に反する。</li><li><strong>誤り：</strong>公開は機密性の要求を損なう。</li><li><strong>誤り：</strong>ログは検知・調査の要求に基づいて設計する。</li></ol></details>
+<h3>第2問</h3><p>ゼロトラストの考え方に最も合致するものはどれか。</p>
+<ol type="A"><li>社内ネットワークに接続した利用者は追加確認なしで全資産へアクセスできる</li><li>境界ファイアウォールを設置した時点で内部の要求は信頼する</li><li>アクセス対象と主体の情報に基づき、ポリシーで要求を評価する</li><li>すべてのサービスを一台のサーバへ集約する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>ネットワーク位置だけでは信頼を決めない。</li><li><strong>誤り：</strong>境界対策だけではゼロトラストの考え方を満たさない。</li><li><strong>正しい：</strong>対象・主体・状況・ポリシーに基づく判断が中心となる。</li><li><strong>誤り：</strong>集約はゼロトラストの定義ではない。</li></ol></details>
+<h3>第3問</h3><p>認可サービスが停止すると救援連絡の閲覧ができなくなる設計案がある。最も適切な次の対応はどれか。</p>
+<ol type="A"><li>人命に関わる業務も一律に停止するよう、そのまま承認する</li><li>障害中は全職員に無制限のアクセスを許す</li><li>設計レビューを省き、稼働後に判断する</li><li>業務影響と安全要求を評価し、限定的な代替経路・記録・承認を設計して試験する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>保護と可用性を評価せず停止を固定している。</li><li><strong>誤り：</strong>フェイルセキュアの目的や最小権限を損なう。</li><li><strong>誤り：</strong>設計段階で発見できるリスクを先送りする。</li><li><strong>正しい：</strong>情報保護と人の安全を合わせ、限定的で検証可能な代替策を作る。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計原則はチェック欄を埋めるためではなく、要求とトレードオフを具体的にする道具なんですね。次は情報の機密性と完全性を扱うモデルを比べたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。どの性質を優先するかは対象データと業務で変わる。モデルが想定する保護目標を整理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>適切なモデルを選んでも、要求と実装が合っているか検証する必要がありますね。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207, Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final">NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。各組織の規制・契約・安全要求を適用前に確認してください。</p>
+</article>

@@ -1,0 +1,83 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 062
+Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイクル｜開発の最後に安全を確認するだけ？【062】
+ファイル名: 062-cissp-secure-sdlc.html
+パーマリンク: 062-cissp-secure-sdlc
+検索向け説明文: SDLCにセキュリティを組み込み、開発の進め方に応じた受入条件と責任分担を設計します。
+ラベル: CISSP, 情報セキュリティ, ソフトウェア開発, SDLC, DevSecOps
+対応ドメイン: D8 Software Development Security（2024・2027）
+対応学習項目: 8.1, 3.10（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: 任務支援アプリの受入条件を確認する設計レビュー
+-->
+<article class="cissp-series-article">
+<p><strong>リリース直前の検査で問題が見つかったとき、開発チームに修正を頼めば十分でしょうか。</strong>セキュリティを企画、設計、構築、検証、運用の各段階に組み込み、開発の進め方に合った受入条件を決める方法を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>画面の完成と任務の準備は同じではない</h2>
+<p>オービット支援局では、現場の連絡員が使う新しい任務支援アプリの提案を受けた。画面の試作品は分かりやすく、開発チームは短い周期で動く機能を見せている。ところが、どの情報を保存するのか、利用者をどう認証するのか、通信が止まった時に何を表示するのかは、まだ受入条件に書かれていなかった。</p>
+<p>「公開前の脆弱性検査で安全を確認すればいい」という意見が出た。まきは、検査が見つけられるのは定義された範囲と条件に限られると考えた。要求が曖昧なままでは、検査で合格しても業務に必要な保護が足りているとは言えない。安全を組み込む時期は、最後の検査だけではない。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>先にセキュリティ要件を決めれば、開発を遅らせることになりませんか。画面ができてから確認した方が早そうにも見えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>要件が後から変わると、画面やデータ構造を作り直すことがある。先に利用目的、情報の分類、利用者と運用条件を確認すれば、必要な作業を計画に含められる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、セキュリティ担当が要件を全部決めて、開発者に渡せばいいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務所有者は利用目的と受容できる影響を決める。開発者は設計と実装を提案し、セキュリティ担当はリスクと統制を助言する。運用・プライバシー担当も必要に応じて参加し、承認権限は組織の役割に従う。</p></div></div>
+</div>
+<h2>SDLCは段階と責任をつなぐ枠組み</h2>
+<p>ソフトウェア開発ライフサイクル（SDLC）は、要求の把握から設計、実装、検証、導入、保守、廃止までを計画し、成果と責任を管理する枠組みである。各組織で段階の名前や順序は異なる。重要なのは、機能と品質だけでなく、セキュリティ要求、プライバシー、法令・契約上の条件、運用可能性をライフサイクル全体で扱うことだ。</p>
+<p>ウォーターフォール型の計画では、要求や設計をまとめて確認してから実装へ進む。範囲や承認点が明確になりやすい一方、変更への反応に時間がかかることがある。アジャイル型では、短い反復で優先順位を見直す。利用者からのフィードバックを早く取り入れられるが、セキュリティ作業をバックログから落とさない仕組みが必要だ。どちらも適切な統制を設計すれば利用でき、手法名だけで安全性は決まらない。</p>
+<p>DevSecOpsは開発・セキュリティ・運用が協力し、反復可能な検証とフィードバックを開発の流れに組み込む考え方である。自動検査を増やすことだけが目的ではない。誰が結果を確認するか、誤検知や例外をどう判断するか、修正をどう再確認するか、リリースを誰が承認するかまで決める。自動化された処理も、誤った設定や不適切な基準を大量に繰り返す可能性がある。</p>
+<p>成熟度モデルは、組織の現在の能力と改善目標を会話する助けになる。段階を上げること自体をゴールにせず、業務上のリスク、チームの能力、改善コストを基準にする。NISTのSecure Software Development Framework（SSDF）は、開発組織が安全な開発の実践を選び、既存のライフサイクルへ統合するための実践群を示す。特定の製品や開発手法の認証を与えるものではない。</p>
+<p>2024年版と2027年4月15日適用のISC2 Outlineはいずれも、D8の8.1でSDLCへのセキュリティ統合を扱う。2027版もこの番号を保持する。版の違いはシラバス対応表に記録し、次期版で比率が変わることを理由に他の領域の基礎を省略しない。</p>
+<p>2027年版では、統合製品チーム（Integrated Product Team）やShift Leftも明示される。業務所有者、開発、セキュリティ、運用、プライバシーなどの関係者が、要求や設計の早い段階から同じ目的を確認することで、後工程で大きな手戻りになる前にリスクと受入条件を検討できる。Shift Leftはセキュリティの説明責任を開発者だけへ移す意味ではない。リスク受容とリリースの権限は、組織の委任範囲に従って保持する。</p>
+<h2>任務支援アプリの受入条件を定める</h2>
+<p>まきは開発チームと業務所有者に、画面案ではなく任務の目的から確認した。必要な利用者は誰か、扱う資料はどの分類か、誤った宛先への送信が起きた場合の影響は何か、サービス停止時に現場が使う代替手段はあるか。これらを答えた後、具体的な受入条件と検証責任を合意する。</p>
+<div class="table-scroll"><table><caption>開発段階に対応するセキュリティ活動の例</caption><thead><tr><th scope="col">段階</th><th scope="col">確認事項</th><th scope="col">証拠・責任の例</th></tr></thead><tbody><tr><th scope="row">要求</th><td>情報分類、利用者、業務上の継続条件</td><td>所有者が承認した要求とリスク条件</td></tr><tr><th scope="row">設計</th><td>認証、認可、ログ、通信、障害時の動作</td><td>設計レビュー記録と脅威分析</td></tr><tr><th scope="row">実装</th><td>安全な規約、依存部品、秘密情報の管理</td><td>変更履歴、レビュー、部品一覧</td></tr><tr><th scope="row">検証</th><td>機能・統制が定めた条件を満たすか</td><td>テスト範囲、結果、修正後の再試験</td></tr><tr><th scope="row">運用・廃止</th><td>監視、更新、障害対応、データ消去</td><td>運用引継ぎ、保守計画、廃止記録</td></tr></tbody></table></div>
+<p>受入条件は「安全であること」のような曖昧な一文では不十分だ。例えば、権限のない利用者が制限資料を参照できないこと、その確認を権限別のテストで記録すること、利用者の役割が変わった際に所有者承認を再確認すること、といった観察可能な条件にする。条件の設計とテストの独立性は、システムのリスクと組織の手順に応じて決める。</p>
+<p>条件を満たせない場合も、開発担当者が単独で例外を承認するのではない。影響、代替統制、期限、責任者を整理し、委任された権限者が判断する。残余リスクが受容された後も、期限や前提が変われば再評価が必要だ。AIの提案を用いる場合も、生成物の根拠やテスト結果を人が確認し、AIにリリース承認を任せない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>SDLCにセキュリティを組み込む目的として最も適切なのはどれか。</p>
+<ol type="A">
+<li>アジャイル開発では文書と承認を省略する</li>
+<li>企画から運用・廃止まで、要求・責任・検証を段階に応じて扱う</li>
+<li>リリース直前の脆弱性検査だけで全てのリスクを解消する</li>
+<li>開発者に業務上のリスク受容権限を与える</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
+<li><strong>誤り：</strong>反復型でも必要な記録・統制は保つ。</li>
+<li><strong>正しい：</strong>ライフサイクルに応じて責任と証拠を計画する。</li>
+<li><strong>誤り：</strong>検査だけでは要求の欠落や全てのリスクを解消できない。</li>
+<li><strong>誤り：</strong>リスク受容は組織の委任・承認権限に従う。</li>
+</ol></details>
+<h3>第2問</h3><p>短い反復で機能を提供するチームが、セキュリティ検査を実施している。次に確認すべき事項はどれか。</p>
+<ol type="A">
+<li>結果の確認者、修正判断、再試験とリリース承認を定める</li>
+<li>検査が実行された時点で全機能を承認する</li>
+<li>失敗した検査結果を記録から除外する</li>
+<li>開発方式をウォーターフォールに変更する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>自動化の結果を責任と改善につなげる。</li>
+<li><strong>誤り：</strong>実行だけでは結果の解釈・承認を確認できない。</li>
+<li><strong>誤り：</strong>判断に必要な証拠が失われる。</li>
+<li><strong>誤り：</strong>手法変更だけで検査品質やリスクは解決しない。</li>
+</ol></details>
+<h3>第3問</h3><p>任務支援アプリの要件には利用者と情報分類がまだ書かれていない。最も適切な次の行動はどれか。</p>
+<ol type="A">
+<li>AIに業務リスクとリリース可否を決めさせる</li>
+<li>受入条件を設けず予定日に公開する</li>
+<li>画面完成後に推測して権限を付与する</li>
+<li>業務所有者と関係担当者が目的・情報・影響を確認し、測定可能な受入条件を合意する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
+<li><strong>誤り：</strong>AIは支援できるが組織の承認責任を負わない。</li>
+<li><strong>誤り：</strong>予定日だけではリスクを評価できない。</li>
+<li><strong>誤り：</strong>利用目的や承認根拠が欠けた権限設計になる。</li>
+<li><strong>正しい：</strong>要件の責任者を含めて保護条件と証拠を定める。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>安全は最後の関門ではなく、要求から運用まで続く条件なんですね。受入基準と、誰が証拠を確認するのかを先に決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発を支えるリポジトリやビルド環境自体をどう守るか考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。Outlineの適用版は受験日に合わせて確認してください。</p>
+</article>

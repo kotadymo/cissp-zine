@@ -1,0 +1,61 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 003
+Bloggerタイトル: 【CISSP】脅威・脆弱性・リスクの基礎｜危険と弱点は同じですか？【003】
+ファイル名: 003-cissp-risk-basics.html
+パーマリンク: 003-cissp-risk-basics
+検索向け説明文: 旧端末に関する指摘を出発点に、脅威、脆弱性、影響、可能性、リスク、統制を区別し、未確認の侵害を事実と混同しない方法を整理します。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, リスク管理
+制作ステータス: 執筆・独立校閲・設問監査完了（93/100）・Blogger未投稿
+対応ドメイン: D1 Security and Risk Management（2024）／Security Governance and Risk Management（2027）
+対応学習項目: 2024 Outline 1.9
+対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
+使用データ: 該当する共通ケース数値は未使用。架空の業務事例のみ
+アイキャッチ案: 資産台帳とリスク記録の項目を確認する会議場面。
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>古い端末があると聞いたら、侵害されたと考えるべきでしょうか。</strong> 旧端末に関する指摘を出発点に、脅威、脆弱性、影響、可能性、リスク、統制を区別し、未確認の侵害を事実と混同しない方法を整理します。</p>
+<p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>指摘のメモだけが届いた</h2>
+<p>前日の運用会議から、旧型端末が残っているというメモがセキュリティ窓口へ届いた。機器の型番、利用者、ネットワーク接続、更新状態、業務上の役割は記載されていない。本文には「危険。すぐ全拠点を切り離すべき」と太字で書かれていた。</p>
+<p>まきは「侵害された可能性が高い」とリスク台帳に記そうとしたが、支援AIは確認できた事実を尋ねた。指摘が示すのは古い機器が存在するかもしれないという情報であり、誰かが攻撃したという証拠でも、情報流出の証拠でもない。</p>
+<p>運用責任者と資産台帳を照合すると、対象候補は研修室の予備端末だった。現在の接続状態と更新可否は未確認のまま残る。局長は、利用者の業務を不必要に止めずに状態を確かめるため、権限を持つ資産所有者と運用担当者へ確認を依頼した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>「古い端末あり」という一文から、すでに攻撃があったところまで想像してしまいました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それは仮説の一つだね。脅威は潜在的な危害の源、脆弱性は悪用され得る弱点、影響は事象が起きた場合の結果だ。リスク評価には可能性や不確実性も必要だよ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、端末が古いなら脆弱性があると言えますか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>更新終了は重要な要素だけれど、実際にどのソフトウェアが動き、どう接続され、補完統制があるかを見ないと影響は決められない。台帳と設定の確認は承認された範囲で行おう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>確認できていない欄は、空欄を埋めるために断定せず「未確認」と記録します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別が意思決定を助ける。可能性の幅と情報の信頼度も書けば、誰が何を次に確認するかが明確になるね。</p></div></div>
+</div>
+<h2>リスクを構成する要素を分ける</h2>
+<p>リスクは、目的に対する不確実性の影響として捉えられる。情報セキュリティのリスク記録では、何が起こり得るか（脅威事象）、どの資産・業務が影響を受けるか、どんな弱点や条件が関係するか、発生可能性や不確実性、結果の大きさ、既存統制、残るリスクを整理する。公式の用語定義や組織の評価方法を確認し、一つの簡易式をすべての状況に当てはめない。</p>
+<p>脅威（Threat）は、損害をもたらす潜在的な原因や事象である。悪意ある者に限らず、誤操作、機器故障、停電、自然災害、供給者の障害なども対象になり得る。脆弱性（Vulnerability）は、脅威に利用される可能性のある弱点、設計・実装・運用上の欠落などを指す。脆弱性が見つかったこと自体は、その弱点が実際に利用された証明ではない。</p>
+<p>影響（Impact）は、発生した場合に生じる損失や業務上の結果である。人の安全、救援活動、法令・契約、評判、金銭、情報の機密性・完全性・可用性などから評価する。可能性（Likelihood）は将来の不確実性の評価であり、観測データが少ない場合には主観や前提が混ざる。数値を置くなら根拠、期間、前提、信頼度を示す。</p>
+<p>統制（Control）は、リスクを変更する方針、仕組み、手順などである。予防、検出、是正・復旧の観点で整理できる。パッチ管理は弱点を減らす予防的な手段、監視は異常の発見を支援する検出的な手段、復旧計画は影響を抑える手段になり得る。分類は目的によって重なるため、名称よりもどのリスクにどのように作用するかを説明する。</p>
+<p>リスクは消滅を保証できない。回避、低減、移転・共有、受容などの対応案があるが、選択は業務目的、費用、契約、法令、人命、安全、リスク許容度で変わる。保険や契約は財務的損失を移転・分担しても、業務停止や評判、法令義務を完全に移すわけではない。残余リスクは統制後に残るリスクで、受容判断は組織の権限者が担う。</p>
+<p>優先順位は「最も派手な弱点」ではなく、資産の重要度と事業影響、脅威、既存統制、可能性、義務、緊急性、評価の不確実性で決める。情報不足そのものをリスク評価上の制約として記録し、追加情報を得る価値も考える。対策の実施者と、残余リスクを受容する権限者を混同しない。</p>
+<div class="table-scroll"><table><caption>旧端末の指摘をリスク記録へ分解する例</caption><thead><tr><th>項目</th><th>暫定記録</th><th>状態</th></tr></thead><tbody><tr><td>資産</td><td>研修室の予備端末候補</td><td>台帳照合済み、個体は要確認</td></tr><tr><td>脅威事象</td><td>弱点が悪用され業務情報へ影響する可能性</td><td>仮説</td></tr><tr><td>脆弱性</td><td>古い型式との指摘。更新状態・設定は未確認</td><td>未確認</td></tr><tr><td>影響</td><td>接続状況と保存情報に応じて変わる</td><td>評価待ち</td></tr><tr><td>統制・次の確認</td><td>資産所有者と運用担当が接続・更新・利用状況を確認</td><td>承認範囲で実施</td></tr></tbody></table></div>
+<h2>リスク登録簿の初期案をつくる</h2>
+<p>記録の題名は断定を避けて「予備端末候補の更新状態と接続状況の確認」とする。確認済み情報として、指摘の受領日と資産台帳に候補があることだけを記す。攻撃の実施、端末の脆弱性、情報への影響は未確認と明示する。</p>
+<p>次に、資産所有者、運用責任者、セキュリティ担当を割り当てる。承認済みの調査範囲内で、資産識別、管理状態、更新状況、ネットワーク区分、保存データの分類、補完統制を確認する。初動で端末を隔離するかは安全・業務影響と証拠保全を考慮し、権限者が決める。</p>
+<p>確認結果が出たら、対象が見つからない、更新済み、更新不能だが未接続、影響を受ける情報を保持している、などのシナリオを分けて評価する。リスクの点数を付けるだけで終わらせず、評価根拠、未確定事項、対応期限、残余リスクの判断者を残す。</p>
+<p>例えば、未接続で業務情報もない予備機と、現役業務に使われ更新不能な端末では、同じ「古い」という指摘でも影響や緊急度は変わる。前者なら資産の保管・廃止状況を確認し、後者なら業務継続と代替機、補完統制を含めて優先度を検討する。どちらのシナリオでも、確認された弱点と実際に悪用された事実は別に記録し、隔離や受容の判断は権限者へつなぐ。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>古い端末が存在するという指摘だけが届き、侵害の証拠はない。最も適切な記録はどれか。</p><ol type="A"><li>端末が侵害され情報漏えいが起きたと断定する</li><li>指摘を脆弱性の確定および攻撃の証拠として処理する</li><li>候補資産と確認済み事実を記し、脆弱性・影響・侵害状況を未確認とする</li><li>十分な証拠がないため記録せず無視する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>報告にない事実を断定している。</li><li><strong>誤り：</strong>脆弱性の有無や悪用を示す証拠はまだない。</li><li><strong>正しい：</strong>事実と仮説を分けて記録し、次の確認を明確にしている。</li><li><strong>誤り：</strong>指摘を無視すると、確認すべき可能性が管理されない。</li></ol></details>
+<h3>第2問</h3><p>リスク記録で「脆弱性」に最も近いものはどれか。</p><ol type="A"><li>サービス停止で生じる救援活動への遅延</li><li>攻撃者や自然災害など損害を生む潜在的な要因</li><li>統制後に残る不確実な影響</li><li>弱点が利用され得る設定・設計・運用上の欠落</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>これは影響の例。</li><li><strong>誤り：</strong>これは脅威の要因。</li><li><strong>誤り：</strong>これは残余リスクの説明に近い。</li><li><strong>正しい：</strong>弱点や欠落が脆弱性に当たる。</li></ol></details>
+<h3>第3問</h3><p>脆弱性スキャンで弱点の可能性が見つかったが、悪用の証拠はない。次の対応として最も適切なのはどれか。</p><ol type="A"><li>影響資産と業務重要度、検出根拠、補完統制を確認し、優先順位を評価する</li><li>脅威の存在を証明するまで弱点を記録しない</li><li>直ちに全組織を停止し、全データを公表する</li><li>脆弱性の有無だけを根拠に最高リスクとして受容する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>業務影響や統制も含めて根拠ある優先順位をつける。</li><li><strong>誤り：</strong>弱点の情報は、悪用の証拠がなくても評価・管理の対象。</li><li><strong>誤り：</strong>比例性や安全、承認を無視した対応。</li><li><strong>誤り：</strong>最高評価と受容を根拠なく決めている。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リスク台帳には、分かったことだけでなく、まだ分からないことと確認担当も書きました。記録を正確にすれば、過剰反応も放置も減らせそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。次は判断の正しさだけでなく、誰が権限を持つか、どう誠実に動くかを考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments</a></li>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2027 English PDF（2027年4月15日適用）</a></li>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline 2024 English PDF（2024年4月15日適用）</a></li></ul><p>参照日：2026年12月17日。本文の項目番号は2024年4月15日適用版に対応します。2027年4月15日適用版の公式PDF全文も確認済みです。同版は8ドメイン・62サブドメイン番号を維持しますが、Domain 1はSecurity and Risk Management（16%）からSecurity Governance and Risk Management（13.6%）へ改称・比率変更され、一部の下位項目文言も更新されています。本稿では2024年版の対応番号を示し、2027年版で該当する変更は本文に反映しています。受験日に適用される版はISC2公式Outlineで確認してください。</p>
+</article>

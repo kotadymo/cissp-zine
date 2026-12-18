@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 054
+Bloggerタイトル: 【CISSP】証拠保全と調査｜異常を見つけたら証拠を守ろう！【054】
+ファイル名: 054-cissp-evidence.html
+パーマリンク: 054-cissp-evidence
+検索向け説明文: 調査権限と証拠の来歴を確認し、必要な証拠を保全して正確に扱う考え方を学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 証拠保全, 調査, Chain of Custody
+対応ドメイン: Domain 7: Security Operations
+対応学習項目: 7.1（関連：1.5）（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: data/events.csv（EV03）、data/evidence.csv（E03）
+制作ステータス: 執筆・独立校閲・設問監査完了（92/100）・Blogger未投稿
+アイキャッチ案: 未確認の記録を保全依頼するまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>異常の報告があったとき、記録を集める前に確認すべきことは何でしょうか。</strong> 調査権限と証拠の来歴を確認し、必要な証拠を保全して正確に扱う考え方を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>記録の引き継ぎ依頼</h2>
+<p>監視担当者から、S01に関する異常報告EV03の追加情報が届いた。担当者はログの一部を確認し、証拠候補E03として記録の保全手続きを始めている。現在の状態は未確認であり、情報漏えいが起きた証拠はまだない。まきは調査を急ぐ声と、業務を止めたくない声の両方を聞いた。</p>
+<p>調査担当にファイルを転送すれば済むように思えたが、誰が何の権限で、どの範囲を取得したのかが分からなければ、後から記録の信頼性や取扱いを説明できない。無関係な個人情報を集めることも避けなければならない。まきは権限ある対応チームへ連絡し、証拠管理の手順を確認する。</p>
+<p>証拠候補の内容は、その後の検証で変わる可能性がある。AIは記録の一覧を整理しても、証拠が本物か、調査の結論は何かを単独で決められない。保全、分析、法務相談、事実認定の役割を分けることが今回の最初の任務になった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>EV03は異常報告、E03は証拠候補です。どちらも未確認で、漏えいが確定したわけではありません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正確な状態を保とう。調査の目的、権限、範囲、記録を保持する担当を先に確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>取得した担当者、時刻、出所、受け渡し、保管場所を記録すれば、後から来歴をたどれますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それがChain of Custodyの考え方だ。完全な記録は証拠の信頼性を支えるが、内容の正しさを自動的に証明するわけではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>必要な範囲だけを保全し、個人情報や関係のない記録を広く集めないようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>法務、プライバシー、対応責任者との連携も忘れずに。適用される保存義務や調査制限を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>緊急の危険があれば、証拠の完全な分析を待たず手順に従うこともあり得ます。理由と実施内容を残します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>証拠保全と人・業務の安全を両立する。必要なら緊急権限を使い、事後に記録とレビューを行おう。</p></div></div>
+</div>
+<h2>証拠の来歴、権限、最小限の取扱い</h2>
+<p>インシデント調査では、記録、文書、システム情報、担当者の説明などを組み合わせ、観測事実と推測を分ける。証拠候補の存在、内容の検証、原因の確定、影響範囲の確定はそれぞれ異なる状態である。最初の報告を確定した侵害として扱わず、同時に未確認だから対応不要とも結論しない。</p>
+<p>証拠管理の連鎖（Chain of Custody）は、証拠の識別、取得、引継ぎ、保管、閲覧、分析などの履歴を記録し、後から誰が何を扱ったか説明できるようにする考え方である。記録する項目には識別子、出所、日時、担当者、目的、保管場所、移動・アクセス、状態確認、返却・廃棄などがある。組織の手順と適用要件に従う。</p>
+<p>デジタル証拠の完全性を支える方法として、記録の取得前後に整合性を確認する仕組みや、アクセス制御された保管、作業記録などを利用できる。ただし、ハッシュ値の一致は取得後の内容が変わっていないことを示す補助証拠であり、元のデータが正しかったこと、適法に取得されたこと、解釈が正しいことまで保証しない。</p>
+<p>証拠収集には明確な権限が必要である。組織所有端末でも、従業員のプライバシー、国・地域の法令、労務規則、契約、調査の種類によって条件が異なる。担当者は範囲と目的を確認し、必要なら法務・プライバシー担当や適切な当局と連携する。無関係な個人データは必要性と比例性を考え、アクセスを限定する。</p>
+<p>データが揮発性の高い情報を含む場合など、取得順序や方法が証拠に影響することがある。専門手順、訓練を受けた担当者、承認された道具を使い、業務システムを不用意に変更しない。一般の担当者が場当たり的に操作を行うと、証拠を変化させたりサービスを損なったりする可能性がある。具体的な調査操作は、適切な権限と専門的な手順に委ねる。</p>
+<p>証拠は、必要な人だけが扱えるように保護する。保管期間、アクセスレビュー、転送経路、暗号化、廃棄条件を定める。調査を急ぐ理由があっても、承認を迂回して大規模なデータを複製しない。切迫した危険に対する対応が必要なら、既定の緊急手順を使い、可能な範囲で事前承認、実施理由、影響、事後レビューを記録する。</p>
+<div class="table-scroll"><table><caption>証拠取扱い票に残す情報</caption><thead><tr><th scope="col">項目</th><th scope="col">例</th><th scope="col">確認する理由</th></tr></thead><tbody>
+<tr><th scope="row">識別</th><td>証拠ID、関連イベントID</td><td>記録を取り違えない</td></tr>
+<tr><th scope="row">取得</th><td>出所、日時、目的、権限者</td><td>取得の背景を追跡する</td></tr>
+<tr><th scope="row">引継ぎ</th><td>担当者、移動時刻、受領確認</td><td>管理の連鎖を示す</td></tr>
+<tr><th scope="row">保管・閲覧</th><td>保管場所、アクセス記録</td><td>不適切な変更や閲覧を抑える</td></tr>
+<tr><th scope="row">検証</th><td>状態、完全性確認、制約</td><td>証拠の信頼性と限界を説明する</td></tr>
+<tr><th scope="row">処分</th><td>保存根拠、期限、返却・廃棄記録</td><td>義務と最小保有を両立する</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>EV03は2027年1月18日09:00 UTCに報告された未確認の異常、E03は同日09:10 UTCの証拠候補である。記録が示すのは、異常が報告され、候補の保全が始まったことだ。外部流出、影響対象、原因はこの情報だけでは分からない。まきは状態欄を変更せず、対応責任者に評価を依頼する。</p>
+<p>証拠担当者は組織の保全手順に従い、識別子、取得理由、権限、時刻、保管先、アクセスを記録する。追加の証拠を取得する必要があるかは、目的と必要性に基づいて判断する。AIの要約を使う場合も原資料への参照を保持し、要約を証拠そのものと混同しない。</p>
+<p>事実報告には、確認済み、評価中、未確認、仮定を分けて記載し、更新時刻と責任者を示す。連絡基盤の継続や人の安全に関係する緊急性が判明した場合は対応手順を優先し、証拠保全との調整を行う。現時点でEV03に関する具体的な是正や侵害確認を新たに作り出さない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>証拠管理の連鎖（Chain of Custody）の主な目的はどれか。</p><ol type="A"><li>調査の結論を自動的に確定する</li><li>証拠に関する取得・保管・引継ぎなどの履歴を説明可能にする</li><li>全データを期限なく保存する</li><li>法務担当の承認を不要にする</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>証拠履歴だけで調査結論が決まるわけではない。</li><li><strong>正しい：</strong>誰がいつ何を扱ったかを追跡し、信頼性を支える。</li><li><strong>誤り：</strong>保存は目的・法令・保持要件に沿う必要がある。</li><li><strong>誤り：</strong>権限や法的要件の確認は依然として必要。</li></ol></details>
+<h3>第2問</h3><p>EV03とE03の状態が未確認である。最も適切な報告表現はどれか。</p><ol type="A"><li>情報漏えいが確定した</li><li>誤検知だった</li><li>異常が報告され、証拠候補が記録されたが、原因と影響は評価中である</li><li>対応の必要はない</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>漏えいを示す確認済み証拠がない。</li><li><strong>誤り：</strong>誤検知と確定する証拠もない。</li><li><strong>正しい：</strong>確認済みの事実と未確定事項を分けている。</li><li><strong>誤り：</strong>未確認でも評価と適切な対応が必要になり得る。</li></ol></details>
+<h3>第3問</h3><p>証拠候補を追加で取得したいが、個人情報を含む可能性がある。最善の次の行動はどれか。</p><ol type="A"><li>対象と権限を確認し、必要最小限の範囲と保護方法を責任者・法務等と調整する</li><li>関係しそうな全記録を無期限にコピーする</li><li>正式な手続を避けるため私物端末に保存する</li><li>原本を消去して調査記録だけを残す</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>調査目的、権限、比例性、プライバシー保護を満たす。</li><li><strong>誤り：</strong>過剰収集と保有リスクを生む。</li><li><strong>誤り：</strong>承認済みの保管・証拠管理を損なう。</li><li><strong>誤り：</strong>原本と記録の完全性を失うおそれがある。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>証拠は、集めれば価値が生まれるわけではない。適切な権限、追跡可能な取扱い、必要最小限の範囲、慎重な解釈がそろって初めて、判断を支える。</p>
+<p>次回は監視システムが多くのイベントを受け取る中で、何を人に知らせ、どう優先づけるかを学ぶ。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>異常報告は未確認のまま正確に記録し、権限のある担当者が証拠を扱うよう連携します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>状態と来歴を守りながら、必要な判断を遅らせない運用にしよう。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/86/final" target="_blank" rel="noopener noreferrer">NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

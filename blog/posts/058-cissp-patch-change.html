@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 058
+Bloggerタイトル: 【CISSP】脆弱性と変更管理｜急いで更新してサービスが止まったら？【058】
+ファイル名: 058-cissp-patch-change.html
+パーマリンク: 058-cissp-patch-change
+検索向け説明文: 脆弱性対応の優先度を見極め、パッチの試験・承認・展開・検証・ロールバックを一連の変更管理として扱います。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, パッチ管理, 脆弱性管理, 変更管理
+対応ドメイン: Domain 7: Security Operations
+対応学習項目: 7.8, 7.9（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: 変更要求と例外の架空例
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+アイキャッチ案: 緊急更新のリスクと復旧案を比べるまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>重大な更新を急ぐべきか、サービスを守るため延期すべきか。判断には何が必要でしょうか。</strong> 脆弱性対応の優先度を見極め、パッチの試験・承認・展開・検証・ロールバックを一連の変更管理として扱います。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>期限付きの更新通知</h2>
+<p>重要な連絡サービスS01の構成要素に、提供元から更新通知が届いた。通知には修正対象と推奨対応が記されているが、適用時に周辺機器との互換性を検証できていない。任務担当者は、更新を今すぐ適用しないと危険だと主張し、運用担当はサービス停止の可能性を心配している。</p>
+<p>まきは脆弱性の有無だけでなく、対象の実在、公開範囲、影響を受ける資産、実際の脅威状況、補完統制、更新に要する時間、停止時の人命・任務への影響を確認する。技術的な緊急度は重要な入力だが、業務判断を代替しない。何もしないことも、無検証の変更もリスクを伴う。</p>
+<p>変更審査では、限定的な検証、承認されたメンテナンス時間、事前バックアップ、監視強化、復旧条件を組み合わせる案が出た。まきは例外を選ぶ場合も期限、責任者、代替措置、再評価日を明記し、更新を先送りしたリスクを可視化する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>通知は重要ですが、すべての資産に同じ緊急度で適用するとは限りません。対象バージョンと露出を確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>脅威、資産価値、悪用可能性、業務影響、現行統制、修正コストを組み合わせて優先順位を決めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>パッチを当てる前に、代表環境で互換性を試し、失敗時の戻し方と担当者を定めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>試験できない緊急変更でも、リスクに応じて承認、範囲限定、監視、事後検証を設計する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>適用を延期する例外も、承認・期限・補完統制・再評価が必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。例外は放置の許可ではなく、管理される残余リスクだ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>適用結果を確認し、脆弱性が解消したか、サービスが正常かを別々に検証します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>脆弱性台帳と変更記録を更新し、関連システムへの影響と未対応資産も追跡しよう。</p></div></div>
+</div>
+<h2>修正の緊急度と変更リスクを両方管理する</h2>
+<p>脆弱性管理は、資産を把握し、脆弱性情報を評価し、優先度を決め、対応を実施・検証し、残るリスクを追跡する継続活動である。資産台帳が不完全なら、対象システムを見落とす。ソフトウェア名だけで判断せず、版、設定、機能の利用状況、環境、所有者を確認する。</p>
+<p>優先度は技術的深刻度に加え、資産の重要性、ネットワークや利用者への露出、脅威情報の確度、悪用可能性、予想される影響、既存の補完統制、修正の可用性、業務停止のコストを考慮する。スコアや製品の推奨値は入力情報であり、最終判断を置き換えない。人命・安全や法的義務が関わる場合はそれらを優先して扱う。</p>
+<p>パッチ管理は、更新の識別、影響評価、優先順位、試験、承認、展開、結果検証、例外管理を含む。テスト環境と本番環境に差がある場合、その差をリスクとして記録する。更新の適用成功は、対象が正しい版に変わったことを示しても、機能やセキュリティの有効性まで自動的に証明しない。</p>
+<p>変更管理は、変更要求、目的、影響範囲、依存関係、試験結果、責任者、承認、実施時間、監視、復旧条件、事後確認を記録する。変更は通常・標準・緊急など組織の分類に従う。緊急時の手続を使う場合も、誰が権限を持つか、何を省略できるか、事後に何を確認するかを事前に定義する。</p>
+<p>ロールバック計画は、変更が失敗した時に安全な既知の状態へ戻す条件と責任者を決める。ただし、状態を戻せない場合や、戻すことでデータ損失・追加脆弱性が起こる場合がある。バックアップ、依存関係、整合性、復旧時間、連絡経路を確認する。切り戻し自体も承認と記録の対象である。</p>
+<p>期限までに修正できない場合は、権限あるリスク所有者が例外を承認し、適切な補完統制、監視、期限、再評価条件を記録する。例外を期限切れのまま放置しない。適用後は資産と変更記録を更新し、脆弱性が残っていないか、サービスが安定しているかを証拠で確かめる。</p>
+<div class="table-scroll"><table><caption>パッチ変更の判断フロー</caption><thead><tr><th scope="col">段階</th><th scope="col">確認内容</th><th scope="col">記録・成果</th></tr></thead><tbody>
+<tr><th scope="row">特定</th><td>資産、版、脆弱性、対象条件</td><td>影響資産一覧、情報源</td></tr>
+<tr><th scope="row">優先</th><td>脅威、影響、露出、業務制約</td><td>優先度と根拠</td></tr>
+<tr><th scope="row">計画</th><td>試験、承認、時間、依存関係</td><td>変更計画、ロールバック案</td></tr>
+<tr><th scope="row">実施</th><td>権限、範囲、監視、連絡</td><td>作業記録、例外記録</td></tr>
+<tr><th scope="row">検証</th><td>版、機能、ログ、残留脆弱性</td><td>試験結果、更新台帳</td></tr>
+<tr><th scope="row">再評価</th><td>未対応資産、期限、脅威変化</td><td>次回確認日、責任者</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>まきは通知の適用条件を資産台帳と照合し、S01のどの構成要素が影響を受けるかを確認する。脅威情報だけで攻撃が発生したと断定せず、露出や保護策を評価する。追加情報が不足する場合は、判断責任者に不確実性と確認予定を伝える。</p>
+<p>変更担当は試験環境で必要な機能を確認し、停止時の業務継続策、バックアップの状態、切り戻し条件、関係者への連絡を準備する。検証が不可能な緊急対応なら、権限ある責任者が残るリスクを理解した上で限定範囲の実施を判断し、事後レビューを予定する。</p>
+<p>実施後には対象版を確認し、サービス機能と監視記録を調べる。適用に失敗した資産、延期した資産、例外の期限を台帳に残す。更新完了率だけでは脆弱性の解消やサービス安全性が分からないため、証拠と未解決事項を併せて報告する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>更新の優先度を決める際、最も適切な考え方はどれか。</p><ol type="A"><li>提供元の通知順だけで適用する</li><li>全ての更新を同じ日に適用する</li><li>技術情報と資産価値、露出、脅威、業務影響、補完統制を総合する</li><li>業務担当者の希望だけで決める</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>個々の資産や脅威状況を反映できない。</li><li><strong>誤り：</strong>互換性・業務影響・優先度を無視している。</li><li><strong>正しい：</strong>リスクベースで説明可能な順位を付ける。</li><li><strong>誤り：</strong>必要な技術情報や組織の責任を無視する。</li></ol></details>
+<h3>第2問</h3><p>本番システムの更新前に互換性を十分確認できない。適切な変更計画はどれか。</p><ol type="A"><li>承認、範囲、監視、復旧条件を定め、可能な安全試験と事後確認を組み合わせる</li><li>無承認で全環境へ同時に展開する</li><li>更新を期限なく先送りする</li><li>失敗しても切り戻しを行わない</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>不確実性と緊急性を統制しながら対応できる。</li><li><strong>誤り：</strong>広い影響と権限逸脱の危険がある。</li><li><strong>誤り：</strong>リスクを放置し、再評価を欠く。</li><li><strong>誤り：</strong>サービス継続や安全な復旧を考慮していない。</li></ol></details>
+<h3>第3問</h3><p>パッチ適用が完了したと報告された。最も適切な確認はどれか。</p><ol type="A"><li>申請者の口頭説明だけで台帳を閉じる</li><li>対象の版、機能、関連ログを確認し、未適用資産と残留リスクを記録する</li><li>変更記録を削除する</li><li>他環境の結果をそのまま本番の証拠にする</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>独立した証拠と範囲を欠く。</li><li><strong>正しい：</strong>修正とサービス状態を検証し、残る範囲を把握できる。</li><li><strong>誤り：</strong>追跡性を失う。</li><li><strong>誤り：</strong>環境差があるため本番適用の証拠にならない場合がある。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>脆弱性対応と変更管理を一体で考えることで、急ぐべきリスクにも計画的に対処できる。更新を遅らせる選択にも、短縮して進める選択にも、根拠と責任者が必要である。</p>
+<p>次回はバックアップ取得の記録から一歩進み、実際の復旧時間と復旧点を確かめる。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>緊急度だけでなく、変更の影響と検証可能性を含めて承認者に説明します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>パッチ、例外、再試験を同じリスク台帳で追跡しよう。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final" target="_blank" rel="noopener noreferrer">NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

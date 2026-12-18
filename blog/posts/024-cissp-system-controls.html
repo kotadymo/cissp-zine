@@ -1,0 +1,65 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 024
+Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全をどう確かめる？【024】
+ファイル名: 024-cissp-system-controls.html
+パーマリンク: 024-cissp-system-controls
+検索向け説明文: メモリ保護、TPM、セキュアブート、信頼基盤を学び、端末の調達要件と検証方法を整理します。
+ラベル: CISSP, 情報セキュリティ, TPM, セキュアブート, 信頼基盤, メモリ保護
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.3, 3.4; 2027 Exam Outline 3.3, 3.4 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>カタログに「TPM搭載」「セキュアブート対応」と書かれていれば、安全な端末と言えるでしょうか。</strong> 新端末の調達仕様を比べながら、制御要件、メモリ保護、信頼基盤と検証の関係を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>調達表に並ぶ機能名</h2>
+<p>任務用端末の更新に向け、支援局の調達チームは複数機種の仕様表をレビュー会議へ持ち込んだ。表には、トラステッド・プラットフォーム・モジュール（TPM）、セキュアブート、メモリ保護機能、暗号化ストレージの欄がある。いずれも「対応」と表示されているが、製品ごとに有効化の条件や管理方法は異なる。</p>
+<p>まきは、前回の設計モデルの話を思い出し、機能の有無だけで要求達成と扱わないようにした。端末の起動時にどのソフトウェアを信頼するのか、測定値を誰が評価するのか、端末が紛失した場合に鍵をどう扱うのか。調達要件には、導入後の設定、更新、監視、廃止まで含めなければならない。</p>
+<p>技術チームは、ブート構成が変わったときの動作確認を提案した。一方、現地運用担当は、更新の失敗で端末が使えなくなった場合の代替手段も必要だと指摘する。安全な起動と、任務を続けるための可用性を一緒に設計することが会議の焦点になった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>仕様書にセキュアブート対応とあります。これなら未承認のプログラムは起動しない、と調達条件に書いてよいでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>機能の設定と信頼する鍵、更新時の検証、障害時の回復方法を確認してからだね。対応機能が無効なら期待した保護は得られない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>TPMは、端末の起動状態を測定する値や鍵の保護に使われる部品ですね。搭載されているだけで端末全体を安全にするわけではない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その理解でよい。TPMなどの信頼できる基盤をどう構成し、測定や鍵をどう使うかまで含めて設計する必要がある。測定されたことと、適切だと判定されたことも別だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>メモリ保護も同じですね。OSの機能があっても、アプリの設計やパッチ、権限設定が弱ければ安全とは言えない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。必要な脅威を整理し、機能ごとに受け入れ試験を定めよう。失敗時の代替と責任者も決めておけば、現場要件と保護の両方を見られる。</p></div></div>
+</div>
+<h2>制御選定は要求と証拠を結び付ける</h2>
+<p>システム制御は、ハードウェア、ファームウェア、OS、アプリケーション、運用プロセスの各層に存在する。機能を選ぶ前に、保護対象、脅威、利用環境、可用性、安全、法的・契約上の条件を明らかにする。たとえば紛失時のデータ漏えいを抑える要求なら、ディスク暗号化だけでなく、鍵保護、認証、画面ロック、遠隔失効の可否、バックアップ、回復用鍵へのアクセス記録などが関係する。</p>
+<p><strong>メモリ保護</strong>は、プロセスやユーザー領域同士の分離、メモリ領域の実行可否、特権レベルの分離などを組み合わせ、誤りや侵害の影響を抑える。たとえばデータ実行防止（DEP/NX）は、データ用領域を実行不可にする支援機能の一つである。アドレス空間配置のランダム化（ASLR）は配置を予測しにくくする。これらは特定の攻撃を難しくする一要素であり、脆弱なソフトウェア、過剰な権限、未適用の更新を帳消しにはしない。</p>
+<p>プロセス分離やアクセス制御も重要になる。アプリケーションごとに必要な資源だけを許可し、カーネルや管理機能への境界を明確にする。サンドボックスは実行範囲を限定するが、設定や実装に欠陥があれば境界が期待どおり働かない。制御は、要求に対してどう機能するのか、どのバージョンで有効なのかを試験する。</p>
+<p><strong>TPM（Trusted Platform Module）</strong>は、鍵の保護やプラットフォーム状態の測定などを支援するハードウェアベースの機能である。TPMに記録された測定値は、起動構成などが想定した状態かを評価する材料になり得る。TPMそのものがOSやアプリケーションの無欠陥を保証するわけではない。測定の対象、参照値、判定主体、失敗時の対応、鍵の利用条件を決める必要がある。</p>
+<p><strong>セキュアブート（secure boot）</strong>は、起動時のコンポーネントを設定された信頼ルートや署名検証に基づいて確認し、未承認の変更を検出・拒否する仕組みである。信頼データベースの管理、ファームウェアの更新、証明書や鍵の失効・交換、回復手順を含める。セキュアブートと測定ブートは関連するが同一ではない。一般に、前者は許可された起動コンポーネントの検証・制御を、後者は状態の測定・記録を重視する。実際の実装は製品と構成により異なるため、要件の検証が必要だ。</p>
+<p><strong>信頼の基盤（root of trust）</strong>は、検証可能な処理を開始するための、信頼の起点となる構成要素や仕組みである。初期の信頼が侵害されれば後段の検証にも影響する。そのため、鍵の保護、ファームウェア更新の認証、変更履歴、製造・調達時の確認などを含むライフサイクル管理が重要となる。「信頼できるハードウェアを買う」だけでなく、誰がどの証拠を確認し、状態を継続監視するかを決める。</p>
+<p><strong>信頼できる起動状態の評価</strong>では、測定の値があるという事実と、その値が組織の許可した構成であることを区別する。基準値の管理、更新の承認、端末の隔離、再検査、例外記録を定義する。信頼の証明をリモートで評価する仕組みを用いる場合も、評価する主体が信頼できるか、情報が漏れないか、誤判定時に業務が止まらないかを検討する。</p>
+<p>安全な調達は、機能名称を調達チェックボックスに貼る作業ではない。脅威や業務要求から技術要件を導き、供給者の主張を文書・試験・独立評価で確かめ、責任分担を契約に定める。ハードウェア、ファームウェア、OSのサポート期間、パッチ通知、障害対応、部品の交換、廃棄時のデータ消去も評価する。機能の欠如を補う代替策や、稼働停止のリスクも可視化する。</p>
+<h2>要求と検証を追跡する</h2>
+<div class="table-scroll"><table><caption>調達要求から受け入れ確認までの例</caption><thead><tr><th scope="col">要求</th><th scope="col">候補機能</th><th scope="col">確認する証拠</th><th scope="col">運用条件</th></tr></thead><tbody>
+<tr><th scope="row">起動時の改変リスクを抑える</th><td>セキュアブート、署名検証</td><td>設定確認、許可・拒否試験、更新手順</td><td>鍵管理、回復、例外承認</td></tr>
+<tr><th scope="row">鍵の保護と状態測定</th><td>TPM等の信頼基盤</td><td>測定対象、保護状態、評価結果</td><td>基準値、監視、障害時の扱い</td></tr>
+<tr><th scope="row">プロセス間の影響を限定</th><td>メモリ分離、DEP/NX、ASLR</td><td>有効設定、互換性試験、脆弱性管理</td><td>パッチ、アプリ設計、権限最小化</td></tr>
+<tr><th scope="row">紛失時のデータ保護</th><td>暗号化、認証、遠隔失効</td><td>鍵回復試験、失効処理、監査記録</td><td>バックアップ、連絡先、再発行</td></tr>
+</tbody></table></div>
+<p>まきは各候補について「要件」「実装機能」「検証方法」「運用所有者」を並べた追跡表を作った。たとえば、セキュアブートが有効か画面で確認するだけでなく、承認した更新が適用できること、未承認の状態で想定どおり扱われること、正当な更新に失敗した際の復旧ができることを試験する。試験は組織の管理する調達用環境で行い、任務用端末へ無許可の変更を加えない。</p>
+<p>受け入れ後も、標準構成、変更履歴、脆弱性通知、パッチ期限、サポート終了、紛失端末の処理を追跡する。テスト結果が合格でも、利用者が保護機能を無効化できたり、回復鍵が誰でも取り出せたりするなら、要求は十分に満たされていない。技術担当は証拠を提示し、資産所有者と承認者が残るリスクを判断する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>TPMを搭載した端末の安全性について最も適切な説明はどれか。</p>
+<ol type="A"><li>TPMが搭載されていれば、全てのアプリケーションの脆弱性がなくなる</li><li>TPMは鍵保護やプラットフォーム測定を支援するが、構成と評価・運用も必要である</li><li>TPMは端末の可用性とバックアップを自動で保証する</li><li>TPMがあるため、起動状態の監視や更新管理は不要である</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>TPMはアプリケーションの欠陥を除去する装置ではない。</li><li><strong>正しい：</strong>ハードウェア機能を保護目的に使うには、設定・測定の判定と運用が必要。</li><li><strong>誤り：</strong>可用性やバックアップの保証は別の設計課題である。</li><li><strong>誤り：</strong>信頼状態の継続管理や更新管理は引き続き必要。</li></ol></details>
+<h3>第2問</h3><p>セキュアブートと測定ブートの違いを説明するものとして最も適切なのはどれか。</p>
+<ol type="A"><li>測定ブートがあれば、その値を評価せずとも安全な構成だと断定できる</li><li>セキュアブートはデータベース暗号化で、測定ブートはネットワーク監視である</li><li>両者は同じ機能の別名で、実装上の違いはない</li><li>セキュアブートは起動コンポーネントの検証・制御を重視し、測定ブートは状態の測定・記録を重視する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>測定値を信頼できる基準と照合し、判定する必要がある。</li><li><strong>誤り：</strong>どちらも起動時の信頼性に関する概念である。</li><li><strong>誤り：</strong>関連するが、一般に検証・制御と測定・記録という焦点が異なる。</li><li><strong>正しい：</strong>目的を大まかに区別した説明であり、実装詳細は製品ごとに確認する。</li></ol></details>
+<h3>第3問</h3><p>新端末の受け入れ試験で、カタログには「セキュアブート対応」とあるが、設定値と更新手順の証拠が未提出だった。最も適切な対応はどれか。</p>
+<ol type="A"><li>不足する証拠、設定、更新・回復の試験条件を明確にし、承認前に確認する</li><li>製品の宣伝文句を根拠に全要件を満たしたと判定する</li><li>機能名が分からないため全端末の導入を恒久的に禁止する</li><li>受け入れ後に現場で設定を変更し、記録を残さない</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>要件に対応する設定と検証可能な証拠を受け入れ条件にする。</li><li><strong>誤り：</strong>製品の機能有無は、組織の要求を満たした証拠にならない。</li><li><strong>誤り：</strong>リスクや代替策を評価しない恒久禁止は、業務目的と釣り合わない場合がある。</li><li><strong>誤り：</strong>無承認変更や記録欠落は構成管理を損ねる。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>端末の機能名だけで安全と判断せず、要求、構成、試験の証拠、運用の責任まで追跡する。調達表にその流れを残せました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次はシステムの配置が変わる。クラウドへ移行すると、事業者と組織の責任はどこで分かれるかを見よう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>運用を外部へ委ねても、組織の説明責任やデータの保護責任は消えませんね。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.3, 3.4）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/193/final">NIST SP 800-193, Platform Firmware Resiliency Guidelines</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/147/b/final">NIST SP 800-147B, BIOS Protection Guidelines for Servers</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。端末仕様や標準の改訂状況は調達時に確認してください。</p>
+</article>

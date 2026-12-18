@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 047
+Bloggerタイトル: 【CISSP】サービス・AIエージェントの非人間ID管理｜AIにも身分証明が必要です！【047】
+ファイル名: 047-cissp-iam-case.html
+パーマリンク: 047-cissp-iam-case
+検索向け説明文: サービスやAIエージェントにも、人間の責任者、固有ID、認証情報、対象資産、操作範囲、期限と失効を割り当てる方法を学びます。 CISSPのExam Outline 5.1–5.6に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, 非人間ID, AIガバナンス
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+対応ドメイン: Domain 5 / 5.1–5.6（2024年版・2027年版）
+対応学習項目: Domain 5 / 5.1–5.6
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md、data/access_requests.csv（AR03: I04→A04 / limited_review / pending）
+アイキャッチ案: 支援ナビゲーターAI I04は、これまで資料の検索候補や比較表を提示する提案専用として運用
+アイキャッチ予定: cissp/images/cissp-047.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>AIにも身分証明が必要です！</strong> サービスやAIエージェントにも固有の非人間ID、責任者、認証情報、許可操作が必要です。提案能力と実行権限を分け、期限・失効・監査を含むライフサイクルを設計します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>支援ナビゲーターAI I04は、これまで資料の検索候補や比較表を提示する提案専用として運用されてきた。新しい業務担当者から、AIが一括で記録を更新し、連絡先へ通知し、アクセス申請を承認できるようにしてほしいと要望が届いた。申請理由には効率化が挙げられているが、誤処理時の責任者、許可するデータ、実行主体の識別、停止方法、承認記録は示されていない。</p>
+<p>I04は資料検索候補や比較表を提示する提案専用AIとして運用されている。別の担当者からは記録更新や通知などの自動化を求める案が出たが、これはまだ正式な権限承認ではない。登録済みのAR03はI04からA04への限定レビュー申請で、状態は承認待ちである。まきは将来案と台帳上の申請を区別する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>I04に新しい操作を任せる要望と、AR03に記録された限定レビュー申請は別です。台帳上で確認できるのは、A04の限定レビューが承認待ちという状態です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正しい整理だね。非人間IDにも目的と所有者、認証情報、許可操作、失効条件が必要で、申請が提出されたことを承認・実装済みと解釈してはいけない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まずAR03の申請者、資産所有者、閲覧できる資料、操作範囲、期限を確認します。書込みや通知の拡張案は別の審査にします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その手順なら提案と実行権限の境界を保てる。AI自身は権限を承認できないため、人間の責任者が目的と残余リスクを判断し、実装後のテストを行う。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>非人間IDにも所有者が必要</h3>
+<p>人間以外のIDには、サービスアカウント、ワークロード、端末、APIクライアント、自動化ジョブ、AIエージェント等がある。これらがシステムへ接続する場合も、何の業務目的で、どの資産へ、どの操作を行うのかを識別できなければならない。各IDに人間の責任者、技術上の所有者、資産所有者、利用期限、サポート窓口を割り当てる。
+
+非人間IDは人事システムの入退社イベントだけでは棚卸しされにくい。プロジェクトやサービスの終了、コード変更、モデル更新、委託契約終了をIDの再評価・失効に結び付ける。未使用、重複、所有者不明、期限切れのIDを検出し、停止前に依存関係や安全影響を確認する。自動化されたIDであっても責任は組織と人が負う。</p>
+<h3>認証と認可を分けて設計</h3>
+<p>ワークロードの認証には、秘密鍵・証明書、短寿命トークン、管理されたIDサービス等が使われることがある。静的な秘密をコード、プロンプト、ログへ埋め込まず、承認済みの保管・発行・ローテーション・失効機構を利用する。トークンの発行元、対象、用途、期限、スコープを検証し、認証情報が漏れた時にどのIDやサービスが影響を受けるかを把握する。
+
+認証に成功したサービスやAIが、任意のAPIやデータへアクセスできるわけではない。認可では読取・更新・送信・承認などの操作を個別に定める。AIの提案能力と実行権限を分離し、必要なら利用者の委任範囲、対象レコード、件数、期限、追加確認を明確にする。特権操作をモデルの自己判断だけで許可しない。</p>
+<h3>AIエージェントの権限境界</h3>
+<p>AIエージェントは指示や入力に基づいて複数のツールを呼び出す可能性があり、権限の連鎖、外部データの影響、誤った推論、意図しない操作を評価する必要がある。実行できるツール、使えるデータ、外部送信先、操作回数、書込み範囲を制限し、ユーザーの依頼と組織のポリシーを両方確認する。読み取り専用の提案機能と、変更を実施する機能は別の権限・承認対象として扱う。
+
+I04は現時点で提案専用であり、データ更新や申請承認の権限を持たない。新しい権限の申請は提案段階で、認可・承認済み、実装済み、テスト済みという状態ではない。AIが自身に権限を追加できる設計は避け、人間の資産所有者・業務責任者が目的、範囲、リスク、停止方法を承認する。変更後も監視と独立レビューが必要である。</p>
+<h3>ライフサイクル・記録・失効</h3>
+<p>非人間IDの台帳には一意な識別子、目的、所有者、資産、環境、認証方式、権限スコープ、期限、資格情報の保管場所、更新責任者、監視、依存関係、廃止条件を含める。モデルやシステムを更新したときに利用ツールやデータが変われば、IDの権限も再評価する。IDの設定変更とモデルの振る舞い変更の両方を記録し、どのバージョンがどの操作を行ったか追えるようにする。
+
+ログには、ID、呼び出し元、利用者や委任者、対象資産、操作、判断根拠の識別子、結果、時刻を、プライバシーと秘密情報保護を考慮して記録する。認証情報をログへ直接残さない。停止時にはトークン・証明書・APIキー・セッションの失効、待機ジョブの停止、保存データの扱い、影響確認を手順化する。緊急停止は人の安全と業務継続のリスクを踏まえて権限者が決める。</p>
+<h3>エージェントの実行主体を追跡可能にする</h3><p>AIエージェントを呼び出すワークロードには、用途・所有者・環境ごとの固有IDを割り当て、可能なら管理されたワークロードIDや短寿命トークンを使う。対象リソース・操作・audienceを絞り、利用可能なツール、読取／書込、送信先、実行回数、人の追加確認を分ける。静的な資格情報をソース、プロンプト、ログへ置かず、保存・発行・更新・失効を管理する。監査ログでは人間の依頼者、サービスID、モデル／設定版、対象、操作、結果を関連付け、秘密情報を記録しない。AR03はI04からA04への限定レビュー申請で承認待ちであり、書込み権限や自動化の承認ではない。<a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207</a>と<a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">SP 800-53</a>のID・アクセス管理を組織の実装に当てはめる。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">識別</th><td>ID、所有者、目的、認証情報の発行元・期限を登録。</td></tr><tr><th scope="row">認可</th><td>対象データ、操作、委任者、制限・承認点を明示。</td></tr><tr><th scope="row">監督</th><td>操作記録、独立レビュー、モデル・設定変更時の再評価、停止と失効。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは将来の自動化案を現行のI04権限から切り離し、解決したい業務課題を担当者に具体化してもらった。書込みや通知を求める場合は、対象データ、操作範囲、人的確認、試験環境、停止方法を先に設計し、権限者の承認を得る必要がある。</p>
+<p>まきはI04を提案専用の現状権限に保ち、AR03のA04限定レビュー申請だけを資産所有者へ回付した。AR03は承認待ちであり、書込み・外部通知・申請承認は付与されていない。将来の自動化案は別の審査記録とする。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>非人間IDの管理で最初に明確にすべきことはどれか。</p>
+<ol type="A"><li>モデル名だけ</li><li>目的、責任者、対象資産、許可操作、資格情報と失効の管理</li><li>AIが自分で承認する権利</li><li>人間のアカウントと同じと仮定して台帳から除外する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>名称だけでは利用責任や権限が分からない。</li><li><strong>正しい：</strong>目的と責任、アクセス条件を追跡可能にする。</li><li><strong>誤り：</strong>AIは組織上の承認権限を持たない。</li><li><strong>誤り：</strong>人事ライフサイクルでは捕捉されない非人間IDも管理する。</li></ol></details>
+<h3>第2問</h3>
+<p>data/access_requests.csvのAR03（I04からA04へのlimited_review申請）について、現在の状態として正しいものはどれか。</p>
+<ol type="A"><li>効率化の提案があったため、書込み権限が承認・実装済み</li><li>I04が所有者承認を省略して、自らアクセス範囲を広げられる</li><li>AIの回答品質が十分なら、権限レビューや監督は不要</li><li>限定レビューの申請段階であり、所有者承認・実装・検証は未完了</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>自動化の提案は書込み権限の承認や実装を示さない。AR03は限定レビューの申請である。</li><li><strong>誤り：</strong>AIは組織上の承認権限を持たず、権限変更は人間の責任者が判断する。</li><li><strong>誤り：</strong>回答品質が高くても、資産範囲・最小権限・監督・記録は必要である。</li><li><strong>正しい：</strong>AR03の目的はlimited_review、承認状態はpendingであり、承認や実装・検証は記録されていない。</li></ol></details>
+<h3>第3問</h3>
+<p>AIエージェントに限定的なデータ更新を許可する場合、適切な統制の組合せはどれか。</p>
+<ol type="A"><li>目的と対象範囲を承認し、最小権限、限定環境での試験、人による確認、記録と失効を設ける</li><li>すべてのデータベース管理者権限を恒久付与する</li><li>認証情報をプロンプトへ記載して運用者へ共有する</li><li>更新ログを残さず処理速度を優先する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>必要性・安全性・説明責任を段階ごとに管理する。</li><li><strong>誤り：</strong>必要範囲を超えた常設特権である。</li><li><strong>誤り：</strong>秘密情報の露出を拡大する。</li><li><strong>誤り：</strong>変更後の監査・事故対応ができなくなる。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合を、目的・境界・証拠の順に整理できました。新しいアクセス制御が正しく働くかは、次の評価工程で独立した証拠を使って確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「安全性はどうやって証明するの？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4: Authentication and Authenticator Management</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

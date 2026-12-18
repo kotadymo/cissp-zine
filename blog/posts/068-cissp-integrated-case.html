@@ -1,0 +1,83 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 068
+Bloggerタイトル: 【CISSP】8領域の統合リスク判断｜最後の任務は組織全体を守ること！【068】
+ファイル名: 068-cissp-integrated-case.html
+パーマリンク: 068-cissp-integrated-case
+検索向け説明文: 8ドメインの知識を結び、証拠、業務影響、残余リスクを統合ロードマップと委員会報告にまとめます。
+ラベル: CISSP, 情報セキュリティ, 統合リスク管理, ガバナンス, 事業継続
+対応ドメイン: D1–D8（2024・2027）
+対応学習項目: 8領域横断（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（93/100）・Blogger未投稿
+アイキャッチ案: 統合リスク台帳と改善ロードマップを委員会へ報告するまき
+-->
+<article class="cissp-series-article">
+<p><strong>個別の対策は進んでいても、組織全体のリスクは減ったと言えるでしょうか。</strong>資産、設計、通信、アクセス、評価、運用、開発、ガバナンスの情報を結び、証拠の状態を保ちながら改善の優先順位を説明する方法を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>委員会が聞きたいのは「大丈夫か」</h2>
+<p>オービット支援局のリスク委員会が開かれた。局長は「重要な対策は終わったのか」と尋ねた。まきが持ってきた資料には、アクセス権の是正記録、未確認の異常報告、復旧演習の結果、供給者審査、リスク見積りが並んでいる。状態も証拠の確かさも違うため、単純に「完了」「未完了」と分ければ、判断に必要な文脈が消えてしまう。</p>
+<p>まきは、対策を実施した事実と、狙った効果を確認した事実を分ける。さらに、保護対象の重要度、業務への影響、法的保留、緊急性、依存関係を整理して報告する。8領域は別々のチェックリストではなく、意思決定と業務の流れの中でつながっている。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>委員会には「問題なし」と報告して安心してもらいたいです。でも、未確認のことを小さく見せるのは違いますよね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>事実、評価、未確認事項、提案、承認済みの判断を分けて示そう。経営層はリスクと選択肢を判断するための情報を必要としている。安心させるために不確実性を隠すと、対応責任を果たせない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>技術的な問題を報告するときも、人の安全や連絡業務、法的な保留、残っている承認を合わせて説明します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その整理なら、対策の優先順位と必要な決定権者が見える。私は記録を比較できるが、リスクを受け入れる組織の判断はできない。</p></div></div>
+</div>
+<h2>統合判断では証拠の状態を混ぜない</h2>
+<p>リスク管理では、資産と業務目的、脅威や脆弱性、影響、統制、所有者、残余リスク、処置と期限を一緒に扱う。定量値は比較の参考になるが、推定値の不確実性やデータの前提を示す必要がある。人命、法令、契約、倫理、組織の使命など、金額だけに置き換えられない条件がある場合は、別に明記する。</p>
+<p>共通ケースのR01では、資産価値1,000万円、損失割合20%、年間発生頻度0.5回とする推定から、単一損失額（SLE）は200万円、年間損失期待値（ALE）は100万円となる。対策後の頻度を0.1回と見積もるなら残余ALEは20万円である。年間対策費30万円を差し引いた単純な期待便益は50万円となる。ただし、これは仮定を置いた比較であって、実際の損失予測や安全・法令適合の保証ではない。頻度と確率の扱い、評価期間、前提を揃え、感度を確かめる。</p>
+<p>異なる種類の証拠を一つの確度にまとめない。変更申請が存在すること、変更が承認されたこと、実装されたこと、試験が成功したことは別の状態である。疑いの報告は調査結果と同じではない。例外の提案はリスク受容ではない。承認記録とテスト記録を対応させ、後の監査で判断を追えるようにする。</p>
+<p>さらに、根本原因の一つの問題が複数領域にまたがることがある。例えばアカウントの変更管理はIAMに関係し、承認や記録の設計はガバナンスと運用に関係する。システム間の依存関係を見て、対策が別のサービスの可用性や利用者の安全を損なわないかも評価する。単一の部門KPIだけで全体の安全を証明しない。</p>
+<p>改善ロードマップは、リスクの優先順位、依存作業、責任者、必要資源、期限、中間指標、効果確認、受容する残余リスクを対応付ける。費用の高い対策から始めるのではなく、リスクの緊急性、被害の大きさ、法的条件、実行可能性、効果、他の統制との関係から順序を決める。リスク委員会は委任された範囲で決定し、実装担当は承認後の作業を行い、独立評価担当は有効性を確認する。</p>
+<h2>ケースの状態を一枚の報告にまとめる</h2>
+<p>まきは台帳を基準日付きで整理し、次のように要約した。S01連絡基盤はMTPD 8時間、RTO 4時間、RPO 1時間。第059話の演習では3時間で復旧しておりRTOは満たしたが、復旧点との差は1.5時間でRPOを超え、試験結果T02はpartialである。演習結果を実災害や全機能の回復証明と混同しない。</p>
+<p>第011話で発見されたI03の旧権限は、第045話で承認済みの是正と確認を行い、T01の結果はpass、証拠E02はverifiedである。これは旧アクセスが是正された証拠であり、過去に本人が資料を閲覧したことを示すものではない。EV03は第057話で記録された異常報告で、状態はunconfirmed。漏えいの有無や原因を確定事項として報告しない。</p>
+<p>資産A03は法的保留中のため、通常の廃棄依頼があっても保持条件を確認し、権限ある法務・所有者の判断に従う。供給者SUP01のレビューはpending、R03はopenであり、更新を承認した扱いにはしない。R01は対策提案、R02・R03は未解決の評価課題として、責任者と次の確認を明記する。</p>
+<div class="table-scroll"><table><caption>統合リスク報告の例（基準日付き）</caption><thead><tr><th scope="col">論点</th><th scope="col">確認済みの状態</th><th scope="col">次の責任ある判断</th></tr></thead><tbody><tr><th scope="row">S01の復旧</th><td>RTO達成、RPO未達、T02はpartial</td><td>復旧点の影響と改善計画を所有者・委員会で評価</td></tr><tr><th scope="row">I03の旧権限</th><td>是正確認T01はpass、E02はverified</td><td>定期レビューとライフサイクル統制の有効性を確認</td></tr><tr><th scope="row">EV03異常報告</th><td>事象・証拠は未確認</td><td>権限ある対応手順で評価を続け、状態を更新</td></tr><tr><th scope="row">SUP01・R03</th><td>審査pending、リスクopen</td><td>追加証拠、条件、受入れ権限を確認</td></tr></tbody></table></div>
+<p>報告では、委員会が今決めること、担当者が調べること、後日効果を確かめることを分けた。必要な決定には選択肢、事業影響、費用、未確認事項、期限を添える。改善目標を決めても、承認やリスク受容が済んだことにはならない。決定後は所有者が責任を持ち、実施担当が証拠を残し、評価結果を次の見直しに戻す。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>第059話の演習ではS01を3時間で復旧し、復旧点の差は1.5時間だった。目標はRTO 4時間、RPO 1時間、MTPD 8時間である。最も適切な結論はどれか。</p>
+<ol type="A">
+<li>RPO未達なので復旧時間の評価は不要になる</li>
+<li>MTPDを超えたため、組織は事業を永久停止する</li>
+<li>RTOとRPOの両方を達成した</li>
+<li>RTOは満たしたがRPOは満たさず、試験結果に部分達成として残す</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
+<li><strong>誤り：</strong>RTOとRPOは異なる指標であり、双方を報告する。</li>
+<li><strong>誤り：</strong>3時間はMTPD 8時間の範囲内で、永久停止を導く情報もない。</li>
+<li><strong>誤り：</strong>復旧点の差1.5時間は1時間のRPOを超える。</li>
+<li><strong>正しい：</strong>復旧時間3時間は4時間以内、復旧点の差は目標超過であり、別々に評価する。</li>
+</ol></details>
+<h3>第2問</h3><p>管理者からリスクを受容するよう依頼されたセキュリティ担当者の適切な役割はどれか。</p>
+<ol type="A">
+<li>AIに同意させ、承認記録として扱う</li>
+<li>根拠、影響、選択肢を整理し、組織の委任に基づく責任者へ判断を求める</li>
+<li>費用のかかる全対策を例外なく実施する</li>
+<li>自分の職位にかかわらず直ちに受容を確定する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
+<li><strong>誤り：</strong>AIは組織の承認者ではない。</li>
+<li><strong>正しい：</strong>提案・評価と受容権限を区別する。</li>
+<li><strong>誤り：</strong>費用・影響・実効性を見ずに選ぶのは適切でない。</li>
+<li><strong>誤り：</strong>権限が委任されているか確認が必要。</li>
+</ol></details>
+<h3>第3問</h3><p>委員会への報告でEV03の状態が未確認、SUP01の審査がpending、I03の是正試験はpassと分かった。最も適切な説明はどれか。</p>
+<ol type="A">
+<li>EV03は漏えい確定、SUP01は承認済みと報告する</li>
+<li>それぞれの証拠状態を維持し、未確認・審査中・確認済み是正を分けて次の担当を示す</li>
+<li>異なる状態を比較できないため、資料を委員会に出さない</li>
+<li>すべての問題は解決済みとする</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
+<li><strong>誤り：</strong>台帳上の証拠状態と矛盾する。</li>
+<li><strong>正しい：</strong>状態、根拠、責任者、次の措置を正確に示す。</li>
+<li><strong>誤り：</strong>不確実性も意思決定に必要な情報である。</li>
+<li><strong>誤り：</strong>未確認と審査中の状態を解決済みに置き換えている。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>「対策した」と「効果を確認した」は別で、疑いと確定も別です。委員会には今分かっていることと、判断が必要なことを正直に報告します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次の模擬試験では、用語だけではなく、その根拠を選ぶ判断を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/37/r2/final">NIST SP 800-37 Rev. 2, Risk Management Framework</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。リスク評価値は教材用の仮定で、実組織では所有者が前提を確認してください。</p>
+</article>

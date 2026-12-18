@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 037
+Bloggerタイトル: 【CISSP】SDN・クラウドネットワークと共有責任｜クラウドの境界はどこにある？【037】
+ファイル名: 037-cissp-cloud-network.html
+パーマリンク: 037-cissp-cloud-network
+検索向け説明文: SDN、SD-WAN、NFV、VPC、CDN、エッジ、SASEの役割を整理し、制御プレーンと顧客・提供者の責任境界を確認します。 CISSPのExam Outline 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, クラウドセキュリティ, ネットワーク設計
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+対応ドメイン: Domain 4 / 4.1（2024年版・2027年版）
+対応学習項目: Domain 4 / 4.1
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 新しい連絡基盤は複数のクラウド拠点と、現地のエッジ機器、配信ネットワークを使う案になった。
+アイキャッチ予定: cissp/images/cissp-037.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>クラウドの境界はどこにある？</strong> SDN、SD-WAN、NFV、VPC、CDN、エッジ、SASEの役割と境界を整理します。構成図・契約・管理権限を照合し、提供者と顧客が担う制御を特定します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>新しい連絡基盤は複数のクラウド拠点と、現地のエッジ機器、配信ネットワークを使う案になった。設計図では仮想ネットワークが色分けされているが、どの設定を支援局が管理し、どの物理設備を提供者が担うかは不明である。まきは、クラウド事業者の責任に見える箇所でも、設定・監視・契約の境界を確認する。</p>
+<p>色分けされた図だけでは境界が実際に機能するか分からない。まきはサービスモデル、顧客側で変更できる経路・ID・ログ設定、管理APIの到達元を設計担当へ尋ねた。提供者名から責任範囲を推測せず、構成と契約を照合することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>VPCが分離されていても、公開経路やID設定が誤れば情報は外部へ届きます。ネットワーク設定を誰が変更し、誰がレビューするのか確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>集中制御は一貫性を高める一方、コントローラーやAPIが侵害された場合の影響も大きい。管理プレーンの権限、変更証跡、障害時の挙動を評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>事業者の監査報告は役立ちますが、自分たちのVPCルールやアプリ認可が適切かは別に確認する必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。契約上の共有責任を、具体的な構成・運用作業・証跡に対応させ、停止時の連絡と復旧も含めて審査しよう。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>仮想化されたネットワーク</h3>
+<p>Software-Defined Networking（SDN）は、制御機能と転送機能を分離・プログラム可能にする考え方を指す。製品実装ごとに構成が異なるため、コントローラーの権限、API認証、変更承認、設定の監査、制御系停止時の挙動を確認する。集中管理は一貫性を上げる一方、管理プレーンが侵害・停止した場合の影響を大きくすることがある。
+
+SD-WANは複数の回線や拠点をソフトウェアで制御し、経路選択やポリシーを統一しやすくする。NFVは専用機器の機能を仮想化環境のソフトウェアとして提供する考え方である。どちらも基盤、管理、構成テンプレート、更新、可用性、ベンダー責任を含めて評価し、製品の宣伝用語から保護機能を推定しない。</p>
+<h3>VPC・CDN・エッジの境界</h3>
+<p>VPC等の仮想プライベートネットワークは、クラウド上で論理的なアドレス空間、サブネット、経路、セキュリティルール等を構成する機能を提供する。名称が「private」でも、インターネットからの隔離や設定の正しさが自動で保証されるわけではない。公開エンドポイント、ID・鍵、ルート、ピアリング、DNS、ログ設定を構成審査の対象にする。
+
+CDNは利用者に近い配信拠点等からコンテンツを配信し、性能や可用性を高めることがある。キャッシュ対象に個人情報や機密情報が含まれないか、キャッシュ制御、無効化、証明書、運用ログ、提供者への依存を確認する。エッジ処理は現地の低遅延・断続接続に有用だが、遠隔地にある端末、ローカル保存、物理アクセス、同期と更新の管理を考慮する。</p>
+<h3>SASEと共有責任</h3>
+<p>SASEという用語は、ネットワークアクセスとクラウド提供型セキュリティ機能を統合するアーキテクチャ構想を指すことがあるが、製品ごとにサービス範囲が異なる。利用者認証、ポリシー適用地点、ログの利用、可用性、データ処理地域、障害時の迂回、契約上の責任を評価する。単一のサービスに統合することは運用を簡素化する可能性がある一方、事業者依存や集中リスクも生む。
+
+IaaS、PaaS、SaaSなどのサービスモデルによって、基盤運用と顧客側設定の分担は変わる。責任分界は抽象的な表だけでなく、アカウント、ネットワーク、OS、アプリ、データ、ID、ログ、暗号鍵等の具体的な責任者に落とす。クラウド事業者の物理安全性が認証済みでも、自組織の公開設定やデータアクセス方針を代わりに保証するものではない。</p>
+<h3>構成図を統制台帳にする</h3>
+<p>クラウドネットワーク図には、ユーザーや現地端末、インターネット、VPC、サブネット、ゲートウェイ、管理用API、CDN、エッジ、第三者接続、データ保存先を示す。各境界に許可主体、管理者、認証、暗号、監視、変更権限、バックアップ、停止時の代替を付記する。図は実装の現状と一致しているか定期確認する。
+
+構成変更はIaC等の自動化で反復可能にできるが、コードのレビュー、秘密情報の保護、変更承認、テスト、ロールバック、実環境とのドリフト検知が必要だ。自動化の速度が速いほど、不適切な設定が広範囲へ反映される可能性もある。最小権限を適用し、承認された変更履歴と実環境の状態を比較する。</p>
+<h3>クラウドの有効な経路と責任を照合する</h3><p>IaaSでは顧客が仮想ネットワーク、ゲストOS、ID、データを設定する範囲が大きく、PaaSやSaaSでは提供者が運用する層が増えるが、顧客のID・データ・共有設定などの責任が消えるわけではない。契約とサービス構成ごとに分担を確認する。サブネット名がprivateでも、経路、ゲートウェイ、公開エンドポイント、ピアリング、セキュリティ規則の組合せで到達性が変わる。管理APIへ誰が到達でき、変更を誰が承認し、実環境との差をどのログで検知するかを一連の経路でレビューする。<a href="https://csrc.nist.gov/pubs/sp/800/210/final">NIST SP 800-210</a>はクラウドシステムのアクセス制御を一般的に扱い、<a href="https://csrc.nist.gov/pubs/sp/800/144/final">SP 800-144</a>は公開クラウドのセキュリティ・プライバシー上の留意点を補う。どちらも個別サービスの設定検証を代替しない。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">境界</th><td>物理、仮想、管理、データ処理の信頼境界を図示する。</td></tr><tr><th scope="row">責任</th><td>提供者と顧客の設定・運用責任を具体的な資産・作業に割り当てる。</td></tr><tr><th scope="row">証跡</th><td>変更履歴、構成状態、ログ、可用性と復旧の根拠を確認する。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは、仮想ネットワークの図に各サブネットの所有者と許可経路を記し、管理用APIと公開サービスの認証・ログ・変更責任を確認した。クラウド提供者が物理データセンターを担うことは確認済みでも、支援局のアカウント設定が適切とはまだ結論できない。契約、実環境の構成証跡、復旧の前提を関係者に照会した。</p>
+<p>提供者が担う物理施設と、顧客が確認するネットワーク規則・ID・ログ・アプリ設定を別欄にした。サービスモデルや個別契約によって分担が変わるため、マネージド機能の例外を記録し、構成証跡を揃えてから責任者審査へ回した。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>VPC等の仮想プライベートネットワークを評価する説明として正しいものはどれか。</p>
+<ol type="A"><li>名称にprivateが含まれれば公開設定の確認は不要</li><li>クラウド事業者は顧客のアプリ認可を常に代行する</li><li>論理的な分離を提供し得るが、経路・公開設定・IDとログの構成は顧客が確認する</li><li>CDNを使えば保存データの暗号化も保証される</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>名称は構成の正しさを保証しない。</li><li><strong>誤り：</strong>アプリ認可の責任はサービス契約・設計による。</li><li><strong>正しい：</strong>論理境界と顧客側の構成責任を確認する。</li><li><strong>誤り：</strong>配信機能と保存暗号化は別の対策。</li></ol></details>
+<h3>第2問</h3>
+<p>SDNの集中コントローラーを導入する際に確認すべきリスクはどれか。</p>
+<ol type="A"><li>コントローラーの権限、API、変更証跡、障害時の影響</li><li>ユーザーのパスワードの文字数のみ</li><li>物理設備は存在しないという仮定</li><li>コントローラーがあるため変更管理を省略できること</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>管理プレーンの権限と可用性が重要。</li><li><strong>誤り：</strong>限定的でネットワーク制御のリスクを捉えない。</li><li><strong>誤り：</strong>仮想ネットワークも物理基盤に依存する。</li><li><strong>誤り：</strong>自動化・集中管理でも変更統制が必要。</li></ol></details>
+<h3>第3問</h3>
+<p>クラウド移行を承認する前に、まきが最も適切に行うことはどれか。</p>
+<ol type="A"><li>共有責任を契約と実装の具体的な作業・資産に割り当て、証跡と停止時の計画を確認する</li><li>事業者の認証報告があれば自組織の構成確認をしない</li><li>すべてのログを保存せず、コストだけ比較する</li><li>SASEという名称を採用基準にする</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>責任分界と運用・復旧の実態を確かめる。</li><li><strong>誤り：</strong>第三者の保証だけでは顧客設定の評価にならない。</li><li><strong>誤り：</strong>ログ要件は法令・調査・監査目的も踏まえる。</li><li><strong>誤り：</strong>製品名は実装範囲や要件適合を示さない。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SDN、SD-WAN、NFV、VPC、CDN、エッジ、SASEを、目的・境界・証拠の順に整理できました。論理図に書いた境界を、具体的な設定と責任者に結び付ける必要があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「遠隔会議にも守るべき情報がある！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/144/final">NIST SP 800-144: Guidelines on Security and Privacy in Public Cloud Computing</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/210/final">NIST SP 800-210: General Access Control Guidance for Cloud Systems</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

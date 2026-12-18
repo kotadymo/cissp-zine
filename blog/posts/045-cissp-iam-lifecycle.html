@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 045
+Bloggerタイトル: 【CISSP】IDライフサイクル・JML・権限棚卸し｜退職した人のアクセスを止めよう！【045】
+ファイル名: 045-cissp-iam-lifecycle.html
+パーマリンク: 045-cissp-iam-lifecycle
+検索向け説明文: Joiner・Mover・Leaverのイベントからアクセス変更・失効を確実に行う方法を学びます。変更承認、実施、対象システムでの再試験を分け、実際の利用を推測で断定しません。 CISSPのExam Outline 5.5, 1.8に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, JML, アクセスレビュー
+制作ステータス: 執筆・独立校閲・設問監査完了（94/100）・Blogger未投稿
+対応ドメイン: Domain 5 / 5.5, 1.8（2024年版・2027年版）
+対応学習項目: Domain 5 / 5.5, 1.8
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 第011話の棚卸しで、異動済みの支援職員I03に旧担当分の権限が残っていることが記録されて
+アイキャッチ予定: cissp/images/cissp-045.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>退職した人のアクセスを止めよう！</strong> Joiner・Mover・Leaverのイベントから、権限変更と失効を追跡します。承認、実装、再試験と、旧権限が実際に利用された証拠を分けて確認します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>第011話の棚卸しで、異動済みの支援職員I03に旧担当分の権限が残っていることが記録されていた。是正申請には資産所有者の承認が添付されているが、現時点で確定しているのは権限が残存した事実で、どの連携段階で遅れたか、旧権限が使われたかは未確認である。まきは承認済みの変更、実施記録、再試験を順番に確認する。</p>
+<p>まきは承認記録と実装完了記録を別欄にした。異動後に旧権限が残っていたことは確定しているが、旧権限での閲覧有無は未確認のまま。「現在の権限状態」と「過去の利用履歴」を混同しないよう、調査範囲を明記した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>011で確認したのは旧権限の残存で、利用した証拠ではありません。今回は承認済み削除の実施記録と再試験を確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>EV02はアクセス訂正が確認済みという状態だね。人事イベントと権限変更を照合し、対象資産ごとに旧権限が失効したかを検証しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>試験では旧担当資料へのアクセスが拒否され、新任務に必要な連絡機能は使えました。結果を記録し、履歴上の利用有無とは混同しません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その記録は是正の有効性を示す。過去の閲覧の有無は別のログや正式な調査で確認し、権限残存から漏えいを推測しないことが大切だ。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>Joiner–Mover–Leaverのライフサイクル</h3>
+<p>ID管理は採用・登録（joiner）、異動・役割変更（mover）、退職・契約終了（leaver）という人事イベントに合わせて権限を整える。人事や契約情報が正本であっても、連携遅延や入力誤り、複数アプリの個別権限、現場での一時的例外が残る可能性がある。イベントの発生源、通知責任者、処理期限、例外経路、各システムの確認担当を明示する。
+
+登録時は本人確認、業務上の必要性、資産所有者の承認、役割に基づく標準権限を確認する。異動時は以前の権限の削除と新しい権限の追加を一体で審査する。退職時はアカウント停止、セッション・トークン失効、物理バッジ返却、端末・鍵・資産の回収、委託先連携の終了を調整する。期限や状況により、緊急の停止と証拠保全を並行して実施する。</p>
+<h3>権限棚卸しと再認証</h3>
+<p>定期的なアクセスレビューは、利用者・アカウント・ロールごとに現在も業務上必要か、権限が過剰でないかを所有者が確認する機会である。レビュー対象をシステム一覧と照合し、休眠ID、重複ID、特権アカウント、サービスアカウント、委託先を含める。レビュー担当者が権限一覧を理解できる形式で提供し、回答がない場合の扱いとエスカレーションを定める。
+
+棚卸しの完了率だけでは統制の有効性を示せない。削除の承認、実施者、実施日時、対象システム、失効後の検証、例外の期限が追跡できる必要がある。複数アプリ間でID名が違う場合は共通識別子を使って照合し、記録の不一致があっても利用実態を推測で断定しない。</p>
+<h3>I03の是正を検証する</h3>
+<p>I03について確定しているのは、異動後に旧権限が残っていたという事実である。旧権限を使ったか、情報を閲覧・変更したかを示す証拠は別途確認しなければならない。承認済みの是正要求と、運用担当が権限を変更した記録を分け、変更前後の権限を比べて対象が正しいことを確認する。
+
+再試験では、アカウントが現在の役割で必要な資源へアクセスでき、旧担当資源にはアクセスできないことを、承認された試験方法とログで確認する。結果が期待と異なれば、統制の失敗を記録して追加是正を依頼する。設定変更が終わったという報告だけで有効性の確認を終えない。閲覧履歴の調査を行う場合は、正式な権限と証拠保全手順を守る。</p>
+<h3>サービスアカウントと非人間ID</h3>
+<p>サービスアカウントやバッチ用IDは、人の退職通知に自動では連動しない場合がある。所有者、目的、実行サービス、アクセス対象、資格情報・証明書の保管、ローテーション、監視、依存関係、廃止条件を登録し、使われていないIDを見直す。個人アカウントをサービス処理に使うと、担当者が離れた時に可用性と責任追跡が崩れる。
+
+共有IDを避け、必要な場合は個人ごとの認証と監査、緊急利用の記録・事後確認を整える。秘密情報をコードや設定ファイルへ埋め込まず、承認された保管機構を使う。ID管理の指標は、イベントから停止までの時間、期限切れ例外、未レビューID、再試験成功率など、実務上改善につながる定義を持たせる。</p>
+<h3>権限の残存と過去の利用を切り分ける</h3><p>異動イベント、承認済み変更、実際の権限スナップショット、アプリのアクセスログを別の証拠として照合する。I03について分かっているのは、異動後に旧権限が残存していたことと、承認済み是正・再試験の記録である。権限が存在した事実だけでは、その権限が使われたとも、情報が閲覧されたとも分からない。ログに記録がない場合も、対象システムの記録範囲、時刻同期、保持期間、転送失敗を確認せず「アクセスなし」とは結論しない。<a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 AC-2</a>に沿って、アカウント管理、変更、棚卸し、証跡確認を追跡可能にする。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">承認</th><td>人事イベント、資産所有者の判断、対象・期限を確認。</td></tr><tr><th scope="row">実装</th><td>変更前後、担当者、日時、個別アプリ・物理権限を記録。</td></tr><tr><th scope="row">再試験</th><td>期待される許可・拒否を検証し、証拠と未解決事項を残す。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきはI03の承認番号と運用変更記録を照合し、旧ロールが対象システムから外れたことを確認した。再試験の結果として、旧担当資料へのアクセスが拒否され、新しい役割で必要な連絡機能は利用できたという証跡が記録された。これは旧権限の利用や情報閲覧があった証拠ではないため、過去の利用履歴は正式な調査の要否と権限を別に確認する。</p>
+<p>まきはAR02の承認、変更作業、各対象システムでの拒否結果、新任務に必要な機能の動作を追跡記録に結び付けた。I03の旧権限が是正されたことは確認できたが、今回の再試験は過去の利用を証明しない。ログ調査は権限と保存範囲を別途確認する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>Mover（異動）イベントのIAM対応として最も適切なのはどれか。</p>
+<ol type="A"><li>新しい権限を追加し、旧権限は定期棚卸しまで必ず残す</li><li>人事通知はID管理と関係しない</li><li>異動があればすべてのアカウントを永久削除する</li><li>旧権限の削除と新権限の追加を所有者承認・期限・検証に結び付ける</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>旧権限が過剰に残る可能性がある。</li><li><strong>誤り：</strong>人事・契約イベントは権限ライフサイクルの重要なトリガー。</li><li><strong>誤り：</strong>必要な新業務アクセスまで停止しかねない。</li><li><strong>正しい：</strong>役割変更を権限の見直しと実装・検証につなげる。</li></ol></details>
+<h3>第2問</h3>
+<p>I03について記録されている旧権限残存から、直接結論できるのはどれか。</p>
+<ol type="A"><li>I03が必ず機密情報を閲覧した</li><li>是正後の全システムで失効したこと</li><li>旧権限が残っていたこと。利用実態は別の証拠で確認する</li><li>情報漏えいが確定している</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>権限の存在だけで実際の利用は示されない。</li><li><strong>誤り：</strong>各システムでの実装と再試験証拠が必要。</li><li><strong>正しい：</strong>確認済みの事実と未確認の利用状況を分ける。</li><li><strong>誤り：</strong>漏えいを確定する証拠はない。</li></ol></details>
+<h3>第3問</h3>
+<p>承認済みの旧権限削除後に最も適切な有効性確認はどれか。</p>
+<ol type="A"><li>変更者の完了報告だけで終了する</li><li>承認記録を残さず全権限を停止する</li><li>過去の利用がなかったと仮定して履歴を削除する</li><li>対象資源で旧権限によるアクセスが拒否され、必要な新権限は動作することを記録して再試験する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>実装・強制の結果を独立に確認できない。</li><li><strong>誤り：</strong>変更の根拠と業務継続上必要な範囲を残す。</li><li><strong>誤り：</strong>調査と保存の権限を確認し、証拠を不適切に削除しない。</li><li><strong>正しい：</strong>期待する拒否と必要な許可の双方を検証する。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>登録、変更、失効、定期棚卸し、サービスアカウントを、目的・境界・証拠の順に整理できました。通常のIDライフサイクルを確実にする一方、緊急時の高い権限には追加の統制が要ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「管理者だから何でも許可される？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls, AC-2 Account Management</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4: Authentication and Authenticator Management</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

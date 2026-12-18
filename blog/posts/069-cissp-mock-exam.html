@@ -1,0 +1,1547 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 069
+Bloggerタイトル: 【CISSP】総合模擬試験100問｜8ドメインを横断して判断力を確かめる【069】
+ファイル名: 069-cissp-mock-exam.html
+パーマリンク: 069-cissp-mock-exam
+検索向け説明文: CISSPの8ドメインを対象とする独自の固定形式100問。英文問題、和訳、全選択肢の解説、記事対応を掲載します。
+ラベル: CISSP, 情報セキュリティ, 模擬試験, 8ドメイン
+対応ドメイン: D1-D8（2027 CISSP Exam Outline, effective 2027-04-15）
+対応する学習項目: PLAN.md の全70話。各設問に対応記事番号を記載
+対象Exam Outline版: 2027年4月15日適用版（公式PDFで8ドメイン比率、全62主項目の番号・見出しを確認）
+使用データ: 独自作成問題100問
+制作ステータス: 模擬試験・独立校閲・設問監査完了（90/100）・Blogger未投稿
+アイキャッチ案: 8つの学習領域を示す作戦盤を前に、判断材料を照合する馬木まき
+アイキャッチ予定: cissp/images/cissp-069.webp（未生成）
+-->
+<article class="cissp-series-article">
+<p><strong>この固定形式の独自模擬試験で、CISSPの8ドメインを横断して学習内容を確認します。</strong>各問には英文、和訳、正答、全選択肢の解説、対応ドメインとシリーズ記事番号を付けています。</p>
+<p><small>本記事は映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。問題はすべて独自に作成した学習用問題です。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>受験前に確認すること</h2>
+<p>本模擬試験は固定形式のオリジナル問題100問です。目安時間は180分ですが、CISSP本試験のCAT、尺度得点、採点除外問題、出題方法、合格判定を再現しません。得点から合格可能性を推定することもできません。実際の試験形式や出題比率は、受験時点のISC2公式案内で確認してください。</p>
+<p>問題配分は2027年4月15日適用のISC2公式Exam Outlineに記載された8領域の比率に基づき、固定式100問の学習用に整数化しています。公式PDFで領域名称、比率、サブドメインを確認しました。各問題は知識・概念比較・状況判断を混ぜ、単一の最善解を選ぶ構成にしています。状況により判断が変わる設問では、権限、法令、業務目的などの前提を問題文に示しています。</p>
+<div class="table-scroll"><table><caption>2027年4月15日適用のISC2公式比率と100問の練習用配分</caption><thead><tr><th>ドメイン</th><th>公式比率</th><th>練習問題数</th></tr></thead><tbody>
+<tr><th>D1: Security Governance and Risk Management</th><td>13.6%</td><td>14</td></tr>
+<tr><th>D2: Asset Security</th><td>12%</td><td>12</td></tr>
+<tr><th>D3: Security Architecture and Engineering</th><td>12.8%</td><td>13</td></tr>
+<tr><th>D4: Communication and Network Security</th><td>12.8%</td><td>13</td></tr>
+<tr><th>D5: Identity and Access Management (IAM)</th><td>13.6%</td><td>13</td></tr>
+<tr><th>D6: Security Assessment and Testing</th><td>11.2%</td><td>11</td></tr>
+<tr><th>D7: Security Operations</th><td>12.8%</td><td>13</td></tr>
+<tr><th>D8: Software Development Security</th><td>11.2%</td><td>11</td></tr>
+<tr><th>合計</th><td>100%</td><td>100</td></tr></tbody></table></div>
+<p>問題の認知タイプは、知識30問、比較30問、状況判断40問です。正答位置は内容に合わせて選択肢を構成し、A〜Dに均等配分しています。まず解答し、あとから各問の解説を開いて根拠を確認してください。</p>
+<h2>総合模擬試験</h2>
+<p>第068話のリスク委員会で、まきは未確認の異常報告と復旧演習の未達を分けて伝えました。この最終演習では、その判断の筋道を8領域から確かめます。各問は独立しているので、前の設問の情報や正答を前提にせず、問題文に示した事実から最善の選択肢を選んでください。</p>
+<section class="mock-question" id="q001"><h3>Question Q001 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 006</p><p lang="en"><strong>Question:</strong> Who has primary accountability for setting organizational information security direction and accepting enterprise risk within delegated authority?</p><p><strong>日本語訳:</strong> 組織の情報セキュリティ方針を定め、委任された権限の範囲で全社リスクを受容する主な責任者は誰ですか。</p><ol type="A">
+
+<li lang="en">The security analyst who calculated the risk score<br><span>日本語訳: リスクスコアを計算したセキュリティ分析担当者</span></li>
+<li lang="en">The organization's senior leadership and designated risk owners<br><span>日本語訳: 組織の上級管理者と指定されたリスク所有者</span></li>
+<li lang="en">The system administrator who applies technical controls<br><span>日本語訳: 技術的統制を適用するシステム管理者</span></li>
+<li lang="en">The external auditor performing an independent assessment<br><span>日本語訳: 独立評価を行う外部監査人</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 分析担当者は判断材料を作りますが、全社リスクの受容権限を自動的には持ちません。</li>
+<li><strong>B — 正しい。</strong> 方針とリスク受容は、事業目的と説明責任を負う権限者の役割です。</li>
+<li><strong>C — 誤り。</strong> 運用担当者は承認された統制を実装しますが、組織方針を単独決定しません。</li>
+<li><strong>D — 誤り。</strong> 監査人は評価者であり、経営上のリスク所有者ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q002"><h3>Question Q002 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 009</p><p lang="en"><strong>Question:</strong> Which document normally states mandatory organization-wide security requirements and management direction?</p><p><strong>日本語訳:</strong> 組織全体に適用する必須のセキュリティ要求と管理方針を通常示す文書はどれですか。</p><ol type="A">
+
+<li lang="en">A step-by-step work instruction<br><span>日本語訳: 作業手順書</span></li>
+<li lang="en">A nonbinding recommendation<br><span>日本語訳: 拘束力のない推奨事項</span></li>
+<li lang="en">An implementation runbook for one platform<br><span>日本語訳: 特定プラットフォームの実装ランブック</span></li>
+<li lang="en">A security policy<br><span>日本語訳: セキュリティ方針</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 手順書は具体的な実行順序を示し、組織方針そのものではありません。</li>
+<li><strong>B — 誤り。</strong> ガイドラインは選択の助けになりますが、必須要件を表すとは限りません。</li>
+<li><strong>C — 誤り。</strong> ランブックは運用に特化し、通常は組織全体の方向を定めません。</li>
+<li><strong>D — 正しい。</strong> 方針は経営の指示と必須要件を示し、下位文書の基礎になります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q003"><h3>Question Q003 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 006</p><p lang="en"><strong>Question:</strong> How do due care and due diligence differ in a security program?</p><p><strong>日本語訳:</strong> セキュリティプログラムにおけるdue careとdue diligenceの違いは何ですか。</p><ol type="A">
+
+<li lang="en">Due care is an audit opinion; due diligence is a legal privilege<br><span>日本語訳: Due careは監査意見、due diligenceは法的秘匿特権</span></li>
+<li lang="en">Due care is performed only after an incident; due diligence only before one<br><span>日本語訳: Due careは事故後だけ、due diligenceは事故前だけ行うこと</span></li>
+<li lang="en">Due care establishes prudent safeguards; due diligence verifies and maintains them over time<br><span>日本語訳: Due careは相応の保護策を整え、due diligenceは継続的に確認・維持すること</span></li>
+<li lang="en">Due care belongs to vendors; due diligence belongs only to regulators<br><span>日本語訳: Due careは供給者、due diligenceは規制当局だけの責任</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> どちらもこのような監査・秘匿の用語対ではありません。</li>
+<li><strong>B — 誤り。</strong> 両方とも継続する管理活動であり、時間を事故前後に分けません。</li>
+<li><strong>C — 正しい。</strong> careは慎重な対応、diligenceは継続的な実施と確認を含む区別です。</li>
+<li><strong>D — 誤り。</strong> 組織や役割をこの二分法で限定するものではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q004"><h3>Question Q004 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 004</p><p lang="en"><strong>Question:</strong> A security professional discovers a conflict between a requested action and the professional code of ethics. Which principle should guide the first evaluation?</p><p><strong>日本語訳:</strong> セキュリティ専門家が依頼された行為と職業倫理規範の衝突に気付いたとき、最初の評価を導く原則はどれですか。</p><ol type="A">
+
+<li lang="en">Prioritize the organization's reputation and defer ethical review until the requested action is complete.<br><span>日本語訳: 組織の評判を優先し、依頼された行為が完了するまで倫理上の評価を先送りする。</span></li>
+<li lang="en">Document the concern only after a manager confirms that the request violates policy.<br><span>日本語訳: 管理者が依頼は方針違反だと確認した後に限り、懸念を記録する。</span></li>
+<li lang="en">Treat the instruction as ethically sufficient because it came from a senior leader.<br><span>日本語訳: 上級管理者からの指示であることを、倫理上十分な根拠とみなす。</span></li>
+<li lang="en">Protect the public, act honestly, and follow authorized ethical and legal processes<br><span>日本語訳: 公共の利益を守り、誠実に行動し、正当な倫理・法的手続に従う</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 評判への配慮は、公共の利益や専門職規範との衝突を後回しにする理由にはなりません。</li>
+<li><strong>B — 誤り。</strong> 記録は事実と判断過程を明らかにする助けです。管理者の見解を待って検討を始める必要はありません。</li>
+<li><strong>C — 誤り。</strong> 役職だけでは、依頼が倫理規範や法律に適合することを示せません。</li>
+<li><strong>D — 正しい。</strong> 倫理判断は公共への影響、誠実さ、適切な手続を基礎にします。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q005"><h3>Question Q005 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 007</p><p lang="en"><strong>Question:</strong> A team plans to send personal data to a service provider in another country. What should be established before transfer?</p><p><strong>日本語訳:</strong> 個人データを国外のサービス提供者へ送る計画があります。移転前に何を確認すべきですか。</p><ol type="A">
+
+<li lang="en">Applicable jurisdictions, roles, transfer conditions, contract terms, and required safeguards<br><span>日本語訳: 適用法域、当事者の役割、移転条件、契約条件、必要な保護策</span></li>
+<li lang="en">That the provider uses encryption, which alone makes the transfer lawful<br><span>日本語訳: 暗号化されているため移転はそれだけで合法だと確認する</span></li>
+<li lang="en">That the data contains no names, without checking indirect identifiability<br><span>日本語訳: 氏名が含まれないことだけを確認し、再識別可能性は見ない</span></li>
+<li lang="en">That the provider's headquarters determines every applicable law<br><span>日本語訳: 提供者本社の所在地だけで適用法を決める</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 合法性はデータ、関係者、法域、契約、移転手段に応じて確認します。</li>
+<li><strong>B — 誤り。</strong> 暗号化は保護策ですが、法的根拠や越境条件の確認を代替しません。</li>
+<li><strong>C — 誤り。</strong> 直接識別子がなくても個人を識別できる場合があり、十分な確認ではありません。</li>
+<li><strong>D — 誤り。</strong> 適用法域は本社所在地だけでなく、主体・処理・対象者などに左右されます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q006"><h3>Question Q006 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 010</p><p lang="en"><strong>Question:</strong> What does a recovery time objective (RTO) express in continuity planning?</p><p><strong>日本語訳:</strong> 事業継続計画において、RTOは何を表しますか。</p><ol type="A">
+
+<li lang="en">The annual frequency of a disruption<br><span>日本語訳: 中断が起きる年間頻度</span></li>
+<li lang="en">The total duration before all legal obligations expire<br><span>日本語訳: すべての法的義務が失効するまでの期間</span></li>
+<li lang="en">The maximum acceptable age of restored data<br><span>日本語訳: 復旧したデータに許容できる最大の経過時間</span></li>
+<li lang="en">The target time within which a service or process should be restored after disruption<br><span>日本語訳: 中断後、サービスやプロセスを復旧させる目標時間</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 発生頻度の推定であり、復旧時間目標とは異なります。</li>
+<li><strong>B — 誤り。</strong> RTOは法的義務の存続期間を表しません。</li>
+<li><strong>C — 誤り。</strong> これは通常、RPOが定めるデータ時点の目標です。</li>
+<li><strong>D — 正しい。</strong> RTOは復旧に要する時間の目標です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q007"><h3>Question Q007 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 010</p><p lang="en"><strong>Question:</strong> A service has MTPD of 8 hours, RTO of 4 hours, and RPO of 1 hour. Which interpretation is correct?</p><p><strong>日本語訳:</strong> あるサービスのMTPDは8時間、RTOは4時間、RPOは1時間です。正しい解釈はどれですか。</p><ol type="A">
+
+<li lang="en">Restore the service within 4 hours and limit data loss to roughly the most recent 1 hour, before disruption exceeds the 8-hour tolerance<br><span>日本語訳: サービスを4時間以内に復旧し、データ損失を直近およそ1時間分に抑え、8時間の許容中断を超えないようにする</span></li>
+<li lang="en">Treat all three values as interchangeable outage limits<br><span>日本語訳: 3つの値を同じ停止時間の上限として扱う</span></li>
+<li lang="en">Lose up to 4 hours of data and restore within 1 hour<br><span>日本語訳: 4時間分のデータ損失を許容し、1時間以内に復旧する</span></li>
+<li lang="en">Restore after 8 hours and retain 4 hours of data<br><span>日本語訳: 8時間後に復旧し、4時間分のデータを保持する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> RTOは復旧時間、RPOはデータ損失幅、MTPDは許容不能となる最大停止時間です。</li>
+<li><strong>B — 誤り。</strong> それぞれ異なる業務継続の指標です。</li>
+<li><strong>C — 誤り。</strong> RTOとRPOを入れ替えています。</li>
+<li><strong>D — 誤り。</strong> MTPDを復旧目標とし、RTOをデータ目標と誤って扱っています。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q008"><h3>Question Q008 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 012</p><p lang="en"><strong>Question:</strong> A risk register estimates a single loss expectancy of $200,000 and an annualized rate of occurrence of 0.5. What is the annualized loss expectancy?</p><p><strong>日本語訳:</strong> リスク台帳でSLEを20万ドル、AROを年0.5回と推定しています。ALEはいくらですか。</p><ol type="A">
+
+<li lang="en">$400,000 per year<br><span>日本語訳: 年40万ドル</span></li>
+<li lang="en">$200,000 per year<br><span>日本語訳: 年20万ドル</span></li>
+<li lang="en">$50,000 per year<br><span>日本語訳: 年5万ドル</span></li>
+<li lang="en">$100,000 per year<br><span>日本語訳: 年10万ドル</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> SLEをAROで割っており、計算式が逆です。</li>
+<li><strong>B — 誤り。</strong> これはAROを反映していないSLEです。</li>
+<li><strong>C — 誤り。</strong> 設問の値からこの額は導けません。</li>
+<li><strong>D — 正しい。</strong> ALEはSLE×AROで、20万×0.5＝10万ドル／年です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q009"><h3>Question Q009 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 012</p><p lang="en"><strong>Question:</strong> Which statement best describes risk acceptance?</p><p><strong>日本語訳:</strong> リスク受容を最も適切に説明しているものはどれですか。</p><ol type="A">
+
+<li lang="en">The organization transfers every consequence to an insurer<br><span>日本語訳: 保険者にすべての結果を移す</span></li>
+<li lang="en">The organization ignores a risk because its likelihood is uncertain<br><span>日本語訳: 発生可能性が不確実なのでリスクを無視する</span></li>
+<li lang="en">An authorized risk owner knowingly retains a documented residual risk within the organization's decision process<br><span>日本語訳: 権限を持つリスク所有者が、組織の意思決定過程で残余リスクを認識して文書化のうえ保持する</span></li>
+<li lang="en">The security analyst closes the risk because a control was proposed<br><span>日本語訳: 統制案が提案されたので分析担当者がリスクをクローズする</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 保険は金銭的損失の一部を移転しても、全責任や影響を消しません。</li>
+<li><strong>B — 誤り。</strong> 不確実性は明示して評価・管理すべきで、無視の理由にはなりません。</li>
+<li><strong>C — 正しい。</strong> 受容は責任者による意識的な決定であり、残余リスクの説明が必要です。</li>
+<li><strong>D — 誤り。</strong> 提案だけでリスクが低減・承認されたことにはなりません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q010"><h3>Question Q010 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 008</p><p lang="en"><strong>Question:</strong> At the Orbit risk review, the access event tracked as EV03 remains unconfirmed. Evidence is incomplete, and no data exposure is verified. What should the response lead do first?</p><p><strong>日本語訳:</strong> オービット支援局のリスクレビューで、EV03として記録されたアクセス事象は未確認のままです。証拠は不十分で、情報露出も確認されていません。対応責任者がまず行うべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Preserve relevant records, validate the report under the authorized response process, and avoid overstating what is known<br><span>日本語訳: 関連記録を保全し、権限ある対応手順で報告を検証し、判明していない事実を断定しない</span></li>
+<li lang="en">Announce a confirmed breach to all customers immediately<br><span>日本語訳: 全顧客に侵害確定と直ちに通知する</span></li>
+<li lang="en">Ask an analyst to search unrelated employee mailboxes without approval<br><span>日本語訳: 承認なしに無関係な従業員のメールを検索する</span></li>
+<li lang="en">Delete the event records to prevent further access<br><span>日本語訳: さらなるアクセスを防ぐため事象記録を削除する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 証拠保全と事実確認を行い、疑いと確認済み事実を区別します。</li>
+<li><strong>B — 誤り。</strong> 現時点で確定事実ではなく、通知義務も法務等と確認する必要があります。</li>
+<li><strong>C — 誤り。</strong> 調査は目的・権限・法令・範囲を確認しなければなりません。</li>
+<li><strong>D — 誤り。</strong> 削除は証拠を失わせ、調査を妨げるおそれがあります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q011"><h3>Question Q011 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 013</p><p lang="en"><strong>Question:</strong> During threat modeling, a team cannot yet estimate a precise probability for a new system design. What is the best next step?</p><p><strong>日本語訳:</strong> 新システムの脅威モデリングで、チームはまだ正確な発生確率を推定できません。次に行うべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Identify assets, trust boundaries, plausible threat events, weaknesses, impacts, and assumptions, then prioritize uncertainty for further analysis<br><span>日本語訳: 資産、信頼境界、想定脅威、弱点、影響、前提を特定し、追加分析すべき不確実性を優先する</span></li>
+<li lang="en">Select controls before identifying what the system must protect<br><span>日本語訳: 保護対象を特定する前に対策を選ぶ</span></li>
+<li lang="en">Ignore low-confidence threats until an incident occurs<br><span>日本語訳: 事故が起きるまで確信度の低い脅威を無視する</span></li>
+<li lang="en">Assign a precise probability anyway so every risk has a number<br><span>日本語訳: すべてのリスクに数値が必要なので正確そうな確率を割り当てる</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 脅威モデリングは構造化して脅威と影響を見つけ、精度の限界も記録します。</li>
+<li><strong>B — 誤り。</strong> 資産やリスクを理解する前の対策選定は目的と整合しません。</li>
+<li><strong>C — 誤り。</strong> 不確実な脅威でも重大な影響があれば分析対象になりえます。</li>
+<li><strong>D — 誤り。</strong> 根拠のない精密値は不確実性を隠し、判断を歪めます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q012"><h3>Question Q012 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 014</p><p lang="en"><strong>Question:</strong> In a procurement exercise, Maki receives a current security certification from a critical supplier. What is still needed for ongoing third-party risk management?</p><p><strong>日本語訳:</strong> 調達演習で、まきは重要な供給者から有効なセキュリティ認証を受け取りました。継続的な第三者リスク管理としてなお必要なものは何ですか。</p><ol type="A">
+
+<li lang="en">Use the certification report as the sole assurance for the supplier until its next renewal<br><span>日本語訳: 次回更新までは認証報告書だけを供給者に関する保証として使う</span></li>
+<li lang="en">Assume the certificate scope covers every service the organization may consume<br><span>日本語訳: 認証の対象範囲が組織の利用し得るすべてのサービスを含むとみなす</span></li>
+<li lang="en">Assess the service's specific risks, contractual responsibilities, material changes, and evidence over the relationship<br><span>日本語訳: サービス固有のリスク、契約上の責任、重要変更、取引中の証拠を評価する</span></li>
+<li lang="en">Reassess the supplier only at renewal or after a reported incident<br><span>日本語訳: 更新時または事故報告後に限って供給者を再評価する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 認証は調達時点の有用な証拠ですが、取引中のサービス変更や新たな脅威を継続的に示すものではありません。</li>
+<li><strong>B — 誤り。</strong> 認証対象と組織が実際に使うサービスが一致するか、対象範囲・除外事項を確認する必要があります。</li>
+<li><strong>C — 正しい。</strong> 認証は有用な証拠ですが、自組織のサービスとリスクに即した継続確認が要ります。</li>
+<li><strong>D — 誤り。</strong> 更新時や事故後だけでは、重要な変更や弱点を早く把握できないため、リスクに応じた継続確認が必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q013"><h3>Question Q013 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 015</p><p lang="en"><strong>Question:</strong> Which measure is a leading indicator of security awareness program effectiveness?</p><p><strong>日本語訳:</strong> セキュリティ意識向上プログラムの有効性を示す先行指標はどれですか。</p><ol type="A">
+
+<li lang="en">The number of confirmed incidents last year<br><span>日本語訳: 昨年確認されたインシデントの件数</span></li>
+<li lang="en">The percentage of high-risk roles completing scenario-based practice before access is granted<br><span>日本語訳: 高リスク職務でアクセス付与前にシナリオ演習を完了した割合</span></li>
+<li lang="en">The number of pages in the training manual<br><span>日本語訳: 研修マニュアルのページ数</span></li>
+<li lang="en">The total money spent on posters<br><span>日本語訳: ポスターに使った総額</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> これは過去の結果を示す遅行指標です。</li>
+<li><strong>B — 正しい。</strong> リスクの高い活動前の準備状況を測る先行指標になります。</li>
+<li><strong>C — 誤り。</strong> 資料量は理解度や行動の変化を示しません。</li>
+<li><strong>D — 誤り。</strong> 費用だけでは学習や行動変化を測定できません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q014"><h3>Question Q014 — D1: Security Governance and Risk Management</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 015</p><p lang="en"><strong>Question:</strong> At an Orbit handling exercise, staff still mishandle sensitive information despite a high training completion rate. What should the program owner do?</p><p><strong>日本語訳:</strong> オービット支援局の取扱い演習では、研修の受講完了率が高いにもかかわらず、職員の機微情報の誤取扱いが続いています。プログラム責任者はどうすべきですか。</p><ol type="A">
+
+<li lang="en">Repeat the same course for every role and use completion as the main evidence of improvement<br><span>日本語訳: すべての職務に同じ研修を繰り返し、受講完了を改善の主な証拠とする</span></li>
+<li lang="en">Use the exercise evidence to diagnose behavior gaps, adjust role-specific training and support, then measure outcomes again<br><span>日本語訳: 演習の証拠から行動上の不足を診断し、職務別研修と支援を調整して再測定する</span></li>
+<li lang="en">Add a knowledge quiz and use passing scores as the main measure of whether handling behavior improved<br><span>日本語訳: 知識テストを追加し、合格点を取扱い行動の改善を測る主な指標にする</span></li>
+<li lang="en">Classify exercise errors as exceptions because assigned training was completed<br><span>日本語訳: 指定研修が完了しているため、演習の誤りを例外として分類する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 同じ教材を一律に繰り返すだけでは、誤りの原因や職務ごとの支援ニーズが分からず、改善の証拠も不足します。</li>
+<li><strong>B — 正しい。</strong> 完了率だけでは有効性を示せないため、行動結果を使って改善します。</li>
+<li><strong>C — 誤り。</strong> 知識テストは理解の一部を測れますが、現場での取扱い行動が変わったかを単独では示しません。</li>
+<li><strong>D — 誤り。</strong> 受講完了は行動の有効性を示さず、観察された誤りを例外扱いしてもリスクは解消しません。</li>
+
+</ul></details></section>
+<p>研修の受講率だけでは行動を測れないと確認したまきは、次に情報の分類、所有、保管、廃棄という資産のライフサイクルへ視点を移します。</p>
+<section class="mock-question" id="q015"><h3>Question Q015 — D2: Asset Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 018</p><p lang="en"><strong>Question:</strong> A platform that stores restricted case data will reach end of support next quarter. What should the asset owner do?</p><p><strong>日本語訳:</strong> 制限情報を保存するプラットフォームが次の四半期にサポート終了を迎えます。資産所有者は何をすべきですか。</p><ol type="A">
+<li lang="en">Wait until the support end date to inventory affected assets and evaluate migration options.<br><span>日本語訳: サポート終了日まで待ってから、影響資産の棚卸しと移行案の評価を始める。</span></li>
+<li lang="en">Continue using current controls until the next budget cycle without assessing extended support or migration dependencies.<br><span>日本語訳: 延長サポートや移行依存関係を評価せず、次の予算期まで現在の統制で使い続ける。</span></li>
+<li lang="en">Inventory affected assets and dependencies, assess lifecycle risk, approve migration or retirement, and address retention and sanitization requirements<br><span>日本語訳: 影響資産と依存関係を棚卸しし、ライフサイクルリスクを評価して移行・廃止を承認し、保存とサニタイズ要件に対応する</span></li>
+<li lang="en">Request the vendor's assurance that the platform remains secure and use it in place of lifecycle planning.<br><span>日本語訳: ベンダーから安全性の保証を得て、ライフサイクル計画の代わりにする。</span></li>
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+<li><strong>A — 誤り。</strong> 終了日より前に依存関係と対応期間を把握し、移行や廃止を計画する必要があります。</li>
+<li><strong>B — 誤り。</strong> 既存統制だけでは未修正の脆弱性やサポート終了後の運用条件を解消できません。</li>
+<li><strong>C — 正しい。</strong> 資産所有者は依存関係と残余リスクを把握し、移行・廃止と記録管理を計画します。</li>
+<li><strong>D — 誤り。</strong> ベンダーの説明は評価材料の一つですが、資産所有者による影響評価や対応計画を置き換えません。</li>
+</ul></details></section>
+<section class="mock-question" id="q016"><h3>Question Q016 — D2: Asset Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 021</p><p lang="en"><strong>Question:</strong> Under a privacy framework that distinguishes controllers and processors, which statement best describes a processor?</p><p><strong>日本語訳:</strong> 管理者（controller）と処理者（processor）を区別するプライバシー枠組みで、処理者を最も適切に説明しているものはどれですか。</p><ol type="A">
+<li lang="en">A service provider that may reuse received personal data for any purpose<br><span>日本語訳: 受領した個人データを任意の目的に再利用できるサービス提供者</span></li>
+<li lang="en">A party that determines the purposes and essential means of processing<br><span>日本語訳: 処理の目的と主要な手段を決定する主体</span></li>
+<li lang="en">The individual to whom the personal data relates, who must determine every processing purpose<br><span>日本語訳: 個人データの対象となる本人であり、すべての処理目的を決めなければならない者</span></li>
+<li lang="en">A party that processes personal data on behalf of a controller under documented instructions and agreed obligations<br><span>日本語訳: 文書化された指示と合意された義務に従い、管理者に代わって個人データを処理する主体</span></li>
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+<li><strong>A — 誤り。</strong> 処理者は契約・適用法令の条件を超えて自由に目的を決めてはなりません。</li>
+<li><strong>B — 誤り。</strong> この説明は一般に管理者の役割に当たります。</li>
+<li><strong>C — 誤り。</strong> データ主体には権利がありますが、処理主体の役割をこのようには定義しません。</li>
+<li><strong>D — 正しい。</strong> 処理者は通常、管理者の指示と合意された保護条件の下で処理を行います。法令上の定義は適用法域で確認します。</li>
+</ul></details></section>
+<section class="mock-question" id="q017"><h3>Question Q017 — D2: Asset Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 016</p><p lang="en"><strong>Question:</strong> Who is normally accountable for deciding the classification and permitted use of an information asset?</p><p><strong>日本語訳:</strong> 情報資産の分類と許可された利用方法を決める通常の責任者は誰ですか。</p><ol type="A">
+
+<li lang="en">The external auditor<br><span>日本語訳: 外部監査人</span></li>
+<li lang="en">The system custodian acting without owner input<br><span>日本語訳: 所有者の意見を聞かずに作業するシステム管理者</span></li>
+<li lang="en">The information owner<br><span>日本語訳: 情報所有者</span></li>
+<li lang="en">Any employee who accesses the information<br><span>日本語訳: 情報にアクセスするすべての従業員</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 監査人は統制を独立評価し、資産分類を所有しません。</li>
+<li><strong>B — 誤り。</strong> 管理者は技術的に実装しても、分類の業務判断を独断しません。</li>
+<li><strong>C — 正しい。</strong> 所有者は業務上の価値と取扱い条件を決定し、管理責任を負います。</li>
+<li><strong>D — 誤り。</strong> 利用者は決められた取扱いを守りますが、分類を自由に決めません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q018"><h3>Question Q018 — D2: Asset Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 017</p><p lang="en"><strong>Question:</strong> What is the primary difference between data labeling and data handling requirements?</p><p><strong>日本語訳:</strong> データのラベル付けと取扱い要件の主な違いは何ですか。</p><ol type="A">
+
+<li lang="en">Handling requirements apply only to paper records<br><span>日本語訳: 取扱い要件は紙の記録だけに適用される</span></li>
+<li lang="en">A label communicates a category; handling requirements specify required actions for that category<br><span>日本語訳: ラベルは分類を伝え、取扱い要件はその分類に必要な行動を定める</span></li>
+<li lang="en">A label is created by the auditor after each access<br><span>日本語訳: ラベルはアクセスごとに監査人が作成する</span></li>
+<li lang="en">A label encrypts data; handling requirements replace access control<br><span>日本語訳: ラベルがデータを暗号化し、取扱い要件がアクセス制御を代替する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 電子データや媒体にも取扱い規則を適用できます。</li>
+<li><strong>B — 正しい。</strong> 識別表示と実際の保護手順は関連しますが同じ機能ではありません。</li>
+<li><strong>C — 誤り。</strong> ラベルは所有者の分類方針に基づき、アクセスごとに監査人が決めません。</li>
+<li><strong>D — 誤り。</strong> 表示だけで暗号化やアクセス制御が実施されるわけではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q019"><h3>Question Q019 — D2: Asset Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 018</p><p lang="en"><strong>Question:</strong> Which role most commonly performs approved backup, retention, and disposal procedures for an information system?</p><p><strong>日本語訳:</strong> 情報システムの承認済みバックアップ、保持、廃棄手順を実行するのは通常どの役割ですか。</p><ol type="A">
+
+<li lang="en">The data subject who is mentioned in every record<br><span>日本語訳: すべての記録に記載されるデータ主体</span></li>
+<li lang="en">The independent auditor<br><span>日本語訳: 独立監査人</span></li>
+<li lang="en">The attacker who last accessed the system<br><span>日本語訳: 最後にシステムへアクセスした攻撃者</span></li>
+<li lang="en">The custodian or operational administrator, following owner requirements<br><span>日本語訳: 所有者の要件に従う保管責任者または運用管理者</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> データ主体の権利は重要ですが、システム運用手順を通常実行しません。</li>
+<li><strong>B — 誤り。</strong> 監査人が運用統制を実行すると独立性が損なわれます。</li>
+<li><strong>C — 誤り。</strong> 攻撃者は運用責任者ではありません。</li>
+<li><strong>D — 正しい。</strong> custodianは所有者が決めた要件を実装・運用します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q020"><h3>Question Q020 — D2: Asset Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 019</p><p lang="en"><strong>Question:</strong> A storage device is scheduled for disposal, but legal has placed the records under a preservation hold. What should operations do?</p><p><strong>日本語訳:</strong> 保存媒体を廃棄する予定ですが、法務が記録を保全対象に指定しました。運用担当者はどうすべきですか。</p><ol type="A">
+
+<li lang="en">Suspend disposal for the covered records, preserve them under the hold, and confirm scope and release authority<br><span>日本語訳: 対象記録の廃棄を止め、保全し、範囲と解除権限を確認する</span></li>
+<li lang="en">Extend the hold to every record in the same repository to avoid missing any potentially related item.<br><span>日本語訳: 関連する記録を見落とさないよう、同じ保管庫の全記録に保全指示を広げる。</span></li>
+<li lang="en">Ask the system administrator to decide whether the legal hold supersedes the approved retention schedule.<br><span>日本語訳: 法的保全指示が承認済み保存期間に優先するか、システム管理者に決めてもらう。</span></li>
+<li lang="en">Destroy copies that appear outside the named scope before confirming the hold's boundaries with legal.<br><span>日本語訳: 法務に範囲を確認する前に、指定対象外に見える複製を廃棄する。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 法的保全は通常の廃棄周期に優先するため、対象範囲と解除を確認します。</li>
+<li><strong>B — 誤り。</strong> 保全対象は法務と確認した範囲に合わせるべきで、過剰な保全も適切な記録管理を損ないます。</li>
+<li><strong>C — 誤り。</strong> 管理者は技術的に保全を実施できますが、法的範囲や解除権限を判断する役割ではありません。</li>
+<li><strong>D — 誤り。</strong> 対象範囲の判断が未確認のまま廃棄すると、保全対象の記録を失うおそれがあります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q021"><h3>Question Q021 — D2: Asset Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 020</p><p lang="en"><strong>Question:</strong> Which protection choice is most directly aimed at data confidentiality while information is transmitted over an untrusted network?</p><p><strong>日本語訳:</strong> 信頼できないネットワークを通過中の情報の機密性保護に最も直接対応するのはどれですか。</p><ol type="A">
+
+<li lang="en">Apply a retention label after the data arrives<br><span>日本語訳: 到着後に保存期間ラベルを付ける</span></li>
+<li lang="en">Use an approved transport encryption protocol with authenticated endpoints and managed keys<br><span>日本語訳: 承認済みの通信暗号、認証済みエンドポイント、管理された鍵を用いる</span></li>
+<li lang="en">Hash the message and discard the original<br><span>日本語訳: メッセージをハッシュ化し原文を破棄する</span></li>
+<li lang="en">Back up the receiving server weekly<br><span>日本語訳: 受信サーバーを週次バックアップする</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 保持管理は通信中の機密性を直接保護しません。</li>
+<li><strong>B — 正しい。</strong> 通信中の機密性を守り、接続相手も確認できる設計です。</li>
+<li><strong>C — 誤り。</strong> ハッシュは整合性確認に使えますが、通常は内容を秘匿しません。</li>
+<li><strong>D — 誤り。</strong> バックアップは復旧に役立ちますが、通信の機密性対策ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q022"><h3>Question Q022 — D2: Asset Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 020</p><p lang="en"><strong>Question:</strong> What is a core purpose of data loss prevention (DLP) controls?</p><p><strong>日本語訳:</strong> データ損失防止（DLP）統制の中心的な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Authorize each user's business role<br><span>日本語訳: 各利用者の業務上の役割を承認する</span></li>
+<li lang="en">Detect or restrict unauthorized movement or exposure of sensitive data across defined channels<br><span>日本語訳: 定義された経路を通る機微データの不正な移動・露出を検知または制限する</span></li>
+<li lang="en">Replace the need to classify information<br><span>日本語訳: 情報分類を不要にする</span></li>
+<li lang="en">Guarantee that all data is accurate and timely<br><span>日本語訳: すべてのデータの正確性と適時性を保証する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 役割承認はIAMや所有者のプロセスで扱います。</li>
+<li><strong>B — 正しい。</strong> DLPはデータの流れを監視し、規則に基づく防止や通知を支援します。</li>
+<li><strong>C — 誤り。</strong> 適切なルールは分類や業務文脈に依存します。</li>
+<li><strong>D — 誤り。</strong> これはデータ品質の統制であり、DLPの保証ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q023"><h3>Question Q023 — D2: Asset Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 021</p><p lang="en"><strong>Question:</strong> Orbit's proposed AI service I04 may use case records for training. The records could contain personal and operationally sensitive details. What is the best first governance step?</p><p><strong>日本語訳:</strong> オービット支援局で提案中のAIサービスI04は、学習に事例記録を使う可能性があります。記録には個人情報や業務上の機微情報が含まれる場合があります。最初のガバナンス手順は何ですか。</p><ol type="A">
+
+<li lang="en">Use only encryption and skip review of the training purpose<br><span>日本語訳: 暗号化だけ行い学習目的の審査を省略する</span></li>
+<li lang="en">Upload the records to a public model and remove them if a concern appears<br><span>日本語訳: 公開モデルへアップロードし、懸念が出てから削除する</span></li>
+<li lang="en">Assume that internal data may be used for any internal purpose<br><span>日本語訳: 社内データは社内のどの目的にも使えるとみなす</span></li>
+<li lang="en">Have the owner and privacy/legal stakeholders assess purpose, authority, minimization, permitted use, and safeguards before approving the dataset<br><span>日本語訳: 所有者とプライバシー・法務関係者が目的、権限、最小化、利用許可、保護策を評価してからデータセットを承認する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 暗号化は保存・通信を保護しても、目的や利用権限を正当化しません。</li>
+<li><strong>B — 誤り。</strong> 機微データの不適切な開示は後から完全に取り消せない可能性があります。</li>
+<li><strong>C — 誤り。</strong> 収集時の目的や法令、契約、分類により再利用が制限されることがあります。</li>
+<li><strong>D — 正しい。</strong> 再利用の法的根拠と業務目的、データ最小化を先に確認します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q024"><h3>Question Q024 — D2: Asset Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 019</p><p lang="en"><strong>Question:</strong> How should a data owner distinguish a data retention period from a legal preservation hold?</p><p><strong>日本語訳:</strong> データ所有者は保存期間と法的保全指示をどう区別すべきですか。</p><ol type="A">
+
+<li lang="en">A retention rule sets routine lifecycle timing; a hold suspends destruction for records within its scope until authorized release<br><span>日本語訳: 保存規則は通常のライフサイクル期間を定め、保全指示は解除まで対象記録の破棄を停止する</span></li>
+<li lang="en">A hold automatically covers every record owned by the same business unit, regardless of scope.<br><span>日本語訳: 保全指示は範囲にかかわらず、同じ事業部門が所有する全記録に自動適用される。</span></li>
+<li lang="en">A hold affects only records that have already passed their routine retention period.<br><span>日本語訳: 保全指示が影響するのは、通常の保存期間をすでに過ぎた記録だけである。</span></li>
+<li lang="en">A hold is simply a longer retention period, so separate scope and release tracking are unnecessary.<br><span>日本語訳: 保全指示は保存期間の延長にすぎず、範囲や解除の別管理は不要である。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 定期廃棄と特別保全は別の状態として管理します。</li>
+<li><strong>B — 誤り。</strong> 保全対象は指示の範囲で特定し、無関係な記録まで一律に含めないよう管理します。</li>
+<li><strong>C — 誤り。</strong> 保全指示は通常の保存期間内の記録にも適用される場合があります。</li>
+<li><strong>D — 誤り。</strong> 保全指示には対象範囲と解除権限があり、通常の保存期間とは別に追跡する必要があります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q025"><h3>Question Q025 — D2: Asset Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 017</p><p lang="en"><strong>Question:</strong> A responder carries a removable drive containing restricted case files between field offices. Which control combination best reduces exposure if it is lost?</p><p><strong>日本語訳:</strong> 対応員が制限付き事例ファイルを含む着脱式ドライブを現地事務所間で運びます。紛失時の露出を最もよく抑える統制の組み合わせはどれですか。</p><ol type="A">
+
+<li lang="en">Put the drive in a locked bag but leave its contents unencrypted<br><span>日本語訳: 施錠バッグに入れ、中身は暗号化しない</span></li>
+<li lang="en">Encrypt the drive but store every available case file on it<br><span>日本語訳: 暗号化するが利用可能な全事例を保存する</span></li>
+<li lang="en">Use approved encryption, minimize stored records, enforce custody and transport procedures, and report loss promptly<br><span>日本語訳: 承認済み暗号化、保存データの最小化、保管・輸送手順、迅速な紛失報告を組み合わせる</span></li>
+<li lang="en">Ask the recipient to delete the files after a month without tracking custody<br><span>日本語訳: 保管記録なしに受領者へ1か月後の削除を依頼する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 物理保護だけでは紛失・盗難後にデータを読まれるリスクを十分に抑えません。</li>
+<li><strong>B — 誤り。</strong> 暗号化は保護策ですが、不要なデータを持ち運ぶことは影響を増やします。</li>
+<li><strong>C — 正しい。</strong> 技術的保護と人的・運用上の統制を多層で適用します。</li>
+<li><strong>D — 誤り。</strong> 廃棄時期だけでは移送中の保護や責任追跡を満たしません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q026"><h3>Question Q026 — D2: Asset Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 018</p><p lang="en"><strong>Question:</strong> A cloud service offers a dashboard labeled “secure.” Before sensitive workloads are moved, what should the asset owner require?</p><p><strong>日本語訳:</strong> クラウドサービスが「安全」と表示するダッシュボードを提供しています。機微な業務を移す前に資産所有者が求めるべきものは何ですか。</p><ol type="A">
+
+<li lang="en">Migration first, because classification can be done after data placement<br><span>日本語訳: 先に移行し、データ配置後に分類する</span></li>
+<li lang="en">A promise that the provider will assume all customer obligations<br><span>日本語訳: 顧客の義務をすべて提供者が引き受けるという約束</span></li>
+<li lang="en">A screenshot of the dashboard as sufficient assurance<br><span>日本語訳: ダッシュボードの画面写真だけで十分な保証とする</span></li>
+<li lang="en">A workload-specific assessment of classification, shared responsibilities, data location, access, retention, and evidence<br><span>日本語訳: 分類、責任共有、データ所在地、アクセス、保存、証拠に関する業務固有の評価</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 配置後の修正が困難な場合があり、目的と制約を先に確認します。</li>
+<li><strong>B — 誤り。</strong> 共有責任モデルでは顧客側の責任が残ることが一般的です。</li>
+<li><strong>C — 誤り。</strong> 画面表示だけでは設定範囲、証拠、契約、適用法域を確認できません。</li>
+<li><strong>D — 正しい。</strong> 広告的な表示でなく、サービスとデータの条件に即した審査が必要です。</li>
+
+</ul></details></section>
+<p>情報資産と取扱条件を整理した後は、それを支えるシステム設計へ。まきは機能だけでなく、境界と失敗時の影響を見ながら信頼の置き方を考えます。</p>
+<section class="mock-question" id="q027"><h3>Question Q027 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 022</p><p lang="en"><strong>Question:</strong> Which design principle limits the damage when one component or credential is compromised?</p><p><strong>日本語訳:</strong> 一つの構成要素や認証情報が侵害された場合の被害を抑える設計原則はどれですか。</p><ol type="A">
+
+<li lang="en">Maximum complexity in every component<br><span>日本語訳: すべての構成を最大限複雑にすること</span></li>
+<li lang="en">Defense in depth using independent, complementary controls<br><span>日本語訳: 独立性と補完性を持つ統制による多層防御</span></li>
+<li lang="en">Security through obscurity as the only control<br><span>日本語訳: 隠蔽だけによる安全性</span></li>
+<li lang="en">Single point of failure by design<br><span>日本語訳: 設計上の単一障害点</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 複雑さは欠陥や運用ミスを増やし、必要な防御策ではありません。</li>
+<li><strong>B — 正しい。</strong> 異なる層の統制は、一つの失敗が全体を直ちに破らないようにします。</li>
+<li><strong>C — 誤り。</strong> 秘密の構成に依存するだけでは十分な保護になりません。</li>
+<li><strong>D — 誤り。</strong> 単一点への依存は障害・侵害の影響を集中させます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q028"><h3>Question Q028 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 023</p><p lang="en"><strong>Question:</strong> Which statement best distinguishes Bell-LaPadula and Biba models?</p><p><strong>日本語訳:</strong> Bell-LaPadulaモデルとBibaモデルの主な違いを正しく示すものはどれですか。</p><ol type="A">
+
+<li lang="en">Biba protects confidentiality while Bell-LaPadula protects integrity<br><span>日本語訳: Bibaは機密性、Bell-LaPadulaは完全性を保護する</span></li>
+<li lang="en">Both models primarily enforce physical availability<br><span>日本語訳: 両モデルは主に物理的可用性を強制する</span></li>
+<li lang="en">Bell-LaPadula is an authentication protocol; Biba is a firewall<br><span>日本語訳: Bell-LaPadulaは認証プロトコル、Bibaはファイアウォール</span></li>
+<li lang="en">Bell-LaPadula focuses on confidentiality; Biba focuses on integrity<br><span>日本語訳: Bell-LaPadulaは機密性、Bibaは完全性を重視する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 保護する目的の対応が逆です。</li>
+<li><strong>B — 誤り。</strong> いずれも主眼は機密性または完全性の保護です。</li>
+<li><strong>C — 誤り。</strong> 両者ともアクセス制御に関する形式モデルです。</li>
+<li><strong>D — 正しい。</strong> 両モデルは異なるセキュリティ目的を形式化します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q029"><h3>Question Q029 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 024</p><p lang="en"><strong>Question:</strong> What is the primary purpose of a trusted computing base (TCB)?</p><p><strong>日本語訳:</strong> 信頼されたコンピューティング基盤（TCB）の主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Provide the hardware, software, and firmware components relied on to enforce a system's security policy<br><span>日本語訳: システムのセキュリティ方針を強制するために依存するハードウェア、ソフトウェア、ファームウェアを提供する</span></li>
+<li lang="en">Maintain a catalog of all software components installed on the system, whether or not they enforce policy.<br><span>日本語訳: セキュリティ方針の実施に関係するかを問わず、システム上の全ソフトウェア部品の一覧を保つ。</span></li>
+<li lang="en">Provide a set of components designed primarily to restore services after a disruption.<br><span>日本語訳: 障害後にサービスを復旧することを主目的とする構成要素群を提供する。</span></li>
+<li lang="en">Provide an independent repository that records user activity for later audit.<br><span>日本語訳: 後日の監査に向けて利用者の活動を記録する独立リポジトリを提供する。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> TCBはセキュリティ方針の実施に依存する構成要素群です。</li>
+<li><strong>B — 誤り。</strong> 部品一覧は資産管理に役立ちますが、TCBは方針の実施を信頼する構成要素に関する概念です。</li>
+<li><strong>C — 誤り。</strong> 復旧機能は可用性を支えますが、TCBの主目的はセキュリティ方針の実施です。</li>
+<li><strong>D — 誤り。</strong> 監査ログは有用な統制ですが、TCBを構成する信頼境界の定義とは異なります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q030"><h3>Question Q030 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 027</p><p lang="en"><strong>Question:</strong> Which cryptographic mechanism is best suited to verify that a message has not changed, without revealing its contents?</p><p><strong>日本語訳:</strong> 内容を明らかにせず、メッセージが変更されていないことを確認するのに適した暗号機能はどれですか。</p><ol type="A">
+
+<li lang="en">An unkeyed hash sent alongside the message, without protecting the expected hash from modification.<br><span>日本語訳: 認証されていないハッシュ値をメッセージと一緒に送り、期待値の改変を防がない。</span></li>
+<li lang="en">Encryption with a public key, without any integrity check<br><span>日本語訳: 整合性検査なしの公開鍵暗号化</span></li>
+<li lang="en">A non-cryptographic checksum intended to detect accidental transmission errors.<br><span>日本語訳: 偶発的な伝送エラーの検出を目的とした非暗号学的チェックサム。</span></li>
+<li lang="en">A cryptographic hash checked against a trusted expected value<br><span>日本語訳: 信頼できる期待値と照合する暗号学的ハッシュ</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 攻撃者がメッセージとハッシュの両方を書き換えられるため、信頼できる期待値が必要です。</li>
+<li><strong>B — 誤り。</strong> 暗号化だけでは改変検出が必ず提供されるとは限りません。</li>
+<li><strong>C — 誤り。</strong> 通常のチェックサムは偶発的な誤り検出向けで、意図的な改変への耐性を提供しません。</li>
+<li><strong>D — 正しい。</strong> ハッシュは整合性の比較に使えますが、鍵なしでは送信者認証を保証しません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q031"><h3>Question Q031 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 028</p><p lang="en"><strong>Question:</strong> What does a digital signature primarily provide when correctly implemented and verified?</p><p><strong>日本語訳:</strong> 正しく実装され検証されたデジタル署名が主に提供するものは何ですか。</p><ol type="A">
+
+<li lang="en">Evidence of integrity and signer control of the associated private key, subject to trust and key-management assumptions<br><span>日本語訳: 完全性と、信頼・鍵管理上の前提に基づく署名者の秘密鍵管理の証拠</span></li>
+<li lang="en">Confidentiality of the signed message<br><span>日本語訳: 署名済みメッセージの機密性</span></li>
+<li lang="en">Proof that the signer personally read and understood the message<br><span>日本語訳: 署名者が内容を読み理解した証明</span></li>
+<li lang="en">Availability during a power outage<br><span>日本語訳: 停電時の可用性</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 署名は整合性と鍵保有の関連付けを支援し、機密性は提供しません。</li>
+<li><strong>B — 誤り。</strong> 署名単独では内容を秘匿しません。</li>
+<li><strong>C — 誤り。</strong> 技術的署名だけで本人の認知や意思を完全に証明できません。</li>
+<li><strong>D — 誤り。</strong> 署名はサービス可用性を直接確保しません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q032"><h3>Question Q032 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 025</p><p lang="en"><strong>Question:</strong> A cloud provider secures the physical data center, while the customer configures identities and data permissions. Which architecture decision is sound?</p><p><strong>日本語訳:</strong> クラウド事業者がデータセンターを物理保護し、顧客がIDとデータ権限を設定します。妥当なアーキテクチャ判断はどれですか。</p><ol type="A">
+
+<li lang="en">Document the shared responsibility boundary and assign controls for each layer to accountable parties<br><span>日本語訳: 責任共有の境界を文書化し、各層の統制を責任主体に割り当てる</span></li>
+<li lang="en">Assume the provider manages customer identities because it owns the hardware<br><span>日本語訳: ハードウェア所有者である事業者が顧客IDも管理すると仮定する</span></li>
+<li lang="en">Ask the auditor to configure permissions during the assessment<br><span>日本語訳: 評価中に監査人へ権限を設定させる</span></li>
+<li lang="en">Treat shared responsibility as a legal transfer of all risk<br><span>日本語訳: 責任共有を全リスクの法的移転と扱う</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> サービス形態ごとの責任境界を明らかにし、未割当を防ぎます。</li>
+<li><strong>B — 誤り。</strong> 物理設備の所有は顧客の論理設定責任を自動移転しません。</li>
+<li><strong>C — 誤り。</strong> 監査人の独立性を損ない、業務責任も誤って委ねます。</li>
+<li><strong>D — 誤り。</strong> 責任共有は運用の役割分担であり、全リスクの移転ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q033"><h3>Question Q033 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 026</p><p lang="en"><strong>Question:</strong> In an Orbit design exercise, a proposed update to a life-safety monitoring system adds an unvalidated automated feature. The service cannot tolerate a long outage. What is the best engineering response?</p><p><strong>日本語訳:</strong> オービット支援局の設計演習で、人命安全監視システムに未検証の自動機能を加える更新案が示されました。このサービスは長時間停止できません。最善のエンジニアリング対応は何ですか。</p><ol type="A">
+
+<li lang="en">Deploy to a small production cohort because rollback can contain issues, then use live results as validation.<br><span>日本語訳: ロールバックで問題を限定できるとして小規模な本番群に導入し、稼働結果を検証に使う。</span></li>
+<li lang="en">Assess safety and security hazards, validate in a representative environment, plan controlled deployment and rollback, and obtain owner approval<br><span>日本語訳: 安全・セキュリティ上の危険を評価し、代表環境で検証し、統制された展開・復旧計画を立て、所有者の承認を得る</span></li>
+<li lang="en">Rely on the supplier's validation report without checking whether it covers the local configuration and operating context.<br><span>日本語訳: 供給者の検証報告が現地の構成や運用状況を対象にしているか確認せず依拠する。</span></li>
+<li lang="en">Enable the feature broadly while keeping the previous monitor as a backup, then assess results after a full operating cycle.<br><span>日本語訳: 従来の監視を予備として残しつつ機能を広く有効化し、運用周期後に結果を評価する。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> ロールバック計画だけでは、未検証機能が生命安全に及ぼす危険を事前評価したことになりません。</li>
+<li><strong>B — 正しい。</strong> 可用性・安全性を損なわない段階的検証と責任者承認が必要です。</li>
+<li><strong>C — 誤り。</strong> 他環境の検証結果だけでは、当該システムの安全性や適合性を示せません。</li>
+<li><strong>D — 誤り。</strong> 予備機能を残しても、新機能の未評価の危険を本番へ広げることになります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q034"><h3>Question Q034 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 029</p><p lang="en"><strong>Question:</strong> During an Orbit design-review exercise, Maki finds that one administrative account can change a control and erase its only related audit record. Which improvement best addresses the weakness?</p><p><strong>日本語訳:</strong> オービット支援局の設計レビュー演習で、まきは単一の管理者アカウントが統制を変更し、唯一の関連監査記録も消せると気付きました。弱点に最も有効な改善はどれですか。</p><ol type="A">
+
+<li lang="en">Separate administrative duties and send protected audit records to an independently controlled repository<br><span>日本語訳: 管理職務を分離し、保護された監査記録を独立管理の保管先へ送る</span></li>
+<li lang="en">Increase the password length for the same shared account<br><span>日本語訳: 同じ共有アカウントのパスワードを長くする</span></li>
+<li lang="en">Store a second copy of the log in the same administrator-controlled location<br><span>日本語訳: 同じ管理者が制御する場所にログの複製を保存する</span></li>
+<li lang="en">Alert on log deletion but leave the same account able to change the control and disable the alert<br><span>日本語訳: ログ削除を警告するが、同じアカウントに統制変更と警告停止の権限を残す</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 権限分離と改ざん耐性のある記録保管により、単独の隠蔽能力を減らします。</li>
+<li><strong>B — 誤り。</strong> 認証強度を上げても単独変更と記録削除の権限は変わりません。</li>
+<li><strong>C — 誤り。</strong> 攻撃者と同じ権限範囲なら両方を消去される可能性があります。</li>
+<li><strong>D — 誤り。</strong> 削除警告は検知を助けますが、同じ主体が統制と警告を変更できる構造を解消せず、独立保護の代わりにはなりません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q035"><h3>Question Q035 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 030</p><p lang="en"><strong>Question:</strong> Which physical control is most directly intended to detect unauthorized entry into a restricted equipment room?</p><p><strong>日本語訳:</strong> 制限区域の機器室への不正入室を直接検知する目的の物理統制はどれですか。</p><ol type="A">
+
+<li lang="en">An intrusion detection sensor monitored by authorized personnel<br><span>日本語訳: 権限者が監視する侵入検知センサー</span></li>
+<li lang="en">A data retention schedule<br><span>日本語訳: データ保存期間表</span></li>
+<li lang="en">A cryptographic checksum of application files<br><span>日本語訳: アプリケーションファイルの暗号学的チェックサム</span></li>
+<li lang="en">A service-level agreement with a cloud provider<br><span>日本語訳: クラウド提供者とのSLA</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 入室の兆候を検知して対応につなげます。</li>
+<li><strong>B — 誤り。</strong> 記録のライフサイクルを管理し、物理入室を検知しません。</li>
+<li><strong>C — 誤り。</strong> ファイル改変確認には使えますが、入室検知ではありません。</li>
+<li><strong>D — 誤り。</strong> 契約上の期待値は物理的な入室センサーの役割ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q036"><h3>Question Q036 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 031</p><p lang="en"><strong>Question:</strong> What is the principal difference between verification and validation in system development?</p><p><strong>日本語訳:</strong> システム開発におけるverificationとvalidationの主な違いは何ですか。</p><ol type="A">
+
+<li lang="en">Verification checks business need; validation checks only source-code syntax<br><span>日本語訳: Verificationは業務ニーズ、validationはソース構文だけを確認する</span></li>
+<li lang="en">Validation is performed only before design begins<br><span>日本語訳: Validationは設計開始前だけ行う</span></li>
+<li lang="en">Both mean the same final penetration test<br><span>日本語訳: 両方とも同じ最終侵入テストを意味する</span></li>
+<li lang="en">Verification asks whether the system was built according to requirements; validation asks whether it meets intended needs in use<br><span>日本語訳: Verificationは要求どおり作ったか、validationは実際の目的・ニーズに適合するかを問う</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 両者の確認対象を誤っています。</li>
+<li><strong>B — 誤り。</strong> 利用目的への適合は試作品や完成後も検証できます。</li>
+<li><strong>C — 誤り。</strong> 開発ライフサイクル全体で異なる検証活動を指します。</li>
+<li><strong>D — 正しい。</strong> 工程適合と目的適合を分けて確認します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q037"><h3>Question Q037 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 024</p><p lang="en"><strong>Question:</strong> Why is a smaller, well-defined trusted computing base generally easier to secure?</p><p><strong>日本語訳:</strong> 小さく明確に定義されたTCBの方が一般に安全確保しやすいのはなぜですか。</p><ol type="A">
+
+<li lang="en">Fewer trusted components can reduce the amount of code and behavior that must be assured<br><span>日本語訳: 信頼対象が少ないほど、保証すべきコードや動作の範囲を減らせる</span></li>
+<li lang="en">A smaller TCB permits patch review to be deferred once the trusted boundary is stable.<br><span>日本語訳: 信頼境界が安定すれば、TCBが小さい場合はパッチ評価を先送りできる。</span></li>
+<li lang="en">A larger TCB simplifies assurance by distributing enforcement responsibility across more components.<br><span>日本語訳: より多くの構成要素へ実施責任を分散すれば、TCBの保証は容易になる。</span></li>
+<li lang="en">A smaller TCB means interfaces outside it need not be evaluated for security effects.<br><span>日本語訳: TCBが小さければ、その外部のインターフェースがセキュリティへ与える影響は評価不要である。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> TCBの縮小はレビュー、検証、保守の範囲を制限できます。</li>
+<li><strong>B — 誤り。</strong> 構成が小さくても、脆弱性管理や更新の評価は継続して必要です。</li>
+<li><strong>C — 誤り。</strong> 信頼する構成要素が増えると検証すべきコードや相互作用も増え、保証が容易とは限りません。</li>
+<li><strong>D — 誤り。</strong> TCB外の構成要素や境界も、入力や連携を通じて方針実施へ影響する場合があります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q038"><h3>Question Q038 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 029</p><p lang="en"><strong>Question:</strong> Which statement best characterizes post-quantum cryptography (PQC) and quantum key distribution (QKD)?</p><p><strong>日本語訳:</strong> 耐量子暗号（PQC）と量子鍵配送（QKD）の違いを正しく説明するものはどれですか。</p><ol type="A">
+
+<li lang="en">QKD replaces authentication and key lifecycle management<br><span>日本語訳: QKDは認証と鍵ライフサイクル管理を代替する</span></li>
+<li lang="en">PQC requires quantum communication hardware, while QKD is a software-only cipher<br><span>日本語訳: PQCは量子通信機器を必要とし、QKDはソフトウェア暗号だけである</span></li>
+<li lang="en">PQC uses classical algorithms designed to resist quantum attacks; QKD uses quantum communication phenomena to establish keys under specialized assumptions<br><span>日本語訳: PQCは量子攻撃への耐性を目指す古典アルゴリズムで、QKDは特定前提のもと量子通信現象で鍵を確立する</span></li>
+<li lang="en">Both guarantee secure communication without endpoint security<br><span>日本語訳: 両者とも端末保護なしで通信の安全を保証する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 鍵配送手段が本人確認や運用管理を不要にしません。</li>
+<li><strong>B — 誤り。</strong> 二つの技術の要件を逆に説明しています。</li>
+<li><strong>C — 正しい。</strong> 両者は方法、インフラ、前提が異なり同一技術ではありません。</li>
+<li><strong>D — 誤り。</strong> 端末の侵害や運用上の問題は暗号方式だけで解決しません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q039"><h3>Question Q039 — D3: Security Architecture and Engineering</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 022</p><p lang="en"><strong>Question:</strong> In an acquisition-review exercise for a separate Orbit system, Maki finds overlapping controls that make changes error-prone. What is the best architecture response?</p><p><strong>日本語訳:</strong> オービット支援局の別システムを扱う取得審査の演習で、まきは変更ミスを招く重複統制に気付きました。最善の設計対応は何ですか。</p><ol type="A">
+
+<li lang="en">Keep overlapping controls under separate owners and manage them as independent exceptions without mapping their combined effects<br><span>日本語訳: 重複統制を別々の所有者に割り当て、組み合わせた影響を対応付けず個別の例外として管理する</span></li>
+<li lang="en">Map controls to risks and requirements, remove unjustified duplication, preserve necessary defense layers, and test the simplified design<br><span>日本語訳: 統制をリスクと要求に対応付け、不必要な重複を除き、必要な多層防御を保ちながら簡素化を検証する</span></li>
+<li lang="en">Retain every control until system replacement, even where overlap creates conflicting changes<br><span>日本語訳: 重複が変更の衝突を生んでも、システムを置き換えるまで全統制を維持する</span></li>
+<li lang="en">Remove the controls generating the most change tickets before checking their risk coverage<br><span>日本語訳: リスクへの対応範囲を確認する前に、変更票が最も多い統制を除去する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 統制の相互作用と責任を把握しないまま例外として分割すると、重複と変更衝突を残します。</li>
+<li><strong>B — 正しい。</strong> 複雑さを下げつつ重要な防御層を維持する設計です。</li>
+<li><strong>C — 誤り。</strong> 現状維持を置換まで続けても、既知の変更ミスやリスク対応の不整合を改善できません。</li>
+<li><strong>D — 誤り。</strong> 変更票の多さだけでは統制の有効性やリスク低減への寄与を判断できず、必要な防御まで外すおそれがあります。</li>
+
+</ul></details></section>
+<p>設計を見直したまきは、次にシステム間を結ぶ通信経路に目を向けます。ここでは性能の変化も含め、ネットワーク上の境界とサービス要件を考えます。</p>
+<section class="mock-question" id="q040"><h3>Question Q040 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 032</p><p lang="en"><strong>Question:</strong> At which OSI layer does IP routing primarily operate?</p><p><strong>日本語訳:</strong> OSI参照モデルでIPルーティングが主に動作する層はどれですか。</p><ol type="A">
+
+<li lang="en">Physical layer only<br><span>日本語訳: 物理層だけ</span></li>
+<li lang="en">Network layer<br><span>日本語訳: ネットワーク層</span></li>
+<li lang="en">Session layer<br><span>日本語訳: セッション層</span></li>
+<li lang="en">Presentation layer<br><span>日本語訳: プレゼンテーション層</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 物理層は信号伝送を扱い、IPルーティングは論理アドレスを扱います。</li>
+<li><strong>B — 正しい。</strong> IPアドレスに基づく経路選択はネットワーク層の機能です。</li>
+<li><strong>C — 誤り。</strong> セッション管理の概念はIPルーティングの層と異なります。</li>
+<li><strong>D — 誤り。</strong> この層はデータ表現や形式に関係し、IP経路選択ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q041"><h3>Question Q041 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 032</p><p lang="en"><strong>Question:</strong> Which transport protocol provides reliable, ordered delivery through a connection-oriented service?</p><p><strong>日本語訳:</strong> 接続指向で信頼性のある順序付き配信を提供するトランスポートプロトコルはどれですか。</p><ol type="A">
+
+<li lang="en">UDP<br><span>日本語訳: UDP</span></li>
+<li lang="en">ARP<br><span>日本語訳: ARP</span></li>
+<li lang="en">TCP<br><span>日本語訳: TCP</span></li>
+<li lang="en">ICMP<br><span>日本語訳: ICMP</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> UDPは接続確立や再送を標準で提供しません。</li>
+<li><strong>B — 誤り。</strong> ARPはローカルネットワーク上のアドレス解決に使うプロトコルです。</li>
+<li><strong>C — 正しい。</strong> TCPは接続を確立し、再送などで信頼性と順序を提供します。</li>
+<li><strong>D — 誤り。</strong> ICMPはネットワーク制御・エラー報告を担い、順序付きアプリケーション配信ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q042"><h3>Question Q042 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 034</p><p lang="en"><strong>Question:</strong> What is the primary security purpose of network segmentation?</p><p><strong>日本語訳:</strong> ネットワークセグメンテーションの主なセキュリティ目的は何ですか。</p><ol type="A">
+
+<li lang="en">Replace identity and application controls<br><span>日本語訳: IDやアプリケーション統制を置き換える</span></li>
+<li lang="en">Make all internal systems implicitly trusted<br><span>日本語訳: 内部システムをすべて暗黙に信頼する</span></li>
+<li lang="en">Limit communication paths and contain the impact of compromise between defined zones<br><span>日本語訳: 定義されたゾーン間の通信経路を制限し侵害の影響を封じ込める</span></li>
+<li lang="en">Increase broadcast traffic so devices discover one another faster<br><span>日本語訳: 機器の発見を速めるためブロードキャストを増やす</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> ネットワーク境界だけで全アクセス判断を代替できません。</li>
+<li><strong>B — 誤り。</strong> セグメント内部もリスク評価と認証・認可が必要です。</li>
+<li><strong>C — 正しい。</strong> 適切な境界と規則によって横方向のアクセスや拡大を抑えます。</li>
+<li><strong>D — 誤り。</strong> ブロードキャストの拡大は分離の目的と逆方向です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q043"><h3>Question Q043 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 033</p><p lang="en"><strong>Question:</strong> Why does using TLS not by itself guarantee that a web service is secure?</p><p><strong>日本語訳:</strong> TLSの利用だけでWebサービスの安全が保証されないのはなぜですか。</p><ol type="A">
+
+<li lang="en">A valid TLS certificate makes application-level identity and authorization checks unnecessary.<br><span>日本語訳: 有効なTLS証明書があれば、アプリケーション層の本人確認や認可は不要になる。</span></li>
+<li lang="en">A successful TLS handshake proves that the server's code and stored data have not been altered.<br><span>日本語訳: TLSハンドシェイクが成功すれば、サーバーのコードや保存データが改変されていないと証明できる。</span></li>
+<li lang="en">A successful TLS handshake demonstrates that both endpoints are free of malware.<br><span>日本語訳: TLSハンドシェイクが成功すれば、両端末にマルウェアがないと確認できる。</span></li>
+<li lang="en">TLS protects a communication channel but does not fix vulnerable application logic, endpoint compromise, or poor authorization<br><span>日本語訳: TLSは通信経路を保護しますが、脆弱なアプリ処理、端末侵害、弱い認可を修正しない</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> TLSの証明書検証は通信相手の認証を支援しますが、アプリケーションの利用者権限は別に確認します。</li>
+<li><strong>B — 誤り。</strong> TLSは通信路を保護しますが、サーバー内部のコードや保存データの状態は証明しません。</li>
+<li><strong>C — 誤り。</strong> TLSは端末の健全性やマルウェア感染の有無を保証しません。</li>
+<li><strong>D — 正しい。</strong> 通信保護はアプリケーションや端末の安全性とは別の層です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q044"><h3>Question Q044 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 038</p><p lang="en"><strong>Question:</strong> Orbit is evaluating a third-party carrier for sensitive inter-site communications between relief offices. Which measure best manages the network service risk?</p><p><strong>日本語訳:</strong> オービット支援局が救援事務所間の機微な通信に第三者回線を使う案を評価しています。ネットワークサービスリスクを管理する最善の措置は何ですか。</p><ol type="A">
+
+<li lang="en">Rely only on the carrier's marketing uptime percentage<br><span>日本語訳: 事業者の宣伝する稼働率だけに依存する</span></li>
+<li lang="en">Define service and security responsibilities, assess the carrier, protect data end-to-end as needed, and monitor agreed evidence<br><span>日本語訳: サービス・セキュリティ責任を定義し、回線事業者を評価し、必要に応じ通信を端から端まで保護し、合意した証拠を監視する</span></li>
+<li lang="en">Assume the carrier's private backbone makes confidentiality unnecessary<br><span>日本語訳: 専用バックボーンなので機密性保護は不要とみなす</span></li>
+<li lang="en">Let the carrier accept the organization's residual risk<br><span>日本語訳: 回線事業者に組織の残余リスクを受容させる</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 稼働率の主張だけではセキュリティ責任や証拠を評価できません。</li>
+<li><strong>B — 正しい。</strong> 第三者回線の利用に伴う境界と残余リスクを管理します。</li>
+<li><strong>C — 誤り。</strong> 第三者回線でも脅威・誤設定・アクセスリスクが残ります。</li>
+<li><strong>D — 誤り。</strong> リスクの所有と受容は組織の権限ある責任者に残ります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q045"><h3>Question Q045 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 036</p><p lang="en"><strong>Question:</strong> What is a common security advantage of enterprise-managed wireless authentication over a shared pre-shared key?</p><p><strong>日本語訳:</strong> 共有PSKと比べ、企業管理の無線認証が持つ一般的なセキュリティ上の利点は何ですか。</p><ol type="A">
+
+<li lang="en">It guarantees that no rogue access point can be created<br><span>日本語訳: 不正アクセスポイントの設置を保証付きで防ぐ</span></li>
+<li lang="en">Individual credentials can be revoked or changed without replacing one secret used by every client<br><span>日本語訳: 全端末で共有する秘密を置き換えずに、個人資格情報を失効・変更できる</span></li>
+<li lang="en">Distinct credentials limit a compromise to one user and guarantee immediate termination of every active session when revoked.<br><span>日本語訳: 個別資格情報なら侵害は一利用者に限定され、失効時に全セッションが即時終了すると保証できる。</span></li>
+<li lang="en">Individual wireless authentication removes the need to encrypt traffic after users have authenticated.<br><span>日本語訳: 利用者ごとの無線認証を行えば、認証後の通信暗号化は不要になる。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 認証方式は不正機器検知や無線監視の代替ではありません。</li>
+<li><strong>B — 正しい。</strong> 個別の認証と失効管理が漏えい時の影響を抑えます。</li>
+<li><strong>C — 誤り。</strong> 個別資格情報は共有鍵より失効範囲を絞りやすいですが、侵害範囲や既存セッション終了を保証しません。</li>
+<li><strong>D — 誤り。</strong> 認証は通信の機密性を提供しないため、無線通信の保護は別途必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q046"><h3>Question Q046 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 039</p><p lang="en"><strong>Question:</strong> What does network latency measure?</p><p><strong>日本語訳:</strong> ネットワーク遅延は何を測定しますか。</p><ol type="A">
+
+<li lang="en">The time taken for data to travel between points<br><span>日本語訳: データが地点間を移動するのにかかる時間</span></li>
+<li lang="en">The number of users authorized for a service<br><span>日本語訳: サービスを認可された利用者数</span></li>
+<li lang="en">The fraction of packets that arrive corrupted<br><span>日本語訳: 破損して到着するパケットの割合</span></li>
+<li lang="en">The maximum data transfer rate of a link<br><span>日本語訳: 回線の最大転送速度</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 遅延は通信の時間的特性を表します。</li>
+<li><strong>B — 誤り。</strong> 利用者数はアクセス制御や負荷分析の値で遅延ではありません。</li>
+<li><strong>C — 誤り。</strong> これはエラー率に関係し、遅延とは異なります。</li>
+<li><strong>D — 誤り。</strong> これは帯域幅または容量に関する指標です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q047"><h3>Question Q047 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 033</p><p lang="en"><strong>Question:</strong> Which approach most appropriately protects an administrator's remote management session over an untrusted network?</p><p><strong>日本語訳:</strong> 信頼できないネットワーク越しに管理者のリモートセッションを保護する適切な方法はどれですか。</p><ol type="A">
+
+<li lang="en">Expose the management service publicly with a memorable shared password<br><span>日本語訳: 覚えやすい共有パスワードで管理サービスを公開する</span></li>
+<li lang="en">Trust the source IP address as the only authentication factor<br><span>日本語訳: 送信元IPだけを唯一の認証要素として信頼する</span></li>
+<li lang="en">Disable logging to reduce administrative overhead<br><span>日本語訳: 管理負担を減らすためログを無効にする</span></li>
+<li lang="en">Use an approved encrypted management channel, strong authentication, least privilege, and monitored access<br><span>日本語訳: 承認済みの暗号化管理チャネル、強い認証、最小権限、監視を組み合わせる</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 共有秘密と直接公開は認証・露出リスクを高めます。</li>
+<li><strong>B — 誤り。</strong> IP制限は補助統制であり本人認証を代替しません。</li>
+<li><strong>C — 誤り。</strong> 記録の無効化は説明責任や不正検知を弱めます。</li>
+<li><strong>D — 正しい。</strong> 通信、利用者確認、権限、記録を多層で保護します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q048"><h3>Question Q048 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 037</p><p lang="en"><strong>Question:</strong> In a cloud-network review, Maki finds production and test virtual networks separated by configuration but controlled by the same administrator. What should the security architect examine?</p><p><strong>日本語訳:</strong> クラウドネットワークのレビューで、まきは本番とテストの仮想ネットワークが設定上分離されている一方、同じ管理者に制御されていると分かりました。セキュリティアーキテクトが調べるべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Whether separate network identifiers alone are sufficient even though one administrator can change both environments<br><span>日本語訳: 一人の管理者が両環境を変更できる状況でも、ネットワーク識別子の分離だけで十分か調べる</span></li>
+<li lang="en">Whether management-plane access, credentials, and change paths undermine the intended isolation, and how to separate or monitor them<br><span>日本語訳: 管理プレーン、認証情報、変更経路が分離を損ねないか、分離・監視方法を調べる</span></li>
+<li lang="en">Whether packet-flow tests alone are sufficient to demonstrate isolation without examining administrative paths<br><span>日本語訳: 管理経路を調べず、パケットフローの試験だけで分離を示すのに十分か調べる</span></li>
+<li lang="en">Whether a monitoring alert can compensate for shared change authority over both environments<br><span>日本語訳: 両環境で変更権限を共有したまま、監視アラートで補えるか調べる</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 論理ネットワークの分離だけでは、一人の管理者が設定を変更できる管理経路のリスクを解決しません。</li>
+<li><strong>B — 正しい。</strong> データプレーンだけでなく管理経路の信頼境界も評価します。</li>
+<li><strong>C — 誤り。</strong> 通信フロー試験だけでは、同じ管理者が分離設定や共有経路を変更できるリスクを評価できません。</li>
+<li><strong>D — 誤り。</strong> アラートは変更後の検知を支援しますが、管理権限の集中を解消したり分離を保証したりしません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q049"><h3>Question Q049 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 035</p><p lang="en"><strong>Question:</strong> How do a firewall and an intrusion detection system (IDS) differ in a common deployment?</p><p><strong>日本語訳:</strong> 一般的な構成においてファイアウォールとIDSはどのように異なりますか。</p><ol type="A">
+
+<li lang="en">A firewall primarily detects host behavior after delivery, while an IDS enforces permitted network flows.<br><span>日本語訳: ファイアウォールは到達後のホスト動作を主に検知し、IDSは許可する通信フローを実施する。</span></li>
+<li lang="en">An IDS encrypts traffic; a firewall validates data-owner permissions<br><span>日本語訳: IDSは通信を暗号化し、ファイアウォールは所有者権限を検証する</span></li>
+<li lang="en">A firewall is generally passive, while an IDS always blocks suspicious traffic inline.<br><span>日本語訳: ファイアウォールは通常受動的で、IDSは常に通信経路上で不審通信を遮断する。</span></li>
+<li lang="en">A firewall enforces traffic rules; an IDS analyzes activity and alerts on suspicious patterns<br><span>日本語訳: ファイアウォールは通信規則を強制し、IDSは活動を分析して疑わしい傾向を通知する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 説明が役割を逆にしています。ファイアウォールは通信規則を適用し、IDSは活動を分析して警告します。</li>
+<li><strong>B — 誤り。</strong> 機能の説明が誤っています。</li>
+<li><strong>C — 誤り。</strong> 一般的なIDSは検知・警告を行い、ファイアウォールは通信規則を適用します。実装形態を一律に断定できません。</li>
+<li><strong>D — 正しい。</strong> 強制と検知は相補的な役割です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q050"><h3>Question Q050 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 034</p><p lang="en"><strong>Question:</strong> In an Orbit design exercise, a public-facing status service must receive internet traffic while its database remains unreachable directly. Which design best supports this requirement?</p><p><strong>日本語訳:</strong> オービット支援局の設計演習では、公開状況サービスがインターネット通信を受けつつ、データベースには直接到達できないことが求められています。最も適切な設計はどれですか。</p><ol type="A">
+
+<li lang="en">Place the application and database in separate zones and permit only necessary authenticated application-to-database flows<br><span>日本語訳: アプリとDBを別ゾーンに置き、必要な認証済みアプリからDBへの通信だけ許可する</span></li>
+<li lang="en">Keep the database in the public subnet and rely on a database password as the main barrier to direct access.<br><span>日本語訳: データベースを公開サブネットに置き、直接アクセスの主な防壁をデータベースのパスワードにする。</span></li>
+<li lang="en">Block all outbound application traffic, including required database flows<br><span>日本語訳: 必要なDB通信を含めアプリの外向き通信をすべて遮断する</span></li>
+<li lang="en">Separate the zones but permit database connections from the entire internal network because the service requires a password.<br><span>日本語訳: ゾーンを分けても、サービスにパスワードがあるため内部ネットワーク全体からDB接続を許可する。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 境界間の最小限の通信許可で不要な直接到達を防ぎます。</li>
+<li><strong>B — 誤り。</strong> 公開配置と単一の認証要素に依存せず、経路と許可する送信元を制限すべきです。</li>
+<li><strong>C — 誤り。</strong> 必要な業務フローまで遮断してしまいます。</li>
+<li><strong>D — 誤り。</strong> 認証だけに依存せず、必要なアプリケーション経路に通信を限定します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q051"><h3>Question Q051 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 036</p><p lang="en"><strong>Question:</strong> A field team needs mobile access during an emergency, but devices may be lost. Which network and endpoint measure is most appropriate?</p><p><strong>日本語訳:</strong> 緊急時に現場チームがモバイルアクセスを必要としますが、端末紛失の可能性があります。最も適切なネットワーク・端末対策は何ですか。</p><ol type="A">
+
+<li lang="en">Use managed devices with device encryption, strong authentication, limited access, and a tested loss-reporting and revocation process<br><span>日本語訳: 管理端末の暗号化、強い認証、限定アクセス、検証済み紛失報告・失効手順を用いる</span></li>
+<li lang="en">Use a standing emergency account with broad network access so field users do not wait for individual provisioning<br><span>日本語訳: 現場担当者の個別設定を待たずに済むよう、広範なネットワーク権限を持つ常設緊急アカウントを使う</span></li>
+<li lang="en">Allow any device after MFA, without restricting its network routes or the applications it may reach<br><span>日本語訳: MFA後はネットワーク経路や接続先アプリを制限せず、どの端末にも接続を許可する</span></li>
+<li lang="en">Reconcile emergency access only in the next quarterly review, without requiring prompt loss reporting or revocation<br><span>日本語訳: 速やかな紛失報告や失効を求めず、次回の四半期レビューで緊急アクセスを照合する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 端末と接続権限の両方を管理し、紛失後の対処も準備します。</li>
+<li><strong>B — 誤り。</strong> 広範な常設アカウントは緊急対応を助ける場合もありますが、個別の強い認証・期限・最小権限を欠けば侵害範囲を広げます。</li>
+<li><strong>C — 誤り。</strong> MFAだけでは端末の管理状態や必要な接続範囲を保証せず、許可先を限定する必要があります。</li>
+<li><strong>D — 誤り。</strong> 四半期ごとの照合では紛失後の不正利用を防ぐのに遅く、即時報告・失効の経路が必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q052"><h3>Question Q052 — D4: Communication and Network Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 039</p><p lang="en"><strong>Question:</strong> During an Orbit network exercise, monitoring shows rising packet loss while the service remains available. What should the operations team do before declaring a security incident?</p><p><strong>日本語訳:</strong> オービット支援局のネットワーク演習で、サービスは利用可能なまま、パケット損失の増加が監視に示されました。セキュリティインシデントと宣言する前に運用チームが行うことは何ですか。</p><ol type="A">
+
+<li lang="en">Disable the monitoring system because it may be inaccurate<br><span>日本語訳: 不正確かもしれないので監視システムを無効にする</span></li>
+<li lang="en">Immediately attribute the loss to an external attack<br><span>日本語訳: 損失を直ちに外部攻撃と決めつける</span></li>
+<li lang="en">Correlate the metric with baselines, other telemetry, service impact, and known changes, then follow escalation criteria<br><span>日本語訳: 指標を基準値、他の観測情報、業務影響、既知の変更と相関し、エスカレーション基準に従う</span></li>
+<li lang="en">Ignore the metric until users complain<br><span>日本語訳: 利用者から苦情が来るまで指標を無視する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> データの妥当性を検証し、監視を維持すべきです。</li>
+<li><strong>B — 誤り。</strong> パケット損失には障害、変更、混雑など複数の原因があります。</li>
+<li><strong>C — 正しい。</strong> 単一指標だけで原因を断定せず、文脈と対応基準を確認します。</li>
+<li><strong>D — 誤り。</strong> 事前に定めた閾値や業務影響に基づく評価を遅らせます。</li>
+
+</ul></details></section>
+<p>通信経路の分離を確かめたら、次はその境界を使う人やサービスの身元と権限です。まきは認証からアクセスのライフサイクルまでを追います。</p>
+<section class="mock-question" id="q053"><h3>Question Q053 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 040</p><p lang="en"><strong>Question:</strong> What is the difference between authentication and authorization?</p><p><strong>日本語訳:</strong> 認証と認可の違いは何ですか。</p><ol type="A">
+
+<li lang="en">Both terms mean encrypting a password<br><span>日本語訳: どちらもパスワードを暗号化すること</span></li>
+<li lang="en">Authentication assigns business ownership; authorization proves identity<br><span>日本語訳: 認証は業務所有権を割り当て、認可は本人確認をする</span></li>
+<li lang="en">Authorization is the process of creating a user account<br><span>日本語訳: 認可は利用者アカウントの作成</span></li>
+<li lang="en">Authentication verifies an asserted identity; authorization determines permitted actions<br><span>日本語訳: 認証は提示された身元を確認し、認可は許可される行為を決める</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 暗号化は認証・認可そのものではありません。</li>
+<li><strong>B — 誤り。</strong> 二つの機能が逆に説明されています。</li>
+<li><strong>C — 誤り。</strong> アカウント作成はライフサイクル手順であり権限判断と異なります。</li>
+<li><strong>D — 正しい。</strong> 本人確認と権限決定は異なる段階です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q054"><h3>Question Q054 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 041</p><p lang="en"><strong>Question:</strong> Which property most clearly distinguishes a phishing-resistant authenticator from a one-time code that a user types into a website?</p><p><strong>日本語訳:</strong> 利用者がWebサイトへ入力するワンタイムコードと比べ、フィッシング耐性のある認証器の主な違いは何ですか。</p><ol type="A">
+
+<li lang="en">It guarantees that the user's device is free of malware<br><span>日本語訳: 利用者端末にマルウェアがないと保証する</span></li>
+<li lang="en">It lets an administrator bypass user verification<br><span>日本語訳: 管理者が利用者検証を回避できる</span></li>
+<li lang="en">It removes the need for account recovery controls<br><span>日本語訳: アカウント復旧統制を不要にする</span></li>
+<li lang="en">It binds authentication to the legitimate origin or verifier, reducing credential relay to an impostor site<br><span>日本語訳: 正当なオリジンまたは検証者に認証を結び付け、偽サイトへの認証情報中継を減らす</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 認証器は端末全体の健全性を保証しません。</li>
+<li><strong>B — 誤り。</strong> フィッシング耐性は管理者の認証回避を認める概念ではありません。</li>
+<li><strong>C — 誤り。</strong> 強い認証を採用しても復旧経路の保護は必要です。</li>
+<li><strong>D — 正しい。</strong> オリジンに結び付く仕組みが認証情報の転用を抑制します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q055"><h3>Question Q055 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 042</p><p lang="en"><strong>Question:</strong> What is a primary benefit of single sign-on (SSO) when properly governed?</p><p><strong>日本語訳:</strong> 適切に統制されたシングルサインオン（SSO）の主な利点は何ですか。</p><ol type="A">
+
+<li lang="en">It eliminates the need to disable accounts when people leave<br><span>日本語訳: 退職時のアカウント無効化を不要にする</span></li>
+<li lang="en">Users can authenticate through a centralized identity service while relying applications enforce their own authorization<br><span>日本語訳: 利用者は中央IDサービスで認証し、各アプリは独自に認可を強制できる</span></li>
+<li lang="en">One login automatically grants every user all application privileges<br><span>日本語訳: 一度のログインで全利用者に全アプリ権限を自動付与する</span></li>
+<li lang="en">It guarantees that all connected applications use identical data classifications<br><span>日本語訳: 接続アプリのデータ分類がすべて同一と保証する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 中央認証は適切なアカウント失効手順の代替ではありません。</li>
+<li><strong>B — 正しい。</strong> 認証の集約とアプリごとの認可を両立できます。</li>
+<li><strong>C — 誤り。</strong> SSOは認証を簡素化しても広範な権限を意味しません。</li>
+<li><strong>D — 誤り。</strong> SSOはデータ分類を統一しません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q056"><h3>Question Q056 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 044</p><p lang="en"><strong>Question:</strong> Which access-control model grants access based primarily on attributes such as user, resource, action, and context?</p><p><strong>日本語訳:</strong> 利用者、リソース、操作、状況などの属性を主に基にアクセスを許可するモデルはどれですか。</p><ol type="A">
+
+<li lang="en">Discretionary access control (DAC) only<br><span>日本語訳: 任意アクセス制御（DAC）だけ</span></li>
+<li lang="en">Attribute-based access control (ABAC)<br><span>日本語訳: 属性ベースアクセス制御（ABAC）</span></li>
+<li lang="en">A physical key system<br><span>日本語訳: 物理鍵システム</span></li>
+<li lang="en">Mandatory access control (MAC) only<br><span>日本語訳: 強制アクセス制御（MAC）だけ</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> DACは所有者の裁量に基づく共有を中心にします。</li>
+<li><strong>B — 正しい。</strong> ABACは属性と方針条件を評価します。</li>
+<li><strong>C — 誤り。</strong> 物理鍵は電子的な属性方針モデルではありません。</li>
+<li><strong>D — 誤り。</strong> MACは中央の分類ラベル等を用いるモデルです。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q057"><h3>Question Q057 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 043</p><p lang="en"><strong>Question:</strong> In a federated identity arrangement, what does a relying party generally do with a trusted identity provider's assertion?</p><p><strong>日本語訳:</strong> フェデレーションIDの構成で、依拠側は信頼するIDプロバイダーのアサーションを通常どう扱いますか。</p><ol type="A">
+
+<li lang="en">Use the assertion as an authorization decision for every resource<br><span>日本語訳: すべてのリソースに対する認可決定としてアサーションを使う</span></li>
+<li lang="en">Accept any assertion because it is signed<br><span>日本語訳: 署名済みならどのアサーションでも受け入れる</span></li>
+<li lang="en">Validate the assertion's issuer, integrity, audience, and relevant conditions before establishing a session<br><span>日本語訳: セッション確立前に発行者、完全性、対象、関連条件を検証する</span></li>
+<li lang="en">Store the user's password in the relying party to preserve federation<br><span>日本語訳: フェデレーションを維持するため依拠側に利用者パスワードを保存する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 認証アサーションとアプリ側の認可方針を区別すべきです。</li>
+<li><strong>B — 誤り。</strong> 署名だけでは発行者や宛先、期限などが適切か分かりません。</li>
+<li><strong>C — 正しい。</strong> 依拠側はアサーションを検証して信頼境界を保ちます。</li>
+<li><strong>D — 誤り。</strong> フェデレーションは通常、パスワード共有を避ける仕組みです。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q058"><h3>Question Q058 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 045</p><p lang="en"><strong>Question:</strong> An employee transfers to a role with fewer duties. Which access-management action is most appropriate?</p><p><strong>日本語訳:</strong> 従業員がより職務範囲の狭い役割に異動します。適切なアクセス管理上の対応はどれですか。</p><ol type="A">
+
+<li lang="en">Wait for the employee to report access they no longer need<br><span>日本語訳: 不要権限を本人が申告するまで待つ</span></li>
+<li lang="en">Revalidate access against the new role, remove unneeded privileges promptly, and record owner approval<br><span>日本語訳: 新しい役割に照らして権限を再確認し、不要権限を速やかに削除して所有者承認を記録する</span></li>
+<li lang="en">Keep all existing access to avoid disrupting work<br><span>日本語訳: 業務を妨げないため既存権限をすべて維持する</span></li>
+<li lang="en">Retire the employee's current identity and create a new account for the new role, even though employment continues<br><span>日本語訳: 在職中でも現在のIDを廃止し、新しい役割向けに別アカウントを作る</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 本人申告だけでは組織的な権限棚卸しを満たしません。</li>
+<li><strong>B — 正しい。</strong> 異動もjoiner-mover-leaver過程の重要な契機で、権限を更新します。</li>
+<li><strong>C — 誤り。</strong> 異動後に不要となる権限は最小権限に反します。</li>
+<li><strong>D — 誤り。</strong> 異動はIDを廃止する契機ではなく、同一人物の権限履歴と監査上の追跡可能性を保つ必要があります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q059"><h3>Question Q059 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 046</p><p lang="en"><strong>Question:</strong> What is a principal purpose of privileged access management (PAM)?</p><p><strong>日本語訳:</strong> 特権アクセス管理（PAM）の主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Replace change management and independent review<br><span>日本語訳: 変更管理と独立レビューを置き換える</span></li>
+<li lang="en">Eliminate the need to identify privileged accounts<br><span>日本語訳: 特権アカウントの識別を不要にする</span></li>
+<li lang="en">Control, monitor, and limit elevated access and its use<br><span>日本語訳: 高い権限とその利用を制御、監視、限定する</span></li>
+<li lang="en">Give every administrator permanent domain-wide access<br><span>日本語訳: 全管理者に永続的な全ドメイン権限を与える</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> PAMは他のガバナンス統制を代替しません。</li>
+<li><strong>B — 誤り。</strong> 管理対象を特定しなければPAMを実施できません。</li>
+<li><strong>C — 正しい。</strong> PAMは特権の申請・利用・記録・保管を適切に管理します。</li>
+<li><strong>D — 誤り。</strong> 恒常的で過大な権限はPAMの目的に反します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q060"><h3>Question Q060 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 047</p><p lang="en"><strong>Question:</strong> What is a sound lifecycle requirement for a nonhuman service identity?</p><p><strong>日本語訳:</strong> 非人間サービスIDの適切なライフサイクル要件は何ですか。</p><ol type="A">
+
+<li lang="en">Let an AI model decide when its own privileges should expire<br><span>日本語訳: AIモデル自身に権限失効時期を決めさせる</span></li>
+<li lang="en">Share one secret across all services to simplify rotation<br><span>日本語訳: 更新を簡単にするため全サービスで秘密を共有する</span></li>
+<li lang="en">Allow the identity to remain permanently because no person logs in<br><span>日本語訳: 人がログインしないのでIDを永久に残す</span></li>
+<li lang="en">Assign a human owner, document purpose and scope, rotate or protect credentials, and revoke the identity when no longer needed<br><span>日本語訳: 人間の所有者、目的と範囲、資格情報保護・更新、不要時の失効を定める</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 所有者と管理者の責任をモデルに委ねられません。</li>
+<li><strong>B — 誤り。</strong> 共有秘密は侵害範囲と原因特定の困難を増やします。</li>
+<li><strong>C — 誤り。</strong> 非人間IDも侵害・不要化のリスクがあり、継続管理が要ります。</li>
+<li><strong>D — 正しい。</strong> サービスIDにも説明責任と失効管理が必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q061"><h3>Question Q061 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 041</p><p lang="en"><strong>Question:</strong> A user receives a convincing login request that appears to come from the organization's identity portal. Which control most directly reduces the chance that a stolen one-time code can be relayed to the attacker?</p><p><strong>日本語訳:</strong> 組織のIDポータルを装った説得力のあるログイン依頼を利用者が受け取りました。盗まれたワンタイムコードが攻撃者に中継される可能性を最も直接減らす統制は何ですか。</p><ol type="A">
+
+<li lang="en">Send the code over email instead of the portal<br><span>日本語訳: ポータルでなくメールでコードを送る</span></li>
+<li lang="en">Adopt a phishing-resistant authenticator bound to the legitimate service origin and protect enrollment and recovery<br><span>日本語訳: 正当なサービスオリジンに結び付くフィッシング耐性認証器を採用し、登録と復旧も保護する</span></li>
+<li lang="en">Disable session monitoring because MFA was completed<br><span>日本語訳: MFAを通過したのでセッション監視を無効にする</span></li>
+<li lang="en">Increase the number of digits in the same manually entered code<br><span>日本語訳: 同じ手入力コードの桁数を増やす</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 配信経路の変更は中継耐性を高めません。</li>
+<li><strong>B — 正しい。</strong> 認証器のオリジン結び付けがコード中継への耐性を高めます。</li>
+<li><strong>C — 誤り。</strong> MFA後もセッション盗用や不審行動の監視は必要です。</li>
+<li><strong>D — 誤り。</strong> 長いコードでもリアルタイム中継の脅威が残ります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q062"><h3>Question Q062 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 044</p><p lang="en"><strong>Question:</strong> A hospital unit needs access based on job function, patient relationship, and emergency context. Which authorization design best represents these factors?</p><p><strong>日本語訳:</strong> 病院部門が職務、患者との関係、緊急状況に基づくアクセスを必要とします。これらの要素を最もよく表す認可設計はどれですか。</p><ol type="A">
+
+<li lang="en">A shared account used by the entire unit<br><span>日本語訳: 部門全員が使う共有アカウント</span></li>
+<li lang="en">A single static role granting access to all patient records<br><span>日本語訳: 全患者記録へのアクセスを与える一つの固定ロール</span></li>
+<li lang="en">A policy that evaluates relevant attributes and logs exceptional emergency access for review<br><span>日本語訳: 関連属性を評価し、例外的な緊急アクセスを記録して後で確認する方針</span></li>
+<li lang="en">An access rule based only on office location<br><span>日本語訳: 事務所所在地だけを基にしたアクセス規則</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 個人の説明責任と適切な追跡が失われます。</li>
+<li><strong>B — 誤り。</strong> 業務関係と状況を反映せず、権限が過大です。</li>
+<li><strong>C — 正しい。</strong> 属性条件と緊急時の説明責任を組み合わせています。</li>
+<li><strong>D — 誤り。</strong> 場所だけでは職務や患者関係、緊急性を評価できません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q063"><h3>Question Q063 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 046</p><p lang="en"><strong>Question:</strong> How does just-in-time privileged access generally reduce risk compared with permanent privilege?</p><p><strong>日本語訳:</strong> 常設特権と比べ、ジャストインタイム特権アクセスは一般にどのようにリスクを下げますか。</p><ol type="A">
+
+<li lang="en">Time-limited elevation removes the need to review whether the requested task is authorized.<br><span>日本語訳: 時間制限付きの昇格なら、依頼された作業が許可されているかの確認は不要になる。</span></li>
+<li lang="en">JIT access uses a shared administrator credential that is enabled only while a task is underway.<br><span>日本語訳: JITアクセスでは作業中だけ有効になる共有管理者資格情報を使う。</span></li>
+<li lang="en">It grants elevated access only for an approved task and limited period, reducing standing exposure<br><span>日本語訳: 承認された作業と限定期間だけ特権を付与し、常時露出を減らす</span></li>
+<li lang="en">Time-limited privilege can be extended by the requester without renewed authorization.<br><span>日本語訳: 時間制限付き特権は、再承認なしに依頼者が延長できる。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> JITでも作業の正当性と承認を確認する必要があり、時間制限は認可判断の代わりになりません。</li>
+<li><strong>B — 誤り。</strong> 共有資格情報では個人への追跡性が弱まり、特権の利用を適切に制限できません。</li>
+<li><strong>C — 正しい。</strong> 権限の利用可能期間と範囲を限定できます。</li>
+<li><strong>D — 誤り。</strong> 延長にも権限確認が必要で、無審査の延長は継続的な過剰権限につながります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q064"><h3>Question Q064 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 045</p><p lang="en"><strong>Question:</strong> In a separate Orbit access-review exercise, Maki finds a former contractor's account still enabled, but the contract owner is unavailable. What is the best response?</p><p><strong>日本語訳:</strong> オービット支援局の別のアクセスレビュー演習で、まきは元請負業者のアカウントが有効なままだと気付きましたが、契約所有者には連絡がつきません。最善の対応は何ですか。</p><ol type="A">
+
+<li lang="en">Delete all historical access logs as part of account cleanup<br><span>日本語訳: アカウント整理の一環で過去ログをすべて削除する</span></li>
+<li lang="en">Follow the approved offboarding and escalation process, verify current business need with an authorized owner, and disable access if no valid authorization remains<br><span>日本語訳: 承認済み退職処理・エスカレーションに従い、権限者に現在の必要性を確認し、有効な承認がなければアクセスを停止する</span></li>
+<li lang="en">Transfer the account to a current employee without review<br><span>日本語訳: 見直しなしに現職者へアカウントを移管する</span></li>
+<li lang="en">Leave the account enabled until the contractor asks for it<br><span>日本語訳: 請負業者本人から申告があるまで有効にしておく</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> ログ保持要件や証拠保全を確認せず消去すべきではありません。</li>
+<li><strong>B — 正しい。</strong> 継続する業務必要性と承認を確認し、統制上の期限に従います。</li>
+<li><strong>C — 誤り。</strong> IDを共有・移転すると追跡可能性と本人確認を損ないます。</li>
+<li><strong>D — 誤り。</strong> アカウント所有者の自己申告に依存すると不要アクセスが残ります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q065"><h3>Question Q065 — D5: Identity and Access Management (IAM)</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 040</p><p lang="en"><strong>Question:</strong> Which factor category is represented by a fingerprint?</p><p><strong>日本語訳:</strong> 指紋はどの認証要素カテゴリに属しますか。</p><ol type="A">
+
+<li lang="en">Somewhere you work<br><span>日本語訳: 勤務場所</span></li>
+<li lang="en">Something you know<br><span>日本語訳: 知っていること</span></li>
+<li lang="en">Something you are<br><span>日本語訳: 本人であること</span></li>
+<li lang="en">Something you have<br><span>日本語訳: 持っていること</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 場所は文脈要素として使う場合があり、指紋の要素分類ではありません。</li>
+<li><strong>B — 誤り。</strong> パスワードやPINなど知識要素ではありません。</li>
+<li><strong>C — 正しい。</strong> 指紋は生体的特徴であり「本人であること」の要素です。</li>
+<li><strong>D — 誤り。</strong> 指紋は所持デバイスではありません。</li>
+
+</ul></details></section>
+<p>アクセス権の管理を振り返ったまきは、統制が実際に機能していると示す証拠へ進みます。評価の範囲、結果の限界、是正後の再確認を見ていきます。</p>
+<section class="mock-question" id="q066"><h3>Question Q066 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 048</p><p lang="en"><strong>Question:</strong> What is the primary purpose of a security control assessment?</p><p><strong>日本語訳:</strong> セキュリティ統制評価の主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Guarantee that no future incident can occur<br><span>日本語訳: 将来のインシデントが起きないと保証する</span></li>
+<li lang="en">Approve the organization's risk appetite<br><span>日本語訳: 組織のリスク許容度を承認する</span></li>
+<li lang="en">Replace operational ownership of controls<br><span>日本語訳: 統制の運用責任を置き換える</span></li>
+<li lang="en">Determine whether controls are implemented correctly, operating as intended, and producing the desired outcomes<br><span>日本語訳: 統制が正しく実装され、意図どおり運用され、必要な成果を出しているか評価する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 評価は時点の証拠に基づくもので、将来の無事故を保証しません。</li>
+<li><strong>B — 誤り。</strong> リスク許容度は権限ある管理者が決め、評価者が承認しません。</li>
+<li><strong>C — 誤り。</strong> 評価は運用責任を担うものではありません。</li>
+<li><strong>D — 正しい。</strong> 評価は統制の設計、実装、運用上の有効性を調べます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q067"><h3>Question Q067 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 049</p><p lang="en"><strong>Question:</strong> How does a vulnerability scan generally differ from a penetration test?</p><p><strong>日本語訳:</strong> 脆弱性スキャンと侵入テストは一般にどのように異なりますか。</p><ol type="A">
+
+<li lang="en">They are identical whenever automated tools are used<br><span>日本語訳: 自動ツールを使うと両者は同じになる</span></li>
+<li lang="en">A penetration test requires no approval if it is performed internally<br><span>日本語訳: 内部実施なら侵入テストに承認は不要</span></li>
+<li lang="en">A scan always proves actual business impact; a penetration test only lists software versions<br><span>日本語訳: スキャンは実業務影響を証明し、侵入テストはバージョンだけ列挙する</span></li>
+<li lang="en">A scan identifies potential weaknesses broadly; a penetration test uses authorized, scoped testing to validate exploitability and impact<br><span>日本語訳: スキャンは弱点候補を広く識別し、侵入テストは許可・範囲を限定して悪用可能性や影響を検証する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> ツールの有無だけで評価方法は定義されません。</li>
+<li><strong>B — 誤り。</strong> 内部でも明確な権限、範囲、安全条件が必要です。</li>
+<li><strong>C — 誤り。</strong> 一般に両者の役割を逆に説明しています。</li>
+<li><strong>D — 正しい。</strong> 目的、深度、権限、範囲が異なります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q068"><h3>Question Q068 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 050</p><p lang="en"><strong>Question:</strong> What does a key risk indicator (KRI) primarily help management monitor?</p><p><strong>日本語訳:</strong> 重要リスク指標（KRI）は主に何の監視に役立ちますか。</p><ol type="A">
+
+<li lang="en">The exact future date of the next incident<br><span>日本語訳: 次のインシデントが起きる正確な日付</span></li>
+<li lang="en">Conditions or trends that signal changing risk exposure or proximity to a risk threshold<br><span>日本語訳: リスク露出の変化やしきい値接近を示す状態・傾向</span></li>
+<li lang="en">The number of policies published<br><span>日本語訳: 公開した方針文書の数</span></li>
+<li lang="en">The amount of staff time used in an audit<br><span>日本語訳: 監査で消費した職員時間</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> KRIは予測信号であり、事故日時を確定しません。</li>
+<li><strong>B — 正しい。</strong> KRIはリスクの動向や予兆を管理者に示します。</li>
+<li><strong>C — 誤り。</strong> 文書数だけでリスク水準は分かりません。</li>
+<li><strong>D — 誤り。</strong> これは活動量や効率指標で、リスク状態を直接示すとは限りません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q069"><h3>Question Q069 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 052</p><p lang="en"><strong>Question:</strong> Why should an internal auditor remain independent of the control owner whose work is being evaluated?</p><p><strong>日本語訳:</strong> 内部監査人が評価対象の統制所有者から独立すべきなのはなぜですか。</p><ol type="A">
+
+<li lang="en">Independence supports objective conclusions and avoids evaluating one's own operational decisions<br><span>日本語訳: 独立性は客観的な結論を支え、自身の運用判断を評価する利益相反を避ける</span></li>
+<li lang="en">It lets auditors approve remediation plans so management cannot influence the evidence.<br><span>日本語訳: 経営者が証拠に影響しないよう、監査人が是正計画を承認できる。</span></li>
+<li lang="en">It requires auditors to avoid all direct discussion with control owners until fieldwork is complete.<br><span>日本語訳: 監査人は現場作業が終わるまで統制所有者との直接対話をすべて避けなければならない。</span></li>
+<li lang="en">It permits reliance on management's self-attestation when independent evidence is inconvenient to obtain.<br><span>日本語訳: 独立した証拠の入手が難しい場合、管理者の自己申告に依拠できる。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 監査人自身が設計・運用した統制を評価する自己レビューリスクを抑えます。</li>
+<li><strong>B — 誤り。</strong> 是正やリスク判断は管理者の責任であり、監査人は証拠に基づいて独立に評価します。</li>
+<li><strong>C — 誤り。</strong> 独立性は必要な事実確認や説明の機会を禁じるものではありません。</li>
+<li><strong>D — 誤り。</strong> 自己申告は評価対象の一つですが、独立性は根拠の十分性や裏付けを検討することを求めます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q070"><h3>Question Q070 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 051</p><p lang="en"><strong>Question:</strong> A test finds a serious control weakness. The owner applies a fix but provides no evidence that it works. What should the assessor do before closing the finding?</p><p><strong>日本語訳:</strong> テストで重大な統制弱点が見つかりました。所有者は修正しましたが、効果の証拠を示していません。指摘を閉じる前に評価者がすべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Ask the control owner to certify their own fix without review<br><span>日本語訳: レビューなしに所有者自身の修正を認証してもらう</span></li>
+<li lang="en">Close the issue because a change was reported<br><span>日本語訳: 変更の報告があったので指摘を閉じる</span></li>
+<li lang="en">Obtain appropriate evidence and perform a proportionate retest against the original objective<br><span>日本語訳: 適切な証拠を得て、当初の目的に照らした相応の再テストを行う</span></li>
+<li lang="en">Change the original test result to compliant<br><span>日本語訳: 当初のテスト結果を適合に変更する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 自己申告だけでは独立検証や証拠を欠きます。</li>
+<li><strong>B — 誤り。</strong> 実装の報告は効果の証拠ではありません。</li>
+<li><strong>C — 正しい。</strong> 修正の説明だけでは有効性が確認できないため、証拠と再評価が必要です。</li>
+<li><strong>D — 誤り。</strong> 過去の結果を改ざんせず、是正と再テストを分けて記録します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q071"><h3>Question Q071 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 053</p><p lang="en"><strong>Question:</strong> What is a limitation of sampling in an audit or assessment?</p><p><strong>日本語訳:</strong> 監査・評価におけるサンプリングの限界は何ですか。</p><ol type="A">
+
+<li lang="en">Select only the easiest-to-reach items, then generalize the result to the full population without assessing selection bias<br><span>日本語訳: 最も確認しやすい項目だけを選び、選択偏りを評価せず全母集団に結果を当てはめる</span></li>
+<li lang="en">Use a judgmental sample but report a statistical confidence interval for the entire population without a probability-based method<br><span>日本語訳: 確率に基づく方法を使わず、判断抽出の標本から母集団全体の統計的信頼区間を報告する</span></li>
+<li lang="en">Treat any documented sample size as adequate regardless of population size, variability, or assessment objective<br><span>日本語訳: 母集団の規模・ばらつき・評価目的にかかわらず、記録された標本数なら十分とみなす</span></li>
+<li lang="en">Results provide evidence about the sample and require a justified method before drawing conclusions about the broader population<br><span>日本語訳: 結果は標本に関する証拠であり、母集団へ推論するには妥当な方法が必要</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 到達しやすい項目だけを選ぶと選択偏りが生じ、母集団の結論に使えない場合があります。</li>
+<li><strong>B — 誤り。</strong> 判断抽出は定性的評価に使えますが、確率抽出に基づく統計的区間をそのまま主張できません。</li>
+<li><strong>C — 誤り。</strong> 適切な標本数は母集団、ばらつき、許容誤差、評価目的などに応じて決めます。</li>
+<li><strong>D — 正しい。</strong> 標本の代表性や方法に依存し、母集団全体を直接証明しません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q072"><h3>Question Q072 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 049</p><p lang="en"><strong>Question:</strong> A vendor offers to run a “free test” against the organization's live service. The engagement scope is unclear. What should the security lead do?</p><p><strong>日本語訳:</strong> ベンダーが組織の本番サービスに対する「無料テスト」を申し出ましたが、作業範囲は不明です。セキュリティ責任者はどうすべきですか。</p><ol type="A">
+
+<li lang="en">Use the vendor's standard discovery scope for an initial scan, then document organizational exclusions afterward.<br><span>日本語訳: 初回スキャンではベンダー標準の探索範囲を使い、組織の除外対象は後から記録する。</span></li>
+<li lang="en">Permit a rate-limited production test before the formal rules of engagement are approved.<br><span>日本語訳: 正式な実施条件の承認前に、速度を制限した本番テストを許可する。</span></li>
+<li lang="en">Rely on the vendor's assurance that testing is non-disruptive and let the vendor select targets.<br><span>日本語訳: 試験は業務を妨げないというベンダーの説明に依拠し、対象選定を任せる。</span></li>
+<li lang="en">Do not authorize testing until written scope, targets, timing, methods, safeguards, contacts, and approval are defined<br><span>日本語訳: 対象、時間、手法、安全策、連絡先、承認を文書化するまでテストを許可しない</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 対象や除外範囲は実施前に組織が承認し、無許可の探索を防ぐ必要があります。</li>
+<li><strong>B — 誤り。</strong> 速度制限があっても、明確な範囲と権限のない本番試験は許可できません。</li>
+<li><strong>C — 誤り。</strong> 業務影響の説明だけでは権限や対象の合意を代替できません。</li>
+<li><strong>D — 正しい。</strong> 本番評価は明確な権限と範囲、影響制御を定めてから行います。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q073"><h3>Question Q073 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 050</p><p lang="en"><strong>Question:</strong> In a separate Orbit metrics review, a dashboard shows 98% patch compliance, but critical services have unknown asset coverage. How should the security leader interpret the metric?</p><p><strong>日本語訳:</strong> オービット支援局の別の指標レビューで、ダッシュボードはパッチ適合率98%を示しますが、重要サービスの資産カバレッジは不明です。セキュリティ責任者は指標をどう解釈すべきですか。</p><ol type="A">
+
+<li lang="en">Report the coverage limitation, validate the asset population, and avoid treating the percentage as assurance for unknown systems<br><span>日本語訳: カバレッジの限界を報告し、資産母集団を確認して、不明システムまで保証する割合として扱わない</span></li>
+<li lang="en">Exclude systems with unknown owners from the denominator and present the resulting rate as organization-wide compliance<br><span>日本語訳: 所有者不明のシステムを分母から除き、その割合を組織全体の適合率として示す</span></li>
+<li lang="en">Treat the remaining 2% as low priority without checking whether critical assets are among them<br><span>日本語訳: 重要資産が含まれるか確認せず、残り2%を低優先度として扱う</span></li>
+<li lang="en">Use last quarter's asset population as the denominator without reconciling additions and retirements<br><span>日本語訳: 追加・廃止を照合せず、前四半期の資産母集団を分母に使う</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 分母と対象範囲が不明なら割合だけでは有効性を判断できません。</li>
+<li><strong>B — 誤り。</strong> 所有者不明の資産も対象範囲から消えるわけではなく、除外するとカバレッジの欠落を隠します。</li>
+<li><strong>C — 誤り。</strong> 集計率だけでは残りの資産の重要度を示せず、重要資産の未適用リスクを低く見積もる可能性があります。</li>
+<li><strong>D — 誤り。</strong> 資産母集団の変化を反映しない分母では、最新の適用範囲と率が不正確になります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q074"><h3>Question Q074 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 048</p><p lang="en"><strong>Question:</strong> What is a reasonable purpose for an independent security assessment?</p><p><strong>日本語訳:</strong> 独立したセキュリティ評価を行う妥当な目的はどれですか。</p><ol type="A">
+
+<li lang="en">Provide a point-in-time conclusion that remains sufficient until the next scheduled assessment<br><span>日本語訳: 次の定期評価まで十分な、一時点の結論を示す</span></li>
+<li lang="en">Set management's risk appetite and approve which findings the organization will remediate<br><span>日本語訳: 経営側のリスク許容度を定め、組織が是正する指摘を承認する</span></li>
+<li lang="en">Provide evidence-based insight into control design and operation to inform risk decisions<br><span>日本語訳: 統制設計と運用について証拠に基づく見解を示し、リスク判断に役立てる</span></li>
+<li lang="en">Certify that controls will remain effective without further operational monitoring<br><span>日本語訳: 追加の運用監視がなくても統制の有効性が継続すると認証する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 評価は特定時点・範囲の証拠に基づくため、その後の構成や脅威の変化も継続して監視します。</li>
+<li><strong>B — 誤り。</strong> 評価者は判断材料を示しますが、リスク許容度と是正優先度の決定責任は経営側にあります。</li>
+<li><strong>C — 正しい。</strong> 評価は決定者へ状況を伝える証拠を提供します。</li>
+<li><strong>D — 誤り。</strong> 一時点の評価は統制の将来の継続運用や監視を保証するものではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q075"><h3>Question Q075 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 052</p><p lang="en"><strong>Question:</strong> Which activity is most appropriately performed by management rather than an independent auditor?</p><p><strong>日本語訳:</strong> 独立監査人ではなく経営側が行うのが最も適切な活動はどれですか。</p><ol type="A">
+
+<li lang="en">Select an independent sample and report the evidence examined<br><span>日本語訳: 独立した標本を選び検査証拠を報告する</span></li>
+<li lang="en">Document the testing method and limitations<br><span>日本語訳: テスト方法と限界を文書化する</span></li>
+<li lang="en">Approve a risk treatment or formally accept residual risk within delegated authority<br><span>日本語訳: 委任された権限の範囲でリスク対応を承認、または残余リスクを正式受容する</span></li>
+<li lang="en">Communicate an objective finding with supporting evidence<br><span>日本語訳: 裏付け証拠とともに客観的な所見を伝える</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> これは評価者・監査人の役割に合います。</li>
+<li><strong>B — 誤り。</strong> これは評価の透明性を支える評価者の責務です。</li>
+<li><strong>C — 正しい。</strong> 監査人は証拠と所見を示し、管理者がリスク判断を負います。</li>
+<li><strong>D — 誤り。</strong> 証拠に基づく報告は監査人・評価者の役割です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q076"><h3>Question Q076 — D6: Security Assessment and Testing</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 053</p><p lang="en"><strong>Question:</strong> In a proposed Orbit transaction-monitoring evaluation, an ML control's performance varies across language groups. What should the assessment include?</p><p><strong>日本語訳:</strong> オービット支援局で提案中の取引監視評価では、機械学習統制の性能に言語集団ごとの差があります。評価に含めるべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Test representative groups and conditions, measure false positives and false negatives, examine impact, and document model limitations<br><span>日本語訳: 代表的な集団・条件で試験し、誤検知と見逃しを測定し、影響とモデルの限界を記録する</span></li>
+<li lang="en">Use only the overall accuracy score because it summarizes performance<br><span>日本語訳: 全体精度スコアだけで性能を要約する</span></li>
+<li lang="en">Tune one threshold for aggregate accuracy and report that operating point as representative of every language group<br><span>日本語訳: 全体精度に合わせて閾値を一つ調整し、その動作点がすべての言語集団を代表すると報告する</span></li>
+<li lang="en">Omit group-level results because the control is advisory and staff make the final decision<br><span>日本語訳: 統制は助言用で最終判断は職員が行うため、集団別の結果を報告しない</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 評価範囲と公平性・精度の差を測り、利用上の限界を示します。</li>
+<li><strong>B — 誤り。</strong> 平均値は特定集団の偏りや重大な誤りを隠すことがあります。</li>
+<li><strong>C — 誤り。</strong> 全体精度に合わせた単一閾値では集団ごとの誤検知・見逃しの差を隠す可能性があり、個別性能の確認が必要です。</li>
+<li><strong>D — 誤り。</strong> 助言用途でも集団ごとの誤判定や業務影響は残り、人の最終判断だけでは評価と透明性を置き換えられません。</li>
+
+</ul></details></section>
+<p>評価と再確認の結果を受け、まきは日々の運用で異常を見つけ、対応し、復旧する局面へ移ります。人の安全と業務継続も判断材料に含めます。</p>
+<section class="mock-question" id="q077"><h3>Question Q077 — D7: Security Operations</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 054</p><p lang="en"><strong>Question:</strong> What is the primary purpose of maintaining chain-of-custody records for digital evidence?</p><p><strong>日本語訳:</strong> デジタル証拠の保管連鎖記録を維持する主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Document who collected, handled, transferred, and stored evidence so its integrity and history can be assessed<br><span>日本語訳: 誰が証拠を収集、取扱い、移送、保管したか記録し、完全性と履歴を評価できるようにする</span></li>
+<li lang="en">Record custodian names, which by itself proves evidence was not altered during handling.<br><span>日本語訳: 取扱担当者の氏名を記録すれば、それだけで証拠が改変されていないと証明できる。</span></li>
+<li lang="en">Document transfers, then allow working copies to replace preserved originals after analysis.<br><span>日本語訳: 移転を記録した後、分析完了時に作業用複製で保全原本を置き換える。</span></li>
+<li lang="en">Use custody records as a substitute for validating the evidence acquisition method and integrity.<br><span>日本語訳: 証拠の取得方法や完全性の検証を、保管履歴の記録で代替する。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 来歴と管理状況が証拠の信頼性判断を支えます。</li>
+<li><strong>B — 誤り。</strong> 担当者名だけでは、時刻、移転、保管、完全性を評価する情報が不足します。</li>
+<li><strong>C — 誤り。</strong> 作業用複製は分析に使えますが、保全原本とその来歴を維持する必要があります。</li>
+<li><strong>D — 誤り。</strong> 保管履歴は証拠の来歴を支えますが、適切な取得や完全性確認も別に必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q078"><h3>Question Q078 — D7: Security Operations</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 055</p><p lang="en"><strong>Question:</strong> How does a security information and event management (SIEM) capability typically support security operations?</p><p><strong>日本語訳:</strong> SIEM機能は通常、セキュリティ運用をどのように支援しますか。</p><ol type="A">
+
+<li lang="en">Correlate events to help analysts prioritize activity and investigate likely user intent without requiring additional context.<br><span>日本語訳: 追加の状況情報がなくても、イベントを相関して担当者が活動を優先順位付けし、利用者の意図を調査できるようにする。</span></li>
+<li lang="en">Normalize records centrally and use them as a substitute for reviewing source-system evidence during an investigation.<br><span>日本語訳: 記録を集中管理して正規化し、調査時に元システムの証拠を確認する代わりにする。</span></li>
+<li lang="en">Automatically close low-scoring alerts without preserving their context for later correlation or review.<br><span>日本語訳: 後の相関や確認に向けて文脈を保持せず、スコアの低いアラートを自動終了する。</span></li>
+<li lang="en">Aggregate and correlate event data to support detection, investigation, and reporting<br><span>日本語訳: イベントデータを集約・相関し、検知、調査、報告を支援する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 相関は優先順位付けや調査を助けますが、利用者の意図を確定するには他の状況や確認が必要です。</li>
+<li><strong>B — 誤り。</strong> 集約記録は調査の入口であり、元の情報源や取得経路の証拠確認を置き換えません。</li>
+<li><strong>C — 誤り。</strong> スコアの低さだけで記録を捨てると、後の相関に必要な兆候や判断根拠を失う場合があります。</li>
+<li><strong>D — 正しい。</strong> 複数ソースの記録を整理し、分析者の状況把握を助けます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q079"><h3>Question Q079 — D7: Security Operations</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 056</p><p lang="en"><strong>Question:</strong> What is the main purpose of a secure baseline configuration?</p><p><strong>日本語訳:</strong> 安全なベースライン構成の主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Store unencrypted backup copies on every endpoint<br><span>日本語訳: 暗号化しないバックアップをすべての端末に保存する</span></li>
+<li lang="en">Define an approved, repeatable minimum configuration that can be monitored for drift<br><span>日本語訳: 承認済みで再現可能な最低構成を定義し、逸脱を監視できるようにする</span></li>
+<li lang="en">Replace vulnerability management with documentation<br><span>日本語訳: 文書化で脆弱性管理を置き換える</span></li>
+<li lang="en">Prevent all future software changes<br><span>日本語訳: 今後のソフトウェア変更をすべて防ぐ</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> これは安全な構成や保護の目的に反します。</li>
+<li><strong>B — 正しい。</strong> 基準との差を特定し、構成管理を一貫させる土台です。</li>
+<li><strong>C — 誤り。</strong> 基準構成だけでは既知脆弱性への対応を代替しません。</li>
+<li><strong>D — 誤り。</strong> ベースラインは変更禁止ではなく、承認済み変更を管理します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q080"><h3>Question Q080 — D7: Security Operations</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 058</p><p lang="en"><strong>Question:</strong> How does change management reduce operational security risk?</p><p><strong>日本語訳:</strong> 変更管理は運用上のセキュリティリスクをどう低減しますか。</p><ol type="A">
+
+<li lang="en">It ensures no emergency change can ever be made<br><span>日本語訳: 緊急変更が一切できないことを保証する</span></li>
+<li lang="en">It evaluates proposed changes, authorization, testing, impact, implementation, and rollback evidence<br><span>日本語訳: 変更案、承認、試験、影響、実施、復旧策を評価する</span></li>
+<li lang="en">It replaces configuration monitoring after deployment<br><span>日本語訳: 展開後の構成監視を置き換える</span></li>
+<li lang="en">It lets administrators make undocumented changes faster<br><span>日本語訳: 管理者が記録なしで迅速に変更できるようにする</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 緊急変更経路は必要な場合があり、事後レビューなどの統制を設けます。</li>
+<li><strong>B — 正しい。</strong> 変更の安全性、業務影響、責任の見通しを整えます。</li>
+<li><strong>C — 誤り。</strong> 実装後の逸脱監視も必要です。</li>
+<li><strong>D — 誤り。</strong> 未記録変更は構成ずれと調査困難を招きます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q081"><h3>Question Q081 — D7: Security Operations</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 057</p><p lang="en"><strong>Question:</strong> During follow-up on Orbit event EV03, data exposure remains unconfirmed. Which incident-response action is most appropriate while the report is triaged?</p><p><strong>日本語訳:</strong> オービット支援局の事象EV03の追跡中、情報露出は未確認のままです。報告をトリアージする間のインシデント対応として最も適切な行動は何ですか。</p><ol type="A">
+
+<li lang="en">Let the response tool decide whether customer notification is legally required<br><span>日本語訳: 顧客通知が法的に必要か対応ツールに決めさせる</span></li>
+<li lang="en">Publicly confirm a data breach before validating the report<br><span>日本語訳: 報告の検証前にデータ侵害を公表する</span></li>
+<li lang="en">Use the authorized triage process, preserve relevant evidence, assess safety and business impact, and state facts with their confidence<br><span>日本語訳: 権限あるトリアージを行い、関連証拠を保全し、安全・業務影響を評価し、確度とともに事実を伝える</span></li>
+<li lang="en">Delete logs to prevent an attacker from seeing them<br><span>日本語訳: 攻撃者に見られないようログを削除する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 通知義務は法務・プライバシー担当と権限者が確認します。</li>
+<li><strong>B — 誤り。</strong> 未確認情報を断定すると誤情報や法的影響を生みます。</li>
+<li><strong>C — 正しい。</strong> 調査、保全、影響評価を行い、疑いを確定事実に変えません。</li>
+<li><strong>D — 誤り。</strong> ログ削除は調査証拠を失わせる可能性があります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q082"><h3>Question Q082 — D7: Security Operations</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 059</p><p lang="en"><strong>Question:</strong> In the Orbit exercise, the service is restored in 3 hours against a 4-hour RTO, but the restored data is 1.5 hours behind against a 1-hour RPO. What is the accurate result?</p><p><strong>日本語訳:</strong> オービットの演習でサービスはRTO4時間に対し3時間で復旧しましたが、復旧データはRPO1時間に対し1.5時間遅れています。正確な結果はどれですか。</p><ol type="A">
+
+<li lang="en">The RPO passed because 1.5 hours is close to the 1-hour goal<br><span>日本語訳: 1時間に近い1.5時間なのでRPOを達成した</span></li>
+<li lang="en">The RTO was met, the RPO was missed by 0.5 hour, and the recovery gap requires follow-up<br><span>日本語訳: RTOは達成、RPOは0.5時間未達で、復旧ギャップの追加対応が必要</span></li>
+<li lang="en">Both RTO and RPO were met because the system returned within 4 hours<br><span>日本語訳: 4時間以内に戻ったのでRTOとRPOの両方を達成した</span></li>
+<li lang="en">The RTO failed because the data was 1.5 hours behind<br><span>日本語訳: データ遅延が1.5時間なのでRTOに失敗した</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 許容1時間を0.5時間超えており、目標未達です。</li>
+<li><strong>B — 正しい。</strong> 時間目標とデータ時点目標を別々に比較します。</li>
+<li><strong>C — 誤り。</strong> 復旧時間とデータ損失幅は異なる指標です。</li>
+<li><strong>D — 誤り。</strong> 時間内復旧しておりRTO自体は達成しています。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q083"><h3>Question Q083 — D7: Security Operations</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 060</p><p lang="en"><strong>Question:</strong> What is the primary purpose of a disaster recovery plan (DRP)?</p><p><strong>日本語訳:</strong> 災害復旧計画（DRP）の主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Coordinate crisis communications and stakeholder updates throughout a disruptive event<br><span>日本語訳: 混乱事象の間、危機広報と関係者への状況連絡を調整する</span></li>
+<li lang="en">Maintain critical business activities using manual workarounds and alternate operating procedures<br><span>日本語訳: 手作業の代替策や代替手順を使って重要業務を継続する</span></li>
+<li lang="en">Set the organization's mission and long-term business strategy<br><span>日本語訳: 組織の使命と長期事業戦略を定める</span></li>
+<li lang="en">Restore technology services and supporting infrastructure after a disruptive event<br><span>日本語訳: 混乱事象後に技術サービスと支援基盤を復旧する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 危機広報は別の対応計画の役割であり、DRPは技術サービスと基盤の復旧に重点を置きます。</li>
+<li><strong>B — 誤り。</strong> 代替手順による業務継続はBCPの中心であり、DRPの主目的である技術復旧とは異なります。</li>
+<li><strong>C — 誤り。</strong> これは経営戦略の役割です。</li>
+<li><strong>D — 正しい。</strong> DRPはIT資源の復旧手段と順序を扱います。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q084"><h3>Question Q084 — D7: Security Operations</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 061</p><p lang="en"><strong>Question:</strong> In a separate Orbit field-safety exercise, a responder's post reveals a team's location during a relief operation. What is the most appropriate organizational response?</p><p><strong>日本語訳:</strong> オービット支援局の別の現場安全演習で、対応員の投稿が救援活動中のチームの位置を明らかにしました。組織の最も適切な対応は何ですか。</p><ol type="A">
+
+<li lang="en">Publicly name and shame the responder immediately<br><span>日本語訳: 対応員の氏名を直ちに公表して非難する</span></li>
+<li lang="en">Continue the operation without evaluating whether the team is at risk<br><span>日本語訳: チームの危険を評価せず活動を続ける</span></li>
+<li lang="en">Delete all related evidence before contacting the response lead<br><span>日本語訳: 対応責任者へ連絡する前に関係証拠をすべて削除する</span></li>
+<li lang="en">Prioritize personnel safety, follow incident and communications procedures, preserve the post as needed, and coordinate corrective action with authorized leaders<br><span>日本語訳: 人員の安全を優先し、インシデント・広報手順に従い、必要な投稿を保全して権限ある責任者と是正を調整する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 公開非難は安全を損ね、適切な調査や支援を妨げるおそれがあります。</li>
+<li><strong>B — 誤り。</strong> 位置露出が人員に危険を及ぼす可能性を直ちに評価すべきです。</li>
+<li><strong>C — 誤り。</strong> 証拠を失わせ、状況の評価を妨げます。</li>
+<li><strong>D — 正しい。</strong> 人身安全と事実確認、適切な連絡・是正を組み合わせます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q085"><h3>Question Q085 — D7: Security Operations</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 055</p><p lang="en"><strong>Question:</strong> An operations team is overwhelmed by false alerts but must retain detection of high-impact events. How should it tune alert thresholds?</p><p><strong>日本語訳:</strong> 運用チームは誤報に圧倒されていますが、影響の大きい事象の検知は維持しなければなりません。アラート閾値をどう調整すべきですか。</p><ol type="A">
+
+<li lang="en">Reduce volume to analyst capacity by excluding rare events without assessing their potential impact.<br><span>日本語訳: 影響を評価せず稀な事象を除外し、担当者の処理能力に合わせて件数を減らす。</span></li>
+<li lang="en">Optimize only for alert precision, accepting that known high-impact scenarios may be missed.<br><span>日本語訳: アラートの適合率だけを最適化し、既知の重大シナリオを見逃す可能性を受け入れる。</span></li>
+<li lang="en">Tune thresholds against baselines and risk context, preserve high-impact detection, review false positives and false negatives, and validate the change<br><span>日本語訳: 基準値とリスク状況に照らして閾値を調整し、重大事象の検知を維持し、誤検知と見逃しを確認して変更を検証する。</span></li>
+<li lang="en">Automatically close below-threshold events instead of retaining them for later correlation.<br><span>日本語訳: 後の相関分析に備えて保持せず、閾値未満の事象を自動的に終了する。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 頻度が低くても重大な事象を見逃さないよう、影響や検知要件を評価します。</li>
+<li><strong>B — 誤り。</strong> 誤検知の低減だけでなく、重大な事象を検知できることも維持する必要があります。</li>
+<li><strong>C — 正しい。</strong> 基準値とリスク状況を使い、誤検知と見逃しを確認して、重大事象を検知する能力を損なわないよう再評価します。</li>
+<li><strong>D — 誤り。</strong> 閾値調整はアラート運用を助けますが、将来の相関に必要なイベント記録まで捨てる理由にはなりません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q086"><h3>Question Q086 — D7: Security Operations</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 058</p><p lang="en"><strong>Question:</strong> A critical patch is needed, but deployment may disrupt emergency communications. What should the change authority require?</p><p><strong>日本語訳:</strong> 重要パッチが必要ですが、展開により緊急通信が中断する可能性があります。変更承認者が求めるべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Install immediately on every system without testing<br><span>日本語訳: 試験せず全システムへ直ちに適用する</span></li>
+<li lang="en">Assess exploit and outage risk, test the patch, plan a controlled window and rollback, and authorize based on business impact<br><span>日本語訳: 悪用リスクと停止リスクを評価し、パッチを試験し、統制された時間帯と復旧策を用意して業務影響に基づき承認する</span></li>
+<li lang="en">Postpone all patching until the next annual review<br><span>日本語訳: 次の年次レビューまで全パッチを延期する</span></li>
+<li lang="en">Let the patch vendor accept the organization's outage risk<br><span>日本語訳: パッチベンダーに組織の停止リスクを受容させる</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 広範な即時展開は業務停止を招く可能性があります。</li>
+<li><strong>B — 正しい。</strong> セキュリティ改善と可用性をともに評価し、検証された変更を承認します。</li>
+<li><strong>C — 誤り。</strong> 重大リスクを放置せず、緊急対応の承認・検証経路を用います。</li>
+<li><strong>D — 誤り。</strong> 業務影響と残余リスクの判断は組織側の責任者が負います。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q087"><h3>Question Q087 — D7: Security Operations</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 054</p><p lang="en"><strong>Question:</strong> When preserving event logs for a potential investigation, which practice is most important?</p><p><strong>日本語訳:</strong> 調査の可能性があるイベントログを保全する際、最も重要な実務は何ですか。</p><ol type="A">
+
+<li lang="en">Keep only screenshots because they are easier to read<br><span>日本語訳: 読みやすいのでスクリーンショットだけ残す</span></li>
+<li lang="en">Normalize all timestamps by overwriting the original values<br><span>日本語訳: 原時刻を上書きしてすべての時刻を正規化する</span></li>
+<li lang="en">Preserve relevant records with access control, integrity protection, timestamps, and documented handling<br><span>日本語訳: 関連記録をアクセス制御・完全性保護・時刻情報・取扱い記録とともに保全する</span></li>
+<li lang="en">Copy logs into a shared editable document without recording who changed it<br><span>日本語訳: 変更者を記録せず共有編集文書へログをコピーする</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> スクリーンショットは詳細な原記録や検索可能性を欠くことがあります。</li>
+<li><strong>B — 誤り。</strong> 原記録を改変せず、正規化情報は別途説明・記録します。</li>
+<li><strong>C — 正しい。</strong> 証拠の信頼性、来歴、限定されたアクセスを支えます。</li>
+<li><strong>D — 誤り。</strong> 改変可能な共有コピーは完全性と来歴を損ないます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q088"><h3>Question Q088 — D7: Security Operations</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 060</p><p lang="en"><strong>Question:</strong> In a separate continuity exercise, a warm recovery site is available, but its last connectivity and capacity test was a year ago. What should continuity management do?</p><p><strong>日本語訳:</strong> 別の事業継続演習では、ウォームリカバリサイトを利用できますが、最後の接続・容量テストは1年前です。継続管理者は何をすべきですか。</p><ol type="A">
+
+<li lang="en">Assume the site is ready because it passed an old test<br><span>日本語訳: 古いテストを通過したので準備済みとみなす</span></li>
+<li lang="en">Replace the business impact analysis with the site's purchase receipt<br><span>日本語訳: 購入証明書でBIAを置き換える</span></li>
+<li lang="en">Revalidate dependencies and capacity, conduct an exercise against current RTO/RPO needs, and update plans based on findings<br><span>日本語訳: 依存関係と容量を再確認し、現在のRTO/RPO要件に照らした演習を行い、結果に基づき計画を更新する</span></li>
+<li lang="en">Remove the recovery site from plans to avoid testing effort<br><span>日本語訳: 試験負担を避けるため計画からサイトを削除する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 過去の確認は現時点の能力を保証しません。</li>
+<li><strong>B — 誤り。</strong> 設備の購入は業務要件や復旧可能性を示しません。</li>
+<li><strong>C — 正しい。</strong> 構成や需要が変化するため、定期的なテストと改善が必要です。</li>
+<li><strong>D — 誤り。</strong> 重要な復旧依存を評価せず除外すると継続性が損なわれます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q089"><h3>Question Q089 — D7: Security Operations</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 056</p><p lang="en"><strong>Question:</strong> What is a core objective of sanitizing media before reuse or disposal?</p><p><strong>日本語訳:</strong> 媒体を再利用・廃棄する前にサニタイズする中心的な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Render information unrecoverable to the level required by its classification and approved policy<br><span>日本語訳: 分類と承認方針が求める水準で情報を復元不能にする</span></li>
+<li lang="en">Use the operating system's standard delete and format process, then verify that file names no longer appear.<br><span>日本語訳: OSの標準削除・フォーマットを行い、ファイル名が表示されないことを確認する。</span></li>
+<li lang="en">Retain all decommissioned media indefinitely to avoid deciding whether sanitization is adequate.<br><span>日本語訳: 消去の適切性を判断せずに済むよう、廃止媒体をすべて無期限に保持する。</span></li>
+<li lang="en">Accept a disposal certificate without confirming the covered media identifiers, method, or disposition.<br><span>日本語訳: 対象媒体の識別子、処理方法、最終処分を確認せず処分証明書を受け入れる。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 残存情報による不正開示を抑えるため、媒体と用途に応じた方法を用います。</li>
+<li><strong>B — 誤り。</strong> 表示上の削除確認だけでは、媒体上の情報が復元不能になったと判断できません。</li>
+<li><strong>C — 誤り。</strong> 無期限保管は情報の残存リスクや保管義務をなくさず、承認済みの処分方針に従う必要があります。</li>
+<li><strong>D — 誤り。</strong> 証明書は対象と処理内容を照合して初めて、処分の証拠として評価できます。</li>
+
+</ul></details></section>
+<p>運用と復旧の準備を見たまきは、最後に安全を開発工程へ組み込む段階へ戻ります。コード、依存部品、ビルド権限を含め、リリース前後の責任を確かめます。</p>
+<section class="mock-question" id="q090"><h3>Question Q090 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 062</p><p lang="en"><strong>Question:</strong> At which lifecycle stage should security requirements first be considered for a new software system?</p><p><strong>日本語訳:</strong> 新しいソフトウェアシステムのセキュリティ要求はライフサイクルのどの段階で初めて考慮すべきですか。</p><ol type="A">
+
+<li lang="en">Only when a penetration test finds a defect<br><span>日本語訳: 侵入テストで欠陥が見つかったときだけ</span></li>
+<li lang="en">During requirements and planning, then throughout the lifecycle<br><span>日本語訳: 要件定義と計画の段階から、その後の全ライフサイクルを通じて</span></li>
+<li lang="en">Only during software procurement<br><span>日本語訳: ソフトウェア調達時だけ</span></li>
+<li lang="en">Only after the application is deployed<br><span>日本語訳: アプリケーション展開後だけ</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> テストは重要ですが、要求や設計段階を置き換えません。</li>
+<li><strong>B — 正しい。</strong> 早期に要求を含め、設計・実装・運用へ継続するのが効果的です。</li>
+<li><strong>C — 誤り。</strong> 開発・運用中にもセキュリティ活動を続ける必要があります。</li>
+<li><strong>D — 誤り。</strong> 事後対応では設計に根付かせにくく、修正費用も高くなりがちです。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q091"><h3>Question Q091 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 063</p><p lang="en"><strong>Question:</strong> Why should development, test, and production environments be separated?</p><p><strong>日本語訳:</strong> 開発、テスト、本番環境を分離すべきなのはなぜですか。</p><ol type="A">
+
+<li lang="en">To limit accidental or unauthorized changes and reduce exposure of production data and services<br><span>日本語訳: 誤操作・不正変更を制限し、本番データとサービスの露出を減らす</span></li>
+<li lang="en">To allow developers to use production credentials for convenience<br><span>日本語訳: 利便性のため開発者に本番資格情報を使わせる</span></li>
+<li lang="en">To remove the need for controlled release processes<br><span>日本語訳: 統制されたリリース手順を不要にする</span></li>
+<li lang="en">To ensure test results always match production exactly<br><span>日本語訳: テスト結果が常に本番と完全一致することを保証する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 環境分離により変更経路や機微データのリスクを管理しやすくします。</li>
+<li><strong>B — 誤り。</strong> 本番認証情報の拡散は侵害範囲を拡大します。</li>
+<li><strong>C — 誤り。</strong> 環境分離は変更承認やリリース管理を置き換えません。</li>
+<li><strong>D — 誤り。</strong> 環境分離だけで結果一致は保証されず、構成差の管理が必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q092"><h3>Question Q092 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 064</p><p lang="en"><strong>Question:</strong> A static analysis tool reports many potential findings, including false positives. What should the development security team do?</p><p><strong>日本語訳:</strong> 静的解析ツールが誤検知を含む多数の候補を報告しました。開発セキュリティチームがすべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Suppress all findings that delay a release<br><span>日本語訳: リリースを遅らせる所見をすべて抑制する</span></li>
+<li lang="en">Disable the tool because some findings are false positives<br><span>日本語訳: 誤検知があるのでツールを無効にする</span></li>
+<li lang="en">Treat every finding as exploitable without validation<br><span>日本語訳: すべての所見を検証せず悪用可能と扱う</span></li>
+<li lang="en">Triage findings by context and risk, validate representative cases, fix confirmed issues, and tune rules with documented rationale<br><span>日本語訳: 文脈とリスクで所見を選別し、代表例を検証して確認済み問題を修正し、根拠を記録してルールを調整する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: D</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 根拠のない抑制はリスクを隠し、責任ある例外管理に反します。</li>
+<li><strong>B — 誤り。</strong> 誤検知の存在だけで有用な検知を捨てる必要はありません。</li>
+<li><strong>C — 誤り。</strong> 誤検知や状況依存を無視すると優先度と信頼性が損なわれます。</li>
+<li><strong>D — 正しい。</strong> ツール出力を確認し、実際の危険と誤検知を区別して改善します。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q093"><h3>Question Q093 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 知識　<strong>対応記事:</strong> 065</p><p lang="en"><strong>Question:</strong> What is a software bill of materials (SBOM) primarily intended to describe?</p><p><strong>日本語訳:</strong> ソフトウェア部品表（SBOM）が主に記述するものは何ですか。</p><ol type="A">
+
+<li lang="en">The components and dependencies included in a software product, in a usable inventory format<br><span>日本語訳: ソフトウェア製品に含まれるコンポーネントと依存関係の利用可能な一覧</span></li>
+<li lang="en">A security assessment report listing findings discovered while testing a specific product version<br><span>日本語訳: 特定製品バージョンの試験で見つかった指摘をまとめるセキュリティ評価報告書</span></li>
+<li lang="en">A vulnerability database that lists every known weakness affecting the product<br><span>日本語訳: 製品に影響する既知の弱点をすべて一覧にした脆弱性データベース</span></li>
+<li lang="en">A source-code repository and change history for all contributors to the product<br><span>日本語訳: 製品のすべての開発者に関するソースコードリポジトリと変更履歴</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 構成要素の把握は脆弱性影響や供給連鎖評価に役立ちます。</li>
+<li><strong>B — 誤り。</strong> 試験報告は結果と指摘を示しますが、SBOMは構成部品と依存関係の一覧です。</li>
+<li><strong>C — 誤り。</strong> SBOMは影響する脆弱性をすべて列挙する保証ではなく、構成要素の識別に使う情報です。</li>
+<li><strong>D — 誤り。</strong> ソースと変更履歴は開発記録であり、製品に含まれる部品や依存関係の一覧ではありません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q094"><h3>Question Q094 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 比較　<strong>対応記事:</strong> 066</p><p lang="en"><strong>Question:</strong> What is the main purpose of input validation in secure software?</p><p><strong>日本語訳:</strong> 安全なソフトウェアにおける入力検証の主な目的は何ですか。</p><ol type="A">
+
+<li lang="en">Ensure inputs meet expected type, format, range, and business constraints before use<br><span>日本語訳: 入力を使う前に型、形式、範囲、業務制約に適合することを確認する</span></li>
+<li lang="en">Validate only after the input has changed a database record<br><span>日本語訳: 入力でDBを変更した後にだけ検証する</span></li>
+<li lang="en">Encrypt every input string so it cannot be malformed<br><span>日本語訳: 不正形式にならないようすべての入力文字列を暗号化する</span></li>
+<li lang="en">Trust input because it came from an authenticated user<br><span>日本語訳: 認証済み利用者から来たので入力を信頼する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> 入力の想定外値が危険な処理に進まないようにします。</li>
+<li><strong>B — 誤り。</strong> 使用前の検証が必要です。</li>
+<li><strong>C — 誤り。</strong> 暗号化は形式・範囲検証を代替しません。</li>
+<li><strong>D — 誤り。</strong> 認証済み利用者も誤りや悪意ある入力を送れるため、検証が必要です。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q095"><h3>Question Q095 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 067</p><p lang="en"><strong>Question:</strong> A developer on Orbit's proposed mission-support application uses an AI assistant to generate code. What control best supports safe adoption?</p><p><strong>日本語訳:</strong> オービット支援局で提案中の任務支援アプリを担当する開発者が、AIアシスタントでコードを生成しています。安全な利用を最もよく支援する統制は何ですか。</p><ol type="A">
+
+<li lang="en">Review generated code only for high-classification data because models trained on public code are usually safe for low-risk functions.<br><span>日本語訳: 公開コードで学習したモデルなら低リスク機能は通常安全なため、高分類データを扱うコードだけをレビューする。</span></li>
+<li lang="en">Use the assistant's generated test plan as independent security approval for its generated code.<br><span>日本語訳: AI自身が作成したテスト計画を、その生成コードに対する独立したセキュリティ承認として使う。</span></li>
+<li lang="en">Apply normal secure development review and testing, protect sensitive prompts, track dependencies, and keep accountable human approval<br><span>日本語訳: 通常の安全な開発レビュー・テストを適用し、機微プロンプトを保護し、依存関係を追跡して責任ある人間承認を保つ</span></li>
+<li lang="en">Submit internal prompts and source to a general model under a no-training setting without checking classification or provider terms.<br><span>日本語訳: 分類や提供者条件を確認せず、学習に使わない設定だけを根拠に内部プロンプトやソースを汎用モデルへ送る。</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 学習データの公開性は生成コードの正しさを保証せず、検証の深さは用途や変更リスクで決めます。</li>
+<li><strong>B — 誤り。</strong> 同じ不十分な前提を共有する可能性があり、独立したレビューや受入れ判断を代替しません。</li>
+<li><strong>C — 正しい。</strong> 生成物も通常のコードと同じ品質・セキュリティ検証が必要です。</li>
+<li><strong>D — 誤り。</strong> 学習不使用設定だけでは、送信許可、保管、アクセス、契約条件を確認したことになりません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q096"><h3>Question Q096 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 062</p><p lang="en"><strong>Question:</strong> A product team wants to ship a feature before threat analysis is complete. The feature handles sensitive case data. What should the security partner recommend?</p><p><strong>日本語訳:</strong> 製品チームは脅威分析が終わる前に機能を出荷したいと考えています。機能は機微な事例データを扱います。セキュリティ担当者は何を勧めるべきですか。</p><ol type="A">
+
+<li lang="en">Ask the AI assistant to accept the residual risk<br><span>日本語訳: AIアシスタントに残余リスクを受容させる</span></li>
+<li lang="en">Ship first and use customer reports as the only security testing<br><span>日本語訳: まず出荷し、顧客報告だけをセキュリティ試験にする</span></li>
+<li lang="en">Identify material risks and security requirements before release, use a documented risk decision by an authorized owner, and test agreed controls<br><span>日本語訳: リリース前に重要リスクと要求を特定し、権限ある所有者が記録したリスク判断を行い、合意した統制を試験する</span></li>
+<li lang="en">Remove audit logging to make the deadline<br><span>日本語訳: 期限に間に合わせるため監査ログを削除する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> 受容権限は組織の責任者にあります。</li>
+<li><strong>B — 誤り。</strong> 本番利用者を唯一の試験手段にするのは不適切でリスクを移します。</li>
+<li><strong>C — 正しい。</strong> 安全な開発ではリスクを明確にし、リリース判断と検証を責任者が行います。</li>
+<li><strong>D — 誤り。</strong> 監査可能性を損ない、機微データの説明責任を弱めます。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q097"><h3>Question Q097 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 065</p><p lang="en"><strong>Question:</strong> A supplier discloses that a widely used library has a critical vulnerability. What should the software owner do first?</p><p><strong>日本語訳:</strong> 供給者から広く使われるライブラリに重大脆弱性があると通知されました。ソフトウェア所有者が最初にすべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Use the component inventory to identify affected products and exposure, then prioritize mitigations and track remediation evidence<br><span>日本語訳: 部品一覧を使って影響製品と露出を特定し、軽減策を優先して是正証拠を追跡する</span></li>
+<li lang="en">Replace every component immediately without compatibility testing<br><span>日本語訳: 互換性試験なしに全コンポーネントを直ちに置換する</span></li>
+<li lang="en">Wait for the next annual supplier review<br><span>日本語訳: 次の年次供給者レビューまで待つ</span></li>
+<li lang="en">Assume no impact because the library came from a reputable supplier<br><span>日本語訳: 評判の良い供給者なので影響なしとみなす</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> SBOM等の在庫情報で影響範囲を特定し、リスクに応じて対応します。</li>
+<li><strong>B — 誤り。</strong> 影響評価と検証なしの変更は業務停止を招く可能性があります。</li>
+<li><strong>C — 誤り。</strong> 重大な既知脆弱性は現在のリスク対応基準で評価すべきです。</li>
+<li><strong>D — 誤り。</strong> 供給者の評判は特定バージョンの脆弱性を否定しません。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q098"><h3>Question Q098 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 066</p><p lang="en"><strong>Question:</strong> A code review finds an unsafe memory-handling pattern in a safety-critical service. What is the best response?</p><p><strong>日本語訳:</strong> コードレビューで安全性が重要なサービスに危険なメモリ処理パターンが見つかりました。最善の対応は何ですか。</p><ol type="A">
+
+<li lang="en">Assess exploitability and safety impact, correct the defect, add targeted tests and review, and verify the fix before release<br><span>日本語訳: 悪用可能性と安全影響を評価し、欠陥を修正して対象テスト・レビューを加え、リリース前に修正を確認する</span></li>
+<li lang="en">Remove all tests so the unsafe code can ship faster<br><span>日本語訳: 危険なコードを早く出すため全テストを削除する</span></li>
+<li lang="en">Document the issue but leave the code unchanged without risk approval<br><span>日本語訳: リスク承認なしに記録だけしてコードを変更しない</span></li>
+<li lang="en">Suppress the finding because the service is internal<br><span>日本語訳: 内部サービスなので所見を抑制する</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: A</strong></p><ul>
+
+<li><strong>A — 正しい。</strong> コード上の欠陥を影響に応じて修正し、再発防止と検証を組み合わせます。</li>
+<li><strong>B — 誤り。</strong> 検証を減らすと欠陥の影響を確認できなくなります。</li>
+<li><strong>C — 誤り。</strong> 重大リスクを文書化だけで残さず、権限ある対応が必要です。</li>
+<li><strong>D — 誤り。</strong> 内部配置でも重大な欠陥・安全影響は残ります。</li>
+
+</ul></details></section>
+<section class="mock-question" id="q099"><h3>Question Q099 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 065</p><p lang="en"><strong>Question:</strong> An open-source component is proposed for Orbit's mission-support application, but its maintainer, license, and provenance are unclear. What should the product owner require before approval?</p><p><strong>日本語訳:</strong> オービット支援局の任務支援アプリにオープンソース部品を採用する提案がありますが、保守者、ライセンス、来歴が明確ではありません。承認前に製品所有者が求めるべきことは何ですか。</p><ol type="A">
+<li lang="en">Approve it because it appears in a public package registry and has a high download count<br><span>日本語訳: 公開パッケージレジストリに掲載されダウンロード数も多いため採用する</span></li>
+<li lang="en">Rely on the supplier's current assurance and defer license and dependency checks until the next renewal<br><span>日本語訳: 供給者の現在の保証に依存し、ライセンスと依存関係の確認を次回更新まで先送りする</span></li>
+<li lang="en">Assess provenance, maintenance, license obligations, vulnerabilities, and dependency context under policy, then document the decision<br><span>日本語訳: 方針に従って来歴、保守状況、ライセンス義務、脆弱性、依存関係を評価し、判断を記録する</span></li>
+<li lang="en">Approve limited production use while provenance and license review continue after release<br><span>日本語訳: 来歴とライセンスの確認をリリース後も続ける条件で、本番の限定利用を承認する</span></li>
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: C</strong></p><ul>
+<li><strong>A — 誤り。</strong> 公開レジストリへの掲載やダウンロード数は、対象バージョンの来歴・保守状況・安全性を保証しません。</li>
+<li><strong>B — 誤り。</strong> 定期更新まで確認を先送りすると、導入前に把握できるライセンス義務や依存リスクを見落とします。</li>
+<li><strong>C — 正しい。</strong> 重要製品では技術リスクとライセンス・供給連鎖の条件を評価し、承認と保守計画を記録します。</li>
+<li><strong>D — 誤り。</strong> 重要製品への本番投入を、来歴やライセンスの未確認を残したまま承認するのは適切ではありません。</li>
+</ul></details></section>
+<section class="mock-question" id="q100"><h3>Question Q100 — D8: Software Development Security</h3><p><strong>出題形式:</strong> 状況判断　<strong>対応記事:</strong> 063</p><p lang="en"><strong>Question:</strong> A continuous integration pipeline uses a long-lived credential with broad production access. What should the development security lead prioritize?</p><p><strong>日本語訳:</strong> CIパイプラインが長期間有効で本番への広範なアクセス権を持つ資格情報を使っています。開発セキュリティ責任者が優先すべきことは何ですか。</p><ol type="A">
+
+<li lang="en">Keep the credential but store a copy in the repository for availability<br><span>日本語訳: 可用性のため資格情報をリポジトリにも保存する</span></li>
+<li lang="en">Replace it with scoped, short-lived managed credentials, restrict pipeline permissions, and review changes and logs<br><span>日本語訳: 範囲を限定した短命の管理資格情報に置き換え、パイプライン権限を制限し、変更とログを確認する</span></li>
+<li lang="en">Grant the pipeline permanent administrator access to simplify builds<br><span>日本語訳: ビルドを簡単にするためパイプラインに恒久的な管理者権限を与える</span></li>
+<li lang="en">Disable build logs so credential use cannot be observed<br><span>日本語訳: 資格情報利用を観測されないようビルドログを無効にする</span></li>
+
+</ol><details><summary>正答と選択肢ごとの解説</summary><p><strong>正答: B</strong></p><ul>
+
+<li><strong>A — 誤り。</strong> ソース管理への秘密保管は露出リスクを大きくします。</li>
+<li><strong>B — 正しい。</strong> CIの資格情報と実行権限を最小化し、漏えい時の影響と追跡性を改善します。</li>
+<li><strong>C — 誤り。</strong> 広範な常設権限は侵害時の被害を拡大させます。</li>
+<li><strong>D — 誤り。</strong> 監査ログを無効にすると検知や調査が困難になります。</li>
+
+</ul></details></section>
+<h2>結果の振り返り</h2>
+<p>誤答を単に暗記し直すのではなく、どの前提を読み落としたか、誰が判断権限を持つのか、最初に確認すべき証拠は何かを振り返りましょう。正答した問題も、他の選択肢がなぜ最善ではないのか説明できるか確認します。ドメイン別の正答数は復習場所を探す目安にとどめ、公式試験の合格判定として扱わないでください。</p>
+<p>物語の中で、馬木まきは任務を成功させるための判断を一人で抱え込まず、業務の目的、証拠、責任者、残余リスクを結び付けて報告してきました。読者も誤答の理由を自分の言葉で説明し、対応する記事へ戻って判断の根拠を整理してください。</p>
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2, 2027 CISSP Exam Outline (effective 2027-04-15)</a></li>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline landing page</a></li>
+<li><a href="https://www.isc2.org/insights/2026/11/cissp-exam-outline-update">ISC2, CISSP Exam Outline update announcement</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management</a></li>
+</ul>
+<p>参照基準: ISC2公式2027 CISSP Exam Outline（2027年4月15日適用）。問数は公式比率を100問教材用に最大剰余法で整数化した配分であり、本試験の問題数・出題形式を示すものではありません。</p>
+<h2>シリーズの続き</h2>
+<p>次回の第070話では、シリーズで学んだことを振り返り、CISSPの認定要件と継続学習への向き合い方を整理します。</p>
+</article>

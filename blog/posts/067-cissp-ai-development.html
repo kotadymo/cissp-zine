@@ -1,0 +1,84 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 067
+Bloggerタイトル: 【CISSP】AI支援開発の検証と責任｜AIが書いたコードをそのまま使っていい？【067】
+ファイル名: 067-cissp-ai-development.html
+パーマリンク: 067-cissp-ai-development
+検索向け説明文: AIが生成したコード、学習モデル、依存ライブラリ、秘密情報を評価し、人が負う受入責任と残余リスクを学びます。
+ラベル: CISSP, 情報セキュリティ, AIガバナンス, 安全な開発, 供給連鎖
+対応ドメイン: D8 Software Development Security（2024・2027）
+対応学習項目: 8.1–8.5（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（92/100）・Blogger未投稿
+アイキャッチ案: AIの提案と人間のテスト記録を照合する開発レビュー
+-->
+<article class="cissp-series-article">
+<p><strong>AIがコードを生成し、テストを通過させたなら、人は内容を詳しく確認しなくてもよいのでしょうか。</strong>AI支援開発の便益と不確実性を整理し、コード、モデル、学習データ、依存部品、秘密情報、運用責任を人が検証する考え方を学びます。</p>
+<p>ISC2の2024年版と2027年4月適用版は、ソフトウェア開発ライフサイクル、開発エコシステム、評価、取得ソフトウェア、セキュアコーディングを扱います。生成AIそのものを独立したCISSPサブドメインとして示してはいません。本話のAI開発は、これらの公式学習項目を現在の開発場面へ応用する例です。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>提案コードが試験を通った</h2>
+<p>開発チームは、支援ナビゲーターに任務支援アプリの入力処理を提案させ、レビュー用のコードを作成した。短時間で試作品が動き、標準テストも成功したという。しかし、どの資料をプロンプトに含めたか、生成物の依存関係がどこから来たか、レビュー担当者は何を確認したか、テストが受入条件をどこまで覆ったかは記録されていない。</p>
+<p>まきは、AIの利用を禁止するか全面的に信頼するかの二択にしなかった。業務上の目的、入力する情報の分類、利用するモデルと設定、出力の検証、責任者、監視、誤りがあった時の対応を整理し、人が確認できる条件で限定的に利用する可能性を検討する。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>テストに通ったコードを人がもう一度読むと時間がかかります。AIがテストを作り、AIが合格と判定する方法なら効率的ではありませんか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>補助的な確認には使えるが、同じ不十分な前提を共有すれば誤りを見逃す可能性がある。受入条件に照らす独立したレビューや、適切なテスト環境での検証を組み合わせよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>AIが提案した内容、利用した版、レビューとテストの結果を残せば、後から説明しやすくなりますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。採用の可否と残余リスクは、人が定められた権限に従って判断する。私は比較や証拠整理を支援できても、承認者にはならない。</p></div></div>
+</div>
+<h2>AI支援開発で確認する対象</h2>
+<p>AI支援開発は、コード補完、テスト案、設計要約、文書化などに使える。一方、生成物に不具合、古い情報、誤った前提、ライセンス上の問題、秘密の混入がないとは限らない。テスト成功はそのテスト条件で期待した結果が得られたことを示すが、未知の条件、誤った要件、カバーされない処理まで安全だと証明しない。</p>
+<p>最初に、利用の目的と許容される範囲を決める。組織の情報分類、個人情報、契約、知的財産、適用法域、提供者のデータ取扱い条件に照らし、プロンプトに入力してよい情報を定める。機密情報や資格情報を外部サービスへ送信する前に、承認済みのサービスと設定か、データが学習や保管に使われるか、削除条件やアクセス制御は何かを確認する。秘密を含むプロンプトを後から削除しただけで、利用履歴や複製が確実に消えたとは限らない。</p>
+<p>生成コードは、要求、セキュアコーディング規約、レビュー、静的・動的検査、依存部品の評価、変更管理など、通常の開発統制に通す。どの人が内容を理解し、脅威と業務上の影響を評価し、必要な試験を確認したかを追跡できるようにする。AIが書いたコードという出自だけで、承認を強化したり弱めたりするのではなく、用途、変更の重要性、データや権限への影響に応じて検証の深さを決める。</p>
+<p>例えば、任務支援アプリの案件詳細APIを生成させたところ、提案コードは利用者がログイン済みかを確認する一方、その案件を閲覧する権限までは確認していないことがある。テストが管理者による正常な照会だけなら通過し得る。レビュー担当者は、一般利用者が別案件のIDを指定する否定テストや、役割変更後のアクセスを追加し、サーバー側の認可判定と修正後の再試験を確認する。この例はAIの出力に限った欠陥を断定するものではなく、要件とテスト範囲の不足を人が検出する必要性を示している。</p>
+<p>モデルそのものも供給連鎖の一部である。モデルの提供元と版、更新頻度、利用条件、学習・評価に使われた情報の説明、連携するライブラリやサービス、保守・通知条件を確認する。モデルの挙動は入力や更新により変わることがあるため、受入れ後もログ、品質、誤出力、性能や安全上の問題を監視する。モデルの評価指標やベンチマークは特定条件での測定であり、実環境での信頼性を全面的に保証するものではない。</p>
+<p>AIリスク管理の枠組みは、利用するモデルの種類だけでなく、目的、影響を受ける人、データ、説明可能性、監督方法、誤りの訂正経路を整理する助けになる。NIST AI RMFは任意のリスク管理枠組みであり、特定のAIの安全や適法性を認証するものではない。組織は自らの方針と法務・契約条件を適用し、必要な統制を選ぶ。</p>
+<h2>人が理解できる受入れ条件を置く</h2>
+<p>まきは、AI利用を進めたい開発責任者と、データ利用条件を懸念する法務担当者を交え、用途別の条件を作った。例えば、公開済みのサンプルで文書化案を作る試行と、制限資料を含む本番機能の生成は同じリスクではない。許容情報、モデル、利用者、保存、レビュー方法を分け、リスクに応じて試験する。</p>
+<div class="table-scroll"><table><caption>AI支援開発の受入れ・継続確認</caption><thead><tr><th scope="col">対象</th><th scope="col">確認事項</th><th scope="col">責任の例</th></tr></thead><tbody><tr><th scope="row">入力データ</th><td>分類、利用目的、保管、第三者提供、最小化</td><td>データ所有者・プライバシー担当</td></tr><tr><th scope="row">生成物</th><td>要件適合、ライセンス、依存部品、安全性、試験</td><td>開発者と独立レビュー担当</td></tr><tr><th scope="row">モデル・提供者</th><td>版、更新、契約、監査範囲、障害連絡、終了条件</td><td>調達・サービス所有者</td></tr><tr><th scope="row">運用</th><td>誤りの監視、停止条件、訂正、記録、再評価</td><td>業務責任者・運用担当</td></tr></tbody></table></div>
+<p>テストでは、AIが提案した正常例を通すだけでなく、要求から導いた境界条件、認可、エラー、プライバシー、性能、運用上の失敗を確認する。モデルが生成したテスト案は検査を広げる助けになるが、受入れ基準を決める立場ではない。変更後には結果を再確認し、同じテストが古い振る舞いだけを確認していないかも見る。</p>
+<p>組織は、AI利用を承認する役割、適用する基準、例外条件、記録、監視と停止・復旧の手順を定める。重大な影響があり人の監督が必要な機能では、AIの推奨と人の決定を区別し、利用者が異議を申し立てたり判断を訂正したりできる経路も設ける。効率化の期待だけで残余リスクを受容せず、便益・費用・制約・未解決事項を権限者に説明する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>AI生成コードの受入れについて最も適切な考え方はどれか。</p>
+<ol type="A">
+<li>テスト成功を根拠に、要件や依存部品の確認を省く</li>
+<li>生成物は常に公開情報なのでレビューを省略する</li>
+<li>用途とリスクに応じて、人が要件・安全性・依存関係・試験を確認する</li>
+<li>AIが生成したなら開発組織に保守責任はない</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A">
+<li><strong>誤り：</strong>テスト範囲外の欠陥や要件誤りは残りうる。</li>
+<li><strong>誤り：</strong>生成経路により秘密情報や知的財産の懸念がある。</li>
+<li><strong>正しい：</strong>責任を保ち、リスクに見合う検証を行う。</li>
+<li><strong>誤り：</strong>利用を決定した組織の開発・運用責任は残る。</li>
+</ol></details>
+<h3>第2問</h3><p>生成AIへプロンプトを送る前に、最も重要な確認はどれか。</p>
+<ol type="A">
+<li>プロンプトは秘密にするため、組織の方針を確認しない</li>
+<li>モデルの応答速度だけを測る</li>
+<li>入力情報の分類と目的、承認されたサービスのデータ取扱い条件を確認する</li>
+<li>生成後すぐに履歴を消せば情報取扱いの検討は不要</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A">
+<li><strong>誤り：</strong>秘匿は方針・法務上の検討を置き換えない。</li>
+<li><strong>誤り：</strong>速度だけでは秘密の利用や保存を評価できない。</li>
+<li><strong>正しい：</strong>送信可能な情報と提供者の条件を先に確認する。</li>
+<li><strong>誤り：</strong>削除操作だけで全ての処理・複製の消去を保証できない。</li>
+</ol></details>
+<h3>第3問</h3><p>AI提案コードがすべての作成済みテストに合格したが、制限資料が外部モデルへ送られた可能性が判明した。最も適切な行動はどれか。</p>
+<ol type="A">
+<li>モデルの回答が正しかったかだけを確認する</li>
+<li>テスト合格を理由に、何も報告せず本番導入する</li>
+<li>証拠を消去し、AI利用者を一律に処分する</li>
+<li>組織の情報取扱い・インシデント手順に従い、事実と影響を評価して権限者・関係担当へ連携する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
+<li><strong>誤り：</strong>出力の正否だけでは送信・保存の影響を評価できない。</li>
+<li><strong>誤り：</strong>テスト結果は情報取扱い上の懸念を解消しない。</li>
+<li><strong>誤り：</strong>記録を消すと調査と適切な対応を妨げる。</li>
+<li><strong>正しい：</strong>事実、未確認事項、権限、必要な通知・対応を手順に沿って整理する。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>AIの速さは役立つけれど、提案と承認は別です。入力、モデル、生成物、試験、運用を人が確かめ、責任を引き受ける人を決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>最後の任務では、領域をまたぐ証拠と未解決リスクを一つの報告にまとめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline（2024年4月15日適用版、Domain 8）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用、Domain 8）</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework</a></li><li><a href="https://owasp.org/projects/api-security-project">OWASP API Security Project</a></li></ul><p>参照日：2026年12月17日。AIに関する法令、契約、サービス仕様は利用時点で確認してください。</p>
+</article>

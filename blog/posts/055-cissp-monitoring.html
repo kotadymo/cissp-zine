@@ -1,0 +1,69 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 055
+Bloggerタイトル: 【CISSP】監視と検知｜アラートが多すぎて判断できません！【055】
+ファイル名: 055-cissp-monitoring.html
+パーマリンク: 055-cissp-monitoring
+検索向け説明文: ログ収集、イベント相関、脅威情報、SIEM・SOAR・UEBA、誤検知、AI支援の限界を整理します。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ログ管理, SIEM, SOAR, 監視
+対応ドメイン: Domain 7: Security Operations
+対応学習項目: 7.2, 7.7（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: 監視イベントの架空サンプル
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+アイキャッチ案: 監視アラートを業務リスクで整理するまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>アラートが増えるほど、組織の安全が高まるのでしょうか。</strong> ログ収集、イベント相関、脅威情報、SIEM・SOAR・UEBA、誤検知、AI支援の限界を整理します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>赤い通知が止まらない</h2>
+<p>支援局の監視室に、夜間のアラートが大量に表示された。多くは定期保守や承認済み変更に関係するものだったが、その中には普段と異なるアクセスの候補もあった。分析担当者は、件数を減らすため一部の通知を抑止したいと言う。まきは、重要な信号を見逃さないまま負荷を下げられるか考えた。</p>
+<p>ログが集約されていても、時刻のずれ、識別子の不一致、記録の欠落があれば、イベントを結び付けられないことがある。脅威情報も、古い・一般的な情報をそのまま使うと、対象の業務や環境に合わない警告が増える。監視はツールを並べるだけでなく、目的、データ品質、対応能力を設計する必要がある。</p>
+<p>まきは影響度、資産の重要性、検知確度、対応期限を使ってトリアージを見直す案を出した。自動化は繰り返し作業に役立つが、誤判定が大きな影響を持つ操作には人の確認や停止条件が必要だ。通知を減らすこと自体を成功指標にしてはいけない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>件数だけを減らすと、必要なアラートまで見えなくなります。まず何を検知したいのかを決めたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>資産とリスク、必要な監視目的からログ源と検知条件を設計しよう。収集したデータが正確で使えるかも確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SIEMは複数のログを集めて検索・相関し、SOARは定義した手順の自動化を支援します。役割は同じではありませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>UEBAのような分析は行動パターンの異常候補を見つけるが、異常が即侵害を意味するわけではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>脅威情報は鮮度や適用条件を見て、私たちの環境に関係するか判断します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。根拠、信頼度、期限、対象範囲を追跡し、不要な指標は見直そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>自動封じ込めを考える場合も、実行条件、影響範囲、承認、停止手段、記録が必要です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>人の安全や重要サービスへの影響があり得る判断は、権限とリスクに応じた人の確認を設けよう。</p></div></div>
+</div>
+<h2>観測データから判断・対応へつなぐ</h2>
+<p>セキュリティ監視は、必要な活動記録を収集・保護し、疑わしい兆候や統制の状態を分析して、適切な担当者の判断と対応を支援する。監視の対象、目的、保存期間、アクセス、プライバシー保護、通知条件を方針に定める。全ログを無差別に集めることは、費用、保管、プライバシー、分析負荷を増やす。</p>
+<p>SIEM（Security Information and Event Management）は複数のシステムからログやイベントを集約・検索・相関し、分析や報告を支援する。ログの形式、時刻同期、資産・利用者IDの対応、重複や欠落を管理する。SIEMに情報が届くことは、検知ルールが適切であることや対応が行われることを保証しない。</p>
+<p>SOAR（Security Orchestration, Automation and Response）は、定義済みの手順を使って通知、情報収集、ケース管理などの作業を連携・自動化する。自動実行の範囲は権限、条件、信頼度、影響に応じて管理する。誤った自動判断がアカウント停止やサービス停止につながる場合は、人の承認、上限、取り消し手段、監査記録を設ける。</p>
+<p>UEBA（User and Entity Behavior Analytics）などの分析は、利用者・端末・サービスの行動パターンから異常候補を提示できる。正当な業務変更、季節性、役割変更、データの偏りが異常として検出されることもある。異常スコアだけで不正と断定せず、証拠、業務状況、他の信号を確認する。</p>
+<p>脅威情報（Threat Intelligence）は、脅威に関する情報を意思決定に使える形に整える。情報源の信頼性、発行日、適用環境、更新頻度、確度を考慮し、自組織の資産やリスクと結び付ける。一般的な指標の一致は追加調査の手掛かりであり、侵害の確定や対応判断そのものではない。</p>
+<p>監視ルールの品質は、検知率だけでなく、誤検知、見逃し、分析者の負荷、対応時間、重要事象の未処理、ログ保持や欠落を含めて評価する。ルールを変更・抑止したときは理由、承認、期間、影響、再評価日を記録する。モデルやルールの性能が変化した場合は再調整し、説明可能性と人の判断を保つ。</p>
+<div class="table-scroll"><table><caption>監視機能を役割で理解する</caption><thead><tr><th scope="col">機能</th><th scope="col">主な役割</th><th scope="col">運用上の確認</th></tr></thead><tbody>
+<tr><th scope="row">ログ管理</th><td>記録の収集、保持、保護</td><td>完全性、時刻、アクセス、保存期間</td></tr>
+<tr><th scope="row">SIEM</th><td>集約、検索、相関、分析支援</td><td>データ源、ルール、誤検知、欠落</td></tr>
+<tr><th scope="row">SOAR</th><td>手順やツールの連携・自動化</td><td>許可、承認条件、停止・復旧手段</td></tr>
+<tr><th scope="row">UEBA</th><td>行動の異常候補の分析</td><td>基準値、偏り、人による確認</td></tr>
+<tr><th scope="row">脅威情報</th><td>脅威の兆候や文脈の提供</td><td>信頼性、鮮度、適用性</td></tr>
+<tr><th scope="row">SOCトリアージ</th><td>重要度に応じた調査と連絡</td><td>資産価値、影響、期限、担当</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>まきは、通知量だけでなく、S01のような重要なサービスのイベントが適切に記録され、担当者に届くかを確認する。誤検知が多いルールは、対象範囲、変更履歴、正常な保守作業との区別、発報条件を見直す。抑止が必要なら例外理由と期限を記録し、重要事象の見逃しを点検する。</p>
+<p>アラートのトリアージ票には、イベントID、観測事実、対象資産、信頼度、業務影響、関連する変更記録、次の確認、担当者、判断期限を含める。調査中と確定した結果を混同しない。AIの優先順位付けを使う場合も、根拠となったログと人の確認結果を残す。</p>
+<p>自動化を一部の低影響な通知整理に使う場合も、誤動作時の連絡先や手動復帰を準備する。重要サービスの遮断、データ削除、法的通知などは、組織の権限と承認に従う。監視チームの成功は、アラート数の削減ではなく、リスクのある事象を適時に識別し、適切に処理できることにある。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>監視アラートの件数が多い。重要なイベントを見逃さずに負荷を改善する最初の方法はどれか。</p><ol type="A"><li>全ての検知ルールを一律に停止する</li><li>資産・リスク・ログ品質・誤検知の根拠を分析し、期限付きでルールを見直す</li><li>アラート数だけを担当者評価に使う</li><li>記録を収集しない方針に変更する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>見逃しを増やし、監視目的を失う。</li><li><strong>正しい：</strong>根拠に基づいて精度と負荷を改善し、変更を追跡できる。</li><li><strong>誤り：</strong>報告抑制など望ましくない誘因を生む。</li><li><strong>誤り：</strong>監視目的を満たせなくなる可能性がある。</li></ol></details>
+<h3>第2問</h3><p>UEBAの分析で異常スコアが高く表示された。最も適切な扱いはどれか。</p><ol type="A"><li>不正アクセスの確定とみなして公表する</li><li>AI結果を削除して通常業務に戻す</li><li>直ちに全アカウントを停止する</li><li>追加調査の候補として、ログ・変更・業務状況を確認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>スコアのみでは事実認定に足りない。</li><li><strong>誤り：</strong>証拠を失い、評価機会を逃す。</li><li><strong>誤り：</strong>影響・権限・緊急性を無視した過剰措置になり得る。</li><li><strong>正しい：</strong>異常候補を他の証拠と文脈で確認できる。</li></ol></details>
+<h3>第3問</h3><p>SOARの自動処理が重要アカウントを誤って無効化する影響を持つ。適切な統制はどれか。</p><ol type="A"><li>明確な条件、権限、人の承認、停止・復旧手段、監査記録を設ける</li><li>実行ログを保存しない</li><li>担当者を介さず全てのケースで自動実行する</li><li>誤作動の発生後に初めて責任者を決める</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>高影響の自動化に対する事前のガバナンスを整える。</li><li><strong>誤り：</strong>原因追跡と説明責任を失う。</li><li><strong>誤り：</strong>誤判定の影響を抑えられない。</li><li><strong>誤り：</strong>責任と対応が遅れ、統制として不十分。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>監視は、ログを集めることでも、アラートを増やすことでもない。適切な記録を使い、確度と業務影響に応じて人が判断し、行動できる仕組みを作ることである。</p>
+<p>次回は、構成変更、特権作業、媒体、日常運用の記録をどう統制するかを扱う。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>件数ではなく、重要な兆候を正確に扱い、対応につなげられたかを見ます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>自動化の便利さと、誤判断の影響を両方管理しよう。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener noreferrer">NIST SP 800-92, Guide to Computer Security Log Management</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

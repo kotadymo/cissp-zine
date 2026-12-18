@@ -1,0 +1,81 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 064
+Bloggerタイトル: 【CISSP】アプリケーションのセキュリティ検査｜どの検査でどんな欠陥が分かる？【064】
+ファイル名: 064-cissp-app-testing.html
+パーマリンク: 064-cissp-app-testing
+検索向け説明文: SAST、DAST、SCA、IASTと手動評価を比べ、検査範囲、証拠、再試験の組み合わせを学びます。
+ラベル: CISSP, 情報セキュリティ, セキュリティテスト, SAST, DAST, SCA
+対応ドメイン: D8 Software Development Security（2024・2027）
+対応学習項目: 8.2, 8.3（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: 検査結果の範囲と受入基準を並べる品質レビュー
+-->
+<article class="cissp-series-article">
+<p><strong>自動検査の画面に「重大な指摘なし」と表示されれば、アプリケーションは安全でしょうか。</strong>検査方式ごとの対象と限界を理解し、リスクに見合う組合せ、承認された範囲、修正後の再試験を計画する方法を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>二つの報告が食い違う</h2>
+<p>新しい任務支援アプリの審査で、ソースコードを読む静的検査は一件の高リスク指摘を示した。一方、実行中の画面を観察する動的検査では、同じ機能に関する指摘は表示されなかった。開発チームは「結果が食い違うので、どちらかが誤りだろう」と説明する。</p>
+<p>まきは、検査の対象、設定、実行条件、判定基準を並べることにした。同じ名前の機能でも、静的検査と動的検査は観測するものが違う。一方で、異なる結果だけから欠陥の有無を即断することもできない。検査は証拠を集める手段であり、事業リスクを判断するのは責任者と関係担当者だ。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>片方の結果を正解として選ぶのではなく、どういう条件で何を検査したかを見るんですね。検査の範囲が同じだったかも確認したいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。使用した版、対象のコードや機能、設定、データ、除外条件、結果の再現性を記録しよう。どの検査も網羅性は無限ではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>調べる範囲が広いほど良いというより、許可された対象と業務への影響に合わせる必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。目的、対象、手法、時間、担当者、停止条件、結果の報告先を事前に合意しておこう。試験計画自体も統制の一部だ。</p></div></div>
+</div>
+<h2>検査方式は異なる証拠を見る</h2>
+<p>静的アプリケーションセキュリティ検査（SAST）は、実行せずにソースコードや中間表現を分析し、危険な使い方や実装パターンの候補を探す。早い段階で実施しやすい反面、実際の設定や実行時の動作、業務上の認可条件を完全には把握できない。誤検知と見逃しの両方があり、指摘は文脈を確認して判定する。</p>
+<p>動的アプリケーションセキュリティ検査（DAST）は、稼働中のアプリケーションへ外部から観測可能な範囲で検査を行う。構成や実行時挙動の問題を見つける助けになるが、十分な認証状態や業務機能のカバレッジを与えなければ見えない箇所が残る。対象範囲を超えた検査、承認されていない本番環境での実施、過剰な負荷を与える設定は避ける。必ず明確な権限、時間、停止条件を定める。</p>
+<p>ソフトウェア構成分析（SCA）は、依存部品の名前や版、ライセンス情報、既知の脆弱性情報などを照合する。部品を把握できることは重要だが、識別の誤り、未登録の依存関係、脆弱性情報の更新遅れ、実際の利用状況が反映されないことがある。検出された脆弱性が全て同じ業務リスクになるわけでもない。露出可能性、悪用条件、代替統制、修正の影響を検討する。</p>
+<p>IAST（Interactive Application Security Testing）は、テスト実行中にアプリケーション内部の情報を使って、実行経路と問題候補を関連付ける方式として説明される。どのデータや実行経路を通したかに結果が左右されるため、十分なテストケースと適切な計測が必要になる。SAST、DAST、SCA、IASTの名称だけでは、製品の対象範囲や性能を判断できない。</p>
+<p>手動レビュー、アーキテクチャ評価、アクセス制御の確認、監査も含めて、複数の視点を組み合わせる。検査ログ、変更履歴、利用者のフィードバック、障害やインシデントの傾向を指標として収集し、欠陥密度だけではなく、検査対象に対するカバレッジや修正所要時間、再発傾向などを合わせて見る。指標の定義、分母、期間、データ品質を示さない割合は、改善を証明しにくい。</p>
+<h2>検査計画と再試験を結ぶ</h2>
+<p>支援局の審査担当は、システム所有者と開発チームの合意を得て、架空の試験環境と許可された機能を対象に検査計画を作る。目的は、受入条件に対する証拠を得て、必要な修正を特定することだ。診断が始まる前に、実施者、範囲、時間、試験データ、負荷上限、停止・連絡方法、結果の取扱いを決める。</p>
+<div class="table-scroll"><table><caption>検査方式の選択例</caption><thead><tr><th scope="col">方式</th><th scope="col">主な観測対象</th><th scope="col">限界と組み合わせ</th></tr></thead><tbody><tr><th scope="row">SAST</th><td>ソースコード・実装パターン</td><td>実行時設定や業務認可の確認を別途行う</td></tr><tr><th scope="row">DAST</th><td>稼働中の外部挙動</td><td>認証後機能や未実行経路が残りうる</td></tr><tr><th scope="row">SCA</th><td>識別された第三者部品</td><td>SBOM・版・実際の利用と照合する</td></tr><tr><th scope="row">IAST</th><td>試験中の実行経路と内部計測</td><td>テスト経路と計測環境に依存する</td></tr><tr><th scope="row">手動レビュー・監査</th><td>設計、業務条件、証跡、責任</td><td>独立性、能力、対象の明確化が必要</td></tr></tbody></table></div>
+<p>検査後は、指摘の再現性、影響、対象範囲、関連する証拠を記録し、重大度だけでなく業務文脈から優先順位を付ける。開発担当者は承認された修正を行い、検査担当は同じ対象が改善したか再試験する。必要なら関連機能への回帰確認もする。指摘を例外扱いにする場合は、理由、代替策、責任者、期限を記録し、残余リスクを権限者へ説明する。検査レポートの「合格」は、記載範囲内の評価結果であり、全ての脅威に対する安全証明ではない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>既知の依存ライブラリの版と公開された脆弱性情報の照合に、最も直接的な方式はどれか。</p>
+<ol type="A">
+<li>バックアップ復旧試験</li>
+<li>人事監査</li>
+<li>SCA</li>
+<li>DAST</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A">
+<li><strong>誤り：</strong>復旧能力の確認であり部品の脆弱性照合ではない。</li>
+<li><strong>誤り：</strong>人事監査はここで問うソフトウェア依存関係の照合ではない。</li>
+<li><strong>正しい：</strong>識別できた依存部品と版を脆弱性情報などに照合する。</li>
+<li><strong>誤り：</strong>DASTは稼働中の外部挙動を検査する方式。</li>
+</ol></details>
+<h3>第2問</h3><p>SASTでは指摘が見つかったがDASTでは同じ問題が観測されなかった。最も適切な次の対応はどれか。</p>
+<ol type="A">
+<li>SASTを常に正解として扱う</li>
+<li>DASTに出ないので指摘を削除する</li>
+<li>対象、経路、設定、再現条件を比較し、必要な文脈で確認する</li>
+<li>アプリケーション全体を理由なく停止する</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A">
+<li><strong>誤り：</strong>静的指摘も文脈と再現性の確認が要る。</li>
+<li><strong>誤り：</strong>未観測は欠陥不存在の証明ではない。</li>
+<li><strong>正しい：</strong>検査範囲と観測方法の違いを調べる。</li>
+<li><strong>誤り：</strong>影響・緊急性・権限の判断が欠けている。</li>
+</ol></details>
+<h3>第3問</h3><p>任務支援アプリの検査を外部評価者へ依頼する際、最初に合意する内容として最も適切なのはどれか。</p>
+<ol type="A">
+<li>許可範囲、目的、期間、停止条件、結果の取扱いと連絡先を決める</li>
+<li>実施後にシステム所有者へ通知する</li>
+<li>検査者が必要と考えた範囲を自由に広げる</li>
+<li>本番情報を全て試験データとして渡す</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>権限と安全な実施条件を事前に明確化する。</li>
+<li><strong>誤り：</strong>開始後の通知では統制・承認にならない。</li>
+<li><strong>誤り：</strong>許可外の評価は法的・業務的な問題を生みうる。</li>
+<li><strong>誤り：</strong>最小化された適切な試験データを用いる。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>検査方式にはそれぞれ見える範囲と見えにくい範囲がある。目的と権限を決め、指摘は証拠と文脈で評価し、修正後に再確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、ソフトウェアを自分たちで作る場合だけでなく、購入・委託した場合の供給者リスクを考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115, Technical Guide to Information Security Testing and Assessment</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。検査は許可された対象と手順で実施してください。</p>
+</article>

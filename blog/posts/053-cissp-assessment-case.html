@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 053
+Bloggerタイトル: 【CISSP】評価範囲と限界｜合格したテストでも見落としがある！【053】
+ファイル名: 053-cissp-assessment-case.html
+パーマリンク: 053-cissp-assessment-case
+検索向け説明文: 合格という結果の意味、テスト範囲、誤検知・見逃し、統制の有効性、AI評価の限界を一緒に考えます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, テストカバレッジ, 有効性, AI評価
+対応ドメイン: Domain 6: Security Assessment and Testing
+対応学習項目: 6.1–6.5（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: AI評価報告（架空の仮定）、S01評価計画
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+アイキャッチ案: テスト範囲と未確認項目を確認するまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>試験がすべて合格なら、対象システムに問題はないと言い切れるでしょうか。</strong> 合格という結果の意味、テスト範囲、誤検知・見逃し、統制の有効性、AI評価の限界を一緒に考えます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>「全項目合格」の報告</h2>
+<p>支援ナビゲーターAIが新しい連絡フローの評価記録を集約し、「対象項目はすべて合格」と要約した。まきは結果に安心しかけたが、詳細を見ると、試験項目の多くが既定の正常系だけを対象にしていた。例外処理、委託先との接続、運用担当の手順は評価範囲に含まれていない。</p>
+<p>評価計画と報告を照合すると、検査は特定のテストデータと一時点の構成に限定されていた。AIの要約には誤分類の可能性があり、元の証拠へ戻って確認する必要がある。合格した項目と未評価の項目を一つの色で表示すると、範囲の空白が見えなくなる。</p>
+<p>まきは「テストが失敗した」と決めつけず、テストが答えられる問いを明らかにした。設計が適切か、実装が要求に合うか、日々の運用で統制が機能するかは、それぞれ別の証拠を要する。稼働判断では結果の良さと残る不確実性の両方を示す。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>合格という結果はうれしいですが、評価していない経路まで合格に見えてしまうのは問題です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>合格は定めた条件で得た結果だ。評価した母集団、構成、期間、ケース、証拠を見える形にしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>誤検知は実際には問題でないものを問題として拾い、見逃しは問題を拾えない状態ですね。どちらも評価全体の判断に影響します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>検出器の精度だけでなく、テストデータや期待結果の正しさも重要だ。正解ラベルに誤りがあれば比較自体がゆがむ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>統制が設計されていること、実装されていること、継続的に動いていることを別々に確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そう。設計評価、実装確認、運用有効性の証拠を組み合わせて判断する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>AIの要約は論点を整理する補助に使い、原資料と人の確認を残します。評価結果の承認は権限者の責任です。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>限界を説明することは弱さではない。未評価のリスクを適切な担当に示すことで、次の改善につながる。</p></div></div>
+</div>
+<h2>カバレッジと統制の有効性を分けて見る</h2>
+<p>テストカバレッジは、評価対象のうち何をどの方法で調べたかを示す。テスト項目数だけでなく、要求、構成、利用者の役割、データ状態、例外経路、依存先、運用期間との対応を見る。分母が不明な「100％」は意味が曖昧である。カバレッジが高くても、テスト設計が不適切なら重要なリスクを見逃す。</p>
+<p>誤検知（False Positive）は問題がないものを問題として検出すること、見逃し（False Negative）は実際の問題を検出できないことを指す。しきい値を厳しくすると一方が増え、緩くすると他方が増える場合がある。テストデータ、期待結果、検出対象、環境差を確認し、業務に応じた誤りのコストを考慮して調整する。</p>
+<p>統制の有効性には複数の観点がある。設計がリスクに対応しているか、適切な場所に実装されているか、対象期間にわたり継続して機能しているかを区別する。文書が存在するだけでは運用の有効性を証明できず、単発の成功試験だけでは継続動作を示せない。必要に応じて記録、観察、インタビュー、再実施を組み合わせる。</p>
+<p>テスト結果を解釈するときは、手法の制約も記録する。試験環境と本番環境の差、テストアカウントの権限、サンプルの選び方、時点、外部依存の可用性は結論を変える。見つからなかった問題の不在を証明することは難しく、継続監視や変更後の再評価が必要となる。</p>
+<p>AIを用いた評価では、入力データの偏り、ラベル品質、モデルの適用範囲、バージョン、しきい値、説明可能性、再現性を確認する。モデルが高い精度を示しても、稀な事象や新しい条件、少数の利用者群で性能が異なることがある。人が原資料を検証し、重要判断に必要な証拠を保存する。</p>
+<p>評価者は合否を単一の「安全」表示に変換せず、評価済みの条件、未評価の範囲、既知の制約、重大所見、必要な追加確認を報告する。システム所有者やリスク委員会は、必要な追加評価、限定的な運用、改善期限、残余リスクの受容などを判断する。AIは情報整理を支援しても、その責任を引き受けない。</p>
+<div class="table-scroll"><table><caption>テスト結果を読むための切り分け</caption><thead><tr><th scope="col">観点</th><th scope="col">確認する問い</th><th scope="col">証拠の例</th></tr></thead><tbody>
+<tr><th scope="row">範囲</th><td>どの要求・構成・期間が対象か</td><td>評価計画、テスト台帳</td></tr>
+<tr><th scope="row">設計</th><td>統制がリスクに対応しているか</td><td>要求対応表、設計レビュー</td></tr>
+<tr><th scope="row">実装</th><td>統制が意図した場所に存在するか</td><td>設定記録、構成証拠</td></tr>
+<tr><th scope="row">運用</th><td>統制が期間中に機能したか</td><td>ログ、サンプル、観察</td></tr>
+<tr><th scope="row">結果の精度</th><td>誤検知・見逃し、ラベルは妥当か</td><td>検証データ、独立確認</td></tr>
+<tr><th scope="row">制約</th><td>何を評価していないか</td><td>除外範囲、環境差、前提</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>まきはAIの要約を元データの参照先までたどり、各試験項目がどの要件に対応するかを表にする。正常系だけが含まれていると分かった場合、報告を「全体合格」とは表現せず、例外処理と外部連携が未評価であることを追記する。AIの判定に対する人の確認結果も別欄に残す。</p>
+<p>稼働判断では、重大な未評価範囲が業務に与える影響、追加評価の所要時間、限定運用の可能性、監視や手動確認などの補完策を比較する。適用する法令・契約の要件は法務・コンプライアンス担当が確認する。期限があることだけを理由に、評価範囲の穴を隠してはならない。</p>
+<p>改善後のテストは、以前の合格を再利用するのではなく、変更の影響と前回の限界に合わせて設計する。連続測定では定義と版を保存し、結果の比較が可能かを確認する。評価者は評価を更新し、責任者は残るリスクについて説明可能な判断を行う。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>「全テスト項目が合格」という報告から最も確実に言えることはどれか。</p><ol type="A"><li>すべての脅威が排除された</li><li>評価した条件と範囲で、定めたテスト項目が合格した</li><li>全ての運用統制が継続して有効である</li><li>将来の変更後も同じ結果になる</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>未知・未評価の脅威まで排除したとはいえない。</li><li><strong>正しい：</strong>報告された条件と範囲に限定した結論である。</li><li><strong>誤り：</strong>単発テストだけでは継続運用を証明しない。</li><li><strong>誤り：</strong>変更後は構成とリスクが変わるため再評価が必要。</li></ol></details>
+<h3>第2問</h3><p>検知モデルの結果を評価する際、見逃しを確かめるために有用な対応はどれか。</p><ol type="A"><li>検出できた例だけを再確認する</li><li>テストデータや正解ラベルを独立に確認し、対象外・未検出例も調べる</li><li>モデルの説明文だけを読む</li><li>結果の色分けだけで受入を決める</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>検出済み例だけでは見逃しを測れない。</li><li><strong>正しい：</strong>ラベル品質と未検出例を含めて評価精度を確認できる。</li><li><strong>誤り：</strong>説明文だけでは性能やデータ品質の証拠にならない。</li><li><strong>誤り：</strong>表示色は評価基準を置き換えない。</li></ol></details>
+<h3>第3問</h3><p>統制が文書化されているが、期間中に動作した証拠がない。最も適切な結論はどれか。</p><ol type="A"><li>設計・運用の全てが有効と判断する</li><li>運用が有効でないことも確定したとする</li><li>文書の存在だけで有効とする</li><li>設計資料は存在するが、実装・運用の証拠を追加で評価する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>文書だけでは全段階の有効性を示さない。</li><li><strong>誤り：</strong>証拠がないことと実際に動作しなかったことは異なる。</li><li><strong>誤り：</strong>設計・実装・運用の区別を無視している。</li><li><strong>正しい：</strong>確認済みの範囲を正確に表し、追加証拠を求める。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>テストの合格は重要な証拠だが、常に条件付きの証拠である。カバレッジ、手法、時点、データ品質、運用証拠を見えるようにし、未評価のリスクを判断者に渡そう。</p>
+<p>次の部では、異常を見つけた後に証拠を扱い、運用の中で検知・対応する方法へ進む。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>合格の色に隠れた範囲の空白を見つけ、未確認事項として報告します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>結果の限界を知ることが、次に必要な確認を選ぶ土台になるね。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 6）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

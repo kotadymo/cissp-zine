@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 060
+Bloggerタイトル: 【CISSP】事業継続演習｜災害時にも任務を続けられますか？【060】
+ファイル名: 060-cissp-continuity-exercise.html
+パーマリンク: 060-cissp-continuity-exercise
+検索向け説明文: 事業継続計画と災害復旧計画の目的を分け、演習方式と改善記録で準備状態を高めます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, BCP, DRP, 演習
+対応ドメイン: Domain 7: Security Operations
+対応学習項目: 7.11, 7.12, 7.13（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: data/bia.csv（S01）、事業継続演習計画（架空）
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: 依存関係図を囲んで演習するまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>計画書があるだけで、災害時に任務を継続できると判断できますか。</strong> 事業継続計画と災害復旧計画の目的を分け、演習方式と改善記録で準備状態を高めます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>依存先が応答しない演習</h2>
+<p>オービット支援局は、連絡サービスが使えない状況を想定した継続演習を計画した。机上で手順を読み合わせると、参加者は代替通信を知っていると答えた。しかし、本人確認に必要なサービスと、委託先への連絡方法が図に記載されていなかった。計画の文面はあっても、依存先の不一致が実行の障害になりそうだった。</p>
+<p>まきはサービス復旧だけでなく、救援活動の優先順位、担当者の安全、代替拠点、通信、情報へのアクセス、承認経路を演習に入れた。全停止試験は現実感がある一方で、業務と人に大きな影響を与える。目的に合わせた演習方式を選び、実施前にリスクと停止条件を合意する必要がある。</p>
+<p>演習では依存先の担当者が連絡を受け取れない想定を追加した。まきは、実際の障害が発生したと誤認されないよう参加者へ演習中であることを明示し、評価担当が観察事項を記録する。演習終了後は改善責任者、期限、再確認方法を決め、計画と連絡先を更新する。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>計画書を読めることと、必要な人が実際に手順を進められることは別ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>演習は準備の仮説を確かめる機会だ。狙いと参加者、範囲、評価条件を先に定めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>BCPは重要な業務を継続するための計画、DRPは主に技術環境の復旧を扱う計画として連携させます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>計画名は組織で異なるので、対象業務、サービス、責任範囲を明確にする。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>机上演習から始め、依存関係や判断経路が確認できたら、並行運転など実環境への影響が高い方式を検討します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>演習の現実度とリスクは一緒に上がる。代替手段、参加者の安全、業務影響、停止条件を評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>発見した課題は担当者と期限をつけ、改善後に再演習や確認を行います。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そして計画の連絡先、資産、契約、RTO・RPOも変更に合わせて更新する。</p></div></div>
+</div>
+<h2>計画を演習し、改善を閉じる</h2>
+<p>事業継続（Business Continuity）は、障害時にも重要な業務を許容可能な水準で継続し、回復させる組織的な能力である。事業継続計画（BCP）は、優先業務、責任、代替方法、連絡、要員、施設、供給者を扱う。災害復旧計画（DRP）は、主に情報システムや技術サービスの復旧手順を扱うが、両者の名称と境界は組織の枠組みによって異なる。</p>
+<p>計画の前提にはBIA、リスク評価、業務優先順位、依存関係、法令・契約、要員と施設、第三者サービスを含める。RTO・RPOなどの要求を、業務プロセスや支援サービスと対応付ける。計画は組織変更、サービス更新、供給者変更、拠点や脅威の変化に合わせて見直す。</p>
+<p>演習には机上演習（tabletop）、ウォークスルー、シミュレーション、並行試験、全面中断試験などがある。机上演習は参加者が計画上の選択肢を議論し、役割やギャップを見つけやすい。より現実的な方式は、技術・業務の実行能力を確認できる一方、費用、停止、データ整合性、人の安全への影響が高まる。</p>
+<p>演習計画では、目的、シナリオ、対象範囲、参加者、評価担当、実施時間、前提、成功条件、連絡、演習を実停止と区別する方法、停止基準を決める。実際の障害や緊急対応と混同しない表示や連絡手順を用意し、演習に参加しない第三者サービスや一般利用者への影響も考える。</p>
+<p>演習の評価は、演習を終えたかだけではなく、重要な業務を識別できたか、判断に必要な情報が得られたか、連絡が届いたか、代替方法が利用可能か、依存先や権限に問題がなかったかを確認する。達成できなかった条件も有益な証拠である。問題の重要度と原因を評価し、改善の担当者、期限、検証方法を記録する。</p>
+<p>改善事項は計画、BIA、訓練、契約、構成、予算に戻す。対策の実施をもって閉じず、再演習、技術確認、記録レビューなどで有効性を検証する。計画の保護とアクセス管理も必要である。復旧手順自体が機密である場合、必要な担当者が緊急時に利用できるよう、機密性と可用性を両立した保管方法を決める。</p>
+<div class="table-scroll"><table><caption>継続演習方式の比較</caption><thead><tr><th scope="col">方式</th><th scope="col">主な特徴</th><th scope="col">考慮するリスク</th></tr></thead><tbody>
+<tr><th scope="row">机上演習</th><td>計画を使った議論と判断確認</td><td>実技能力を直接検証しない</td></tr>
+<tr><th scope="row">ウォークスルー</th><td>手順・役割・資源を順に確認</td><td>実環境との差が残る</td></tr>
+<tr><th scope="row">シミュレーション</th><td>想定状態を作って対応を模擬</td><td>他部門や監視との調整が必要</td></tr>
+<tr><th scope="row">並行試験</th><td>代替環境を動かし比較する</td><td>費用、データ同期、権限</td></tr>
+<tr><th scope="row">全面中断試験</th><td>実サービスを停止して切替を検証</td><td>業務・人の安全への大きな影響</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>S01のBIAにはMTPD 8時間、RTO 4時間、RPO 1時間が設定されている。演習計画はこの要求を測れるようにし、ID、ネットワーク、委託先、担当者、業務データの依存関係を含める。演習で新たな障害結果が確認されるまでは、復旧の成功や失敗を事実として追加しない。</p>
+<p>まきは机上演習から始め、参加者が連絡先を見つけ、優先業務を選び、代替承認経路を使えるかを確認する。シミュレーションへ進む場合は、テストデータと演習環境を使い、実際の利用者に影響しないことを責任者が確認する。全面中断のような方式は、必要性とリスクを別途承認する。</p>
+<p>評価担当は観察事項を時刻、役割、判断、必要情報、阻害要因に分けて記録する。演習終了後、改善事項に担当者と期限を割り当て、重大な依存先の連絡経路を更新する。計画書の改訂版と訓練記録を保護し、次回の演習で改善が実際に機能するか確認する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>事業継続演習の方式を選ぶ際、最も適切な考え方はどれか。</p><ol type="A"><li>常に全面中断試験を選ぶ</li><li>目的、検証したい能力、費用、業務・人の安全への影響を考えて選ぶ</li><li>計画書のページ数で選ぶ</li><li>実施後に成功条件を決める</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>影響が大きく、必要性と準備なしに実施すべきではない。</li><li><strong>正しい：</strong>目的とリスクを比例的に合わせられる。</li><li><strong>誤り：</strong>ページ数は演習方式の適合性を示さない。</li><li><strong>誤り：</strong>事後基準は結果の偏りを生む。</li></ol></details>
+<h3>第2問</h3><p>机上演習で重要な委託先の連絡先が古いことが分かった。適切な改善管理はどれか。</p><ol type="A"><li>その場の参加者に口頭で伝えて終了する</li><li>記録しない</li><li>担当者・期限を決めて連絡先を更新し、到達確認や次回演習で有効性を再確認する</li><li>計画書全体を破棄する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>継続的な修正を保証できない。</li><li><strong>誤り：</strong>同じ問題が繰り返される可能性がある。</li><li><strong>正しい：</strong>是正から有効性確認まで追跡できる。</li><li><strong>誤り：</strong>他の有効な計画内容まで失う。</li></ol></details>
+<h3>第3問</h3><p>BCPとDRPを最も適切に説明しているものはどれか。</p><ol type="A"><li>BCPは技術復旧のみ、DRPは人事継続のみを扱う</li><li>両者は同じ文書であり、対象を区別しない</li><li>DRPは重要業務の優先順位、BCPはデータバックアップだけを扱う</li><li>BCPは重要業務の継続を、DRPは主に技術環境の復旧を扱い、依存関係に沿って連携させる</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>役割を逆にし、範囲も不正確。</li><li><strong>誤り：</strong>文書構成は組織で異なるが、目的と範囲の区別は必要。</li><li><strong>誤り：</strong>主な対象を取り違えている。</li><li><strong>正しい：</strong>業務継続と技術復旧の関係を適切に示す。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>計画は演習して初めて、実行可能性や抜けを確かめられる。適切な方式を選び、課題の是正と再確認まで行うことで、継続能力が高まる。</p>
+<p>次回は災害や緊急事態の中で、設備・情報より先に人の安全を守る判断を扱う。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>計画の存在ではなく、役割と依存先が実際に機能するかを確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>演習で見つけたギャップは、責任者と期限のある改善に変えよう。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/84/final" target="_blank" rel="noopener noreferrer">NIST SP 800-84, Guide to Test, Training, and Exercise Programs</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

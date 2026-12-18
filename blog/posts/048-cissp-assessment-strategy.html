@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 048
+Bloggerタイトル: 【CISSP】セキュリティ評価｜安全性はどうやって証明するの？【048】
+ファイル名: 048-cissp-assessment-strategy.html
+パーマリンク: 048-cissp-assessment-strategy
+検索向け説明文: 稼働承認前に何を、どの基準で評価するかを決め、評価結果の保証範囲と限界を理解します。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 評価計画, 保証
+対応ドメイン: Domain 6: Security Assessment and Testing
+対応学習項目: 6.1（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: 計画中のS01変更案、評価計画（架空）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+アイキャッチ案: 評価室の計画ボードと馬木まき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>「検査に合格しました」という一文だけで、システムを安全と判断できるでしょうか。</strong> 稼働承認前に何を、どの基準で評価するかを決め、評価結果の保証範囲と限界を理解します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>稼働前レビューの席で</h2>
+<p>オービット支援局では、連絡基盤S01に小さな変更を加える提案が審査されていた。変更担当は動作確認に合格したと報告したが、まきが資料を見ると、試験した構成と本番構成の差、対象外にした連携先、評価基準が記載されていない。期限が迫る中、業務責任者は予定どおりの稼働を望んでいる。</p>
+<p>まきは「安全を証明してください」とだけ依頼するのではなく、今回の判断に必要な問いを整理した。評価対象は変更部分か、S01全体か。どの脅威と要件を対象にするか。どの証拠があれば承認条件を満たすのか。実施者が自ら作った設定を自ら確認する場合、どこまで独立した保証になるのか。</p>
+<p>支援ナビゲーターは変更前の資産台帳や承認記録をまとめたが、合否やリスク受容は決めない。まきは資産所有者、運用担当、独立評価者と話し、評価計画を稼働判断の前に合意する必要があると気づいた。検査後に基準を変えれば、都合のよい結果だけを選ぶことにもなりかねない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>動作試験の合格は確認できました。でも、情報の機密性や運用時の権限まで評価されたとは限りません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まず目的と判断対象を定義しよう。評価は、要件や統制が設計され、実装され、運用で機能しているかを、適切な証拠で確かめる活動だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>範囲を広げれば安心ですが、期限や費用、業務への影響もあります。重要なデータ経路と変更点を根拠に範囲を決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>リスクに基づいて優先順位をつけ、対象外の領域とその理由も記録する。範囲外は評価済みという意味ではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>評価者を誰にするかも大事ですね。実装担当の自己確認と、独立した第三者評価では、利害関係や保証の性質が違います。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>内部評価にも価値はある。必要な独立性は、意思決定の重要度、規制・契約要件、評価の目的に応じて定めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>クラウドの設定も含めたいです。提供者が担う統制と、局が担う設定・利用者管理を分けて確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>評価計画には、基準、手法、証拠、責任者、制約、合格条件、発見事項の扱いを含めると、結果を判断に結び付けやすい。</p></div></div>
+</div>
+<h2>評価は目的・範囲・基準を先に決める</h2>
+<p>セキュリティ評価（Security Assessment）は、方針、手順、技術的・管理的統制が、定めた要求に対してどの程度適切に設計され、実装され、運用されているかを判断する活動である。評価、試験、監査は重なる部分があるが、用語の使い方は組織や規格によって異なる。活動名より、目的と判断基準を明示することが重要だ。</p>
+<p>評価計画では、対象となるシステム、境界、資産、データフロー、変更点、関係する依存先を特定する。次に適用する方針・規制・契約上の要求、評価基準、証拠の種類、サンプルの考え方、実施時期、担当者、制約、報告先を決める。試験の終了条件や重大な問題を見つけた場合の停止・連絡経路も、実施前に合意する。</p>
+<p>評価者の独立性は保証の信頼性に影響する。内部評価者は環境を理解し、頻繁な確認を行いやすい。外部専門家は異なる視点を加えられる。第三者の評価は契約や制度の要件に応じた独立性を提供する場合がある。ただし「第三者」という肩書だけで利益相反が消えるわけではなく、能力、範囲、方法、依存関係を確認する。</p>
+<p>評価手法には、文書・記録の確認、担当者への質問、設定や運用の観察、承認された範囲での試験などがある。証拠は主張を支える十分性、信頼性、関連性を考えて選ぶ。全件確認できない場合のサンプルは、母集団、期間、抽出方法、限界を示す。合格結果は、試験した条件と時点に関する証拠であり、未知の脅威が存在しないという保証ではない。</p>
+<p>クラウドや委託サービスでは、責任分界が重要になる。サービス提供者の監査報告書は有用な資料だが、局の利用設定、ID、データ分類、接続方式が評価対象に含まれるとは限らない。報告書の対象サービス、期間、例外、利用者側統制を照合し、適用範囲の空白を埋める。オンプレミスでも、運用委託先や施設管理者との境界を確認する。</p>
+<p>評価結果は、確認した事実、基準との差、影響、証拠、制約、評価者の見解を分けて記述する。重大な発見がない場合も、何を確認しなかったかを明らかにする。是正後は再試験で修正の実装と有効性を確かめる。残余リスクを受け入れる判断は、委任された権限を持つリスク所有者が行い、評価者やAIが代わりに承認するものではない。</p>
+<div class="table-scroll"><table><caption>評価計画に含める判断要素</caption><thead><tr><th scope="col">要素</th><th scope="col">計画で決めること</th><th scope="col">記録する理由</th></tr></thead><tbody>
+<tr><th scope="row">目的</th><td>稼働承認、継続監視、規制確認など</td><td>評価結果の使途を明確にする</td></tr>
+<tr><th scope="row">範囲</th><td>構成、データ、依存先、除外対象</td><td>保証が及ぶ境界を示す</td></tr>
+<tr><th scope="row">基準</th><td>要件、統制、合格条件</td><td>結果の一貫した判定</td></tr>
+<tr><th scope="row">証拠と手法</th><td>記録、質問、観察、試験、サンプル</td><td>再現可能性と限界の把握</td></tr>
+<tr><th scope="row">独立性</th><td>実施者、利害関係、レビュー経路</td><td>結論への信頼性</td></tr>
+<tr><th scope="row">制約と連絡</th><td>業務時間、停止条件、緊急連絡先</td><td>安全な実施と迅速な判断</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>まきは変更要求、設計図、承認済み要件、運用責任表を評価対象の候補にした。試験前に、S01が扱う情報の機密性、変更された連携境界、利用者認証と監査記録をリスクに基づいて選ぶ。今回の例は稼働前の計画であり、評価が実施済み、または合格済みという意味ではない。</p>
+<p>評価者は、設定レビュー、代表的な承認記録の確認、担当者への質問、合意されたテスト環境での動作確認を組み合わせる。テスト環境と本番の差は証拠の限界として記録し、同一性が確認できなければ本番への結論を限定する。機密データを扱う際は最小限のサンプルを使い、権限と保管期間を定める。</p>
+<p>結果報告には「確認事項」「結果」「根拠」「未評価の範囲」「是正が必要な事項」「再評価の条件」を載せる。稼働前の重大条件が未達なら、責任者は延期、限定導入、補完統制などを比較する。どの案を選ぶかは事業影響とリスク許容度を踏まえた承認事項であり、評価結果の文章だけから自動的に決まらない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>評価結果の信頼性と判断可能性を高めるため、評価を始める前に最も重要なことはどれか。</p><ol type="A"><li>目的、範囲、基準、証拠、責任者を合意する</li><li>結果に合わせて後から基準を選ぶ</li><li>システム全体を必ず停止する</li><li>評価者にリスク受容を委任する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>判断条件を事前に決めれば、範囲と結果の意味を説明できる。</li><li><strong>誤り：</strong>基準の後付けは一貫性を損なう。</li><li><strong>誤り：</strong>停止が必要かはリスクや試験方法に応じて決める。</li><li><strong>誤り：</strong>評価者は証拠を評価するが、リスク受容権限を自動的に持たない。</li></ol></details>
+<h3>第2問</h3><p>クラウド事業者の評価報告書を利用する際、局が最初に照合すべき内容はどれか。</p><ol type="A"><li>報告書が公開されているかだけ</li><li>事業者の宣伝文句</li><li>対象サービス、対象期間、除外事項、利用者側統制</li><li>他社が同じ報告書を受け取ったか</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>公開有無だけでは保証範囲は分からない。</li><li><strong>誤り：</strong>宣伝表現は評価証拠の代わりにならない。</li><li><strong>正しい：</strong>自組織に適用できる範囲と残る責任を確認できる。</li><li><strong>誤り：</strong>他社の受領状況は自組織の責任分界を示さない。</li></ol></details>
+<h3>第3問</h3><p>稼働前評価で一部の重要統制が未評価と判明した。最も適切な報告はどれか。</p><ol type="A"><li>未評価範囲と理由を明示し、追加評価または権限者の判断条件を示す</li><li>未評価でも全体合格と書く</li><li>未評価項目を報告書から削除する</li><li>評価者自身が残余リスクを承認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>限界を透明にし、次の判断や確認に結び付ける。</li><li><strong>誤り：</strong>証拠のない合格を表明することになる。</li><li><strong>誤り：</strong>意思決定に重要な範囲を隠す。</li><li><strong>誤り：</strong>受容は委任されたリスク所有者の責任である。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>評価は安心を宣言する儀式ではなく、判断のために必要な証拠を集め、限界を示す仕事である。範囲と合格条件を先に決め、結果をリスク所有者に渡す。</p>
+<p>次回は評価手法ごとに何が分かり、どこまで許可されるのかを、診断とテストの違いから整理する。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>「合格」の一言ではなく、対象と証拠と未確認事項を説明できる計画にします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>範囲と限界を透明にすれば、責任者はよりよい稼働判断をできるね。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 6）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

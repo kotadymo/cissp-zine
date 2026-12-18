@@ -1,0 +1,64 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 023
+Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全性、どちらを守る？【023】
+ファイル名: 023-cissp-security-models.html
+パーマリンク: 023-cissp-security-models
+検索向け説明文: Bell-LaPadula、Biba、Clark-Wilsonなどのセキュリティモデルを、機密性と完全性の違いから学びます。
+ラベル: CISSP, 情報セキュリティ, セキュリティモデル, Bell-LaPadula, Biba, Clark-Wilson
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.2; 2027 Exam Outline 3.2 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>同じ情報でも、公開を防ぐ仕組みと記録の改ざんを防ぐ仕組みは同じでしょうか。</strong> オービット支援局の公開資料と承認処理を題材に、Bell-LaPadula、Biba、Clark-Wilsonなどのモデルが何を守るかを比べます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>同じシステムに違う保護要求</h2>
+<p>支援局の新システムには、現地から届く非公開の状況報告と、広く共有するために確認済みの案内文書の両方が保存される。前者は許可されていない人に読まれないことが重要だ。後者は公開前の担当者が勝手に内容を変えず、決められた承認の後に公開されることが重要になる。</p>
+<p>まきは前回、最小権限や多層防御といった設計原則を学んだ。今回の設計会議では、情報を「秘密にする」要求と「正しい状態に保つ」要求を同じ語で扱わないことが課題になった。機密性を高める制御が、完全性や業務の承認手順まで自動的に保証するわけではない。</p>
+<p>設計資料には、閲覧者のクリアランス、文書の分類、更新者と承認者、公開操作の記録が別々の欄に記されている。まきは、それぞれの欄をどのモデルが説明しやすいのか確認し、抽象モデルを実際の役割や手続に結び付けることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>非公開報告を上位の許可レベルの人だけに見せるなら、機密性を中心に考えればよさそうです。でも、文書を公開する承認手続は別ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。Bell-LaPadulaは機密性を扱う代表的なモデルで、「上を読まない」「下へ書かない」という規則で説明される。実際の組織ルールへ適用するときは分類と許可の定義が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>内容の完全性を重視するなら、Bibaの考え方が近いのですね。機密性モデルの規則をそのまま逆に読めばよいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>モデルごとの定義を確認しよう。Bibaの代表的な単純性規則は「下を読まない」、*規則は「上へ書かない」と表される。どのレベルを高いと呼ぶかも含め、規則の向きを混同しないことが大切。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>承認済みの公開手続には、状態遷移や役割分担を設けるモデルもありますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>Clark-Wilsonは、適切な手続による変更、認証されたトランザクション、職務分離や監査可能な記録を重視する。モデルは設計を考える助けで、組織の承認者を置き換えるものではない。</p></div></div>
+</div>
+<h2>形式モデルとアクセス制御モデル</h2>
+<p>セキュリティモデルは、保護の目的と許可・禁止の関係を抽象化する。ルールを共有し、設計の欠落を見つけ、実装が意図した性質を満たすか議論する助けになる。ただし、モデル名を記載しただけでシステムが安全になったり、すべての攻撃が防げたりするわけではない。対象となる情報、主体、状態、遷移、信頼前提を明確にし、ポリシーや実装へ落とし込む必要がある。</p>
+<p><strong>Bell-LaPadula（BLP）</strong>は、機密性に焦点を置く代表的な形式モデルである。典型的な表現では、単純セキュリティ特性が「no read up（上位レベルを読まない）」、*特性が「no write down（下位レベルへ書かない）」と説明される。下位権限の主体が上位の秘密情報を読むことを制限し、上位レベルの情報が下位レベルへ流出する経路も抑える考え方だ。これは主に機密性を扱うモデルで、データの正しさや業務承認を直接保証するものではない。</p>
+<p><strong>Biba整合性モデル</strong>は、完全性の維持を中心にしたモデルである。一般的な単純性規則は「no read down（下位の完全性レベルを読まない）」、*規則は「no write up（上位の完全性レベルへ書かない）」と表現される。低信頼の情報が高い完全性を持つデータへ影響することや、低い完全性レベルの主体が高い対象を書き換えることを抑える意図がある。機密性の「上・下」の説明と向きを混ぜないように、どの性質のレベルかを先に確認する。</p>
+<p>モデルによっては、単純性規則と*規則だけでは説明しきれない権限分離、情報フロー、例外処理などの考慮点がある。教科書的な短句は記憶に役立つが、実際の設計では規則の前提、例外、信頼レベルの定義を確認する。モデルの選択は情報の機密性・完全性・可用性や事業のワークフローに基づいて行う。</p>
+<p><strong>Clark-Wilsonモデル</strong>は、商取引などにおけるデータ完全性を、正当な手続と職務分離で支える考え方を示す。データ項目を認可された変換手続（transformation procedure）で変更し、適切な完全性検証手続（integrity verification procedure）で確認する。担当者の権限、許可された操作、監査記録を結び付けることで、変更が適正な業務プロセスを通じて行われたことを説明しやすくする。単に全員の書込権限を削るだけとは異なる。</p>
+<p><strong>Brewer-Nash（Chinese Wall）モデル</strong>は、利害相反を避けるアクセス制御の考え方として知られる。ある顧客の機密情報にアクセスした主体に対し、競合する顧客の情報へのアクセスを制限するよう、過去の選択やアクセス履歴に応じた制御を考える。どの情報群が競合するのか、アクセス判断をどう記録するのかが必要だ。モデル名だけで全ての利害相反が解決するわけではない。</p>
+<p>形式的な保護モデルと、運用のアクセス制御モデルも区別したい。MAC（Mandatory Access Control）は中央で定める分類やラベルを用いて制御する方式、DAC（Discretionary Access Control）は所有者などがアクセス許可を委譲できる方式である。RBAC（Role-Based Access Control）は役割に権限を割り当て、利用者へ役割を付与する。ABAC（Attribute-Based Access Control）は主体、対象、操作、環境などの属性をポリシーで評価する。これらは導入方式であり、Bell-LaPadulaなどの形式モデルと同一の分類ではない。</p>
+<p>モデルを選ぶときは、保護したい性質、情報の分類、更新の手続、主体の役割、職務分離、監査要件を先に整理する。複数モデルの考え方を併用することはあり得るが、ポリシーの矛盾や運用の複雑さが増えないかを確かめる。モデルが抽象的に正しくても、権限表や例外処理が誤っていれば実際の保護は崩れる。</p>
+<h2>モデルを業務の手続に対応させる</h2>
+<div class="table-scroll"><table><caption>代表的なモデルが重視する保護目標</caption><thead><tr><th scope="col">モデル</th><th scope="col">主な焦点</th><th scope="col">典型的な考え方</th><th scope="col">設計時の確認</th></tr></thead><tbody>
+<tr><th scope="row">Bell-LaPadula</th><td>機密性</td><td>no read up / no write down</td><td>分類レベルと情報フロー</td></tr>
+<tr><th scope="row">Biba</th><td>完全性</td><td>no read down / no write up（代表的な規則）</td><td>完全性レベルと信頼度</td></tr>
+<tr><th scope="row">Clark-Wilson</th><td>業務データの完全性</td><td>許可手続、職務分離、監査可能な変更</td><td>承認者・実行者・検証者の分担</td></tr>
+<tr><th scope="row">Brewer-Nash</th><td>利害相反の制御</td><td>アクセス履歴や競合情報群に応じ制限</td><td>競合関係の定義と記録</td></tr>
+</tbody></table></div>
+<p>支局の公開案内は、内容の正確さを確認する役割、変更を行う役割、公開を承認する役割を分ける。非公開報告は、分類に基づいて閲覧範囲を制御する。まきは、二つのデータ種別に一つのモデルだけを当てはめるのではなく、保護目標と手続ごとの要件を表にする。アクセス制御の実装後には、許可・拒否のテスト、異常時のログ確認、定期的な権限レビューを行う必要がある。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>Bell-LaPadulaモデルの代表的な機密性規則の組み合わせはどれか。</p>
+<ol type="A"><li>no read up、no write down</li><li>no read down、no write up</li><li>すべての利用者に同じ権限を与える</li><li>上位情報を自由に下位へ複製する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>Bell-LaPadulaの代表的な機密性規則として説明される。</li><li><strong>誤り：</strong>これはBibaモデルの代表的な完全性規則として教えられる。</li><li><strong>誤り：</strong>モデルは全員へ同じ権限を与えることを意味しない。</li><li><strong>誤り：</strong>no write downは上位情報の下位への流出を抑える。</li></ol></details>
+<h3>第2問</h3><p>承認された業務手続を通じてのみ重要な取引データを変更でき、実行者と確認者を分けたい。最も適した考え方はどれか。</p>
+<ol type="A"><li>Bell-LaPadulaのみを適用する</li><li>Clark-Wilsonの認可された手続と職務分離を設計する</li><li>すべてを公開データとして扱う</li><li>アクセス制御をなくし監査だけで補う</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>主に機密性を扱うモデルであり、業務手続と分離の要求には直接合わない。</li><li><strong>正しい：</strong>許可された変換と職務分離、監査可能性を重視する。</li><li><strong>誤り：</strong>機密性や正当性の要求を無視している。</li><li><strong>誤り：</strong>事後監査だけでは不正な変更を予防できない。</li></ol></details>
+<h3>第3問</h3><p>非公開報告の閲覧制限と公開文書の承認済み変更を同じ「アクセス制御」として扱う場合、最も適切な設計方針はどれか。</p>
+<ol type="A"><li>モデル名を設計書に書けば実装テストは不要とする</li><li>機密性を保護すれば完全性も必ず保証されると考える</li><li>すべての変更権限を一人へ集約する</li><li>機密性と完全性の要求を区別し、対象ごとのモデル・手続・権限を定義する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>モデルを実装した制御とその有効性を検証する必要がある。</li><li><strong>誤り：</strong>機密性と完全性は別の性質であり、一方だけでは他方を保証しない。</li><li><strong>誤り：</strong>単独変更は職務分離や不正防止の要求に反する場合がある。</li><li><strong>正しい：</strong>異なる保護目標を分け、具体的なポリシーと検証に落とし込む。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Bell-LaPadulaは機密性、BibaやClark-Wilsonは完全性に関係する考え方。業務の承認手続はモデルをそのまま貼るのでなく、権限と記録に落とすんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>うん。次は端末の信頼基盤を確かめる。調達仕様にある機能名だけで、安全が実現したと言えるかを検討しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能が存在することと、要求どおり働くことを確かめるのは別ですね。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final">NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。モデルの定義や例外は利用する教材・設計の前提に照らして確認してください。</p>
+</article>

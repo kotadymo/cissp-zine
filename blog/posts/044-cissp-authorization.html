@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 044
+Bloggerタイトル: 【CISSP】RBAC・ABACと認可ポリシー｜役職だけで権限を決めていい？【044】
+ファイル名: 044-cissp-authorization.html
+パーマリンク: 044-cissp-authorization
+検索向け説明文: RBACとABACを含むアクセス制御モデル、ポリシー決定点（PDP）と強制点（PEP）の役割を、任務・地域・期限の例で比較します。 CISSPのExam Outline 5.4に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, RBAC, ABAC, 認可
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+対応ドメイン: Domain 5 / 5.4（2024年版・2027年版）
+対応学習項目: Domain 5 / 5.4
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 複数の支援案件が並行し、同じ「調整担当」という役職の職員でも、担当地域、任務期間、機密区分
+アイキャッチ予定: cissp/images/cissp-044.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>役職だけで権限を決めていい？</strong> RBAC、ABAC、MAC、DACなどを任務・地域・期限の条件で比較します。属性の正本、ポリシー決定点、強制点を含め、判定を誰が実装するかを考えます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>複数の支援案件が並行し、同じ「調整担当」という役職の職員でも、担当地域、任務期間、機密区分、雇用組織が異なることが分かった。既存システムは役職だけでロールを割り当てており、別地域の連絡先まで閲覧できる構成になっている。まきは、ロールを廃止するのではなく、業務に必要な属性や情報所有者の方針と組み合わせる方法を比較する。</p>
+<p>既存ロールの範囲が広く見えても、どの属性値が正本か、いつ更新されるかは分からなかった。まきは属性の発行元、責任者、最終更新、欠落時の処理を一覧にするよう設計担当へ求めた。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>役職だけで全員に同じ権限を与えると、担当外地域の記録も見えてしまいます。ロールの内容と任務期間を組み合わせられるか調べます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>RBACは役割に対応する権限、ABACは主体・資源・操作・環境の属性と方針に基づく判断だ。属性の正確性と更新責任も統制しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>方針を評価して決定する機能がPDP、決定を実際の経路で強制する要素がPEPと理解しました。ログや属性の正本とは区別します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その区別で合っている。許可が強制点まで届くか、属性の欠落時にどう動くか、任務終了時に条件が失効するかを確認しよう。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>アクセス制御モデル</h3>
+<p>RBAC（role-based access control）は職務ロールを権限集合に対応付け、利用者にロールを割り当てて管理する。標準業務の権限を整理しやすい一方、ロールが増えすぎる、複数業務を兼務すると過剰権限になる、任務期間や地域の条件を表しづらい等の課題がある。ロールの所有者、割当承認、職務分離、定期的な見直しが重要である。
+
+ABAC（attribute-based access control）は主体、対象、操作、環境の属性と方針を評価してアクセスを決める。たとえば、利用者の所属・任務、データの地域・機密区分、アクセス時間、端末状態を組み合わせられる。柔軟さの一方で属性の正確性、更新、ルールの複雑さ、判定ログの説明可能性が課題となる。RBACとABACを組み合わせ、ロールを入口に、条件属性で最終範囲を制限する方法もある。</p>
+<h3>MACとDAC、規則ベース</h3>
+<p>MAC（mandatory access control）は、中央方針やセキュリティラベルに基づき、主体や所有者が独断でアクセス権を変更できないようにするモデルとして説明される。高い機密性や明確な分類階層が必要な環境で有用だが、分類付与と例外手続を厳格に管理する必要がある。DAC（discretionary access control）は所有者がアクセスを裁量的に委譲できる。柔軟だが、共有の連鎖や意図しない公開を把握しにくくなることがある。
+
+規則ベース制御は時刻、ネットワーク条件、対象操作など明示的な規則を適用する。リスクベース制御は認証強度や端末状態、異常兆候等のリスク情報を判断に使う。これらは独立した完全分類とは限らず、製品によって用語が異なる。適用する方針を明確にし、拒否理由や例外を監査可能にする。</p>
+<h3>PDP・PEPと方針判断</h3>
+<p>Policy Decision Point（PDP）は入力された属性や方針に基づき許可・拒否などの決定を行う論理上の構成要素、Policy Enforcement Point（PEP）はその決定をアクセス経路で強制する要素としてNISTのゼロトラスト資料等で整理される。実装では複数のサービスや製品に機能が分散している場合がある。認可設計では方針を決める人、属性を提供するシステム、判定ロジック、実施点、ログの所在を確認する。
+
+PDPが「許可」と返しても、その決定が古い属性や誤った対象に基づいているなら安全とはいえない。PEPが障害時に既定で許可するか拒否するか（fail-open/fail-closed）も、リスクと可用性を踏まえて決める。人命に関わる機能では安易に一律拒否できない場合があり、緊急モードの範囲や承認を設計する。</p>
+<h3>方針の検証と説明可能性</h3>
+<p>アクセス方針は、正常系だけでなく境界条件、属性欠落、競合、端末状態変化、任務期間終了、サポート要員の操作などをテストする。ルール変更前に影響分析やステージング検証を行い、変更後は許可・拒否の結果と業務への影響を確認する。ポリシー・アズ・コードを使う場合も、レビュー、承認、版管理、ロールバックを要する。
+
+アクセスログには判定に使った主要属性やルール識別子を記録し、個人情報を過剰収集しない範囲で理由を追えるようにする。ルールが複雑すぎると、利用者に説明できず、監査やインシデント調査が困難になる。目的に必要な最小限の条件で表現し、方針の所有者、期限、根拠、例外を管理する。</p>
+<h3>属性の品質をポリシーの一部として扱う</h3><p>ABACの判断は、主体の所属・任務、対象データの分類、要求操作、時刻・端末状態などの属性に依存する。属性ごとに正本、発行者、更新頻度、失効・訂正手順を定め、古い役割や別地域の任務情報を現行値として使わないようにする。方針決定点（PDP）が条件を評価しても、方針強制点（PEP）が全ての該当経路で適用しなければ迂回が残る。属性が欠けた時の拒否・例外動作、キャッシュの期限、判断ログを試験する。<a href="https://csrc.nist.gov/pubs/sp/800/162/final">NIST SP 800-162</a>のABAC指針は、属性やポリシーの定義と管理を検討する根拠となる。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">モデル</th><td>RBAC・ABAC・MAC・DAC等の方針と適用条件を選ぶ。</td></tr><tr><th scope="row">属性</th><td>出所、所有者、更新頻度、欠損時の処理、プライバシーを定める。</td></tr><tr><th scope="row">実施</th><td>PDPの決定、PEPの強制、監査可能な結果の記録を検証する。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは、既存の「調整担当」ロールが含む権限を分解し、担当地域と任務期間、情報分類、職員区分を属性としてどう正確に維持するか整理した。資産所有者が閲覧対象と操作を承認し、ID管理担当が属性の正本を維持し、アプリケーションが方針を強制する案である。現在の権限が不適切に使われたという証拠はなく、設定の過剰範囲と利用履歴の確認を別の作業として記録した。</p>
+<p>判定表には属性の正本、更新頻度、責任者、欠落・古い値の扱い、判定記録を追加した。所有者の承認後、ポリシー決定点と強制点の双方で許可・拒否を試験する。過去に不正利用があったとは記録していない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>ABACの特徴を最もよく表すものはどれか。</p>
+<ol type="A"><li>役職名だけを権限の根拠にする</li><li>主体・対象・操作・環境の属性と方針に基づいてアクセスを判断する</li><li>データ所有者が無条件で共有する</li><li>アクセス制御を行わずログだけ残す</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>単一の役割だけに基づく考え方。</li><li><strong>正しい：</strong>複数属性と方針を評価する。</li><li><strong>誤り：</strong>DACの説明としても所有者の無条件共有とは異なる。</li><li><strong>誤り：</strong>記録だけでは認可を強制しない。</li></ol></details>
+<h3>第2問</h3>
+<p>あるアプリで、方針に基づき許可・拒否を決める機能と、その決定を通信経路上で強制する機能を区別した。概念上のPEPに当たるのはどれか。</p>
+<ol type="A"><li>利用者属性の正本を維持する人事システム</li><li>方針を評価して決定を返す判定機能</li><li>決定を実際のアクセス経路で強制する要素</li><li>事後に監査報告を作成する監査人</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>属性の供給元であり、強制点とは限らない。</li><li><strong>誤り：</strong>これはPDPの役割に相当する。</li><li><strong>正しい：</strong>PEPは決定をアクセスに適用する。</li><li><strong>誤り：</strong>監査は独立した評価・確認の役割。</li></ol></details>
+<h3>第3問</h3>
+<p>役職が同じ職員でも地域と任務期間が異なる。最も適切な設計検討はどれか。</p>
+<ol type="A"><li>全員に全地域の権限を与える</li><li>ロールの内容を確認し、地域・期間等の属性と所有者承認を組み合わせて評価する</li><li>属性を使わず任務終了後に手作業で思い出して変更する</li><li>過去に許可されたため恒久的な権限とする</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>業務上必要な範囲を超える。</li><li><strong>正しい：</strong>ロールと属性を使い、維持・承認の責任を定める。</li><li><strong>誤り：</strong>不確実な手作業に依存し期限管理がない。</li><li><strong>誤り：</strong>権限は現在の必要性と期限に基づき見直す。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RBAC、ABAC、MAC、DAC、ルール・リスクベース、PDP/PEPを、目的・境界・証拠の順に整理できました。権限を適切に決めても、異動・退職で人の役割が変われば権限を維持・失効する必要があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「退職した人のアクセスを止めよう！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/162/final">NIST SP 800-162: Guide to Attribute Based Access Control (ABAC) Definition and Considerations</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

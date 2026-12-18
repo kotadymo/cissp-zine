@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 035
+Bloggerタイトル: 【CISSP】ネットワーク機器・統制と保守｜通信機器も管理対象です！【035】
+ファイル名: 035-cissp-network-components.html
+パーマリンク: 035-cissp-network-components
+検索向け説明文: NAC、ファイアウォール、IDS/IPS、端末保護、冗長性とサポート期限を学びます。機器の機能だけでなく、運用責任、証跡、保守と復旧試験を評価します。 CISSPのExam Outline 4.2, 4.1に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワーク機器, IDS, IPS, NAC
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+対応ドメイン: Domain 4 / 4.2, 4.1（2024年版・2027年版）
+対応学習項目: Domain 4 / 4.2, 4.1
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 拠点の機器台帳を見直すと、保守期限が近いファイアウォール、設定責任者が記載されていない無線
+アイキャッチ予定: cissp/images/cissp-035.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>通信機器も管理対象です！</strong> 機器の機能、構成変更、保守期限、冗長性を一つの統制記録へ結びます。現在動いているかだけで判断せず、障害時の挙動を証拠で確かめます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>拠点の機器台帳を見直すと、保守期限が近いファイアウォール、設定責任者が記載されていない無線コントローラー、予備電源の試験記録が見当たらないスイッチが見つかった。運用チームは「通信は今できている」と説明するが、故障時や誤設定時の対応を誰が担うかが曖昧である。まきは機器の機能だけでなく、ライフサイクルと継続性も確認することにした。</p>
+<p>まきは台帳で装置の識別子、管理面、所有者、サポート終了日、予備部品を照合した。二つの電源入力が見えるだけでは、同じ配電盤やUPSに依存していないか分からない。故障を推定せず、切替試験と保守履歴を求めた。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>通信は動いていますが、試験記録がない予備電源を「可用性が確認済み」とは言えません。所有者と保守期限も台帳で照合します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>NACやファイアウォールは接続・通信を制御し、IDS/IPSは配置と構成に応じて検知や遮断を行う。製品の存在だけで統制の有効性は分からないね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保守期限が近い装置は、停止した事実と、将来のサポート切れのリスクを別に記録します。切替試験の承認と結果を追加で確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理だ。試験の条件、共通電源・管理基盤などの単一障害要因、例外の期限を含めて、期待する可用性が実環境で成り立つか評価しよう。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>ネットワーク統制は役割を組み合わせる</h3>
+<p>ファイアウォールは定義された通信方針に従い通信を許可または拒否する。ネットワーク型、ホスト型、アプリケーション層など実装により見える情報と制御の範囲が異なる。ルールの順序、既定動作、変更管理、ログ、ルール所有者を確認し、過剰に広い許可や期限のない例外を見直す。ファイアウォールがあるという事実だけで全通信が適切に制御されているとはいえない。
+
+IDSはイベントを検知し報告する仕組み、IPSは配置や動作に応じて通信を遮断するなどの予防的対応を行う仕組みである。誤検知、見逃し、暗号化による可視性制限、処理遅延、障害時の影響を考慮する。検知の結果は調査の手掛かりであり、アラートだけで侵害を確定しない。</p>
+<h3>NACと端末の健全性</h3>
+<p>ネットワークアクセス制御（NAC）は、利用者や端末の属性、認証、ポリシー等に応じてネットワーク参加を制御する仕組みである。認証方式、未知端末の扱い、隔離ネットワーク、業務継続時の例外、ポリシー更新を決める。NACで接続を許可された端末も、後から状態が変化する可能性がある。端末保護や継続監視と組み合わせる。
+
+端末の設定は資産所有者と運用責任者が決めた基準に沿って管理する。構成ベースライン、承認済みソフトウェア、パッチ状態、ローカル管理者、ログの保護を定期的に確認する。リムーバブル媒体は情報持ち出しやマルウェアのリスクだけでなく、救援活動の現場での可用性も考慮し、暗号化・記録・保管・廃棄・例外のルールを設ける。</p>
+<h3>保守・更新・冗長化</h3>
+<p>保守契約は障害対応だけではなく、脆弱性修正、更新の提供期間、交換部品、対応時間、サポート終了の通知などを含む。End of Support後の機器を使うなら、代替計画、緩和策、責任者、期限を記録し、例外を業務リスクとして評価する。ベンダーに接続を許す場合は、本人確認、最小権限、時間制限、記録、作業承認、終了後の権限失効を定める。
+
+冗長電源やリンクを置いても、共通原因による停止、誤設定の複製、単一の管理基盤、電源回路や冷却の共有があれば期待した耐障害性がないことがある。設計上の冗長性は実際の切替試験と保守記録で確認する。試験で業務を止める可能性があるときは、時間と範囲を責任者が承認する。</p>
+<h3>機能と責任を台帳に結び付ける</h3>
+<p>ネットワーク機器台帳には識別子、設置場所、用途、所有者、運用担当、機密区分、構成基準、接続先、保守期限、サポート終了日、予備品、バックアップ、ログ保管、更新状況、例外の承認と期限を関連付ける。機器が移設・交換されても履歴を追えるよう、変更管理記録と資産台帳を連携させる。
+
+セキュリティ統制には予防、検知、是正、復旧の異なる役割がある。ひとつの装置に複数の機能が搭載されていても、それぞれの機能が業務目的に適合し、更新され、監視され、失敗時の代替策があるかを評価する。運用者による自己申告だけでなく、変更記録、試験結果、保守履歴などの証跡を確認する。</p>
+<h3>故障時の挙動まで受入れ条件にする</h3><p>ファイアウォールやIPSのルールだけでなく、機器が停止した時に通信を遮断するか継続させるかを業務所有者と決める。インラインIPSの遮断は誤検知で救援通信を止める可能性があり、監視専用IDSは検知しても自動遮断しない。NACの端末姿勢判定も、接続開始時の情報に基づくため、接続後の状態監視を代替しない。冗長電源は二つの入力が同じUPSや配電盤に集約されれば共通障害を避けられないため、電源経路図と切替試験で確かめる。<a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final">NIST SP 800-128</a>はセキュリティに配慮した構成管理の指針、<a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">SP 800-82 Rev. 3</a>はOT環境を主対象とする指針として、適用範囲を区別して読む。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">予防・制御</th><td>NAC・ファイアウォール等の適用範囲、ルール所有者、例外期限。</td></tr><tr><th scope="row">検知・証跡</th><td>IDS/IPSの運用、ログの時刻・保管、確認責任者。</td></tr><tr><th scope="row">継続性</th><td>保守期限、予備品、冗長構成、切替試験と復旧記録。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは、各装置に機能の説明だけでなく、責任者、保守終了日、設定バックアップ、ログ保管、予備品、更新・復旧試験をひも付けた。管理者はすぐに機器が故障したとは報告していないため、アラートのない状態を故障確定と扱わず、期限が近い保守と未確認の試験記録を別の課題として登録する。</p>
+<p>切替試験の履歴はまだ提出されていないため、冗長性は未検証と記録した。保守期限が近いファイアウォールについても、更新可能期間と移行期限を責任者に照会する。設定バックアップの復元確認は、承認された保守枠で計画する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>IDSとIPSの一般的な役割の違いとして正しいものはどれか。</p>
+<ol type="A"><li>IDSは通常検知・報告を中心とし、IPSは構成に応じ遮断等の予防的動作を行える</li><li>IDSは必ず通信を暗号化し、IPSはログを保存しない</li><li>両者はすべての誤検知を防止する</li><li>IDS/IPSのアラートは侵害確定の証拠である</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>代表的な役割の違いを示す。</li><li><strong>誤り：</strong>どちらもそのような一般的機能の定義ではない。</li><li><strong>誤り：</strong>誤検知や見逃しは残る。</li><li><strong>誤り：</strong>アラートは調査対象であり単独で確定を意味しない。</li></ol></details>
+<h3>第2問</h3>
+<p>サポート終了が近いネットワーク機器を台帳で管理する際、最も有用な情報の組合せはどれか。</p>
+<ol type="A"><li>担当者の記憶だけ</li><li>筐体の色と購入時の箱</li><li>所有者、保守期限、代替計画、緩和策、承認済み例外の期限</li><li>故障時の対応をベンダーにすべて委ねる記述</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>再現・監査可能な証跡が必要。</li><li><strong>誤り：</strong>運用・リスク評価の中心情報でない。</li><li><strong>正しい：</strong>リスクと責任、移行計画を継続管理できる。</li><li><strong>誤り：</strong>組織の責任や契約上の範囲が不明確。</li></ol></details>
+<h3>第3問</h3>
+<p>冗長電源を設置した機器の可用性を説明する最も強い根拠はどれか。</p>
+<ol type="A"><li>設計図に二系統と記されていることだけ</li><li>切替条件を承認した上で実施した試験結果と障害時の記録</li><li>同じ担当者が「問題ない」と述べたこと</li><li>ベンダーの製品名だけ</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>図面は実運用で切り替わる証拠にならない。</li><li><strong>正しい：</strong>試験と記録で期待動作と制約を確認できる。</li><li><strong>誤り：</strong>独立した検証可能な証拠を補う必要がある。</li><li><strong>誤り：</strong>製品名は構成・運用・共通原因を示さない。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>NAC、ファイアウォール、IDS/IPS、端末、媒体、冗長電源、保守を、目的・境界・証拠の順に整理できました。機器の導入だけではなく、更新と保守を含む責任がなければ統制は続きません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「無線でつなぐときに何を守る？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST SP 800-82 Rev. 3: Guide to Operational Technology Security</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final">NIST SP 800-128: Guide for Security-Focused Configuration Management of Information Systems</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

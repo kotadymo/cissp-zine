@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 043
+Bloggerタイトル: 【CISSP】フェデレーション・SAML・OIDCと信頼関係｜別組織のIDを信用していいの？【043】
+ファイル名: 043-cissp-federation.html
+パーマリンク: 043-cissp-federation
+検索向け説明文: 組織間のID連携で信頼する相手、認証応答、属性、アプリ側認可を確認します。OAuthの認可委任とOIDCの認証情報を区別します。 CISSPのExam Outline 5.3, 5.2に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, IAM, フェデレーション, OIDC, OAuth
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+対応ドメイン: Domain 5 / 5.3, 5.2（2024年版・2027年版）
+対応学習項目: Domain 5 / 5.3, 5.2
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 新しい人道支援パートナーの職員が、既存の組織アカウントで支援局のポータルへ入れるよう、ID
+アイキャッチ予定: cissp/images/cissp-043.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>別組織のIDを信用していいの？</strong> フェデレーションでは、相手組織のIDを信頼する条件とアプリ内の権限付与を分けます。SAML、OIDC、OAuthの役割と信頼応答の検証を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>新しい人道支援パートナーの職員が、既存の組織アカウントで支援局のポータルへ入れるよう、ID連携を求めている。提案には「フェデレーションとOAuthを使う」とあるが、どの組織が本人確認を行い、どの属性が共有され、誰がポータル上の権限を決めるかは書かれていない。まきは相手組織を信頼することと、個々のアクセス要求を許可することを分けて審査する。</p>
+<p>相手方のIDプロバイダーを信頼するだけでは、対象利用者やポータル上の権限は決まらない。まきは識別子の対応、発行者・対象・有効期限・署名の検証、属性の最小化、連携終了時の無効化を確認項目にした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>相手組織が認証したことと、こちらの全資料を閲覧してよいことは別の判断です。どの属性を受け取り、どのサービスへ渡すか確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>OAuth 2.0は認可委任の枠組みで、OIDCはその上に利用者認証の層を加える。SAMLなどでも発行者・宛先・期限・署名・必要属性を検証する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>連携後もリソース所有者がアプリ内のロールを決め、契約終了や属性変更が反映される手順を作ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。相手IdPの保証、受信側の応答検証、アプリ認可、監査、信頼解除の各条件を契約と構成記録に対応させよう。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>フェデレーションの役割</h3>
+<p>IDフェデレーションは、複数の組織やサービスの間で認証情報や属性をやり取りし、利用者が連携先のアカウントで認証できるようにする仕組みである。通常、Identity Provider（IdP）が利用者を認証し、Service ProviderやRelying Party（SP/RP）が受け取った応答を検証する。連携しても、SP側の資産所有者がどの操作を許すか判断する認可は残る。
+
+信頼関係は「相手組織は信頼できる」という抽象的な一文で終わらせず、どのIdPを信頼するか、どの属性を使うか、どの利用者を対象とするか、応答の署名・発行者・対象者・有効期間をどう検証するかに落とす。契約、通知、インシデント連絡、属性の正確性、利用終了時の失効を含める。</p>
+<h3>SAMLとOpenID Connect</h3>
+<p>SAML 2.0はXMLベースのアサーションやプロトコルを用いる標準で、企業のWebシングルサインオン等で広く使われる。アサーションには認証や属性の情報が含まれる場合がある。受信側は署名、発行者、宛先、Audience、時刻条件、リプレイ対策等を適切に検証し、余分な属性を不要に収集しない。
+
+OpenID Connect（OIDC）はOAuth 2.0の上に認証層を加え、ID Token等を用いて利用者認証の情報をやり取りする。OAuth 2.0自体はクライアントが保護されたリソースへのアクセス権を委任する認可フレームワークであり、単独で利用者認証の意味を定義するものではない。OAuthのアクセストークンを「利用者本人確認が済んだ証拠」と誤解しない。</p>
+<h3>応答・トークンの検証</h3>
+<p>連携先から受け取ったアサーションやトークンには、正しい発行者の署名があるか、対象サービス向けのものか、期限内か、想定する認証強度か、必要最小限の属性かを確認する。ブラウザ経由のデータは改ざんや誤配送の可能性を考慮し、標準ライブラリと最新のプロトコル仕様に従って実装する。テストでは期限切れ、誤った宛先、鍵更新、失効、複数テナントの条件を含める。
+
+信頼の前提が崩れた場合の切り離し、緊急時の手動手順、秘密鍵や署名証明書の更新、ログ保全を決める。IdPの利用者を無効化しても、SP側に作られたローカルアカウントやセッションが残る場合がある。プロビジョニングとアプリ側権限の変更・失効も連携ライフサイクルに含める。</p>
+<h3>属性・権限・プライバシー</h3>
+<p>必要な属性は、役割、組織、任務、利用地域、資格状態など目的に応じて限定する。属性を受け取ったら、誰がその値を正確に保つのか、更新頻度、欠損や矛盾時の扱いを定める。属性値から権限を導く場合、属性の出所・信頼性・鮮度を評価し、過剰なアクセスが付与されないルールにする。
+
+パートナー職員の認証を相手IdPへ委ねても、支援局はポータルへの認可、ログ記録、データ保護、ユーザーサポートの責任を保持する。属性共有や個人データ移転には契約・法域・プライバシー上の確認が必要となる。参加組織が増減する場合に信頼登録、証明書、属性マッピングを安全に変更できる管理プロセスを用意する。</p>
+<h3>本番信頼を登録する前に検証する</h3><p>OAuth 2.0は委任された認可の枠組みで、ログイン用途のIDトークンや利用者属性を扱うにはOpenID Connect等の識別仕様を使う。SAMLも別のフェデレーション方式である。受信側は承認済みの発行者・署名鍵を確認し、署名、発行者、受信者／対象、期限、リプレイ条件を検証する。OIDCでは状態・nonceと厳密なリダイレクトURI、認可コードフローのPKCEなどを構成に応じて確認する。鍵ローテーション、アカウント停止、属性最小化、アプリロール割当ても受入れ項目にする。<a href="https://www.rfc-editor.org/rfc/rfc9700">RFC 9700</a>はOAuth 2.0の現行セキュリティ推奨を示す。信頼連携は本人の認証を支援しても、資産所有者の認可判断を置き換えない。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">信頼</th><td>どのIdP・利用者群を、どの条件で信頼するか。</td></tr><tr><th scope="row">プロトコル</th><td>認証情報か、認可委任か、何の応答・トークンを交換するか。</td></tr><tr><th scope="row">権限</th><td>属性の出所・鮮度とSP側の認可、失効・停止連携。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは、パートナーIdPの本人確認方式、共有する属性、応答の署名と対象サービス、アカウント停止連携、接続終了時の処理を質問票に整理した。OAuthという単語だけでは認証連携の設計が分からないと説明し、ポータル側の権限所有者が利用者ごとに認可する仕組みを別に設ける案を提示した。契約と技術審査が終わるまで接続は未承認と記録した。</p>
+<p>本番信頼を登録する前に、テスト環境で正しい応答に加え、誤った発行者・対象・期限、再利用、鍵更新時の挙動を確認する計画を作った。現時点では委託先との認証連携は未承認であり、受入れ結果を見てから業務所有者が判断する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>OAuth 2.0について正しい説明はどれか。</p>
+<ol type="A"><li>OAuth単独が利用者認証プロトコルである</li><li>OAuth導入後はリソース側の認可が不要になる</li><li>OAuthアクセストークンは必ず人の身元を証明する</li><li>OAuthは認可委任の枠組みであり、認証情報を表すOIDCとは区別する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>OAuthは認可フレームワーク。</li><li><strong>誤り：</strong>リソースに対する権限管理は必要。</li><li><strong>誤り：</strong>トークンの意味は仕様と発行者の契約による。</li><li><strong>正しい：</strong>OIDCがOAuth 2.0上に認証層を加える。</li></ol></details>
+<h3>第2問</h3>
+<p>別組織のIdPから届く認証応答を受け入れる前に、SPが検証すべき内容として最も適切なのはどれか。</p>
+<ol type="A"><li>署名・発行者・対象サービス・期限・必要属性等</li><li>画面のロゴだけ</li><li>パートナー職員であるという申告だけ</li><li>応答のXMLやJSONが読めることだけ</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>応答の真正性、宛先、時刻、内容を検証する。</li><li><strong>誤り：</strong>ロゴは認証証拠でない。</li><li><strong>誤り：</strong>申告だけでは相手IdPからの応答を検証できない。</li><li><strong>誤り：</strong>構文解析の成功は署名や対象確認を保証しない。</li></ol></details>
+<h3>第3問</h3>
+<p>委託先とのフェデレーション申請を評価する最善の進め方はどれか。</p>
+<ol type="A"><li>信頼の対象、属性、認証保証、SP側の権限、失効・契約条件を審査する</li><li>相手企業の規模だけを見て全社員に管理者権限を付与する</li><li>OAuthと記載されているため本人確認・認可の設計を省く</li><li>契約担当者の承認だけで技術的な応答検証を省く</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>技術・契約・権限の境界を一体で確認する。</li><li><strong>誤り：</strong>企業規模は個々の業務権限の根拠にならず、過剰権限となる。</li><li><strong>誤り：</strong>仕様と役割を確認する必要がある。</li><li><strong>誤り：</strong>技術検証と業務・契約承認は相互補完である。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>フェデレーション、SAML、OIDC、OAuthの認可との違い、信頼関係を、目的・境界・証拠の順に整理できました。外部組織の認証を確かめた後、連絡システム内の具体的な権限をどう決めるかが問題になります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「役職だけで権限を決めていい？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc6749">IETF RFC 6749: The OAuth 2.0 Authorization Framework</a></li><li><a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core 1.0</a></li><li><a href="https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.pdf">OASIS Security Services (SAML) V2.0 Technical Overview</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9700">IETF RFC 9700: Best Current Practice for OAuth 2.0 Security</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

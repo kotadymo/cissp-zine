@@ -1,0 +1,73 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 039
+Bloggerタイトル: 【CISSP】ネットワーク性能・監視・容量計画｜安全でも遅すぎたら任務は失敗？【039】
+ファイル名: 039-cissp-network-observability.html
+パーマリンク: 039-cissp-network-observability
+検索向け説明文: 帯域、スループット、遅延、ジッタ、損失、SNRを区別し、トポロジーや各プレーンを踏まえた測定計画と業務品質目標を作ります。 CISSPのExam Outline 4.1, 4.2に関連する内容を、オービット支援局の物語と実務例で学びます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, ネットワーク性能, 可用性, 監視
+制作ステータス: 執筆・独立校閲・設問監査完了（93/100）・Blogger未投稿
+対応ドメイン: Domain 4 / 4.1, 4.2（2024年版・2027年版）
+対応学習項目: Domain 4 / 4.1, 4.2
+対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
+使用データ: docs/case-baseline.md（設定の参照のみ）
+アイキャッチ案: 遠隔会議の音声が途切れ、現場から画像の共有に時間がかかると報告された。ネットワーク担当者は
+アイキャッチ予定: cissp/images/cissp-039.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+
+<article class="cissp-series-article">
+<p><strong>安全でも遅すぎたら任務は失敗？</strong> 帯域、スループット、遅延、ジッタ、損失、SNRは異なる指標です。任務の品質目標を測定可能に定め、観測と容量判断を結びつける方法を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>任務で起きたこと</h2>
+<p>遠隔会議の音声が途切れ、現場から画像の共有に時間がかかると報告された。ネットワーク担当者は回線帯域を増やす案を出したが、測定値はピーク時間の断続遅延、ジッタ、Wi-Fiの電波品質、サービス側の処理待ちを区別していない。任務責任者は、どの程度の品質なら安全な救援調整ができるのかを知りたい。まきは測定計画を整える。</p>
+<p>目標値を決める前に、何を測った値かを揃える必要がある。平均値だけの報告には欠測時間、ピーク時間、端末・経路別の内訳がないため、まきは利用者影響と測定区間を明記した再抽出を依頼した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>契約帯域は十分でも、端末や無線、経路、サービス側の待ち時間で品質は落ちます。原因を一つに決める前に、同じ時間帯のデータを揃えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>帯域とスループット、平均遅延と変動は違う指標だ。定義と測定位置を固定し、ピーク時や障害時の分布も業務要件に合わせて確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>現場責任者は音声会議が止まる影響と画像配信の許容遅延を別に示しました。技術担当だけで品質目標を決めないようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それなら優先度を説明できるね。容量予測には前提と幅があるため、目標・測定方法・再評価条件を合意し、将来容量を保証するような約束を避けよう。</p></div></div>
+</div>
+<h2>専門知識を整理する</h2>
+<h3>異なる性能指標を混同しない</h3>
+<p>帯域幅は理論上または契約上の伝送容量を表す。スループットは実際に一定期間で処理・転送されたデータ量で、プロトコルのオーバーヘッド、損失、混雑、端点性能などの影響を受ける。回線を増速しても、アプリの処理能力や無線品質がボトルネックなら利用者の遅延は改善しないことがある。
+
+遅延（latency）はデータが送信元から宛先に届くまでの時間を評価する指標で、片道・往復など測定の定義を明記する。ジッタは遅延の変動を表す言葉として使われるが、実際に使う計算方法や観測区間を定める必要がある。リアルタイム音声や映像は平均遅延だけでなく、変動、パケット損失、バッファの状態が品質に影響する。</p>
+<h3>無線品質とシグナルの観測</h3>
+<p>SNR（Signal-to-Noise Ratio）は信号とノイズの比率を示し、無線接続の品質判断に使われる一つの観測値である。SNRが良好でも、アクセスポイントの容量、干渉、クライアント性能、チャネル利用、ローミング、上流の輻輳に問題があればサービス品質は低下しうる。測定位置・時間帯・端末・方式を併記する。
+
+監視は可用性、性能、セキュリティ、構成の情報を組み合わせる。ネットワークインターフェースのカウンター、フロー、ログ、アプリケーションの応答試験、利用者からの報告には、それぞれ可視範囲と限界がある。複数の監視ツールで計時や相関IDが一致しない場合、原因の推定に誤りが生じるため、時刻同期、測定位置、欠損期間、アラート閾値を管理する。</p>
+<h3>トポロジーとプレーン</h3>
+<p>トポロジーは機器やリンクの接続構造を表す。冗長経路、単一障害点、容量、管理の複雑さ、物理的な依存関係を把握するのに役立つ。論理トポロジーと実際の物理経路、クラウド上の経路が一致しない場合があるので、図面と構成情報を更新し、障害時の迂回や切替を試験する。
+
+ネットワーク設計では、データを転送するデータプレーン、経路やポリシーを決めるコントロールプレーン、機器を監視・管理する管理プレーンを分けて考える。これらは実装により統合されることがあるが、管理面が侵害された場合に転送制御まで変えられるか、コントローラー障害が通信にどう影響するか、ログを誰が保護するかを確認する。プレーンを区別することで、権限と監視の設計漏れを見つけやすくなる。</p>
+<h3>容量計画とサービス目標</h3>
+<p>容量計画はピーク時の利用者数やデータ量、成長、保守停止、冗長経路の負荷、災害時の需要変化を考慮する。平均値だけで容量を決めると、短時間のピークや拠点移動による混雑を見落とすことがある。過去の測定は未来の保証ではないため、予測の前提、余裕、追加容量を手配できる期間を明示する。
+
+性能目標は任務の業務要件に結び付ける。たとえば音声会議の途切れが危険な意思決定を妨げる場面と、画像配信が数分遅れても許容される場面では、優先度や必要な品質が違う。優先制御は限られた資源を重要な通信に配分する手段になり得るが、分類やルールの誤りで他サービスを不当に抑制しないよう、影響測定と例外管理が必要である。</p>
+<h3>測定可能なSLOへ落とし込む</h3><p>サービス目標は、業務所有者が利用者影響を踏まえて定める。測定計画には、成功プローブ数／予定数のような可用性の分母、遅延が片道か往復か、どの区間の何パーセンタイルか、損失・ジッタの計算法、観測間隔、欠測扱いを明記する。<a href="https://www.rfc-editor.org/rfc/rfc3393">RFC 3393</a>はIPパケット遅延変動の測定を定義し、<a href="https://www.rfc-editor.org/rfc/rfc6349">RFC 6349</a>はTCPスループット試験の枠組みを示す。平均値一つでは、ピーク時や利用者体験の悪化を隠す場合がある。NISTの<a href="https://doi.org/10.6028/NIST.SP.800-55v2">SP 800-55 Vol. 2</a>の測定計画に沿い、観測結果、契約上のSLA、組織内SLOを分けて報告する。</p><div class="table-scroll"><table><caption>設計・評価で確認する観点</caption><thead><tr><th scope="col">観点</th><th scope="col">実務で確認すること</th></tr></thead><tbody><tr><th scope="row">指標</th><td>定義、単位、測定区間、端点、観測ツールを明記。</td></tr><tr><th scope="row">業務目標</th><td>利用者への影響、許容遅延・変動・損失、優先通信を定義。</td></tr><tr><th scope="row">運用</th><td>ピーク、障害、冗長切替、設定変更後の監視と再評価を計画。</td></tr></tbody></table></div>
+<h2>ケーススタディ：選択を根拠で支える</h2>
+<p>まきは、利用者が体感した会議品質、実際のスループット、往復遅延、ジッタ、損失率、無線SNR、サービス応答時間を同じ時間帯で測る計画を作った。業務所有者は、どの品質を満たせば意思決定ができるかを定め、技術チームは観測点と報告頻度を設定する。改善案は測定結果の後に比較し、帯域増強を先に決めない。</p>
+<p>指標表には観測点、単位、期間、集計法、成功条件、欠測の扱いを記し、業務所有者が音声と画像共有それぞれのSLOを承認してから閾値を定める。測定結果と契約上のSLAは区別し、回線増速や原因を先に結論づけない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3>
+<p>回線の契約帯域は十分なのに、会議の音声品質が悪い。最もよい初期対応はどれか。</p>
+<ol type="A"><li>測定なしに契約帯域をさらに増やす</li><li>遅延・ジッタ・損失・無線・端点応答を定義済み観測点で比較する</li><li>品質は暗号化されているため調査しない</li><li>平均値だけを見て問題なしと結論する</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>原因が帯域と限らず費用だけ増える可能性がある。</li><li><strong>正しい：</strong>サービスの経路と複数の品質要因を切り分ける。</li><li><strong>誤り：</strong>暗号化は性能や可用性の調査を妨げる理由ではない。</li><li><strong>誤り：</strong>ピークや変動が平均で隠れる。</li></ol></details>
+<h3>第2問</h3>
+<p>スループットに関する説明として正しいものはどれか。</p>
+<ol type="A"><li>契約帯域と常に同一である</li><li>ジッタの別名である</li><li>実際に処理・転送されたデータ量で、混雑や端点等の影響を受ける</li><li>ネットワークの物理的な接続図を表す</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>利用可能容量と実測量は異なる。</li><li><strong>誤り：</strong>ジッタは遅延の変動を指す。</li><li><strong>正しい：</strong>実効的な処理・転送量を表す。</li><li><strong>誤り：</strong>それはトポロジーの説明。</li></ol></details>
+<h3>第3問</h3>
+<p>会議の品質目標を決める際、最も適切な進め方はどれか。</p>
+<ol type="A"><li>全サービスに同じ数値目標を適用する</li><li>ネットワーク技術者だけで任務上の許容遅延を決める</li><li>業務責任者と影響を確認し、用途別の品質基準と測定方法を合意する</li><li>将来の回線容量を保証できると伝える</li></ol>
+<details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>業務の重要性と利用パターンは異なる。</li><li><strong>誤り：</strong>業務上のリスク許容は責任者の判断を要する。</li><li><strong>正しい：</strong>業務要求と測定定義を合わせる。</li><li><strong>誤り：</strong>容量予測には仮定があり絶対保証はできない。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="まとめの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>帯域、遅延、ジッタ、スループット、SNR、監視、容量、トポロジー、各プレーンを、目的・境界・証拠の順に整理できました。測定結果は、アクセスできる人がその利用目的に適しているかという次の問題にも関わります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「入室できる人と閲覧できる人は違う！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc3393">IETF RFC 3393: IP Packet Delay Variation Metric for IP Performance Metrics (IPPM)</a></li><li><a href="https://doi.org/10.6028/NIST.SP.800-55v2">NIST SP 800-55v2: Measurement Guide for Information Security, Volume 2 — Developing an Information Security Measurement Program</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6349">IETF RFC 6349: Framework for TCP Throughput Testing</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
+</article>

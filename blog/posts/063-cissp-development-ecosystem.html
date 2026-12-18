@@ -1,0 +1,82 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 063
+Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発環境も守らなければ！【063】
+ファイル名: 063-cissp-development-ecosystem.html
+パーマリンク: 063-cissp-development-ecosystem
+検索向け説明文: リポジトリ、CI/CD、依存部品、秘密情報、署名と証跡を通じてソフトウェア供給元の信頼性を確認します。
+ラベル: CISSP, 情報セキュリティ, 開発環境, CI/CD, SBOM
+対応ドメイン: D8 Software Development Security（2024・2027）
+対応学習項目: 8.2（2024・2027）
+対象Exam Outline: 2024-04-15版および2027-04-15適用版
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: リリース候補とビルド証跡を確認するレビュー画面
+-->
+<article class="cissp-series-article">
+<p><strong>同じソースコードから作られたと聞くだけで、受け取ったプログラムを信頼できるでしょうか。</strong>ソース管理、開発用アカウント、依存部品、ビルド、署名、リリース記録をつなぎ、承認された成果物であることを確かめる考え方を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>署名の付いたファイルが届いた</h2>
+<p>オービット支援局の新アプリについて、開発チームからリリース候補が届いた。依頼書には「承認済みソースから自動ビルドし、署名を付けた」と記されている。しかし、誰が変更を承認したのか、依存ライブラリの一覧はどれか、署名鍵を誰が管理したか、障害時にどの環境へ戻せるかが別々の記録に散らばっていた。</p>
+<p>まきは署名の存在と内容の信頼性を区別した。署名が検証できれば、鍵と検証手続に応じて、その署名後に成果物が変わっていないことや署名鍵との関連を確認できる。しかし、それだけで元のソースが安全だったこと、レビューが適切だったこと、鍵が不正利用されなかったことまでは証明されない。</p>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>配布ファイルの署名が正しければ、承認済みの安全なコードだと結論してもよいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>署名は出所や完全性を調べる一つの証拠だ。どの鍵を使い、誰が管理し、どの成果物へ署名したのかを確認しよう。安全性はレビュー、試験、依存部品、構成の記録などを合わせて判断する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リポジトリとビルド環境を別々に見ていては、変更から配布物までのつながりを追えないですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。開発者の身元、変更承認、ビルド構成、依存部品、成果物を記録で結び付けよう。記録の保管と閲覧権限も統制の対象だ。</p></div></div>
+</div>
+<h2>ソフトウェア開発エコシステムの境界</h2>
+<p>開発エコシステムには、ソースコードを管理するリポジトリ、統合開発環境（IDE）、ビルドやテストを行う継続的インテグレーション／継続的デリバリー（CI/CD）基盤、依存ライブラリ、アーティファクト保管庫、実行・配布環境が含まれる。各要素には人、サービスアカウント、鍵、設定、ネットワーク接続が関係する。ひとつのサービスに強い認証を設定しても、他の要素の権限や構成が弱ければ全体の信頼性は保てない。</p>
+<p>2027年版の試験範囲は、開発エコシステムの構成要素として言語選択にも触れ、メモリ安全性を考慮した言語を例示している。メモリ安全性を支援する言語や実行時機能は、特定種のメモリ破壊につながる欠陥の危険を減らし得るが、認可の誤り、危険な業務ロジック、依存部品の脆弱性を解消するものではない。言語やランタイムの選択は性能、保守能力、連携要件と合わせて検討し、残るリスクには適切なレビューと検証を続ける。</p>
+<p>リポジトリでは、変更を誰が提案し、誰がレビューし、どの承認を得て統合できるかを定める。職務分離は、単独の利用者が変更から本番反映までを隠れて完結できるリスクを減らすために役立つ。ただし、小規模チームや緊急修正では完全な分離が難しい場合もある。その場合は事後レビュー、記録、追加監視など代替の統制を検討し、例外の期限と承認者を記録する。</p>
+<p>CI/CDの自動化資格情報は、目的に必要な範囲だけにし、利用を追跡できるよう管理する。秘密情報をソースやログへ不用意に含めない。開発・試験・本番環境は目的に応じて分離し、本番データを開発で使う場合はマスキングや匿名化、承認、保管条件などを検討する。環境分離だけでなく、サービス間の権限や運用者のアクセスも確認する。</p>
+<p>ソフトウェア部品表（SBOM）は、成果物に含まれるソフトウェア部品と関係を把握するための情報である。脆弱性情報やサプライヤー通知の影響範囲を調べる助けになるが、SBOMがあるだけで部品の安全性、完全性、ライセンス適合性が保証されるわけではない。生成元、形式、更新時点、部品の同定精度を確認し、使う側が定期的に照合する必要がある。</p>
+<p>ビルド証跡には、ソースの版、承認された変更、利用ツールや依存部品、ビルド環境、検査結果、生成物の識別子、署名情報などを関連付ける。証跡は改変や不適切な閲覧から守り、障害対応や監査で必要な期間利用できるよう保存する。デジタル署名は完全性や検証可能な出所を支援するが、署名鍵の保護、信頼する主体の確認、失効情報の扱いが必要である。</p>
+<h2>承認からリリースまでを追跡する</h2>
+<p>まきは審査資料を「どの利用者が、どの変更を、どの基準で承認し、何をビルドし、どの結果を確認して配布したか」という一本の流れで整理した。これは攻撃調査の手順ではなく、正規の変更・受入れを証明するための記録設計である。</p>
+<div class="table-scroll"><table><caption>ビルドとリリースの確認項目</caption><thead><tr><th scope="col">対象</th><th scope="col">確認例</th><th scope="col">確認の限界</th></tr></thead><tbody><tr><th scope="row">リポジトリ</th><td>変更者、レビュー、承認、版管理</td><td>記録があってもレビューの質は別途見る</td></tr><tr><th scope="row">依存部品</th><td>SBOM、出所、版、脆弱性通知</td><td>一覧化だけで安全性は保証されない</td></tr><tr><th scope="row">CI/CD</th><td>管理者、権限、構成変更、実行記録</td><td>自動化も誤設定や不正な入力の影響を受ける</td></tr><tr><th scope="row">成果物</th><td>識別子、署名、配布先、受入れ試験</td><td>署名は設計やソースの妥当性を代替しない</td></tr></tbody></table></div>
+<p>証跡を集める目的は、書類の量を増やすことではない。リスクに重要な変更を追跡し、欠けている統制を検出し、リリース判断を説明できるようにすることだ。例えば、署名検証の失敗や承認記録の欠落が見つかった場合、影響と配布状況を整理し、所定の責任者が次の判断を行う。検証できない成果物を、担当者が期限を理由に黙って受け入れるべきではない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>有効な電子署名から直接確認できる事項として最も適切なのはどれか。</p>
+<ol type="A">
+<li>依存部品が今後も安全であること</li>
+<li>署名検証の前提のもとで成果物の完全性と署名鍵との関係を確認できること</li>
+<li>全てのレビュー担当者が適切に判断したこと</li>
+<li>ソフトウェアに脆弱性が一切ないこと</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A">
+<li><strong>誤り：</strong>部品の将来の状態までは保証しない。</li>
+<li><strong>正しい：</strong>鍵の信頼性などの前提に基づき、署名対象の完全性と出所を評価できる。</li>
+<li><strong>誤り：</strong>人の判断品質は別の証拠で確認する。</li>
+<li><strong>誤り：</strong>署名は脆弱性の不存在を保証しない。</li>
+</ol></details>
+<h3>第2問</h3><p>開発組織がSBOMを生成し始めた。次に必要な対応はどれか。</p>
+<ol type="A">
+<li>SBOMがあれば依存部品の審査を終了する</li>
+<li>部品名を非公開にすれば管理できたと判断する</li>
+<li>SBOMを使っていることを理由にソースレビューをやめる</li>
+<li>作成時点・対象成果物との対応を確認し、脆弱性情報や利用条件の変化を追う</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A">
+<li><strong>誤り：</strong>一覧は評価・対応を自動で完了させない。</li>
+<li><strong>誤り：</strong>秘匿だけでは依存関係のリスクを管理できない。</li>
+<li><strong>誤り：</strong>部品一覧とソースレビューは補完関係にある。</li>
+<li><strong>正しい：</strong>成果物との対応と継続的な利用を検証する。</li>
+</ol></details>
+<h3>第3問</h3><p>リリース候補の署名は検証できたが、変更承認とビルド構成の記録が欠けている。最も適切な判断はどれか。</p>
+<ol type="A">
+<li>影響と不足証跡を評価し、所定の責任者へ示して受入れ・追加検証を判断する</li>
+<li>開発環境の全アカウントを削除する</li>
+<li>記録の欠落を無視し、納期後に調べる</li>
+<li>署名済みなので通常リリースする</li>
+</ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A">
+<li><strong>正しい：</strong>不足する証拠を整理し、権限に沿った判断につなげる。</li>
+<li><strong>誤り：</strong>根拠のない広範な削除は業務影響を増やす。</li>
+<li><strong>誤り：</strong>未確認の前提を抱えたまま判断することになる。</li>
+<li><strong>誤り：</strong>署名は欠けた承認・ビルド証跡を補わない。</li>
+</ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>署名は大切ですが、それだけで安全と決められません。変更の承認から依存部品、ビルド、配布物までつながる証跡を確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発基盤で行う検査の種類と、それぞれが見つけられる範囲を比べよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://www.ntia.gov/page/software-bill-materials">NTIA: Software Bill of Materials (SBOM)</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024年版および2027年版）</a></li></ul><p>参照日：2026年12月17日。対象の版・設定・契約条件は利用前に確認してください。</p>
+</article>

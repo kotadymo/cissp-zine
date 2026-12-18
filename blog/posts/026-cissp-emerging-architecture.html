@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 026
+Bloggerタイトル: 【CISSP】多様なシステム設計｜小さな機器にも大きな責任があります！【026】
+ファイル名: 026-cissp-emerging-architecture.html
+パーマリンク: 026-cissp-emerging-architecture
+検索向け説明文: IoT、ICS、組込み、エッジ、API、コンテナ、サーバレスを用途別に比較し、安全・可用性を含む設計要件を学びます。
+ラベル: CISSP, 情報セキュリティ, IoT, ICS, エッジ, コンテナ, サーバレス
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.5; 2027 Exam Outline 3.5 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>小さなセンサーと大規模なサーバを、同じ更新・認証・停止のルールで管理できるでしょうか。</strong> 設備監視の提案から、IoT、ICS、組込み、エッジ、API、コンテナ、サーバレスなどを用途に応じて保護する考え方を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>設備監視の提案に欠けていた条件</h2>
+<p>救援活動の資材を保管する施設で、温度や電源の状態を監視するセンサーを導入する案が出た。センサーは少量のデータを送る小型機器で、倉庫の制御設備や施設ネットワークと一部の通信経路を共有する。提案書は「機器は小さく、扱うデータも限られる」と説明し、一般の事務端末と同じ更新周期で管理するとしていた。</p>
+<p>まきは、機器の大きさや処理能力だけではリスクを判断できないと考えた。もし測定値が遅れたり誤ったりすれば、保管物の劣化を見逃す可能性がある。設備に接続されているなら、停止や変更が現場の安全・可用性へ与える影響も確認が必要だ。</p>
+<p>施設担当者は、制御装置は長期間交換されないため、更新の頻度を急に高めると業務に影響すると説明する。導入チームは遠隔管理を簡単にしたいと考えている。まきは、接続の利便性、信頼境界、保守、失敗時の安全な状態を比較表にまとめることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>センサーは単機能ですし、社内端末と同じ基準を当てれば十分でしょうか。設備担当は頻繁な更新が難しいと言っています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>機器の機能より、何に接続され何が止まるかを調べよう。ICSや組込み機器では、可用性・安全、寿命、試験環境、保守条件が事務端末と異なることがある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、センサーと設備制御の経路を分け、通信先を限定します。更新の前に保守担当が安全性を確認し、緊急時は現地の手動運用に移れるか確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よいね。遠隔APIやクラウド分析に送る値は目的に必要な範囲か、認証と記録は十分かも確認しよう。機能の便利さより、実際のデータフローが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>コンテナやサーバレスも、運用を抽象化してくれますが、設定、コード、権限、データの責任は残りますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。選ぶ技術ごとに境界を描き直し、誰が設定・更新・監視するかを決めよう。導入後に責任者を探すのでは遅い。</p></div></div>
+</div>
+<h2>用途ごとにアーキテクチャの前提を見直す</h2>
+<p>システムの構造と利用目的は多様であり、同一の管理策を一律に適用すると、必要な保護が不足したり、業務を止めたりすることがある。用途別のリスク評価では、資産、利用者、通信先、障害影響、更新可能性、寿命、物理環境、保守主体を調べる。多くの場合、強い制御を足す前に信頼境界、依存関係、データの流れを把握することが出発点になる。</p>
+<p><strong>IoT（Internet of Things）</strong>は、センサーや小型機器がネットワークを通じて測定・制御情報を交換する仕組みを指す広い用語である。機器の処理・電力が限られる場合、標準的な端末管理ソフトを入れられないこともある。製造元、保守期間、認証方式、初期設定、更新配布、廃棄時の識別情報消去、通信先の制限を確認する。接続台数が増えるほど、資産台帳と所有者の把握も重要になる。</p>
+<p><strong>ICS（Industrial Control Systems）</strong>は、産業・設備プロセスを監視・制御するシステム群を含む。重要な特徴は、機密性だけでなく、可用性、プロセスの正しさ、作業者や周囲の安全が直接関係し得ることだ。制御装置やセンサーを無計画に再起動・更新すると工程に影響するため、変更は現場の責任者と協議し、試験、保守時間、ロールバック、緊急連絡を設計する。ネットワーク分離や監視も、工程の通信要件を理解してから実施する。</p>
+<p><strong>組込みシステム（embedded system）</strong>は、特定の機器や製品に組み込まれ、限られた目的のために動作する計算機能である。寿命が長く、製造後に更新しづらい場合があり、汎用OSと同じ脆弱性管理が難しいこともある。調達時にサポート期間、署名付き更新、部品の供給、脆弱性の通知、廃止時の取り扱いを確かめ、補完統制を決める。</p>
+<p><strong>エッジコンピューティング</strong>は、データを発生源の近くで処理して、遅延、帯域、接続断時の動作などを改善する構成である。現場に配置した端末やゲートウェイは物理的に保護しにくいこともあり、中央管理、オフライン時の記録、同期後の競合、認証、改ざん検知、紛失時対応を考える。処理をエッジへ移しただけでデータの保護責任が消えるわけではない。</p>
+<p><strong>高性能計算（HPC）</strong>の環境では、大規模な計算資源、並列処理、共有ストレージやジョブ管理が利用される。研究データや計算結果の機密性・完全性、ジョブの優先度、利用者分離、管理者アクセス、資源枯渇、実行イメージの管理を検討する。計算性能の要件を満たすために統制を単純化する場合は、何を残余リスクとして受け入れるのかを明確にする。</p>
+<p><strong>API（Application Programming Interface）</strong>は、システムやサービス同士の機能・データのやり取りを定めるインターフェースである。APIでは、呼び出し元の認証、対象データごとの認可、入力の検証、通信保護、レート制限、監査記録、資格情報の保護、バージョンと廃止を設計する。認証済みというだけで全ての操作を許可してはいけない。呼び出す主体に必要な範囲の権限を割り当てる。</p>
+<p><strong>コンテナ</strong>は、アプリケーションと依存関係をパッケージ化して、一貫した実行環境を作る方法である。一般に仮想マシンとは分離の仕組みや共有する基盤が異なる。イメージの出所、依存パッケージ、署名や検査、実行時権限、ホストとの分離、秘密情報、レジストリの権限、廃棄を含むライフサイクルを管理する。コンテナを使うこと自体がセキュリティ統制ではない。</p>
+<p><strong>サーバレス</strong>は、利用者が基盤サーバを直接管理せず、関数やイベント処理などをサービスとして実行する提供形態を指す。サーバ管理作業が減っても、コード、入力と出力、実行権限、依存関係、監視、データ、イベントの流れを管理する責任は残る。短時間で作成・削除される実行環境では、ログと設定履歴を継続的に集め、サービス固有の共有責任を確認する。</p>
+<p>AIを含む自律的な機能を組み込む場合は、誤った入力や想定外の判断による影響、監督、説明、停止・引継ぎ、モデルとデータの供給元を考える。量子計算の進展のような将来変化は、長期保護データや暗号移行計画を点検する理由になり得るが、リスクや移行期限を根拠なく確定してはならない。技術の流行語ではなく、対象の脅威、影響、能力、証拠から必要性を評価する。</p>
+<h2>用途別の防御・安全要求表</h2>
+<div class="table-scroll"><table><caption>構成ごとに確認する設計軸</caption><thead><tr><th scope="col">構成例</th><th scope="col">優先して見るリスク</th><th scope="col">設計・運用で確認すること</th></tr></thead><tbody>
+<tr><th scope="row">IoT・組込み</th><td>台帳漏れ、長期サポート不足、弱い初期設定</td><td>所有者、更新、認証、調達、廃止</td></tr>
+<tr><th scope="row">ICS・設備制御</th><td>停止、安全、プロセスへの影響</td><td>工程条件、承認済み保守、分離、手動代替</td></tr>
+<tr><th scope="row">エッジ</th><td>物理的な露出、通信断、データ同期</td><td>保管、認証、記録、遠隔失効、回復</td></tr>
+<tr><th scope="row">API・コンテナ</th><td>権限の過大化、依存関係、設定誤り</td><td>主体の識別、イメージの出所、実行権限、監視</td></tr>
+<tr><th scope="row">サーバレス</th><td>イベント・サービス間の権限、記録漏れ</td><td>サービス固有設定、関数の最小権限、ログ、契約</td></tr>
+</tbody></table></div>
+<p>まきは、センサー導入案に対し、温度データを誰が閲覧するか、設備を誰が変更できるか、通信が途切れた際の記録と現地作業はどうなるかを項目化した。センサーの情報が設備制御へ直接命令しない構成とし、必要な宛先だけへ通信する案を検討する。設定変更や更新は、施設担当者が業務影響を確認した後に承認する。データを外部分析へ送る場合は、目的、必要な項目、保存先、委託条件を確認する。</p>
+<p>この表は技術を順位付けするものではない。同じ製品でも配置や接続先によってリスクは変わる。導入前には、対象となる施設、役割、脅威、保守体制を使った机上演習や検証環境での試験を行う。実運用の設備に対する変更は、適切な所有者の承認と安全手順が前提となる。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>小型IoT機器を組織へ導入するとき、資産管理と安全設計の観点から最も適切なのはどれか。</p>
+<ol type="A"><li>所有者、通信先、サポート期間、更新方法、廃止手順を把握する</li><li>処理能力が小さいため、ネットワーク接続先や更新責任者を記録しない</li><li>全てのセンサーを無期限に共有ネットワークへ接続する</li><li>初期設定のパスワードは変更せず、設置後に記録を削除する</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>導入から保守・廃止まで責任と条件を把握できる。</li><li><strong>誤り：</strong>小型機器でも資産と接続を管理する必要がある。</li><li><strong>誤り：</strong>共有接続を無期限で許可すると境界や監視が不明確になる。</li><li><strong>誤り：</strong>初期認証情報や記録の扱いを不適切にしている。</li></ol></details>
+<h3>第2問</h3><p>ICS設備にセキュリティ更新を適用する際に最も適切な方針はどれか。</p>
+<ol type="A"><li>業務時間中に全設備へ同時適用し、影響を見てから考える</li><li>設備担当と変更影響を評価し、承認された試験・保守計画と復旧手順を使う</li><li>ICSでは更新が難しいため、将来も一切の保護策を講じない</li><li>ネットワーク接続を一時的に外せば、業務影響の評価は不要となる</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>制御プロセスや安全に関する影響を考慮していない。</li><li><strong>正しい：</strong>試験と承認、適切な保守時間、回復策を含める。</li><li><strong>誤り：</strong>更新の制約がある場合でも補完策やリスク対応が必要。</li><li><strong>誤り：</strong>通信切断自体が安全・可用性に影響し得る。</li></ol></details>
+<h3>第3問</h3><p>設備センサーの値をクラウド分析へ送る案で、最初に確認すべき設計事項として最も適切なのはどれか。</p>
+<ol type="A"><li>全てのセンサーデータを無期限に公開して分析精度を上げる</li><li>クラウドに接続すればネットワークやデータの保護は自動で完了するとみなす</li><li>データの目的・必要性、通信相手、認証・認可、保存先と責任分界を確認する</li><li>AI分析を使う場合、人による監督や誤判定時の対応を省略する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>目的や分類に応じた最小化とアクセス制御が必要。</li><li><strong>誤り：</strong>クラウド利用でも設定・データ・契約上の責任が残る。</li><li><strong>正しい：</strong>データフローと責任、必要な保護を明確にする。</li><li><strong>誤り：</strong>自動化の誤りや安全影響に備えた監督が必要。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>端末が小さいか大きいかではなく、何に接続され、止まったとき何が起こるかで設計を考える。設備、API、クラウドそれぞれの境界を確認しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は情報を守る暗号機能を扱う。機密性、完全性、真正性のどの要求を満たすのかから選ぼう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データの流れを確認してから、目的に合った保護を組み合わせます。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.5）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/190/final">NIST SP 800-190, Application Container Security Guide</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/213/final">NIST SP 800-213, IoT Device Cybersecurity Guidance</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。OTや安全に関わる変更は、現場の承認済み手順と適用基準を優先してください。</p>
+</article>

@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 049
+Bloggerタイトル: 【CISSP】評価とテスト｜脆弱性診断と侵入テストは違う？【049】
+ファイル名: 049-cissp-control-testing.html
+パーマリンク: 049-cissp-control-testing
+検索向け説明文: 脆弱性評価、侵入テスト、コードレビュー、インターフェース検査などの目的を比較し、権限と範囲を確認します。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 脆弱性評価, テスト許可
+対応ドメイン: Domain 6: Security Assessment and Testing
+対応学習項目: 6.2（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: 評価報告の比較（架空）、承認済み試験範囲
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+アイキャッチ案: 安全な試験計画を比較するまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>「検査をした」と言っても、その方法によって分かることは異なります。</strong> 脆弱性評価、侵入テスト、コードレビュー、インターフェース検査などの目的を比較し、権限と範囲を確認します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>二つの評価報告書</h2>
+<p>支援局の審査会に、二つの評価報告書が届いた。一方は承認済みの構成情報と設定チェックに基づいて弱点候補を一覧化し、もう一方は限定された試験環境でシステムの防御を検証していた。部門責任者は、後者の報告書に成功例があったことから「全体を検査済み」と説明しようとした。</p>
+<p>まきは報告書の名称だけで評価品質を決めず、試験目的、対象、期間、前提条件、実施者の権限、使った証拠、除外事項を読み比べた。特定の入力や画面だけを確認した報告からは、別の連携や運用手順まで安全だとは結論できない。</p>
+<p>会議では、レッドチーム、ブルーチーム、パープルチームの演習も候補にあがった。まきは、実際の任務環境に影響する可能性を確認し、許可された範囲と停止条件を決めるまで実施を保留した。評価は有用でも、無制限な試行を正当化するものではない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>脆弱性評価は候補を見つけて優先順位を付けるのに向いています。侵入テストは、定めた範囲で防御の組み合わせを検証する活動ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。どちらも品質は範囲と手法に依存する。結果の一覧だけでなく、何を実施しなかったかを読む必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>コードレビューならソースの欠陥、インターフェース試験なら外部との契約どおりに振る舞うかを確認できます。全部を一つの試験で代用はできません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>目的に応じて組み合わせるのがよい。ログ・設定・コード・合成取引など、異なる証拠が異なる問いに答える。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>レッド側の評価を行う場合でも、対象、時間、許される活動、連絡先、停止基準を事前に合意します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>実施権限と安全策を明文化し、第三者サービスや本番業務に及ぶ影響も確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ブルーチームの監視能力を検証し、パープル演習で検知と改善を一緒に行うのは、学びの目的が明確な場合に有効ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>演習後は検知できたかだけでなく、記録、連絡、判断、是正の有効性を確認しよう。</p></div></div>
+</div>
+<h2>試験方法は答えられる問いが異なる</h2>
+<p>脆弱性評価（Vulnerability Assessment）は、対象に存在し得る弱点を識別し、重要度や修正の優先度を整理する。自動化された検査結果には誤検知、見逃し、対象外があり得るため、資産の役割、露出、脅威、設定、手動確認を組み合わせて解釈する。脆弱性の一覧は、悪用が発生した証拠でも、全体の安全性を保証する資料でもない。</p>
+<p>侵入テスト（Penetration Testing）は、許可された範囲で防御の有効性や影響可能性を評価する。事前に書面による承認、対象、時間枠、許可する方法、禁止する行為、連絡経路、データの扱い、緊急停止条件、報告方法を定める。委託先やクラウドサービスが対象に含まれる場合、その所有者の許可条件も確認する。</p>
+<p>コードレビューは実装の欠陥を調べ、静的分析は実行せずにコードの性質を評価する。動的試験は実行中のふるまいを観察し、インターフェース試験はAPIや連携先との入力・出力、認証・認可、エラー処理を確認する。合成テストは架空の安全な取引データで業務フローを検証できる。手法の選択は知りたいこと、環境、リスク、費用に合わせる。</p>
+<p>レッドチーム演習は、定めたシナリオで組織の検知・対応を含む防御を評価する。ブルーチームは防御と監視を担当し、パープルチーム演習は双方の協力で検知や対応の改善を進める。色の名前だけでは独立性、目的、難易度は分からない。演習目標と許可範囲、実施後に期待する学びを明確にする。</p>
+<p>ログやアラートの検証では、試験活動が記録され、適切な担当者に届き、判断・エスカレーションが行われるかを見る。試験のために本番監視を無効化したり、実データを不用意に変更したりしない。安全な試験環境が用意できない場合は、リスクを評価して代替の机上演習や限定的な確認を選ぶ。</p>
+<p>結果はテストの目的に沿って解釈する。脆弱性候補が見つからなかったことは、使った方法で検出されなかったことを示すだけである。実行範囲外のシステム、認証状態、負荷条件、データ、時期は別途扱う。検査の深さと独立性を明確にし、修正後は同じ観点だけでなく、回帰や関連統制への影響も確認する。</p>
+<div class="table-scroll"><table><caption>評価手法と主な証拠</caption><thead><tr><th scope="col">方法</th><th scope="col">主な問い</th><th scope="col">限界・注意点</th></tr></thead><tbody>
+<tr><th scope="row">脆弱性評価</th><td>どの弱点候補があり、何を優先するか</td><td>誤検知・見逃し、構成・範囲の影響</td></tr>
+<tr><th scope="row">侵入テスト</th><td>承認範囲で防御がどう機能するか</td><td>許可、停止条件、業務影響が必要</td></tr>
+<tr><th scope="row">コードレビュー</th><td>実装に危険なパターンや欠陥があるか</td><td>実行時構成や運用は別に確認</td></tr>
+<tr><th scope="row">インターフェース試験</th><td>連携契約や認可が期待どおりか</td><td>対象API・利用者・データに依存</td></tr>
+<tr><th scope="row">ログ確認</th><td>活動が記録・監視・連絡されたか</td><td>検知できても対応有効性は別評価</td></tr>
+<tr><th scope="row">合成取引</th><td>業務フローを安全なデータで検証できるか</td><td>実データや例外業務の全てを代表しない</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>会議でまきは、報告書の表紙にある「侵入テスト済み」という表記を、証拠の代わりにしない。対象システムの版、試験期間、権限、除外したデータ経路、使ったアカウント条件、ログの保全、停止条件を確認する。評価がカバーした面と、追加で確かめる必要のある面を区別する。</p>
+<p>支援局は、運用を守るため、まず隔離された試験環境で機能と監視を検証する。結果が本番へ適用できるかは構成差と責任者の確認が必要である。本番に対する追加評価を行う場合は、変更管理と関係するサービス所有者の承認を得る。活動の具体的な実行手順や不正アクセス方法を記事で扱うことはしない。</p>
+<p>報告書には所見だけでなく再現に必要な安全な説明、影響条件、推奨対策、証拠の根拠を載せる。機密な詳細は閲覧権限を制限し、受領後の保管・廃棄を決める。是正チームは報告されたリスクを確認し、必要な措置を優先順位付けする。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>脆弱性評価と侵入テストの違いを最も適切に説明しているものはどれか。</p><ol type="A"><li>脆弱性評価は弱点候補の識別と優先順位付け、侵入テストは許可範囲で防御の有効性などを検証する</li><li>脆弱性評価は法律上の監査だけを指す</li><li>侵入テストは事前承認なしに実施できる</li><li>どちらも対象範囲を決める必要はない</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>主目的の違いと許可された範囲を正しく示す。</li><li><strong>誤り：</strong>監査だけに限定されず、技術・構成・運用などの評価で使う。</li><li><strong>誤り：</strong>実施には所有者の明示的な権限と条件が必要である。</li><li><strong>誤り：</strong>範囲がなければ結果の意味と安全性を判断できない。</li></ol></details>
+<h3>第2問</h3><p>委託先のクラウド環境をテストしたい。最も適切な準備はどれか。</p><ol type="A"><li>契約に関係なく本番を試す</li><li>実施後に影響の有無を知らせる</li><li>対象と時間、禁止事項、緊急連絡先、停止条件を合意し、必要な許可を得る</li><li>脆弱性が見つからないことを成功条件にする</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>契約条件や他の利用者への影響を無視している。</li><li><strong>誤り：</strong>事前の承認や調整を欠くため業務・契約上の危険がある。</li><li><strong>正しい：</strong>権限、対象、影響抑制と連絡経路を事前に明らかにする。</li><li><strong>誤り：</strong>結果を誘導する条件で、評価の目的を適切に測れない。</li></ol></details>
+<h3>第3問</h3><p>試験報告に検出事項がない場合、最も正確な説明はどれか。</p><ol type="A"><li>組織に脆弱性は存在しない</li><li>監視記録は確認不要である</li><li>全ての統制が有効であると証明された</li><li>試験した範囲と方法で検出事項が確認されなかった</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>試験には範囲や検出能力の限界があり、断定できない。</li><li><strong>誤り：</strong>ログは検知や対応の有効性を示す独立の証拠になり得る。</li><li><strong>誤り：</strong>統制の設計・実装・運用を全て検証したとは限らない。</li><li><strong>正しい：</strong>結果の対象を範囲と方法に限定して説明している。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>評価方法は名称よりも目的、許可、範囲、証拠で理解する。適切な許可と停止条件があることは、試験の品質だけでなく、組織と利用者を守る前提である。</p>
+<p>次回は検査結果を指標にするとき、数字の定義と期間が判断をどう左右するかを見ていく。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>報告書を読むときは、何を調べたかと、何がまだ分からないかを分けます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そして、試験の許可と影響抑制を品質要件として計画しよう。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 6）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" target="_blank" rel="noopener noreferrer">NIST SP 800-115, Technical Guide to Information Security Testing and Assessment</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

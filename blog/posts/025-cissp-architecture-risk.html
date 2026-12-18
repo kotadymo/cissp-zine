@@ -1,0 +1,66 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 025
+Bloggerタイトル: 【CISSP】クラウドアーキテクチャと責任分界｜クラウドに移せば安全ですか？【025】
+ファイル名: 025-cissp-architecture-risk.html
+パーマリンク: 025-cissp-architecture-risk
+検索向け説明文: IaaS、PaaS、SaaSとクラウドの共有責任を学び、移行前に確認する構成・契約・運用要件を整理します。
+ラベル: CISSP, 情報セキュリティ, クラウド, IaaS, PaaS, SaaS, 共有責任
+対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.5; 2027 Exam Outline 3.5 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（92/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>自社のサーバをクラウドへ移せば、セキュリティ管理をすべて提供事業者に任せられるでしょうか。</strong> クライアント、サーバ、データベース、仮想化、IaaS・PaaS・SaaSの違いを、責任分界の視点で整理します。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>移行提案に書かれた「運用負担の解消」</h2>
+<p>連絡基盤S01の次期構成を検討する会議で、調達担当がクラウド移行案を提示した。提案には、設備の更新やデータセンター運用の負担を減らし、各地の職員が同じサービスを利用できると書かれている。業務の継続性や拡張性に利点がある一方、法域、契約、接続経路、権限設定、データ保護を確認せずに移行を決めることはできない。</p>
+<p>まきは、社内で物理サーバを管理しなくてよくなることを「セキュリティの責任がなくなる」と取り違えそうになった。支援ナビゲーターは、提供者が担う設備・基盤の管理と、利用組織が担うアカウント、データ、業務設定などを分けて考えるよう促した。</p>
+<p>提案には「クラウド事業者は認証済み」とだけ書かれていた。まきは、認証の範囲、監査報告の対象期間、サービス構成、委託先、障害通知、データの場所と削除条件まで質問を広げた。技術選定を契約と運用条件につなげる段階である。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設備の保護や仮想化基盤は提供者が管理するはずです。利用者側では、アカウント設定と情報の分類を確認すればよいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>サービス形態と契約によるよ。IaaS、PaaS、SaaSでは利用者が管理する構成要素が変わる。個別サービスの責任分界と設定ガイドを確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じSaaSでも、データの持ち出し、利用者の認証、監査ログの保存、委託先の範囲は契約や機能で違いそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。認証取得だけで、支局の目的に合った管理が実装されているとは限らない。適用範囲と証拠を照合する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>移行の判断には、運用の利点だけでなく、データ所在地、サービス終了時の移行、復旧条件、障害時の代替も含めます。承認は資産所有者と契約責任者に確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい整理だ。技術的な構成図、責任分界表、契約上の条件を同じ移行審査にそろえよう。サービスを使うことと残るリスクを受け入れることは別の決定だ。</p></div></div>
+</div>
+<h2>クラウドの構成要素とサービス形態</h2>
+<p>クラウドは、共有された構成可能なコンピューティング資源をネットワーク経由で利用できる提供形態である。サービスによって、クライアント端末、ネットワーク、アプリケーション、サーバ、ストレージ、データベース、仮想化基盤、物理設備の管理主体が変わる。分散配置は可用性や拡張性を高める一方、依存先、データ所在地、通信経路、障害の影響範囲を複雑にすることがある。</p>
+<p><strong>IaaS（Infrastructure as a Service）</strong>では、一般に仮想マシン、ネットワーク、ストレージなどの基盤が提供され、利用者側はOS、ミドルウェア、アプリケーション、データ、アカウント、セキュリティ設定などを管理する。どこまでを提供者が担うかはサービス仕様、運用オプション、契約によって異なる。仮想マシンを作れることは、正しくパッチを適用し、ネットワークを制限したことを意味しない。</p>
+<p><strong>PaaS（Platform as a Service）</strong>では、アプリケーションの開発・実行に使うプラットフォームの一部を提供者が管理する。利用者はアプリケーション、データ、アクセス制御、開発設定などに責任を負う場合が多い。プラットフォーム更新の時期、互換性、ログ、暗号鍵、バックアップ、持ち出し可能性を確認する。サービスに自動更新機能があっても、変更管理や受け入れ試験が不要になるわけではない。</p>
+<p><strong>SaaS（Software as a Service）</strong>では、利用者は完成したアプリケーションをサービスとして利用する。サーバやアプリケーション基盤の多くを提供者が運用する場合があるが、組織は利用者の登録・削除、認証要件、ロール、共有設定、データの利用目的、端末、記録の確認、契約と法令の適用などを管理する。管理画面の設定ミスや過剰な共有は、SaaSでも利用組織側の課題となり得る。</p>
+<p>仮想化は、物理資源上に複数の論理環境を構成する技術である。仮想マシンの分離を実現するハイパーバイザー、管理者権限、仮想ネットワーク、スナップショット、イメージの保護が関係する。コンテナやサーバレスなど別の実行モデルでは、分離の仕組みや責任境界が異なる。クラウド上に移しただけで物理・論理の境界が消えるのではなく、誰が境界を設計し監視するかを特定する。</p>
+<p>データベースの保護では、保存中・伝送中の暗号化だけでなく、権限、秘密情報、バックアップ、監査、削除、データ復旧を検討する。暗号鍵を顧客が管理するのか、提供者の管理機能を使うのかによって、鍵の利用権限や障害時の回復の責任が変わる。鍵を顧客管理にすれば自動的に安全になるわけではなく、鍵の可用性と職務分離を含む運用が必要になる。</p>
+<h2>共有責任はサービスごとに確かめる</h2>
+<p>共有責任モデル（shared responsibility model）は、クラウド提供者と利用組織の管理上の役割を整理するための考え方である。一般に提供者はサービス基盤や物理設備などを管理し、利用組織はアカウント、利用者、データ、設定などを担うことがある。しかし、具体的な境界は製品、地域、契約、オプションで異なるため、一般図をそのまま個別サービスへ適用してはいけない。</p>
+<div class="table-scroll"><table><caption>責任分界を調べるための質問例（一般化した参考表）</caption><thead><tr><th scope="col">領域</th><th scope="col">確認する質問</th><th scope="col">証拠・記録の例</th></tr></thead><tbody>
+<tr><th scope="row">物理設備と基盤</th><td>データセンター、機器、基盤の保護責任は誰にあるか</td><td>契約、監査報告、対象サービスと期間</td></tr>
+<tr><th scope="row">構成・アクセス</th><td>利用者、ロール、ネットワーク、初期設定を誰が決めるか</td><td>設定基準、権限レビュー、変更記録</td></tr>
+<tr><th scope="row">データ・鍵</th><td>分類、暗号化、鍵、保持、削除を誰が管理するか</td><td>鍵の責任、削除証明、バックアップ条件</td></tr>
+<tr><th scope="row">監視・事故</th><td>ログの提供、通知、調査協力、復旧の役割は何か</td><td>SLA、事故通知条件、演習記録</td></tr>
+<tr><th scope="row">終了・変更</th><td>契約終了時にデータを取り出し、削除し、移行できるか</td><td>エクスポート形式、削除・移行手順、費用</td></tr>
+</tbody></table></div>
+<p>サービス提供者の認証、監査報告、セキュリティ資料は有用な証拠だが、その評価範囲が目的と合っているか確かめる。認証の対象システム、拠点、下請事業者、評価期間、例外、補完的な顧客統制を読む。サービスの監査報告が「顧客が利用者アカウントを定期確認すること」を前提としているなら、支局側でその統制を実施し、証拠を残す必要がある。</p>
+<p>契約では、サービス水準（SLA）、データ処理と保管場所、委託先、インシデント通知、監査権、脆弱性対応、サービス変更、復旧目標、責任上限、契約終了時のデータ返却・削除などを確認する。法令やデータ移転の条件は法務・プライバシー担当が該当法域と事実関係を確認する。システム担当だけで「適法」と断定しない。</p>
+<p>クラウド移行を判断する表には、業務上の利点、依存関係、障害時の代替、RTO/RPOとの整合、残るリスク、管理責任者を記載する。移行の可否を決めるのは権限を持つ組織の責任者であり、提供者の説明やAIの要約だけでリスク受容を決めてはならない。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>IaaSを利用する際の利用組織の責任について、最も適切な説明はどれか。</p>
+<ol type="A"><li>提供者が物理設備を管理するため、OSの更新も常に提供者が担う</li><li>利用開始後は全ての運用責任が提供者へ移る</li><li>仮想化を使う場合はアクセス制御が不要となる</li><li>サービスの仕様と契約に応じて、OSやアプリ、データ、利用者設定などの責任分界を確認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>IaaSではOSを利用者側が管理する場合が多く、個別仕様の確認が必要。</li><li><strong>誤り：</strong>クラウド利用でも顧客側に残る管理責任がある。</li><li><strong>誤り：</strong>仮想化環境でもアクセス制御は必要である。</li><li><strong>正しい：</strong>責任は具体的な提供内容と契約をもとに確認する。</li></ol></details>
+<h3>第2問</h3><p>SaaSの共有責任を考える際、利用組織が特に管理すべきものはどれか。</p>
+<ol type="A"><li>利用者の登録・削除、ロールや共有設定、データ利用条件を確認すること</li><li>事業者の建物の空調設備を直接操作すること</li><li>製造元が管理するすべてのサーバのファームウェアを更新すること</li><li>契約書を読まず、事業者の認証だけで全要件を満たしたと判断すること</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>利用者やアクセス、データの扱いは顧客側に残ることが多い。</li><li><strong>誤り：</strong>物理設備の直接運用は通常、提供者側の責任となるが契約で確認する。</li><li><strong>誤り：</strong>通常は基盤の管理責任を提供者が負うが、個別の責任分界を確認する。</li><li><strong>誤り：</strong>認証は適用範囲を照合する証拠の一つであり、全要件の証明ではない。</li></ol></details>
+<h3>第3問</h3><p>支局が新しいクラウドサービスへ重要情報を移す前に行うべき対応として最も適切なのはどれか。</p>
+<ol type="A"><li>利便性が高いため、責任分界やデータ所在地を確認せず即日移行する</li><li>クラウド利用は常に危険なので、業務影響を問わず恒久的に禁止する</li><li>事業者が認証を取得していれば、顧客側の設定や監視を省略する</li><li>サービス固有の責任分界、契約、データ保護、復旧、終了時の移行条件を評価し、責任者が承認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>重大な契約・設定・復旧リスクを先送りしている。</li><li><strong>誤り：</strong>一律禁止は事業価値や代替策、リスク評価を考慮していない。</li><li><strong>誤り：</strong>認証は顧客側の統制を代替しない。</li><li><strong>正しい：</strong>具体的なサービスの条件と残る責任を確認し、権限者が判断する。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>クラウドの責任はIaaS・PaaS・SaaSの名前だけで決まらず、契約とサービス設定にあります。証拠と顧客側の作業を一緒に確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は設備監視やエッジなど用途の異なるアーキテクチャを考えよう。接続された機器を同じ前提で守れるとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人命と可用性が関係する現場では、保護と停止時の影響をさらに慎重に比べたいです。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.5）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145, The NIST Definition of Cloud Computing</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/146/final">NIST SP 800-146, Cloud Computing Synopsis and Recommendations</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。サービスの責任分界・契約・法令適用は導入時に最新資料を確認してください。</p>
+</article>

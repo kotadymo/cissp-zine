@@ -1,0 +1,69 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 056
+Bloggerタイトル: 【CISSP】運用統制｜日常の運用にもルールが必要！【056】
+ファイル名: 056-cissp-operations-controls.html
+パーマリンク: 056-cissp-operations-controls
+検索向け説明文: 構成管理、最小権限、職務分離、作業交代、SLA、媒体の保護を日々の運用に結び付けます。
+ラベル: CISSP, 情報セキュリティ, 物語で学ぶCISSP, 構成管理, 職務分離, 媒体管理
+対応ドメイン: Domain 7: Security Operations
+対応学習項目: 7.3, 7.4, 7.5（ISC2 Exam Outline 2024年版）
+対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
+使用データ: 構成変更票・媒体台帳（架空）
+制作ステータス: 執筆・独立校閲・設問監査完了（90/100）・Blogger未投稿
+アイキャッチ案: 変更記録と媒体の受け渡しを照合するまき（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="cissp-series-article">
+<p><strong>小さな日常作業を記録しなければ、重大な変更との違いをどう判断できるでしょうか。</strong> 構成管理、最小権限、職務分離、作業交代、SLA、媒体の保護を日々の運用に結び付けます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>交代時に見つかった差分</h2>
+<p>日勤と夜勤の引継ぎ中、まきは構成台帳にない設定差分と、所在の分からない暗号化媒体の記録を見つけた。運用担当者はどちらも定例作業の一部だと言う。作業票には目的と承認者がなく、媒体台帳には返却確認が記されていない。すぐに不正と決めつけることはできないが、確認は必要だった。</p>
+<p>まきは変更の申請、承認、実施、検証、記録の役割を確認した。特権操作を一人が依頼から承認・実行・確認まで全て担えば、誤りや不正を発見しにくい。職務分離は常に完全な二人承認を求める決まりではなく、リスクと業務規模に応じて相互確認やログレビューを組み合わせる考え方だ。</p>
+<p>媒体は、持ち出し、保管、輸送、返却、消去の各段階で管理する。契約上のサービスレベルと実際の運用記録も照合する。まきは作業責任者を責めるのではなく、記録の欠落を事実として報告し、承認済み手順に沿った確認を依頼した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>台帳にない差分と返却記録の欠落は確認事項です。ただちに不正と断定する証拠はありません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>記録、変更票、交代記録、媒体IDを照合し、状態と次の担当を明確にしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>構成管理では、承認済みの基準と現状の差を把握し、変更の理由や結果を追えるようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>最小権限と職務分離を、業務に合う形で設計する。小さなチームなら独立した事後レビューが補完策になる場合もある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>媒体の移動は、持出し承認、暗号化、受渡し記録、返却・消去まで一続きで管理します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保管と廃棄の条件、紛失時の連絡も手順に含めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>SLAの応答時間だけでなく、依頼者の承認、作業実施、結果の検証が記録に残っているかを見ます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>交代時の未完了作業も期限と担当を明示し、権限が残らないようにする。</p></div></div>
+</div>
+<h2>日常作業も承認・記録・確認で守る</h2>
+<p>構成管理（Configuration Management）は、承認された構成基準、構成品目、変更、関係性を管理し、システムの現在状態を把握する活動である。台帳や構成管理データベースは最新性と完全性が重要で、変更票、展開記録、監視情報、棚卸しを照合する。基準との差は調査のきっかけであり、直ちに不正変更を意味するとは限らない。</p>
+<p>変更管理では、要求、影響評価、承認、実装計画、検証、必要なロールバック、結果記録を定める。緊急変更は通常の承認手順を簡略化する場合があるが、権限者、理由、適用範囲、事後レビューを残す。変更を小さく分割し、適切な試験や監視で影響を把握する。</p>
+<p>最小権限（Least Privilege）は、業務に必要な最小範囲と期間のアクセスだけを付与する原則である。職務分離（Separation of Duties）は、重要な一連の作業を複数の役割に分け、誤りや不正を予防・検出する。完全な分離が困難な組織では、独立レビュー、ログ監視、二重確認、期限付き権限などの補完統制をリスクに応じて使う。</p>
+<p>運用交代では、未完了の作業、変更、警告、期限、エスカレーション先、権限の状態を次の担当へ伝える。共有アカウントは個人の説明責任を弱めるため、可能な限り個人別IDを使い、必要な場合もアクセス記録と管理を強化する。契約者や委託者の権限は期間、目的、契約終了時の失効を管理する。
+<p>運用における多層防御（defense in depth）では、変更承認、最小権限、構成監視、操作ログの確認、独立レビューなど異なる統制を組み合わせる。一つの統制が失敗した場合に次の統制が誤りを検知・抑制できるよう、共通の依存先や責任者の偏りも確認する。</p></p>
+<p>媒体の管理は、分類に応じた保護、暗号化、利用承認、保管場所、持出し・輸送、貸出返却、廃棄・消去、紛失時の報告を含む。暗号化は紛失リスクを減らす一要素だが、鍵管理や権限、バックアップ、記録の問題をすべて解決しない。紛失の疑いがあれば速やかに手順に従って報告・評価する。</p>
+<p>SLA（Service Level Agreement）は、合意したサービス水準と測定方法を定める契約上の合意である。可用性、応答・復旧時間、責任、報告、例外など、実際に何が含まれるかは契約ごとに確認する。SLAの目標値を満たすことだけで、全てのセキュリティ統制が有効とは限らない。指標の定義、データの取得方法、違反時の対応、委託先の変更管理、証拠の提供条件を確認する。</p>
+<div class="table-scroll"><table><caption>運用作業の管理ポイント</caption><thead><tr><th scope="col">作業</th><th scope="col">予防統制</th><th scope="col">検出・追跡</th></tr></thead><tbody>
+<tr><th scope="row">構成変更</th><td>承認、影響評価、試験</td><td>基準差分、変更記録、事後検証</td></tr>
+<tr><th scope="row">特権操作</th><td>最小権限、期限、職務分離</td><td>個人別ログ、独立レビュー</td></tr>
+<tr><th scope="row">媒体移動</th><td>分類、暗号化、持出し許可</td><td>受渡し記録、返却確認</td></tr>
+<tr><th scope="row">シフト交代</th><td>引継ぎ票、責任者明示</td><td>未完了作業と期限の追跡</td></tr>
+<tr><th scope="row">委託運用</th><td>契約、SLA、利用者側責任</td><td>サービス報告、例外、再評価</td></tr>
+<tr><th scope="row">緊急変更</th><td>限定された緊急権限</td><td>事後承認・レビュー・差分確認</td></tr>
+</tbody></table></div>
+<h2>オービット支援局での適用例</h2>
+<p>台帳差分について、まきは対象構成、変更申請、承認履歴、実施記録、作業者の交代票を照合する。どの記録にも根拠がない場合は、状態を「未確認」として責任者に調査依頼する。証拠がないことを理由に変更を適法・不正のどちらかに断定しない。</p>
+<p>媒体の管理票には媒体ID、分類、利用目的、持出し承認、保管責任者、移動・返却時刻、消去確認を記録する。内容が重要なら業務継続への影響も評価し、適切な担当が報告する。安全な運搬や消去の手順は組織の標準に従い、独自の方法を現場で試さない。</p>
+<p>夜勤と日勤の交代では、未完了作業の担当、連絡先、承認期限を引き継ぎ票に残す。作業負担が大きく二人承認を維持できない場合、代替策として独立した翌営業日のレビューや監査可能な操作記録を設計し、その有効性を確認する。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>小規模チームで重要作業の完全な職務分離が難しい。最も妥当な対応はどれか。</p><ol type="A"><li>分離できないので記録も取らない</li><li>同じ担当者に例外承認まで無期限に任せる</li><li>リスクに応じた独立レビューや操作記録など補完統制を設ける</li><li>全ての作業を停止する</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>説明責任と検出統制を失う。</li><li><strong>誤り：</strong>権限集中と利益相反を固定化する。</li><li><strong>正しい：</strong>実務上の制約を補う相互確認と証跡を整えられる。</li><li><strong>誤り：</strong>業務影響を考慮せず過剰な対応となる。</li></ol></details>
+<h3>第2問</h3><p>構成台帳にない変更が発見された。現時点で最も適切な扱いはどれか。</p><ol type="A"><li>不正変更と断定する</li><li>証拠を消して元に戻す</li><li>台帳を現状に合わせて無記録で書き換える</li><li>差分を記録し、承認・実施履歴を照合して責任者に確認する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>差分だけでは意図や承認状態を確定できない。</li><li><strong>誤り：</strong>証拠とサービス状態を損なうおそれがある。</li><li><strong>誤り：</strong>変更の来歴を失う。</li><li><strong>正しい：</strong>事実を保全し、関連する承認・作業証拠を調べられる。</li></ol></details>
+<h3>第3問</h3><p>暗号化した媒体の返却記録が欠けている。最も適切な次の対応はどれか。</p><ol type="A"><li>暗号化済みなので記録を閉じる</li><li>媒体の存在を前提に無視する</li><li>事実を確認して責任者へ報告し、所在・返却・業務影響を手順に沿って評価する</li><li>新しい媒体を購入して調査を終える</li></ol><details><summary>正答と解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>暗号化だけでは所在や鍵・データのリスクを解消しない。</li><li><strong>誤り：</strong>所在や貸出状態を確認できず、損失が見逃される。</li><li><strong>正しい：</strong>記録欠落を調べ、必要な対応と報告を行える。</li><li><strong>誤り：</strong>資産管理上の問題を解決しない。</li></ol></details>
+<h2>まとめ・次の任務</h2>
+<p>構成や媒体の統制は、目立たない日常作業の説明責任を保つ。記録の不足は不正の証明ではないが、事実確認と改善を必要とする信号である。</p>
+<p>次回は緊急度の高い異常に対応しながら、証拠、業務継続、人の安全をどう両立するかを扱う。</p>
+<div class="dialogue" role="group" aria-label="学びのまとめ">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>差分と記録の欠落を事実として扱い、承認済みの確認手順で原因を調べます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">ai</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>日常運用の説明可能性が、緊急時の判断を支えるね。</p></div></div>
+</div><h2>参考資料</h2><ul>
+<li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline" target="_blank" rel="noopener noreferrer">ISC2 CISSP Exam Outline（2024年版、Domain 7）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations</a></li>
+</ul><p><small>本稿は学習用の要約です。規格本文や法令の適用判断を代替するものではありません。参照版・適用範囲を確認し、実務では組織の承認済み手順と専門担当者の助言に従ってください。</small></p></article>

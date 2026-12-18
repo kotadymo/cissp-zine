@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 030
+Bloggerタイトル: 【CISSP】物理セキュリティ設計｜データセンターも守る必要がある！【030】
+ファイル名: 030-cissp-facility-design.html
+パーマリンク: 030-cissp-facility-design
+検索向け説明文: データセンターの立地、電源、空調、防火、物理区画、媒体・証拠保管を業務継続と安全の観点で学びます。
+ラベル: CISSP, 情報セキュリティ, 物理セキュリティ, データセンター, 施設設計, 事業継続
+対応ドメイン: D3 Security Architecture and Engineering; related: D7 7.14 (2024: 13%; 2027: 12.8%)
+対応する学習項目: 2024 Exam Outline 3.8, 3.9, 7.14; 2027 Exam Outline 3.8, 3.9, 7.14 (effective 2027-04-15)
+対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+制作ステータス: 執筆・独立校閲・設問監査完了（91/100）・Blogger未投稿
+共通CSS: blog/css/blogger-dialogue.css
+画像: 未生成（リンクなし）
+-->
+<article class="cissp-series-article">
+<p><strong>情報システムを置く施設は、サーバの周囲に柵を設ければ守れるでしょうか。</strong> 新しい施設候補を比較し、立地、電源、空調、防火、物理区画、媒体保管と業務継続の関係を学びます。</p>
+<p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>二つの施設候補を比較する</h2>
+<p>オービット支援局は、連絡基盤を支える設備の設置先を見直していた。候補Aは交通の便がよく、職員が保守に行きやすいが、地域の停電や浸水の履歴を詳しく調べる必要がある。候補Bは災害リスクが異なる地域にあり、設備の冗長性を確保しやすい一方、輸送と現地支援に時間がかかる。どちらが優れているかは、業務要求、依存先、復旧目標と合わせて判断する。</p>
+<p>まきは、施設を訪問者から隔離する物理区画だけでなく、電源、冷却、火災検知、ケーブル経路、保守要員、通信回線、媒体保管を比較表へ追加した。建物の認証や事業者の説明も参考になるが、それが支局の機器、契約、立地リスクまで含むとは限らない。</p>
+<p>施設の安全は機器の可用性だけではない。火災時の避難や作業者の安全、証拠媒体の保全、停電時の復旧、入館記録の確認まで含む。情報を守る対策が人に危険を与えてはならないという前提を、候補評価に反映することになった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>候補Bは電源が二系統あるので、候補Aより安全だと思います。ですが、二つの経路が同じ変電設備に依存している可能性は調べていません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>冗長化は共通原因の障害を除けるかが大切だね。経路、切替、自家発電、燃料、保守要員の依存関係を調べ、実際に切替を試験しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>火災時に機器を守ることと、職員が安全に避難できることも同時に確認します。消火方法の選定は安全・施設の専門家と相談します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。人命と避難は優先すべき要求だ。証拠媒体の保管区画、記録の取り出し、入館者の記録も、通常運用と緊急時の両方で確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>立地リスクだけで決めず、業務が止まった場合の時間とデータ損失、代替拠点へ切り替える手順を一緒に比べます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>候補の点数だけでリスクを受け入れることはできない。証拠と残る依存先を示し、施設所有者や事業責任者の判断につなごう。</p></div></div>
+</div>
+<h2>施設設計は立地から始まる</h2>
+<p>物理的・環境的なセキュリティは、施設の立地選定、周囲のリスク、敷地境界、入退館、設備保護、環境制御、媒体・証拠の保管を組み合わせる。脅威は不正侵入に限らず、火災、洪水、地震、落雷、停電、設備故障、熱、漏水、振動、通信断、人為的な誤操作などがある。地域や施設固有の危険を洗い出し、影響、発生可能性、検知、代替策を評価する。</p>
+<p><strong>立地・敷地</strong>では、自然災害の履歴やハザード、周辺の危険物、交通アクセス、複数通信経路、電力供給、地域の復旧能力、法規制を確認する。地図上の距離だけで別拠点と判断せず、共通の洪水域、電力網、通信事業者、道路、供給網に依存していないかを調べる。地域の情報は公的資料や専門家の評価を参照し、想定を更新する。</p>
+<p><strong>物理区画</strong>は、建物の敷地境界、受付、執務エリア、機器室、重要な制御区画など、必要な保護レベルに応じて重ねる。身分証、入館権限、訪問者の記録、付き添い、警備員、監視カメラ、侵入検知、鍵の管理などを、施設のリスクやプライバシー・労務要件に合わせる。アクセスログの保管、閲覧者、保存期間、監視の目的を定義することも必要になる。</p>
+<p>入退館管理では、入場権限が職務や契約の終了後に失効すること、入館権限と情報システム権限が適切に分けられること、緊急時に避難できることを確認する。共連れなどのリスクを考慮する際も、物理的な安全を損ねる対応を避ける。施設内の一時的な工事、保守、訪問者、外部委託者の作業は、申請、承認、立会い、記録を設けて管理する。</p>
+<p><strong>電源</strong>の設計では、二重化された系統の独立性、無停電電源装置（UPS）、発電機、切替機構、燃料、保守、試験を検討する。冗長設備が同じ電源盤や同じ燃料供給に依存する場合、障害を共有してしまう。予備電源の容量と持続時間、負荷、切替時間、試験結果を、施設の業務要求に照らして確認する。</p>
+<p><strong>空調と環境制御</strong>は、適切な温度・湿度、空気流、熱の除去、漏水検知、粉じんや有害環境への対策を支える。空調設備の保守、センサーの位置と校正、アラームの通知先、設備故障時の縮退運転を設計する。機器の耐環境条件を超えて運用しないよう、責任者と閾値、連絡・停止手順を定義する。</p>
+<p><strong>火災対策</strong>には、火災検知、警報、消火設備、区画、避難計画、消防機関との連携が含まれる。消火剤や設置方法は、設備、周辺環境、法規、安全性、作業者への影響を踏まえ専門家が選ぶ。データセンターの機器を守るために人が避難できない状況を作ってはならない。消火後の点検、記録、再稼働判断も決めておく。</p>
+<p><strong>ケーブル、通信、設備</strong>は、誤接続、損傷、盗聴、共通経路の断線を防ぐよう保護し、重要回線の冗長化を確認する。ネットワークの経路分離をしても、ラック、電源、配線路、通信事業者が共通なら単一障害点が残る。設備構成図の更新、回線の所有者、保守時間、変更記録を管理する。</p>
+<p><strong>媒体と証拠の保管</strong>では、媒体の識別、分類、暗号化、封印、アクセス、貸出、移送、返却、廃棄を記録する。調査の証拠を保管する場合は、証拠保全手順やchain of custodyの記録、アクセス履歴、法的保留などを守り、任意の担当者が開封・複製しない。A03のように法的保留が設定された資産は、保持・廃棄を法務と資産所有者へ確認するまで廃棄してはならない。</p>
+<p><strong>環境・人の安全</strong>を支える手順には、避難経路、作業許可、保守中の危険管理、緊急連絡、障害時の現場判断が含まれる。施設の物理統制が強すぎて緊急対応を遅らせないか、無人化によって現場の状況を確認できなくならないかも評価する。セキュリティと安全の専門家、施設責任者、現場担当が共同でレビューする。</p>
+<h2>施設評価表で依存関係を見る</h2>
+<div class="table-scroll"><table><caption>新施設を抽象化して比較する例</caption><thead><tr><th scope="col">評価軸</th><th scope="col">確認項目</th><th scope="col">証拠例</th><th scope="col">未確認時の対応</th></tr></thead><tbody>
+<tr><th scope="row">立地・災害</th><td>洪水・火災・地震・周辺危険・交通</td><td>公的ハザード情報、専門評価、現地調査</td><td>追加調査と代替候補比較</td></tr>
+<tr><th scope="row">電源・空調</th><td>独立系統、UPS、発電機、冷却、切替</td><td>設備図、負荷計算、試験・保守記録</td><td>受け入れ前試験と是正計画</td></tr>
+<tr><th scope="row">物理区画</th><td>入館管理、訪問者、区画、監視</td><td>アクセス記録、権限表、訓練記録</td><td>責任者と手順を明確化</td></tr>
+<tr><th scope="row">安全・復旧</th><td>避難、火災、代替拠点、復旧時間</td><td>緊急計画、演習、復旧試験</td><td>安全担当と事業者が再評価</td></tr>
+<tr><th scope="row">媒体・証拠</th><td>保存区画、封印、持出し、法的保留</td><td>台帳、chain of custody、廃棄承認</td><td>法務確認まで保持を継続</td></tr>
+</tbody></table></div>
+<p>支局の連絡基盤S01は、共通ケースでMTPD 8時間、RTO 4時間、RPO 1時間という業務上の目標を持つ。施設候補の試験を通じて、実際に目標を達成できるか確認しなければならない。RTOは復旧までの目標時間、RPOは許容されるデータ損失の時間幅、MTPDは業務が中断できる最大の許容期間を示す概念であり、施設の仕様書にある数字だけで達成が証明されるわけではない。</p>
+<p>まきは、候補ごとの評価を「合計点が高い方」とだけ報告せず、共通依存、試験の有無、調査が必要なリスク、代替策を併記した。未確認の情報を合格として扱わず、法的保留がある媒体は施設移転・廃棄の手順から切り離して管理する。最終的な候補と残余リスクの受容は、委任範囲を持つ責任者が決める。</p>
+<h2>理解度チェック</h2>
+<h3>第1問</h3><p>冗長電源があるデータセンターの単一障害点を評価する方法として最も適切なのはどれか。</p>
+<ol type="A"><li>電源経路、共通設備、燃料、保守、切替と試験記録を確認する</li><li>電源設備の数だけを数えて、依存関係や切替を調べない</li><li>二系統という表示があれば実動試験を省略する</li><li>UPSがあれば発電機・電力供給・空調は評価しない</li></ol><details><summary>正答と解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>独立性と実際の切替性能を証拠で確かめる。</li><li><strong>誤り：</strong>系統数だけでは共通原因や障害時の動作を判断できない。</li><li><strong>誤り：</strong>設計表記だけで試験結果を代替できない。</li><li><strong>誤り：</strong>電源以外の環境・施設依存も可用性に関わる。</li></ol></details>
+<h3>第2問</h3><p>調査用の媒体が法的保留の対象になっている場合の取り扱いとして最も適切なのはどれか。</p>
+<ol type="A"><li>通常の保管期限が来たら担当者の判断で消去する</li><li>保管、アクセス、移送の記録を維持し、廃棄は法務・所有者へ確認する</li><li>証拠の完全性は重要でないため、複数人で自由に利用する</li><li>設備更新のため、記録を取らず別の媒体へ複製する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>法的保留と通常の保持期限を無視している。</li><li><strong>正しい：</strong>証拠の保全と管理記録を維持し、権限者の指示を受ける。</li><li><strong>誤り：</strong>証拠の完全性とchain of custodyを損なう。</li><li><strong>誤り：</strong>無記録の複製は証拠の追跡性を損なう。</li></ol></details>
+<h3>第3問</h3><p>施設候補を業務継続の観点から選ぶ際、最も適切な判断方法はどれか。</p>
+<ol type="A"><li>点数の合計だけを比較し、残る依存や未確認事項は記載しない</li><li>物理アクセスを完全に止めれば、停電や火災のリスクはなくなる</li><li>便宜のため、地理的に近い拠点を常に選ぶ</li><li>立地、施設設備、共通依存、復旧試験、避難・安全、残余リスクを確認して責任者が判断する</li></ol><details><summary>正答と解説</summary><p><strong>正答：D</strong></p><ol type="A"><li><strong>誤り：</strong>合計値だけでは重要なリスクと根拠が隠れる。</li><li><strong>誤り：</strong>物理アクセス統制は環境・設備故障を防ぐ対策ではない。</li><li><strong>誤り：</strong>近さは保守の利点になり得るが、災害や依存関係を含む比較が必要。</li><li><strong>正しい：</strong>業務要求と安全を含め、証拠・未確認事項を踏まえて判断する。</li></ol></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>施設は柵だけでは守れません。立地、共通依存、電源、環境、人の安全、媒体の記録を、業務の復旧要求と一緒に比較しました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は設計・開発のライフサイクルへ戻る。機能ができたことと、要求どおり安全だと検証されたことの違いを確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設備を作って終わりではなく、試験、移行、運用、廃止までが設計の一部ですね。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.8, 3.9, 7.14）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。施設の法令、安全基準、地域リスクは計画時点で専門家と再確認してください。</p>
+</article>
