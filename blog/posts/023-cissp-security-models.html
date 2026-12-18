@@ -11,7 +11,8 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
-画像: 未生成（リンクなし）
+画像: 会話アイコン挿入済み・アイキャッチ未挿入
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>同じ情報でも、公開を防ぐ仕組みと記録の改ざんを防ぐ仕組みは同じでしょうか。</strong> オービット支援局の公開資料と承認処理を題材に、Bell-LaPadula、Biba、Clark-Wilsonなどのモデルが何を守るかを比べます。</p>
@@ -24,12 +25,12 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 <p>公開前の確認会は夕刻に予定され、広報担当は案内文書の公開を急ぎ、記録管理担当は承認後の内容が変わらない証跡を求めている。まきは「秘密にする」と「正しい手続で変更する」を別の要求として整理した。分類レベルだけで公開権限を決めず、閲覧、編集、承認、公開の役割と状態遷移を表にして、各モデルが説明する範囲を比べる。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>非公開報告を上位の許可レベルの人だけに見せるなら、機密性を中心に考えればよさそうです。でも、文書を公開する承認手続は別ですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。Bell-LaPadulaは機密性を扱う代表的なモデルで、「上を読まない」「下へ書かない」という規則で説明される。実際の組織ルールへ適用するときは分類と許可の定義が必要だ。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>内容の完全性を重視するなら、Bibaの考え方が近いのですね。機密性モデルの規則をそのまま逆に読めばよいのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>モデルごとの定義を確認しよう。Bibaの代表的な単純性規則は「下を読まない」、*規則は「上へ書かない」と表される。どのレベルを高いと呼ぶかも含め、規則の向きを混同しないことが大切。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>承認済みの公開手続には、状態遷移や役割分担を設けるモデルもありますか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>Clark-Wilsonは、適切な手続による変更、認証されたトランザクション、職務分離や監査可能な記録を重視する。モデルは設計を考える助けで、組織の承認者を置き換えるものではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>非公開報告を上位の許可レベルの人だけに見せるなら、機密性を中心に考えればよさそうです。でも、文書を公開する承認手続は別ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。Bell-LaPadulaは機密性を扱う代表的なモデルで、「上を読まない」「下へ書かない」という規則で説明される。実際の組織ルールへ適用するときは分類と許可の定義が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>内容の完全性を重視するなら、Bibaの考え方が近いのですね。機密性モデルの規則をそのまま逆に読めばよいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>モデルごとの定義を確認しよう。Bibaの代表的な単純性規則は「下を読まない」、*規則は「上へ書かない」と表される。どのレベルを高いと呼ぶかも含め、規則の向きを混同しないことが大切。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>承認済みの公開手続には、状態遷移や役割分担を設けるモデルもありますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>Clark-Wilsonは、適切な手続による変更、認証されたトランザクション、職務分離や監査可能な記録を重視する。モデルは設計を考える助けで、組織の承認者を置き換えるものではない。</p></div></div>
 </div>
 <h2>形式モデルとアクセス制御モデル</h2>
 <p>セキュリティモデルは、保護の目的と許可・禁止の関係を抽象化する。ルールを共有し、設計の欠落を見つけ、実装が意図した性質を満たすか議論する助けになる。ただし、モデル名を記載しただけでシステムが安全になったり、すべての攻撃が防げたりするわけではない。対象となる情報、主体、状態、遷移、信頼前提を明確にし、ポリシーや実装へ落とし込む必要がある。</p>
@@ -86,9 +87,9 @@ Bloggerタイトル: 【CISSP】セキュリティモデル｜機密性と完全
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Bell-LaPadulaは機密性、BibaやClark-Wilsonは完全性に関係する考え方。業務の承認手続はモデルをそのまま貼るのでなく、権限と記録に落とすんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>うん。次は端末の信頼基盤を確かめる。調達仕様にある機能名だけで、安全が実現したと言えるかを検討しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能が存在することと、要求どおり働くことを確かめるのは別ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Bell-LaPadulaは機密性、BibaやClark-Wilsonは完全性に関係する考え方。業務の承認手続はモデルをそのまま貼るのでなく、権限と記録に落とすんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>うん。次は端末の信頼基盤を確かめる。調達仕様にある機能名だけで、安全が実現したと言えるかを検討しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>機能が存在することと、要求どおり働くことを確かめるのは別ですね。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final">NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。モデルの定義や例外は利用する教材・設計の前提に照らして確認してください。</p>
 </article>

@@ -13,6 +13,7 @@ Bloggerタイトル: 【CISSP】脅威モデリングと信頼境界｜設計図
 使用データ: 該当する共通ケース数値は未使用。架空の業務事例のみ
 アイキャッチ案: 抽象化されたデータフローと信頼境界を設計者と確認する場面。
 共通CSS: blog/css/blogger-dialogue.css
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>システムの設計図は、攻撃者を想像するためだけのものでしょうか。</strong> 新しい連絡サービスの設計会議を通して、資産、データフロー、信頼境界、STRIDE分類、対策候補を整理し、脅威モデルを設計改善に使う方法を学びます。</p>
@@ -25,12 +26,12 @@ Bloggerタイトル: 【CISSP】脅威モデリングと信頼境界｜設計図
 <p>設計凍結まで一週間しかなく、開発担当は図を描く時間より機能実装を優先したいと言う。まきは短いレビューで、資料の作成者、承認者、受信者、外部サービスとの境界を先に記入した。図に載せた要素は実装済みの事実ではなく、確認待ちの前提も区別する。データの流れと信頼境界が見えれば、暗号だけでは解決しない権限、ログ、保持、委託先の責任について担当者が質問できる。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>すべての接続を図にしたら複雑になりそうです。どこまで描けばいいですか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保護したい資産、主要な処理、データの移動、信頼境界、管理者・外部サービスの関係を、レビューに必要な粒度で表す。詳細が決まっていない部分は仮定として示そう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>STRIDEは、見つかった脅威を優先順位順に並べる点数表ですか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>分類のための記憶補助として使えるが、点数や結論を自動で出すものではない。各脅威が現実の資産・設計・業務に該当するかを判断し、影響、可能性、既存統制で評価する。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対策案も図と一緒に記録すれば、後で設計に反映されたか追えますね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。脅威、要求、設計決定、検証項目を結ぶ。モデルを作っただけで安全が証明されたと思わず、変更後も見直そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>すべての接続を図にしたら複雑になりそうです。どこまで描けばいいですか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保護したい資産、主要な処理、データの移動、信頼境界、管理者・外部サービスの関係を、レビューに必要な粒度で表す。詳細が決まっていない部分は仮定として示そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>STRIDEは、見つかった脅威を優先順位順に並べる点数表ですか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>分類のための記憶補助として使えるが、点数や結論を自動で出すものではない。各脅威が現実の資産・設計・業務に該当するかを判断し、影響、可能性、既存統制で評価する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対策案も図と一緒に記録すれば、後で設計に反映されたか追えますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。脅威、要求、設計決定、検証項目を結ぶ。モデルを作っただけで安全が証明されたと思わず、変更後も見直そう。</p></div></div>
 </div>
 <h2>脅威モデリングの基本手順</h2>
 <p>脅威モデリング（threat modeling）は、システムや業務を構造化して、保護対象、信頼境界、想定される脅威、リスク、対策候補を体系的に考える活動である。初期設計や要求定義で行うと、対策を後付けするより選択肢が広い。変更、外部接続追加、認証方式変更、データ分類変更などでも更新する。モデルは実環境の完全な写しではなく、明示した前提の範囲で使う道具である。</p>
@@ -58,8 +59,8 @@ Bloggerタイトル: 【CISSP】脅威モデリングと信頼境界｜設計図
 <h3>第3問</h3><p>設計レビューで外部委託サービスとの接続が見つかった。最も適切な次の作業はどれか。</p><ol type="A"><li>委託先の知名度が高ければ、接続の境界や扱うデータを追加確認しなくてよい</li><li>データ、責任、信頼境界、契約を確かめ、必要な保護と確認事項を整理する</li><li>設計を評価するには、契約前に実サービスへ侵入テストを実施する必要がある</li><li>外部サービスを図から外して自組織の範囲を限定し、レビューを完了する</li></ol><details><summary>正答と解説</summary><p><strong>正答：B</strong></p><ol type="A"><li><strong>誤り：</strong>知名度はデータの流れ、境界、責任、保護策の確認に代わらない。</li><li><strong>正しい：</strong>境界と責任を明確にし、承認・契約・保護要件を検討する。</li><li><strong>誤り：</strong>侵入テストは必ず契約前に行うものではなく、許可と合意した範囲を確認して実施する。</li><li><strong>誤り：</strong>外部サービスを図から外すと、データの流れや依存関係に伴うリスクを見落とす。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計図は危険を断定するものではなく、前提と責任の抜けを見つけて検証可能な要求にする道具でした。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はシステムの境界の外にある取引先も含めて考える。調達と継続的な確認が鍵になるよ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計図は危険を断定するものではなく、前提と責任の抜けを見つけて検証可能な要求にする道具でした。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はシステムの境界の外にある取引先も含めて考える。調達と継続的な確認が鍵になるよ。</p></div></div>
 </div>
 <h2>参考資料</h2><ul>
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP Threat Modeling Cheat Sheet</a></li>

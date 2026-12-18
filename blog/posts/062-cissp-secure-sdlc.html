@@ -11,6 +11,7 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 対象Exam Outline: 2024-04-15版および2027-04-15適用版
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 アイキャッチ案: 任務支援アプリの受入条件を確認する設計レビュー
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>リリース直前の検査で問題が見つかったとき、開発チームに修正を頼めば十分でしょうか。</strong>セキュリティを企画、設計、構築、検証、運用の各段階に組み込み、開発の進め方に合った受入条件を決める方法を学びます。</p>
@@ -21,10 +22,10 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 <p>「公開前の脆弱性検査で安全を確かめればいい」という意見に、まきはすぐ反対せず、検査の対象と判定条件を尋ねた。検査で見つけられるのは、設定された範囲・機能・データ条件に限られる。保存期間や誤宛先の影響を決める業務要件が曖昧なら、合格結果が出ても必要な保護を測れない。検査を増やすだけで不足した要求を補うことはできなかった。</p>
 <p>まきはまず、業務所有者に「訓練で守る情報」と「停止時に許される業務影響」を尋ね、開発責任者には次の反復で決められる条件を提案した。訓練に必要な機能と後回しにできる機能を切り分け、各機能の責任者、確認方法、例外承認者を記録する。支援ナビゲーターは未決の論点を一覧にしたが、リスクを受容したり公開を承認したりはしない。まきは、早い段階の相談が納期を止めるのではなく、後から作り直す範囲を見定める助けになると気付いた。</p>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>先にセキュリティ要件を決めれば、開発を遅らせることになりませんか。画面ができてから確認した方が早そうにも見えます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>要件が後から変わると、画面やデータ構造を作り直すことがある。先に利用目的、情報の分類、利用者と運用条件を確認すれば、必要な作業を計画に含められる。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、セキュリティ担当が要件を全部決めて、開発者に渡せばいいのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務所有者は利用目的と受容できる影響を決める。開発者は設計と実装を提案し、セキュリティ担当はリスクと統制を助言する。運用・プライバシー担当も必要に応じて参加し、承認権限は組織の役割に従う。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>先にセキュリティ要件を決めれば、開発を遅らせることになりませんか。画面ができてから確認した方が早そうにも見えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>要件が後から変わると、画面やデータ構造を作り直すことがある。先に利用目的、情報の分類、利用者と運用条件を確認すれば、必要な作業を計画に含められる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、セキュリティ担当が要件を全部決めて、開発者に渡せばいいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務所有者は利用目的と受容できる影響を決める。開発者は設計と実装を提案し、セキュリティ担当はリスクと統制を助言する。運用・プライバシー担当も必要に応じて参加し、承認権限は組織の役割に従う。</p></div></div>
 </div>
 <h2>SDLCは段階と責任をつなぐ枠組み</h2>
 <p>ソフトウェア開発ライフサイクル（SDLC）は、要求の把握から設計、実装、検証、導入、保守、廃止までを計画し、成果と責任を管理する枠組みである。各組織で段階の名前や順序は異なる。重要なのは、機能と品質だけでなく、セキュリティ要求、プライバシー、法令・契約上の条件、運用可能性をライフサイクル全体で扱うことだ。</p>
@@ -78,8 +79,8 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>安全は最後の関門ではなく、要求から運用まで続く条件なんですね。受入基準と、誰が証拠を確認するのかを先に決めます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発を支えるリポジトリやビルド環境自体をどう守るか考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>安全は最後の関門ではなく、要求から運用まで続く条件なんですね。受入基準と、誰が証拠を確認するのかを先に決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発を支えるリポジトリやビルド環境自体をどう守るか考えよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024・2027）</a></li></ul><p>参照日：2026年12月17日。Outlineの適用版は受験日に合わせて確認してください。</p>
 </article>

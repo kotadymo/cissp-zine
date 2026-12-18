@@ -14,6 +14,7 @@ Bloggerタイトル: 【CISSP】PAM・JIT・緊急特権アクセス｜管理者
 アイキャッチ案: S01連絡基盤の保守中、運用担当者から「調査を早めるため、管理者権限を数名に終日付与してほ
 アイキャッチ予定: cissp/images/cissp-046.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 
 <article class="cissp-series-article">
@@ -25,10 +26,10 @@ Bloggerタイトル: 【CISSP】PAM・JIT・緊急特権アクセス｜管理者
 <p>まきは「調査を早める」という目的を具体的な保守作業へ分解し、対象・操作・影響範囲と必要時間を記入するよう依頼した。緊急時に事前承認を要するか、事後レビューを認めるかは、現場の安全を含む組織手順に照らして確認する。</p>
 <p>現場責任者は、承認待ちの間に復旧が遅れた場合の影響を伝え、担当者は自分だけでも作業できるよう常設権限を求めた。まきは職務分離を完全に守れない場面があると認めつつ、代替統制のない例外を通常運用にしないよう、緊急アクセス手順の存在と訓練状況を確かめる。作業範囲が曖昧なままでは、許可する操作も終了条件も決められない。</p><p>通常経路の承認者が不在なら事前定義された緊急経路を使うかを責任者が判断し、AIはその判断を代替しない。まきは発動理由、通知先、期限、失効方法、独立レビューを記録欄として整える。作業後の権限再評価と証跡保護を含む運用案を、次回の保守会議で審議する。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>「急いでいる」ことは分かりましたが、終日の管理者権限が必要とは限りません。対象・操作・時間を絞って確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>PAMは特権資格情報・申請・セッションを支援する仕組みで、JITは必要な期間だけ権限を有効にする設計だ。どちらも承認と監査を代替しない。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>申請者と変更担当を分けられない夜間作業には、例外理由を記録し、独立した事後レビューと失効確認を付けます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その補完策を緊急時手順に含めよう。人の安全や可用性の要求を満たす一方、作業後の資格情報更新と予期しない変更の報告も決める必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>「急いでいる」ことは分かりましたが、終日の管理者権限が必要とは限りません。対象・操作・時間を絞って確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>PAMは特権資格情報・申請・セッションを支援する仕組みで、JITは必要な期間だけ権限を有効にする設計だ。どちらも承認と監査を代替しない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>申請者と変更担当を分けられない夜間作業には、例外理由を記録し、独立した事後レビューと失効確認を付けます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その補完策を緊急時手順に含めよう。人の安全や可用性の要求を満たす一方、作業後の資格情報更新と予期しない変更の報告も決める必要がある。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>特権アカウントのリスク</h3>
@@ -66,8 +67,8 @@ Just-enough administrationの考え方と組み合わせ、作業に必要な最
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：C</strong></p><ol type="A"><li><strong>誤り：</strong>後日の確認は有用だが、同じ関係者の承認だけでは独立性を補えない。</li><li><strong>誤り：</strong>チケット化しても開始時の範囲・理由を残さないと検証しにくい。</li><li><strong>正しい：</strong>職務分離の不足を記録し、独立確認と失効で補う。</li><li><strong>誤り：</strong>作業後も特権が不要に残る。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>PAM、JIT、職務分離、特権監査、緊急アクセスを、目的・境界・証拠の順に整理できました。人間の特権を時間と範囲で制限したように、自動処理やAIにも責任者と最小権限が要ります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「AIにも身分証明が必要です！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>PAM、JIT、職務分離、特権監査、緊急アクセスを、目的・境界・証拠の順に整理できました。人間の特権を時間と範囲で制限したように、自動処理やAIにも責任者と最小権限が要ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「AIにも身分証明が必要です！」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls, AC-5/AC-6</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

@@ -137,8 +137,23 @@ for path in files:
         ERRORS.append(f"{path.name}: duplicate ids {duplicates}")
     if src.count('<article class="cissp-series-article">') != 1:
         ERRORS.append(f"{path.name}: expected one CISSP article wrapper")
-    if re.search(r"<script\b|<img\b",src,re.I):
-        ERRORS.append(f"{path.name}: JavaScript or image element found (out of scope)")
+    if re.search(r"<script\b",src,re.I):
+        ERRORS.append(f"{path.name}: JavaScript element found")
+    images=re.findall(r"<img\b[^>]*>",src,re.I)
+    roles=re.findall(r'<div class="dialogue-line dialogue-line--(maki|ai)"',src)
+    pairs=re.findall(r'<div class="dialogue-line dialogue-line--(maki|ai)">\s*(<img\b[^>]*>)',src,re.I)
+    if len(images)!=len(roles) or len(pairs)!=len(roles):
+        ERRORS.append(f"{path.name}: every dialogue must have one registered avatar and no unrelated images")
+    for role,tag in pairs:
+        expected=f"https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-{'maki' if role=='maki' else 'navi'}.webp"
+        if f'class="dialogue-avatar dialogue-avatar--{role}"' not in tag or f'src="{expected}"' not in tag or 'alt=""' not in tag or 'aria-hidden="true"' not in tag:
+            ERRORS.append(f"{path.name}: incorrect avatar for {role}")
+        if re.search(r"\son\w+\s*=",tag,re.I):
+            ERRORS.append(f"{path.name}: inline image event handler")
+    if re.search(r'<div class="dialogue-avatar\b',src):
+        ERRORS.append(f"{path.name}: obsolete text avatar")
+    if (number==69 and images) or (number!=69 and not images):
+        ERRORS.append(f"{path.name}: unexpected avatar presence or absence")
     if "Bloggerタイトル: 【CISSP】" not in src:
         ERRORS.append(f"{path.name}: Blogger title metadata is missing CISSP prefix")
     production_status = re.search(r"^制作ステータス:.*$", src, re.M)

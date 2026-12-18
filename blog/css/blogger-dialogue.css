@@ -20,7 +20,11 @@
   height: 66px;
   flex: 0 0 66px;
   border-radius: 50%;
-  object-fit: contain;
+  object-fit: cover;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
   background: transparent;
 }
 .cissp-series-article .dialogue-bubble {
@@ -112,9 +116,6 @@
 
 .cissp-series-article .table-scroll th { color: #24303b; }
 
-/* 画像登録までのテキストアバター。公開前に実画像へ置換する。 */
-.cissp-series-article .dialogue-avatar { display:flex; align-items:center; justify-content:center; font-weight:700; color:white; background:#233d5c; font-size:0.9em; }
-.cissp-series-article .dialogue-avatar--maki { background:#a44918; }
 .cissp-series-article details { margin:1em 0; padding:0.7em; border:1px solid #a8b8c9; border-radius:8px; }
 .cissp-series-article summary { cursor:pointer; font-weight:700; }
 .cissp-series-article figure { max-width:100%; margin:1em 0; }

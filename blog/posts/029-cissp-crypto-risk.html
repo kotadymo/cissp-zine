@@ -10,8 +10,9 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 対応する学習項目: 2024 Exam Outline 3.7; 2027 Exam Outline 3.7 (effective 2027-04-15)
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
-画像: 未生成（リンクなし）
+画像: 会話アイコン挿入済み・アイキャッチ未挿入
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>強い暗号アルゴリズムを使っているのに、なぜ情報が危険にさらされるのでしょうか。</strong> 暗号解析、実装上の欠陥、サイドチャネル、中間者、認証情報、ランサムウェアを、防御の設計と判断の視点から学びます。</p>
@@ -24,12 +25,12 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 <p>運用責任者は互換設定を止めると旧端末との通信が途切れると訴え、監査担当は鍵に触れる担当者の範囲を確認したいと言う。まきは一括変更を避け、依存先と権限を一覧化し、影響の大きい経路から確認する順序を提案した。切替後の安全な状態も評価項目に含める。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>規格に沿った暗号を使っても、秘密鍵を管理者全員が読める状態なら危険ですね。安全性はアルゴリズム一つで決まらない。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。アルゴリズム、実装、鍵、プロトコル、端末と運用を分けて評価しよう。強い設計と正しい実装は別の確認事項だ。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>サイドチャネルは、暗号の計算結果ではなく、処理時間や電力など周辺の情報から秘密が推測されるリスクですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。対策は脅威モデルと実装に応じて評価する。利用環境の権限や物理的な保護も関係するため、アルゴリズムの更新だけでは解決しない。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>中間者のリスクには、通信を暗号化するだけでなく、証明書と相手の検証が要ります。リンクの警告を無視させる運用も改めます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい視点だ。発生した事実を示す証拠がない間は、疑いと確認済みの侵害を分けて報告しよう。問題を想定した演習も、許可範囲と安全を定めて実施する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>規格に沿った暗号を使っても、秘密鍵を管理者全員が読める状態なら危険ですね。安全性はアルゴリズム一つで決まらない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。アルゴリズム、実装、鍵、プロトコル、端末と運用を分けて評価しよう。強い設計と正しい実装は別の確認事項だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>サイドチャネルは、暗号の計算結果ではなく、処理時間や電力など周辺の情報から秘密が推測されるリスクですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。対策は脅威モデルと実装に応じて評価する。利用環境の権限や物理的な保護も関係するため、アルゴリズムの更新だけでは解決しない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>中間者のリスクには、通信を暗号化するだけでなく、証明書と相手の検証が要ります。リンクの警告を無視させる運用も改めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい視点だ。発生した事実を示す証拠がない間は、疑いと確認済みの侵害を分けて報告しよう。問題を想定した演習も、許可範囲と安全を定めて実施する。</p></div></div>
 </div>
 <h2>暗号解析と実装リスクを分ける</h2>
 <p><strong>暗号解析（cryptanalysis）</strong>は、暗号方式や暗号化されたデータを研究し、その安全性の前提、限界、弱点を評価する分野である。CISSPの学習では、暗号の目的、設計上の性質、鍵長やアルゴリズムの選択が、脅威や標準の変化にどう関係するかを理解することが重要だ。組織の防御担当者は、専門的な暗号評価や標準化状況を参照し、独自の暗号方式を作ったり、許可なく実システムを試験したりしない。</p>
@@ -95,9 +96,9 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号の安全性は方式・実装・鍵・相手の検証・端末・運用の組み合わせで決まると分かりました。レビューの疑いは証拠で分類します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は通信ではなく施設自体を守る方法だ。データセンターの立地、電源、空調、防火、物理区画を業務要求から考えよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>技術的な強度だけでなく、環境と人の安全も設計の一部ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号の安全性は方式・実装・鍵・相手の検証・端末・運用の組み合わせで決まると分かりました。レビューの疑いは証拠で分類します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は通信ではなく施設自体を守る方法だ。データセンターの立地、電源、空調、防火、物理区画を業務要求から考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>技術的な強度だけでなく、環境と人の安全も設計の一部ですね。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.7）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines">NIST Cryptographic Standards and Guidelines</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。暗号・脆弱性・規制の最新状況を運用開始時に確認してください。</p>
 </article>

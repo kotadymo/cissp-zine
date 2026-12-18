@@ -11,7 +11,8 @@ Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
-画像: 未生成（リンクなし）
+画像: 会話アイコン挿入済み・アイキャッチ未挿入
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>安全なシステムは、完成後に設定を足せば十分でしょうか。</strong> 新しい任務支援システムの設計レビューを通じて、最小権限、多層防御、安全な初期設定、フェイルセキュア、ゼロトラスト、プライバシー設計を学びます。</p>
@@ -24,12 +25,12 @@ Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計
 <p>まきはレビュー記録に二つの受入条件を置いた。通常時には各役割の必要な情報だけが見えること、接続・認可の障害時には緊急閲覧の範囲・承認・記録・終了条件が機能することだ。現場シナリオで両方を試し、結果と残る業務影響を所有者が確認してから設計を承認する。プロジェクト責任者には、期限だけで権限を広げる判断をしないよう説明した。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>公開後に権限を狭める案は早く作れます。でも、その間に広すぎる権限が使われるかもしれません。利用者の仕事と情報の分類を、設計前に確かめるべきですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。最小権限は「何もさせない」ことではなく、役割に必要な操作だけを与えること。現地の安全要求や緊急時の手順も、同じ設計レビューで確認しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>接続に失敗したときは、情報を出さない状態にすれば安全そうです。ただ、救援の判断が止まるサービスまで一律に閉じるのは危険かもしれません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その懸念が大切だね。フェイルセキュアは保護対象へのアクセスが失敗時に無制限にならない設計を指す。安全上の機能まで止めてよいかは、業務影響と人命を含めて責任者が決める。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、初期設定は権限を絞り、必要な人が申請できる道を作る。非常時の代替手順も訓練して、誰が例外を承認するか決めます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>加えて、誰を信頼するかをネットワークの場所だけで決めない設計にしよう。アクセスごとに主体、端末、対象、状況を確かめるゼロトラストの考え方が役立つ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>公開後に権限を狭める案は早く作れます。でも、その間に広すぎる権限が使われるかもしれません。利用者の仕事と情報の分類を、設計前に確かめるべきですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだよ。最小権限は「何もさせない」ことではなく、役割に必要な操作だけを与えること。現地の安全要求や緊急時の手順も、同じ設計レビューで確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>接続に失敗したときは、情報を出さない状態にすれば安全そうです。ただ、救援の判断が止まるサービスまで一律に閉じるのは危険かもしれません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その懸念が大切だね。フェイルセキュアは保護対象へのアクセスが失敗時に無制限にならない設計を指す。安全上の機能まで止めてよいかは、業務影響と人命を含めて責任者が決める。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、初期設定は権限を絞り、必要な人が申請できる道を作る。非常時の代替手順も訓練して、誰が例外を承認するか決めます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>加えて、誰を信頼するかをネットワークの場所だけで決めない設計にしよう。アクセスごとに主体、端末、対象、状況を確かめるゼロトラストの考え方が役立つ。</p></div></div>
 </div>
 <h2>設計原則は要件を具体化する道具</h2>
 <p>セキュア設計は、後の監査で問題を探して設定を追加するだけの作業ではない。目的、脅威、法的義務、情報分類、業務の安全・可用性要求を要求段階で確認し、アーキテクチャ、実装、試験、運用の各段階へ引き継ぐ活動である。設計レビューでは「対策を入れたか」だけでなく、「どのリスクや要求に対する対策か」「運用できるか」「失敗時に何が起きるか」を追跡する。</p>
@@ -90,9 +91,9 @@ Bloggerタイトル: 【CISSP】セキュリティ設計原則｜安全な設計
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計原則はチェック欄を埋めるためではなく、要求とトレードオフを具体的にする道具なんですね。次は情報の機密性と完全性を扱うモデルを比べたいです。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。どの性質を優先するかは対象データと業務で変わる。モデルが想定する保護目標を整理しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>適切なモデルを選んでも、要求と実装が合っているか検証する必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>設計原則はチェック欄を埋めるためではなく、要求とトレードオフを具体的にする道具なんですね。次は情報の機密性と完全性を扱うモデルを比べたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。どの性質を優先するかは対象データと業務で変わる。モデルが想定する保護目標を整理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>適切なモデルを選んでも、要求と実装が合っているか検証する必要がありますね。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207, Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final">NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。各組織の規制・契約・安全要求を適用前に確認してください。</p>
 </article>

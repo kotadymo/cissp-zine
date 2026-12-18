@@ -14,6 +14,7 @@ Bloggerタイトル: 【CISSP】サービス・AIエージェントの非人間I
 アイキャッチ案: 支援ナビゲーターAI I04は、これまで資料の検索候補や比較表を提示する提案専用として運用
 アイキャッチ予定: cissp/images/cissp-047.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 
 <article class="cissp-series-article">
@@ -28,10 +29,10 @@ Bloggerタイトル: 【CISSP】サービス・AIエージェントの非人間I
 <p>試行条件の打合せで、まきは権限者、実装担当、試験担当を確認した。承認前は提案専用の現行権限を維持し、承認後の限定試験では指定資料の読取りだけを許可して、書込み・通知・申請承認を拒否する。試験ログには利用者ID、対象、判断結果、時刻を残し、範囲外の要求は所有者へ戻す。異常時の停止窓口も記録した。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>新しい操作案と、現に承認された権限を分けて説明します。出力の品質だけでは、アクセス範囲を広げられません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正しい整理だね。非人間IDにも目的と所有者、認証情報、許可操作、失効条件が必要で、申請が提出されたことを承認・実装済みと解釈してはいけない。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まずAR03の申請者、資産所有者、閲覧できる資料、操作範囲、期限を確認します。書込みや通知の拡張案は別の審査にします。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その手順なら提案と実行権限の境界を保てる。AI自身は権限を承認できないため、人間の責任者が目的と残余リスクを判断し、実装後のテストを行う。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>新しい操作案と、現に承認された権限を分けて説明します。出力の品質だけでは、アクセス範囲を広げられません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>正しい整理だね。非人間IDにも目的と所有者、認証情報、許可操作、失効条件が必要で、申請が提出されたことを承認・実装済みと解釈してはいけない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まずAR03の申請者、資産所有者、閲覧できる資料、操作範囲、期限を確認します。書込みや通知の拡張案は別の審査にします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その手順なら提案と実行権限の境界を保てる。AI自身は権限を承認できないため、人間の責任者が目的と残余リスクを判断し、実装後のテストを行う。</p></div></div>
 </div>
 <h2>専門知識を整理する</h2>
 <h3>非人間IDにも所有者が必要</h3>
@@ -68,8 +69,8 @@ I04は現時点で提案専用であり、データ更新や申請承認の権�
 <details><summary>正答と選択肢ごとの解説</summary><p><strong>正答：A</strong></p><ol type="A"><li><strong>正しい：</strong>権限の範囲と人間の責任、検証可能な記録を組み合わせる。</li><li><strong>誤り：</strong>一時的でも共有管理者資格情報は範囲・追跡性を損なう。</li><li><strong>誤り：</strong>設定変更時の記録が欠け、監査や変更原因の確認が難しくなる。</li><li><strong>誤り：</strong>部分的な確認だけでは対象範囲・所有者承認・個別の最小権限が不足する。</li></ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="まとめの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合を、目的・境界・証拠の順に整理できました。新しいアクセス制御が正しく働くかは、次の評価工程で独立した証拠を使って確かめます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「安全性はどうやって証明するの？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人・端末・サービス・AIエージェントのID、最小権限、認証と認可の統合を、目的・境界・証拠の順に整理できました。新しいアクセス制御が正しく働くかは、次の評価工程で独立した証拠を使って確かめます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は「安全性はどうやって証明するの？」を考える。今日決めた条件と、次の課題の接点を確かめよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5: Security and Privacy Controls</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">NIST SP 800-63B-4: Authentication and Authenticator Management</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf">ISC2 CISSP Exam Outline 2024（2024年4月15日適用）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027（2027年4月15日適用）</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline 公式ページ</a></li></ul><p>参照日：2026年12月18日。2027年4月15日適用版の公式PDFを確認し、該当ドメイン・サブドメインの見出しと適用日を照合しています。試験範囲の適用版は受験日に基づきISC2公式資料で確認してください。 規格・製品の仕様は導入時に最新版と適用条件を確認してください。</p>
 </article>

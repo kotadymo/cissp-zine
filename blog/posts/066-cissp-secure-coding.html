@@ -11,6 +11,7 @@ Bloggerタイトル: 【CISSP】安全なコーディングの基本｜入力を
 対象Exam Outline: 2024-04-15版および2027-04-15適用版
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 アイキャッチ案: 入力条件と認可要件をコードレビューで照合する場面
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>利用者が入力した値を画面に表示するだけなら、そのまま使っても問題ないでしょうか。</strong>入力検証、出力時の処理、認可、秘密情報の保護、APIの設計とレビューを通じて、欠陥を予防し、修正を確認する考え方を学びます。</p>
@@ -20,10 +21,10 @@ Bloggerタイトル: 【CISSP】安全なコーディングの基本｜入力を
 <p>任務支援アプリのレビュー会で、開発者は現場から届いた連絡先を保存する画面を説明していた。形式が異なる入力を受け付けるため、値をそのまま処理し、確認画面にも表示する設計になっている。利用者からは柔軟で便利だが、設計書には文字数、許容形式、保存先、出力先、誰が更新できるかが具体的に書かれていない。</p>
 <p>まきは「利用者の入力を検証しましょう」とだけ伝えても不十分だと考えた。入力欄ごとに、業務で必要な値と範囲を所有者に確認する必要がある。値がデータベースへ保存されるのか、画面へ表示されるのか、別サービスへ送られるのかによって、追加する保護が異なるためだ。</p>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>危険な入力を拒否するルールを一つ決めれば、あとはどこへ渡しても安全でしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務上必要な形式と、値を利用する文脈をそれぞれ確認しよう。データベース、HTML画面、ログ、別サービスでは保護方法が異なる。入力段階と出力段階の両方を設計する。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>値が形式に合っていることと、その利用者に変更権限があることも別ですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。認証された利用者であっても、すべての記録を変更できるとは限らない。対象、操作、属性、業務目的に応じた認可を毎回確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>危険な入力を拒否するルールを一つ決めれば、あとはどこへ渡しても安全でしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務上必要な形式と、値を利用する文脈をそれぞれ確認しよう。データベース、HTML画面、ログ、別サービスでは保護方法が異なる。入力段階と出力段階の両方を設計する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>値が形式に合っていることと、その利用者に変更権限があることも別ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。認証された利用者であっても、すべての記録を変更できるとは限らない。対象、操作、属性、業務目的に応じた認可を毎回確認する。</p></div></div>
 </div>
 <h2>入力検証だけに頼らない</h2>
 <p>入力検証は、期待する値の種類、長さ、範囲、形式、関連条件を確認する。例えば地域コードの欄なら、業務上認めるコードと長さを定め、空欄を許すかも決める。多くの入力では、許可する形式を明示する方式が役立つ。一方、業務上妥当な値は利用文脈で変わるため、許可リストだけで全てのリスクが消えるとは限らない。サーバー側でも検証し、ブラウザー側の表示や入力制御だけに依存しない。</p>
@@ -75,8 +76,8 @@ Bloggerタイトル: 【CISSP】安全なコーディングの基本｜入力を
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>入力が正しい形式か、出力先に合った処理か、操作できる権限かは別々に確認する。秘密をログや開発資料へ残さない設計も見直します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は支援AIが提案したコードを、どんな根拠と責任で受け入れるかを考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>入力が正しい形式か、出力先に合った処理か、操作できる権限かは別々に確認する。秘密をログや開発資料へ残さない設計も見直します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は支援AIが提案したコードを、どんな根拠と責任で受け入れるかを考えよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">OWASP Input Validation Cheat Sheet</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP Authorization Cheat Sheet</a></li><li><a href="https://owasp.org/projects/api-security-project">OWASP API Security Project</a></li></ul><p>参照日：2026年12月17日。実装方式やライブラリは対象言語・環境の公式文書を確認してください。</p>
 </article>

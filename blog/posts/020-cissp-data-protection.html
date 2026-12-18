@@ -11,7 +11,8 @@ Bloggerタイトル: 【CISSP】保存中・転送中・利用中のデータ保
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
-画像: 未挿入（後続工程）
+画像: 会話アイコン挿入済み・アイキャッチ未挿入
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>暗号化されているデータは、どんな状況でも安全なのでしょうか。保存中・転送中の暗号化は重要な保護策だが、認証済み利用者が画面に表示した情報、誤った共有設定、鍵の不適切な管理、スクリーンショットや不正な二次利用まで一つで防ぐわけではない。データの状態と利用方法に応じて複数の対策を選ぶ。</strong></p>
@@ -24,12 +25,12 @@ Bloggerタイトル: 【CISSP】保存中・転送中・利用中のデータ保
 <p>会議用の共有資料には、参加者ごとに必要な欄が異なる。業務側は一つのファイルで済ませたいが、データ所有者は配布後の再利用条件を明確にしたい。まきは、暗号化やDLPを追加する前に、不要な列を除いた版を作り、受領者・保存先・保持期間を確認する案を提示した。DLPの警告が出ても、それだけで漏えいや違反が起きたと判断せず、ルールと文脈を確認する。</p>
 <h2>馬木まきと支援ナビゲーター</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存時と送信時の暗号化は設定されています。でも、利用者が画面に開いた後は、その情報が見える状態になります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用中の保護は、利用者・端末・用途の制御、最小化、監視などを組み合わせる。暗号化だけで全ての利用を管理することはできない。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>DLPは情報の流出を検知・制限する製品群ですが、どのデータも誤りなく識別するわけではありませんね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。分類やルール、通信経路、例外処理に依存する。検知が業務へ与える影響も評価し、人の確認経路を準備しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>外部会議で必要な項目を減らし、別の閲覧権限を設定します。マスキング結果も受領者や利用目的に合わせて検証します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>各対策の適用範囲、鍵の管理、ログ、利用者への説明を一覧にし、残るリスクを所有者へ提示しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存時と送信時の暗号化は設定されています。でも、利用者が画面に開いた後は、その情報が見える状態になります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用中の保護は、利用者・端末・用途の制御、最小化、監視などを組み合わせる。暗号化だけで全ての利用を管理することはできない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>DLPは情報の流出を検知・制限する製品群ですが、どのデータも誤りなく識別するわけではありませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。分類やルール、通信経路、例外処理に依存する。検知が業務へ与える影響も評価し、人の確認経路を準備しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>外部会議で必要な項目を減らし、別の閲覧権限を設定します。マスキング結果も受領者や利用目的に合わせて検証します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>各対策の適用範囲、鍵の管理、ログ、利用者への説明を一覧にし、残るリスクを所有者へ提示しよう。</p></div></div>
 </div>
 <h2>専門知識：保存中・転送中・利用中のデータ保護、DLP、DRM、CASB、CNAPP、マスキング</h2>
 <p>データ保護はライフサイクル全体で行う。保存中（at rest）には、暗号化、ストレージ・データベースのアクセス制御、バックアップ保護、鍵管理などがある。転送中（in transit）には、認証済み相手と安全な通信プロトコル、証明書・鍵の適切な検証、誤送信対策を組み合わせる。利用中（in use）には、認証・認可、最小権限、端末管理、セッション制御、画面・印刷制限、作業目的に必要なデータの最小化などを使う。どの状態も一つの製品では完全に覆えない。</p>

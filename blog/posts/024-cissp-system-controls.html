@@ -11,7 +11,8 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
-画像: 未生成（リンクなし）
+画像: 会話アイコン挿入済み・アイキャッチ未挿入
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>カタログに「TPM搭載」「セキュアブート対応」と書かれていれば、安全な端末と言えるでしょうか。</strong> 新端末の調達仕様を比べながら、制御要件、メモリ保護、信頼基盤と検証の関係を学びます。</p>
@@ -24,12 +25,12 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 <p>調達担当は価格の低い機種を今週中に選びたいが、カタログの「対応」表示は実際の構成証拠ではない。現場側は更新失敗時の代替端末を確認したいと申し出た。まきは機能を要求・設定・測定結果へ結び付け、起動検証と回復手順の試験を受け入れ条件にする。未提出の資料を合格として扱わず、納期への影響と暫定策を責任者へ報告した。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>仕様書にセキュアブート対応とあります。これなら未承認のプログラムは起動しない、と調達条件に書いてよいでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>機能の設定と信頼する鍵、更新時の検証、障害時の回復方法を確認してからだね。対応機能が無効なら期待した保護は得られない。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>TPMは、端末の起動状態を測定する値や鍵の保護に使われる部品ですね。搭載されているだけで端末全体を安全にするわけではない。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その理解でよい。TPMなどの信頼できる基盤をどう構成し、測定や鍵をどう使うかまで含めて設計する必要がある。測定されたことと、適切だと判定されたことも別だ。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>メモリ保護も同じですね。OSの機能があっても、アプリの設計やパッチ、権限設定が弱ければ安全とは言えない。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。必要な脅威を整理し、機能ごとに受け入れ試験を定めよう。失敗時の代替と責任者も決めておけば、現場要件と保護の両方を見られる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>仕様書にセキュアブート対応とあります。これなら未承認のプログラムは起動しない、と調達条件に書いてよいでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>機能の設定と信頼する鍵、更新時の検証、障害時の回復方法を確認してからだね。対応機能が無効なら期待した保護は得られない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>TPMは、端末の起動状態を測定する値や鍵の保護に使われる部品ですね。搭載されているだけで端末全体を安全にするわけではない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その理解でよい。TPMなどの信頼できる基盤をどう構成し、測定や鍵をどう使うかまで含めて設計する必要がある。測定されたことと、適切だと判定されたことも別だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>メモリ保護も同じですね。OSの機能があっても、アプリの設計やパッチ、権限設定が弱ければ安全とは言えない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。必要な脅威を整理し、機能ごとに受け入れ試験を定めよう。失敗時の代替と責任者も決めておけば、現場要件と保護の両方を見られる。</p></div></div>
 </div>
 <h2>制御選定は要求と証拠を結び付ける</h2>
 <p>システム制御は、ハードウェア、ファームウェア、OS、アプリケーション、運用プロセスの各層に存在する。機能を選ぶ前に、保護対象、脅威、利用環境、可用性、安全、法的・契約上の条件を明らかにする。たとえば紛失時のデータ漏えいを抑える要求なら、ディスク暗号化だけでなく、鍵保護、認証、画面ロック、遠隔失効の可否、バックアップ、回復用鍵へのアクセス記録などが関係する。</p>
@@ -88,9 +89,9 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>端末の機能名だけで安全と判断せず、要求、構成、試験の証拠、運用の責任まで追跡する。調達表にその流れを残せました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次はシステムの配置が変わる。クラウドへ移行すると、事業者と組織の責任はどこで分かれるかを見よう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>運用を外部へ委ねても、組織の説明責任やデータの保護責任は消えませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>端末の機能名だけで安全と判断せず、要求、構成、試験の証拠、運用の責任まで追跡する。調達表にその流れを残せました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次はシステムの配置が変わる。クラウドへ移行すると、事業者と組織の責任はどこで分かれるかを見よう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>運用を外部へ委ねても、組織の説明責任やデータの保護責任は消えませんね。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（Domain 3.3, 3.4）</a></li><li><a href="https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf">ISC2 CISSP Exam Outline 2027 (effective 2027-04-15)</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/193/final">NIST SP 800-193, Platform Firmware Resiliency Guidelines</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/147/b/final">NIST SP 800-147B, BIOS Protection Guidelines for Servers</a></li></ul><p>参照時点：リポジトリの制作計画に記載された2026年12月17日。端末仕様や標準の改訂状況は調達時に確認してください。</p>
 </article>

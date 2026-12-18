@@ -11,6 +11,7 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 対象Exam Outline: 2024-04-15版および2027-04-15適用版
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 アイキャッチ案: リリース候補とビルド証跡を確認するレビュー画面
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>同じソースコードから作られたと聞くだけで、受け取ったプログラムを信頼できるでしょうか。</strong>ソース管理、開発用アカウント、依存部品、ビルド、署名、リリース記録をつなぎ、承認された成果物であることを確かめる考え方を学びます。</p>
@@ -21,10 +22,10 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 <p>まきは、記録が欠けていることと、成果物が改ざんされたことを混同しなかった。署名が検証できれば、適切な鍵と検証手続を前提に、署名対象が署名後に変わっていないことや、その鍵との関係を確認できる。しかし元のソースが安全であること、レビューが適切だったこと、鍵が不正利用されなかったことまでは証明しない。候補の配布を急ぐ声がある一方、訓練用の架空データへ切り替える案なら本番連絡への影響を抑えられる。</p>
 <p>まきは開発責任者に、承認記録、ソースの版、ビルド識別子、依存部品、鍵管理の記録を同じ成果物へ結び直すよう依頼した。支援ナビゲーターは台帳の対応関係を探す手伝いをしたが、欠落を許容するかは判断しない。まきは、現時点で確かめられた署名の事実と、足りない証拠を別欄にして、受入れ責任者へ提示する。結論を急がず、次の訓練で扱う範囲を所有者に決めてもらうことにした。</p>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>配布ファイルの署名が正しければ、承認済みの安全なコードだと結論してもよいのでしょうか。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>署名は出所や完全性を調べる一つの証拠だ。どの鍵を使い、誰が管理し、どの成果物へ署名したのかを確認しよう。安全性はレビュー、試験、依存部品、構成の記録などを合わせて判断する。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リポジトリとビルド環境を別々に見ていては、変更から配布物までのつながりを追えないですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。開発者の身元、変更承認、ビルド構成、依存部品、成果物を記録で結び付けよう。記録の保管と閲覧権限も統制の対象だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>配布ファイルの署名が正しければ、承認済みの安全なコードだと結論してもよいのでしょうか。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>署名は出所や完全性を調べる一つの証拠だ。どの鍵を使い、誰が管理し、どの成果物へ署名したのかを確認しよう。安全性はレビュー、試験、依存部品、構成の記録などを合わせて判断する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リポジトリとビルド環境を別々に見ていては、変更から配布物までのつながりを追えないですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。開発者の身元、変更承認、ビルド構成、依存部品、成果物を記録で結び付けよう。記録の保管と閲覧権限も統制の対象だ。</p></div></div>
 </div>
 <h2>ソフトウェア開発エコシステムの境界</h2>
 <p>開発エコシステムには、ソースコードを管理するリポジトリ、統合開発環境（IDE）、ビルドやテストを行う継続的インテグレーション／継続的デリバリー（CI/CD）基盤、依存ライブラリ、アーティファクト保管庫、実行・配布環境が含まれる。各要素には人、サービスアカウント、鍵、設定、ネットワーク接続が関係する。ひとつのサービスに強い認証を設定しても、他の要素の権限や構成が弱ければ全体の信頼性は保てない。</p>
@@ -77,8 +78,8 @@ Bloggerタイトル: 【CISSP】安全な開発環境とビルド統制｜開発
 </ol></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>署名は大切ですが、それだけで安全と決められません。変更の承認から依存部品、ビルド、配布物までつながる証跡を確認します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発基盤で行う検査の種類と、それぞれが見つけられる範囲を比べよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>署名は大切ですが、それだけで安全と決められません。変更の承認から依存部品、ビルド、配布物までつながる証跡を確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次は、その開発基盤で行う検査の種類と、それぞれが見つけられる範囲を比べよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1</a></li><li><a href="https://www.ntia.gov/page/software-bill-materials">NTIA: Software Bill of Materials (SBOM)</a></li><li><a href="https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline">ISC2 CISSP Exam Outline（2024年版および2027年版）</a></li></ul><p>参照日：2026年12月17日。対象の版・設定・契約条件は利用前に確認してください。</p>
 </article>

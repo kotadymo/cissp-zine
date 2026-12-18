@@ -11,7 +11,8 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 制作ステータス: 第2稿・独立校閲完了・Blogger未投稿
 共通CSS: blog/css/blogger-dialogue.css
-画像: 未挿入（後続工程）
+画像: 会話アイコン挿入済み・アイキャッチ未挿入
+会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>支援AIの性能を高めるため、過去の任務資料を訓練データとして渡してほしいと依頼された。モデルに読み込ませれば機密情報も安全になるだろうか。データ分類、目的、権限、プライバシー、保存先、再利用、削除条件をまとめて評価し、AIが提案を行う範囲と人間の責任を明確にする必要がある。</strong></p>
@@ -24,12 +25,12 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 <p>まきは性能評価の資料を二つに分けた。合成データで先に確かめられる評価項目と、実データ利用の権利・目的・供給者条件を確認しないと判断できない項目である。SUP01は審査中のまま台帳に残し、I04には不足条件の一覧化だけを頼んだ。性能が改善しても、それだけでデータ利用の承認にはならないことを、開発責任者と所有者へ共有した。</p>
 <h2>馬木まきと支援ナビゲーター</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名を消せば匿名だと考えていましたが、時刻や場所、任務の組み合わせから個人が分かる場合があります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その可能性はある。仮名化と匿名化を区別し、他のデータとの照合や再識別のリスクを評価しよう。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>訓練データだけでなく、評価用データ、プロンプト、出力、ログにも分類と保持条件が必要ですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。データの取得元と利用権、保存場所、供給者による再利用、削除確認も確認しよう。モデルそのものにも知的財産・機密性・完全性上の価値がある。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><div class="dialogue-avatar dialogue-avatar--maki" aria-hidden="true">まき</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まず学習で改善したい要件を絞り、少ないデータや合成データで実現できるか比較します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><div class="dialogue-avatar dialogue-avatar--ai" aria-hidden="true">AI</div><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>最終的な目的・例外・残余リスクの承認は人間の権限者が行う。私は比較や論点整理を手伝うが、許可は出せない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名を消せば匿名だと考えていましたが、時刻や場所、任務の組み合わせから個人が分かる場合があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その可能性はある。仮名化と匿名化を区別し、他のデータとの照合や再識別のリスクを評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>訓練データだけでなく、評価用データ、プロンプト、出力、ログにも分類と保持条件が必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。データの取得元と利用権、保存場所、供給者による再利用、削除確認も確認しよう。モデルそのものにも知的財産・機密性・完全性上の価値がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まず学習で改善したい要件を絞り、少ないデータや合成データで実現できるか比較します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar dialogue-avatar--ai" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>最終的な目的・例外・残余リスクの承認は人間の権限者が行う。私は比較や論点整理を手伝うが、許可は出せない。</p></div></div>
 </div>
 <h2>専門知識：情報分類・取扱いの総合、AIモデル・訓練データ・プライバシー</h2>
 <p><strong>範囲：</strong>AIモデルや訓練データは、D2の資産分類・取扱い・プライバシーを現代のデータ資産へ適用する例であり、独立した公式サブドメインや追加の試験目標ではない。</p>
