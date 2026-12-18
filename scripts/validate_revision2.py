@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run focused structural, question, metadata, and case checks for CISSP draft 2."""
 from collections import Counter
+import csv
 from html import unescape
 from html.parser import HTMLParser
 import re
@@ -121,6 +122,8 @@ mock_positions=Counter()
 mock_domains=Counter()
 mock_forms=Counter()
 mock_difficulty=Counter()
+mock_order=[]
+final_keys={}
 
 for path in files:
     src=path.read_text(encoding="utf-8")
@@ -139,8 +142,8 @@ for path in files:
     if "Bloggerタイトル: 【CISSP】" not in src:
         ERRORS.append(f"{path.name}: Blogger title metadata is missing CISSP prefix")
     production_status = re.search(r"^制作ステータス:.*$", src, re.M)
-    if not production_status or "第2稿" not in production_status.group(0):
-        ERRORS.append(f"{path.name}: production status still reflects draft 1 or is missing")
+    if not production_status or "第2稿" not in production_status.group(0) or "独立校閲完了" not in production_status.group(0):
+        ERRORS.append(f"{path.name}: production status is not finalized draft 2")
     old=source_head(path)
     for field in ("記事番号", "Bloggerタイトル", "ファイル名", "パーマリンク", "ラベル"):
         before=re.search(rf"^{field}:.*$",old,re.M)
@@ -172,11 +175,12 @@ for path in files:
             if row:
                 regular.append((number,row))
                 regular_positions[row["key"]]+=1
+                final_keys[f"{number:03}-{i}"]=row["key"]
     else:
         sections=list(re.finditer(r"<section\b[^>]*class=[\"'][^\"']*mock-question[^\"']*[\"'][^>]*>(.*?)</section\s*>",src,re.I|re.S))
         if len(sections)!=100:
             ERRORS.append(f"{path.name}: found {len(sections)} mock questions, expected 100")
-        for q in sections:
+        for display_index,q in enumerate(sections,1):
             part=q.group(1)
             qid=re.search(r"id=[\"']q(\d+)[\"']",q.group(0),re.I)
             om=re.search(r"<ol\b[^>]*type=[\"']A[\"'][^>]*>(.*?)</ol\s*>",part,re.I|re.S)
@@ -190,6 +194,7 @@ for path in files:
             if row:
                 mock.append((int(qid.group(1)),row))
                 mock_positions[row["key"]]+=1
+                final_keys[f"069-Q{qid.group(1)}"]=row["key"]
             meta=visible(detail.group(1))
             dm=re.search(r"難易度\s*[:：]\s*(基礎|標準|応用)",meta)
             fm=re.search(r"出題形式\s*[:：]\s*(知識|比較|状況判断)",meta)
@@ -198,8 +203,39 @@ for path in files:
             else: ERRORS.append(f"{path.name} Q{qid.group(1)}: difficulty label missing from answer")
             if fm: mock_forms[fm.group(1)]+=1
             else: ERRORS.append(f"{path.name} Q{qid.group(1)}: form label missing from answer")
-            if dom: mock_domains[dom.group(1)]+=1
+            if dom:
+                mock_domains[dom.group(1)]+=1
+                mock_order.append((display_index, qid.group(1), dom.group(1)))
+                if not re.search(rf"<h3>Question {display_index:03}</h3>",part):
+                    ERRORS.append(f"mock display number mismatch at {display_index}")
+                if f"設問ID:</strong> Q{qid.group(1)}" not in key_text:
+                    ERRORS.append(f"mock stable ID missing from explanation Q{qid.group(1)}")
             else: ERRORS.append(f"{path.name} Q{qid.group(1)}: domain label missing from answer")
+
+if {x[1] for x in mock_order} != {f"{i:03}" for i in range(1,101)}:
+    ERRORS.append("mock stable IDs do not cover Q001–Q100")
+if any(a[2]==b[2] for a,b in zip(mock_order,mock_order[1:])):
+    ERRORS.append("adjacent mock questions have the same domain")
+if any(a[1]["key"]==b[1]["key"]==c[1]["key"] for a,b,c in zip(mock,mock[1:],mock[2:])):
+    ERRORS.append("mock answer positions repeat more than twice")
+review=ROOT/"docs/review"
+with (review/"revision-2-mock-display-order.csv").open(newline="",encoding="utf-8") as f:
+    mapping=list(csv.DictReader(f))
+actual_order=[{"display_number":f"{n:03}", "stable_question_id":f"069-Q{qid}", "domain":f"D{dom}"} for n,qid,dom in mock_order]
+if mapping != actual_order:
+    ERRORS.append("mock display-order mapping differs from HTML")
+with (review/"revision-2-final-independent-answer-ledger.csv").open(newline="",encoding="utf-8") as f:
+    ledger=list(csv.DictReader(f))
+if len(ledger)!=307 or {r["question_id"]:r["independent_answer"] for r in ledger}!=final_keys:
+    ERRORS.append("independent answer ledger differs from final HTML keys")
+with (review/"revision-2-quality-comparison.csv").open(newline="",encoding="utf-8") as f:
+    scores=list(csv.DictReader(f))
+fields=("technical","coverage","clarity","story","questions","html_sources_safety")
+if len(scores)!=70 or {r["episode"] for r in scores}!={f"{i:03}" for i in range(1,71)}:
+    ERRORS.append("quality scores do not cover all 70 articles")
+for r in scores:
+    if sum(int(r[k]) for k in fields)!=int(r["draft2_total"]):
+        ERRORS.append(f"score arithmetic mismatch: {r['episode']}")
 
 if len(regular)!=207:
     ERRORS.append(f"collected {len(regular)} regular questions, expected 207")

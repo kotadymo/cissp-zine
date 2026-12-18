@@ -27,7 +27,7 @@ episode,draft1_total,draft2_initial_total,draft2_total,technical,coverage,clarit
 026,90,89,95,24,15,14,18,14,10,,,postfix_recheck_pass
 027,92,92,97,25,15,15,17,15,10,,,postfix_recheck_pass
 028,90,88,95,24,15,14,18,14,10,,,postfix_recheck_pass
-029,90,86,95,23,12,14,16,15,10,,,postfix_recheck_pass
+029,90,86,95,24,15,14,17,15,10,第2稿内訳合計90点を訂正。3.7公式版差とAI脅威3例を明示し任務の受入条件を具体化。技術24・範囲15・物語17に編集再評価。,最終修正は編集担当の再評価であり別担当による再採点は未実施。,editorial_final_recheck
 030,91,91,95,24,15,14,18,14,10,,,postfix_recheck_pass
 031,90,91,95,24,15,14,18,14,10,,,postfix_recheck_pass
 032,91,84,95,25,15,14,16,15,10,,"Story still repeats a small amount of urgency and measurement-condition setup; technical content, questions, and case resolution are clear. Total remains 95.",postfix_recheck_pass
