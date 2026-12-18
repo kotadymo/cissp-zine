@@ -45,4 +45,4 @@ PLAN.mdの6項目・100点配点を維持し、各記事は執筆担当と異な
 
 ## 完了記録
 
-第2稿の本文、設問、独立レビュー、両版Outline監査、最終QAを完了。実測値と残存指摘は `docs/review/revision-2-final-audit.md`、工程結果は `docs/writing-progress.md` に記録する。Git反映結果はコミット・push後に追記する。
+第2稿の本文、設問、独立レビュー、両版Outline監査、最終QAを完了。第2稿コミット `3233881` を `origin/main` へ通常pushした。実測値と残存指摘は `docs/review/revision-2-final-audit.md`、工程結果は `docs/writing-progress.md` に記録する。
