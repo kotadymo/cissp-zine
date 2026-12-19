@@ -12,11 +12,27 @@ Bloggerタイトル: 【CISSP】安全なソフトウェア開発ライフサイ
 制作ステータス: 第3稿・校閲完了・Blogger未投稿
 アイキャッチ案: 任務支援アプリの受入条件を確認する設計レビュー
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>リリース直前の検査で問題が見つかったとき、開発チームに修正を頼めば十分でしょうか。</strong>セキュリティを企画、設計、構築、検証、運用の各段階に組み込み、開発の進め方に合った受入条件を決める方法を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-062.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第062話：安全な開発ライフサイクル。要件から受入れまで安全にを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-062.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>画面の完成と任務の準備は同じではない</h2>
 <p>オービット支援局では、現場の連絡員が使う任務支援アプリの試作が進んでいた。運用訓練まで三週間。開発チームは一週間ごとに動く画面を見せ、現場担当は紙の連絡表を置き換えたいと急ぐ。ところが、記録に含まれる情報の分類、利用者ごとの閲覧範囲、通信断時の代替手順は、受入条件に書かれていなかった。セキュリティ担当には一名しか割けず、全ての試験を最後にまとめる案も出ている。</p>
 <p>「公開前の脆弱性検査で安全を確かめればいい」という意見に、まきはすぐ反対せず、検査の対象と判定条件を尋ねた。検査で見つけられるのは、設定された範囲・機能・データ条件に限られる。保存期間や誤宛先の影響を決める業務要件が曖昧なら、合格結果が出ても必要な保護を測れない。検査を増やすだけで不足した要求を補うことはできなかった。</p>

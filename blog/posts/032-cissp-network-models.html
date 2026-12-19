@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】OSI・TCP/IPモデルとIPネットワーク｜�
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: オービット支援局の状況室に、三つの通信報告が続けて届いた。ひとつは拠点端末が無線LANに参
-アイキャッチ予定: cissp/images/cissp-032.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-032.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>通信の仕組みを層に分けよう！</strong> 「通信不可」を層ごとの仮説へ分けるため、OSIとTCP/IP、IPv4/IPv6、宛先形態の対応を整理します。原因を層名だけで断定せず、観測点を比較して次に集める証拠を選びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-032.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第032話：ネットワークの基本。OSI・TCP/IPを層で理解を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-032.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>合同演習まで一時間。三拠点から「通信が不安定」と報告が届き、ネットワーク班は一括経路切替を提案した。ところが端末の時計は互いにずれ、観測場所や対象サービスも記録ごとに違う。まきは正常な拠点まで止める危険を避けるため、変更をいったん保留し、比較できる証拠を集める段取りを示した。</p>
 <p>各班には、許可された監視情報から照会・応答の時刻、観測点、サービス名を同じ形式で記録してもらう。現場責任者が判断に必要とするのは原因の推測ではなく、利用者への影響と確認済みの状態だ。まきは担当者名と相関IDも付け、別の班が後から追える形に整えた。</p>

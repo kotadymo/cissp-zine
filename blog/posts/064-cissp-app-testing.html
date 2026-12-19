@@ -12,11 +12,27 @@ Bloggerタイトル: 【CISSP】アプリケーションのセキュリティ検
 制作ステータス: 第3稿・校閲完了・Blogger未投稿
 アイキャッチ案: 検査結果の範囲と受入基準を並べる品質レビュー
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>自動検査の画面に「重大な指摘なし」と表示されれば、アプリケーションは安全でしょうか。</strong>検査方式ごとの対象と限界を理解し、リスクに見合う組合せ、承認された範囲、修正後の再試験を計画する方法を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-064.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第064話：アプリケーション検査。検査方式と限界を把握を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-064.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>二つの報告が食い違う</h2>
 <p>現場連絡をまとめる任務支援アプリの受入れ会議は、翌朝の運用訓練まで36時間という制約の中で始まった。ソースコードを読む静的検査（SAST）は、案件詳細を返す処理に高リスクの認可指摘を出していた。一方、稼働中の画面を試す動的検査（DAST）の報告には、その問題が記録されていない。開発責任者は「実行して出なかったのだから誤検知ではないか」と説明し、現場責任者は訓練に間に合わせたいと求めた。</p>
 <p>まきは会議資料に、検査環境の版、対象URL、認証状態、テストデータ、除外経路を並べた。DASTの実行記録には匿名利用者の基本画面だけがあり、認証後の案件詳細経路は対象に含まれていなかった。ただし、この記録だけでSASTの指摘が実際に悪用できるとも、誤検知だとも言えない。検査が見た範囲と、まだ見ていない範囲が分かったところだった。</p>

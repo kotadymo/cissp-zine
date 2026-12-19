@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】セキュリティ評価｜安全性はどうや
 アイキャッチ案: 評価室の計画ボードと馬木まき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>「検査に合格しました」という一文だけで、システムを安全と判断できるでしょうか。</strong> 稼働承認前に何を、どの基準で評価するかを決め、評価結果の保証範囲と限界を理解します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-048.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第048話：セキュリティ評価。範囲と独立性を確認を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-048.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>稼働前レビューの席で</h2><p>オービット支援局では、連絡基盤S01の変更案を稼働前に審査していた。担当者は動作確認の合格を示したが、資料には試験した構成と本番構成の差、除外した連携先、判定基準がない。業務責任者は予定どおりの稼働を望み、会議は「何を確かめた合格なのか」を説明できずに止まった。</p><p>まきは、稼働判断に必要な問いを並べた。評価対象は変更部分かS01全体か、どの脅威と要件を見るのか、どの証拠が承認条件を支えるのか。実装者が自分の設定を確認する場合、独立した保証をどこまで得られるかも論点に加えた。</p><p>支援ナビゲーターは資産台帳と承認記録を探しやすく整理したが、合否やリスク受容は決めない。まきは資産所有者、運用担当、評価者に確認し、試験前に範囲・基準・責任者を合意する案をまとめた。結果を見てから基準を変えると、都合のよい結論に寄るためだ。</p><p>責任者から「連携先を除いて合格と書けないか」と問われ、まきは確認済みの部分結果と未評価の境界を分けるよう提案した。運用責任者は除外された連携先の承認記録と構成差分を次の稼働判定会議までにそろえる。資料を受けた後、S01の所有者が追加評価か限定導入かを判断することになり、評価は未実施のまま記録された。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>動作試験の合格は確認できました。でも、情報の機密性や運用時の権限まで評価されたとは限りません。</p></div></div>

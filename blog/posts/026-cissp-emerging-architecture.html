@@ -13,11 +13,27 @@ Bloggerタイトル: 【CISSP】多様なシステム設計｜小さな機器に
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>小さなセンサーと大規模なサーバを、同じ更新・認証・停止のルールで管理できるでしょうか。</strong> 設備監視の提案から、IoT、ICS、組込み、エッジ、API、コンテナ、サーバレスなどを用途に応じて保護する考え方を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-026.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第026話：多様なシステム設計。小さな機器にも安全設計を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-026.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>設備監視の提案に欠けていた条件</h2>
 <p>救援活動の資材を保管する施設で、温度や電源の状態を監視するセンサーを導入する案が出た。センサーは少量のデータを送る小型機器で、倉庫の制御設備や施設ネットワークと一部の通信経路を共有する。提案書は「機器は小さく、扱うデータも限られる」と説明し、一般の事務端末と同じ更新周期で管理するとしていた。</p>
 <p>まきは、機器の大きさや処理能力だけではリスクを判断できないと考えた。もし測定値が遅れたり誤ったりすれば、保管物の劣化を見逃す可能性がある。設備に接続されているなら、停止や変更が現場の安全・可用性へ与える影響も確認が必要だ。</p>

@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】BIAと事業継続の復旧目標｜任務が止
 アイキャッチ案: 業務依存関係図にS01とS02の目標時間を書き込む場面。
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>システムを復旧する順番は、機器の価格だけで決められるでしょうか。</strong> 連絡サービスS01の依存関係と業務影響を調べ、MTPD、RTO、RPOを区別して、復旧順序を業務責任者と決める方法を学びます。</p>
 <p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-010.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第010話：BIAと復旧目標。重要業務から復旧するを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-010.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>停止シナリオから業務をたどる</h2>
 <p>オービット支援局の継続計画会議で、連絡基盤S01が使えなくなった場合の復旧順序を見直すことになった。技術チームは大型機器から戻す案を出したが、現地の支援担当は、連絡基盤に入れないと承認済みの情報を取り出せないと伝える。局長は、どの業務がどの時点で許容できなくなるのかを把握したい。</p>
 <p>まきは、S01の重要度を高とする資産台帳を確認した。サービス定義ではS01はID管理サービスS02に依存する。S02が使えなければS01自体が動いても利用者が正しく認証できない可能性がある。依存関係を無視した復旧計画は、システムが起動しているという理由だけで、業務が復旧したように見せてしまう。</p>

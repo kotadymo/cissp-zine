@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】TLS・IPsec・SSHと通信経路の保護｜暗�
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 遠隔地の医療支援チームから、連絡文書の閲覧、拠点間のネットワーク接続、保守端末への管理アク
-アイキャッチ予定: cissp/images/cissp-033.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-033.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>暗号化された通信なら全部同じ？</strong> TLS、IPsec、SSHは通信を保護する範囲が異なります。接続終端、相手認証、証明書・鍵の運用、アプリ認可をどう確かめるかを、委託先の接続案で学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-033.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第033話：安全な通信プロトコル。TLS・IPsec・SSHを使い分けを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-033.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>遠隔地の医療支援チームから、連絡文書の閲覧、拠点間のネットワーク接続、保守端末への管理アクセスを一つの暗号化方式で統一したいと相談があった。企画書には「通信はすべて暗号化」とあるものの、誰がどの端点まで保護を担うか、公開鍵証明書をどう検証するかが記載されていない。</p><p>接続の可否を急いで答えるより、各責任者が何を承認するかを明らかにすることが、任務を予定どおり安全に進める条件だとまきは考えた。</p>
 <p>まきは申請を文書閲覧、拠点間接続、管理保守の三用途に分け、両端、暗号化終端、相手認証、許可操作の記入欄を作った。候補方式はまだ決めず、暗号化方式名だけでは端から端までの保護を説明できないと伝えた。</p>

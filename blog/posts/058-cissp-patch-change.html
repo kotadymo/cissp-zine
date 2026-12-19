@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】脆弱性と変更管理｜急いで更新して
 アイキャッチ案: 緊急更新のリスクと復旧案を比べるまき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>重大な更新を急ぐべきか、サービスを守るため延期すべきか。判断には何が必要でしょうか。</strong> 脆弱性対応の優先度を見極め、パッチの試験・承認・展開・検証・ロールバックを一連の変更管理として扱います。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-058.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第058話：脆弱性と変更管理。緊急更新と復旧を両立を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-058.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>期限付きの更新通知</h2><p>重要な連絡サービスS01の構成要素に、提供元から更新通知が届いた。修正対象は示されているが、適用時の周辺機器との互換性は未検証だ。任務担当者はすぐ適用すべきだと主張し、運用担当は停止の可能性を懸念する。まきは「急ぐか延期するか」だけで会議を終えないよう、確認事項を整理した。担当者の試験記録には対象構成の識別子がなく、複数の周辺機器をまとめて「互換」と記していた。まきは試験対象と残る構成差を分けるよう求めた。</p><p>対象版の有無、公開範囲、脅威状況、資産の重要性、既存の補完統制を確認し、業務停止の影響と試験時間を比べる。技術的な緊急度は重要な材料だが、業務判断を代替しない。何もしない場合も無検証で変更する場合も、それぞれ残るリスクがある。</p><p>まきは限定的な検証、承認済みの作業時間、事前バックアップ、監視強化、復旧条件を一つの案にまとめた。延期するなら、例外の期限、責任者、代替措置、再評価日も明記する。ナビゲーターは選択肢を整理するが、更新や例外の承認は権限を持つ担当者が行う。</p><p>会議は更新の実施を保留し、変更担当が次の審査までに互換性試験と切り戻し条件の証拠を提出することになった。まきは未確認の構成要素と承認待ちを台帳に残し、リスク所有者が結果を見て適用か期限付き例外かを判断するよう記録した。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>通知は重要ですが、すべての資産に同じ緊急度で適用するとは限りません。対象バージョンと露出を確認します。</p></div></div>

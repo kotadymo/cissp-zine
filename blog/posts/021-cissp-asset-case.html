@@ -13,11 +13,27 @@ Bloggerタイトル: 【CISSP】情報分類・取扱いの総合、AIモデル�
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>支援AIの性能を高めるため、過去の任務資料を訓練データとして渡してほしいと依頼された。モデルに読み込ませれば機密情報も安全になるだろうか。データ分類、目的、権限、プライバシー、保存先、再利用、削除条件をまとめて評価し、AIが提案を行う範囲と人間の責任を明確にする必要がある。</strong></p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D2の出題比率は2024年版10%、2027年版12%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-021.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第021話：AIとデータ資産。訓練データにも保護責任を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-021.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で見つかった課題</h2>
 <p>支援ナビゲーターの更新チームが、新しい訓練データを求めた。候補には一般的な任務手順のほか、支援先担当者の連絡内容、過去の質問、個人に結び付く注記が混じっていた。開発担当者は「氏名を外してから提供すればよい」と提案するが、データセットの保存先、外部提供者による再利用、保持期間はまだ資料に書かれていない。</p>
 <p>AIの訓練や評価にはデータが必要でも、あらゆる情報を学習に使う権利があるとは限らない。データの利用目的が元の収集時に示した目的と異なることもある。仮名化した記録を他の情報と照合すれば個人に再結合される可能性があり、モデルから機微情報が漏れるリスクも検討対象になる。モデル、訓練データ、評価データ、プロンプト、出力、ログのそれぞれに所有者と保護要件が必要だ。</p>

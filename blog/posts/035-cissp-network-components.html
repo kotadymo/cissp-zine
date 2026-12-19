@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】ネットワーク機器・統制と保守｜通
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 拠点の機器台帳を見直すと、保守期限が近いファイアウォール、設定責任者が記載されていない無線
-アイキャッチ予定: cissp/images/cissp-035.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-035.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>通信機器も管理対象です！</strong> 機器の機能、構成変更、保守期限、冗長性を一つの統制記録へ結びます。現在動いているかだけで判断せず、障害時の挙動を証拠で確かめます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-035.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第035話：ネットワーク機器の管理。保守・設定・責任者を記録を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-035.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>拠点の機器台帳を見直すと、保守期限が近いファイアウォール、設定責任者が記載されていない無線コントローラー、予備電源の試験記録が見当たらないスイッチが見つかった。運用チームは「通信は今できている」と説明するが、故障時や誤設定時の対応を誰が担うかが曖昧である。まきは機器の機能だけでなく、ライフサイクルと継続性も確認することにした。</p>
 <p>まきは台帳で装置の識別子、管理面、所有者、サポート終了日、予備部品を照合した。二つの電源入力が見えるだけでは、同じ配電盤やUPSに依存していないか分からない。故障を推定せず、切替試験と保守履歴を求めた。</p>

@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】運用統制｜日常の運用にもルールが
 アイキャッチ案: 変更記録と媒体の受け渡しを照合するまき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>小さな日常作業を記録しなければ、重大な変更との違いをどう判断できるでしょうか。</strong> 構成管理、最小権限、職務分離、作業交代、SLA、媒体の保護を日々の運用に結び付けます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-056.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第056話：日常の運用統制。変更と媒体の記録を照合を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-056.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>交代時に見つかった差分</h2><p>日勤から夜勤への引継ぎで、まきは構成台帳にない設定差分と、所在が分からない暗号化媒体の記録を見つけた。運用担当者は定例作業の一部だと言うが、作業票に目的と承認者がなく、返却確認もない。作業票は手書きで、記載者と入力時刻も未記入だった。まきは原票を保全し、記入者を確認する担当を決めた。直ちに不正や紛失と断定せず、必要な確認事項を分ける。予定表には同じ時間帯の定期保守が載っており、その作業範囲も調査対象に加えた。夜間ログには成功コードしか残らず、対象機器と実施内容は別の運用記録にある。保管期間が短いため、まきは当番責任者に該当時間帯の記録を先に保全するよう頼んだ。</p><p>変更申請、承認、実施、検証を一人が担えば、誤りを発見しにくい。職務分離は常に完全な二人承認を求めるものではないため、まきはチーム規模と作業リスクに応じた相互確認やログレビューも候補にした。</p><p>媒体は持出し、保管、輸送、返却、消去まで追跡する。まきは貸出時と返却時の記録責任者、媒体ID、時刻を別々に追える管理票を確認した。支援ナビゲーターは不足欄の整理を助けるが、記録の差だけで原因や不正は断定しない。</p><p>当番責任者は翌朝までに設定差分の申請・実施記録と媒体IDの貸出・返却記録を照合し、結果を台帳責任者へ渡す。まきは確認前の二件を「未確認」のまま記録し、必要な報告や是正は照合結果に基づいて所有者が判断するよう引き継いだ。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>台帳にない差分と返却記録の欠落は確認事項です。ただちに不正と断定する証拠はありません。</p></div></div>

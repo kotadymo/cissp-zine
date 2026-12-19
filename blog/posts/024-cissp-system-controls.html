@@ -13,11 +13,27 @@ Bloggerタイトル: 【CISSP】システム保護の仕組み｜端末の安全
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>カタログに「TPM搭載」「セキュアブート対応」と書かれていれば、安全な端末と言えるでしょうか。</strong> 新端末の調達仕様を比べながら、制御要件、メモリ保護、信頼基盤と検証の関係を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-024.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第024話：システム保護の仕組み。信頼できる端末を検証を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-024.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>調達表に並ぶ機能名</h2>
 <p>任務用端末の更新に向け、支援局の調達チームは複数機種の仕様表をレビュー会議へ持ち込んだ。表には、トラステッド・プラットフォーム・モジュール（TPM）、セキュアブート、メモリ保護機能、暗号化ストレージの欄がある。いずれも「対応」と表示されているが、製品ごとに有効化の条件や管理方法は異なる。</p>
 <p>まきは、前回の設計モデルの話を思い出し、機能の有無だけで要求達成と扱わないようにした。端末の起動時にどのソフトウェアを信頼するのか、測定値を誰が評価するのか、端末が紛失した場合に鍵をどう扱うのか。調達要件には、導入後の設定、更新、監視、廃止まで含めなければならない。</p>

@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】ネットワーク性能・監視・容量計画
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 遠隔会議の音声が途切れ、現場から画像の共有に時間がかかると報告された。ネットワーク担当者は
-アイキャッチ予定: cissp/images/cissp-039.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-039.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>安全でも遅すぎたら任務は失敗？</strong> 帯域、スループット、遅延、ジッタ、損失、SNRは異なる指標です。任務の品質目標を測定可能に定め、観測と容量判断を結びつける方法を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-039.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第039話：ネットワーク性能と監視。業務要件と容量を測るを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-039.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>遠隔会議の音声が途切れ、現場から画像の共有に時間がかかると報告された。ネットワーク担当者は回線帯域を増やす案を出したが、測定値はピーク時間の断続遅延、ジッタ、Wi-Fiの電波品質、サービス側の処理待ちを区別していない。任務責任者は、どの程度の品質なら安全な救援調整ができるのかを知りたい。まきは測定計画を整える。</p>
 <p>目標値を決める前に、何を測った値かを揃える必要がある。平均値だけの報告には欠測時間、ピーク時間、端末・経路別の内訳がないため、まきは利用者影響と測定区間を明記した再抽出を依頼した。</p>

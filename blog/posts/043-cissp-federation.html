@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】フェデレーション・SAML・OIDCと信頼�
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 新しい人道支援パートナーの職員が、既存の組織アカウントで支援局のポータルへ入れるよう、ID
-アイキャッチ予定: cissp/images/cissp-043.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-043.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>別組織のIDを信用していいの？</strong> フェデレーションでは、相手組織のIDを信頼する条件とアプリ内の権限付与を分けます。SAML、OIDC、OAuthの役割と信頼応答の検証を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-043.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第043話：フェデレーションと信頼。別組織のIDを検証するを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-043.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>新しい人道支援パートナーの職員が、既存の組織アカウントで支援局のポータルへ入れるよう、ID連携を求めている。提案には「フェデレーションとOAuthを使う」とあるが、どの組織が本人確認を行い、どの属性が共有され、誰がポータル上の権限を決めるかは書かれていない。まきは相手組織を信頼することと、個々のアクセス要求を許可することを分けて審査する。</p>
 <p>相手方のIDプロバイダーを信頼するだけでは、対象利用者やポータル上の権限は決まらない。まきは識別子の対応、発行者・対象・有効期限・署名の検証、属性の最小化、連携終了時の無効化を確認項目にした。</p>

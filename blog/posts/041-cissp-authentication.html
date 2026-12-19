@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】MFA・パスキー・認証保証の選択｜パ
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 次の現地任務では、連絡先の登録、機密情報の承認、一般的な社内ポータルなど、影響の異なるシス
-アイキャッチ予定: cissp/images/cissp-041.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-041.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>パスワードだけで本人だといえますか？</strong> MFA、パスキー、本人確認の違いを理解し、操作の影響と利用者の条件に応じた認証強度を考えます。登録、紛失、回復まで含むライフサイクルを確認します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-041.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第041話：多要素認証とパスキー。リスクに応じて認証を選ぶを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-041.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>次の現地任務に向け、連絡先登録、機密情報の承認、一般ポータルを同じログイン方式に統一したいとの案が出た。ある担当者はパスワードの定期変更で十分と言い、別の担当者は生体認証を全員に求めたいと言う。まきは便利さと強さだけの競争にせず、失敗時の影響から考え直した。</p>
 <p>対象には情報の閲覧だけでなく承認操作も含まれる。まきは業務所有者にアカウントごとの必要水準を尋ね、本人確認、端末登録、認証器の紛失、代替手段、回復後の失効を方式比較と同じ表に載せた。</p>

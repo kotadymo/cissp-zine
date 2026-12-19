@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】サービス・AIエージェントの非人間I
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md、data/access_requests.csv（AR03: I04→A04 / limited_review / pending）
 アイキャッチ案: 支援ナビゲーターAI I04は、これまで資料の検索候補や比較表を提示する提案専用として運用
-アイキャッチ予定: cissp/images/cissp-047.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-047.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>AIにも身分証明が必要です！</strong> サービスやAIエージェントにも固有の非人間ID、責任者、認証情報、許可操作が必要です。提案能力と実行権限を分け、期限・失効・監査を含むライフサイクルを設計します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-047.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第047話：サービス・AIのID管理。非人間IDにも責任者をを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-047.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <p><small>AIエージェントの事例は、非人間ID・サービスアカウント管理の原則を適用する編集上の応用例です。独立した公式試験項目としては扱いません。</small></p>
 <h2>任務で起きたこと</h2>
 <p>支援ナビゲーターAI I04は、資料の検索候補や比較表を示す提案専用として使われてきた。新しい業務担当者は記録更新や外部通知も任せたいと提案したが、対象データ、誤処理時の責任者、停止条件は示されていない。まきは出力の品質とアクセス範囲を別の審査にする。</p>

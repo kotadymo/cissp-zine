@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】無線LAN・モバイル・衛星通信の安全
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 移動拠点では、現地職員用Wi-Fi、医療センサー間の近距離通信、携帯網、衛星回線という複数
-アイキャッチ予定: cissp/images/cissp-036.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-036.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>無線でつなぐときに何を守る？</strong> Wi-Fi、Bluetooth、Zigbee、携帯網、衛星回線を認証、端末、環境、可用性の視点で比較します。方式名や電波到達だけでは任務で必要な安全性や品質を確認できません。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-036.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第036話：無線・モバイル通信。接続方式に応じて保護を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-036.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>移動拠点で使う通信として、職員用Wi-Fi、医療センサーの近距離接続、携帯網、衛星回線が候補に挙がった。担当者は電波が届けばよいと考えているが、認証、端末管理、遮蔽物、妨害、電源、料金、代替手段は比べられていない。まきは回線を決める前に業務ごとの停止影響を聞いた。</p>
 <p>音声連絡とセンサー更新では、必要な遅延や再送条件が違う。建物や地形、端末の更新頻度も現場ごとに異なるため、まきは本部の一般表だけで採用を決めない方針にした。音声が途切れた時と古いセンサー値が残った時の安全影響を、それぞれ現地責任者に確かめる。</p>

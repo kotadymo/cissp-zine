@@ -12,11 +12,27 @@ Bloggerタイトル: 【CISSP】安全なコーディングの基本｜入力を
 制作ステータス: 第3稿・校閲完了・Blogger未投稿
 アイキャッチ案: 入力条件と認可要件をコードレビューで照合する場面
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>利用者が入力した値を画面に表示するだけなら、そのまま使っても問題ないでしょうか。</strong>入力検証、出力時の処理、認可、秘密情報の保護、APIの設計とレビューを通じて、欠陥を予防し、修正を確認する考え方を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織、人物、事件、データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-066.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第066話：安全なコーディング。入力と認可の境界を守るを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-066.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>住所欄の入力をそのまま記録するのか</h2>
 <p>任務支援アプリのレビュー会で、開発者は現場から届いた連絡先を保存する画面を説明していた。形式が異なる入力を受け付けるため、値をそのまま処理し、確認画面にも表示する設計になっている。利用者からは柔軟で便利だが、設計書には文字数、許容形式、保存先、出力先、誰が更新できるかが具体的に書かれていない。</p>
 <p>まきは「利用者の入力を検証しましょう」とだけ伝えても不十分だと考えた。入力欄ごとに、業務で必要な値と範囲を所有者に確認する必要がある。値がデータベースへ保存されるのか、画面へ表示されるのか、別サービスへ送られるのかによって、追加する保護が異なるためだ。</p>

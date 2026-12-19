@@ -13,11 +13,27 @@ Bloggerタイトル: 【CISSP】暗号の実装リスク｜暗号が強くても
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>強い暗号アルゴリズムを使っているのに、なぜ情報が危険にさらされるのでしょうか。</strong> 暗号解析、実装上の欠陥、サイドチャネル、中間者、認証情報、ランサムウェアを、防御の設計と判断の視点から学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-029.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第029話：暗号の実装リスク。強い暗号も運用が重要を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-029.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>暗号レビューで見つかった疑問</h2>
 <p>支援局の技術レビューでは、連絡データに標準的な暗号ライブラリを使う設計が確認された。設計書には「強度の高い暗号を採用」とある一方、古い互換設定を許可する理由、鍵を読み取れる運用者、証明書の検証動作、端末のロック方針が別々の資料に分かれていた。</p>
 <p>まきは、アルゴリズムの名前が正しいなら暗号化した情報は安全だと考えかけた。しかし、端末で平文を表示したままなら画面やメモリから情報が見える。秘密鍵が漏れたり、通信相手の身元を確認しなかったりすれば、暗号処理自体が成功していても、相手やデータを取り違える可能性がある。</p>

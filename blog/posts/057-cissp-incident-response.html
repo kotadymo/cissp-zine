@@ -12,14 +12,30 @@ Bloggerタイトル: 【CISSP】インシデント対応 検知・分析・封�
 対象Outline: ISC2 CISSP Exam Outline 2024-04-15適用版（2026-12-17時点の現行版）。公式2027版は2027-04-15適用。2026-12-17に取得し、8領域・比率・62の最上位項目番号/見出しを確認。記事本文の逐項対応は別途照合。
 使用データ: data/events.csv（EV03）、data/evidence.csv（E03）、data/services.csv（S01）
 アイキャッチ案: 青い監視室で未確認アラートを検討する馬木まき。疑いと確認済みを分けた表示。
-アイキャッチ予定: cissp/images/cissp-057.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-057.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>監視画面に異常が表示されたとき、すぐに漏えいと断定してよいのでしょうか。</strong> 未確認の異常イベントを起点に、証拠保全、対応権限、業務影響、復旧と事後改善を状況判断として学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-057.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第057話：インシデント対応。疑いと確定を分けて動くを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-057.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>未確認のアラートが届いた朝</h2><p>2027年1月18日、支援局の連絡基盤S01に関する異常報告EV03が記録され、E03として証拠候補の保全が始まった。状態は未確認で、機密情報の外部流出は確認されていない。職員の一人は漏えいを心配し、別の一人は誤検知なら通常業務を続けたいと言った。運用卓の当番表には、停止判断を知らせる先と報告時刻が別々に記されていた。まきはEV03の記録時刻とE03の取得記録を見比べ、出来事の順序が追える状態か確かめた。利用部門からの問い合わせには、確定した事実と調査中の点を分けて説明し、憶測が広がらないようにした。次の定時報告に向け、緊急連絡手順と通常業務への影響を整理した。</p><p>連絡基盤を不用意に止めれば救援活動に影響し、根拠なく放置すれば進行中の被害を見逃す可能性もある。まきは前話の来歴記録に照らし、E03の取得経路とS01の業務影響を別々に確かめた。</p><p>ナビゲーターは状況整理を助けるが、サービス停止や対外発表を承認しない。職員には未確認の噂を広げず、必要な業務情報だけを伝える。切迫した危険への封じ込めは、既定の権限経路で判断する。</p><p>対応責任者は次の定時更新までに観測事実と未確認事項を更新票にまとめる。新たな証拠が組織の分類基準を満たした場合、同責任者がEV03の分類を見直す。漏えい、原因、影響範囲は現時点で確定していない。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>EV03は未確認ですね。でも、何も起きていないと決めるのも早いです。対応チームに報告し、E03の保全状況を確かめます。</p></div></div>

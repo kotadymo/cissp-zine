@@ -13,11 +13,27 @@ Bloggerタイトル: 【CISSP】採用・異動・退職、契約者と委託者
 共通CSS: blog/css/blogger-dialogue.css
 画像: 会話アイコン挿入済み・アイキャッチ未挿入
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>異動が決まった人のアカウントに、以前の任務で必要だった権限が残っていたら、まず何を確認するでしょうか。人事上の変更をアクセス制御へ正確につなぐことは、採用・異動・退職（Joiner, Mover, Leaver: JML）管理の基本です。権限が残る事実は重要な統制上の問題ですが、それだけで情報が閲覧された、あるいは侵害が起きたと断定することはできません。</strong></p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。試験項目番号は2024年版に対応し、2027年版の公式PDF全文も確認済みです。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-011.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第011話：人事とアクセス管理。採用・異動・退職を連携を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-011.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で見つかった課題</h2>
 <p>オービット支援局の運用会議に、組織変更一覧とアクセス権レビューの差分が届いた。人事システムではI03の担当が「新任任務」に変わっている一方、S02の権限一覧には旧任務のロールが残っていた。I03は現職であり、アカウントの停止通知はない。資料の受け渡しは急いでいるが、差分を見たまきは影響範囲を確認するよう依頼した。</p>
 <p>権限一覧だけでは、だれがいつどの情報にアクセスしたかは分からない。まきは画面に「侵害」と書きかけたが、確認前の推測と記録上の事実を分けることにした。利用履歴の確認は、承認された手順と必要な範囲に限る。</p>

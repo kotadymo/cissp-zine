@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】監視と検知｜アラートが多すぎて判
 アイキャッチ案: 監視アラートを業務リスクで整理するまき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>アラートが増えるほど、組織の安全が高まるのでしょうか。</strong> ログ収集、イベント相関、脅威情報、SIEM・SOAR・UEBA、誤検知、AI支援の限界を整理します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-055.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第055話：監視と検知。アラートをリスクで評価を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-055.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>赤い通知が止まらない</h2><p>支援局の監視室に夜間アラートが積み上がった。多くは定期保守や承認済み変更に関係していたが、普段と異なるアクセスの候補も混じる。分析担当者は負荷を下げるため一部を抑止したいと言う。まきは、件数を減らした後も重要な兆候を見落とさない仕組みが必要だと考えた。当番表では確認担当が複数人に分かれ、引継ぎ欄が空いていた。彼女は重要通知の確認者と、ルール変更を承認する責任者を運用記録で照合した。</p><p>ログの時刻ずれ、IDの不一致、欠落があるとイベントを結び付けにくい。脅威情報も古かったり環境に合わなかったりすれば、無関係な警告が増える。まきは資産の重要性、影響、検知の確度、対応期限からトリアージを点検し、データ品質も同時に確認するよう求めた。</p><p>自動化は繰り返し作業を支援するが、誤判定で重要アカウントやサービスが止まる操作には、権限、承認、停止条件が要る。まきは誤検知候補を一件選び、変更記録と業務予定に照らしてから、対象を限定したルール変更を試す案を出した。全通知の停止は採用しなかった。</p><p>監視責任者は例外理由、承認者、期間を記録し、変更後の重要アラートと抑止イベントを翌日のレビューまでにサンプル確認する。まきは見逃しの可能性を未検証として残し、その結果を見てルール維持か復帰かを責任者が判断するよう記録した。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>件数だけを減らすと、必要なアラートまで見えなくなります。まず何を検知したいのかを決めたいです。</p></div></div>

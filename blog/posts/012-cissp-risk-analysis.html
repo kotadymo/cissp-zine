@@ -12,14 +12,30 @@ Bloggerタイトル: 【CISSP】リスク定量評価 SLE・ARO・ALEと対策�
 対象Exam Outline: 2024年4月15日適用版（2026年12月17日時点で現行）。2027年4月15日適用版の公式PDF全文確認済み
 使用データ: data/risks.csv（R01）、data/expected_results.json（risk）
 アイキャッチ案: 予算審査の机で損失期待値と対策費を比較する馬木まき。青い計算パネル。
-アイキャッチ予定: cissp/images/cissp-012.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-012.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>年間100万円の期待損失に30万円の対策費を払うべきでしょうか。</strong> 架空の支援局のリスク登録簿を使い、定量評価・定性評価・残余リスクと対策の費用効果を解説します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-012.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第012話：定量的リスク分析。SLE・ARO・ALEと対策費を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-012.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>予算会議に持ち込まれたリスク登録簿</h2>
 <p>映画の任務では、使える時間や資源に制限がある。すべての可能性に同じだけ人員を割けないように、情報セキュリティの対策費も限られる。限られた予算で事業への影響を抑えるためには、何を優先し、何を残すかの根拠が求められる。</p>
 <p>支援局の会議室では、次年度の対策予算を決める資料が並べられていた。前回までに責任と業務影響を確認したまきは、リスクR01の評価票を手にした。連絡基盤に関係する資産A01について、担当者は価値1000万円、想定した一回の損失割合20%、年間発生頻度0.5回という仮定を記録している。</p>

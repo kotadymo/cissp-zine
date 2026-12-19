@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】PAM・JIT・緊急特権アクセス｜管理者
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: S01連絡基盤の保守中、運用担当者から「調査を早めるため、管理者権限を数名に終日付与してほ
-アイキャッチ予定: cissp/images/cissp-046.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-046.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>管理者だから何でも許可される？</strong> PAM、JIT、職務分離、緊急アクセスは特権を必要な範囲と時間に限る設計です。緊急性を無視せず、発動条件、記録、事後確認を組織手順に沿って定めます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-046.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第046話：特権アクセス管理。承認・期限・記録を徹底を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-046.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>S01連絡基盤の保守中、運用担当者から「調査を早めるため、管理者権限を数名に終日付与してほしい」と緊急依頼が届いた。対象範囲、承認者、必要な操作、終了時刻、作業記録は未記入である。任務を止めたくない現場と、不要な特権を避けたいセキュリティ担当の間で意見が割れた。まきは緊急性を無視せず、権限を限定し追跡可能にする案を作る。</p>
 <p>まきは「調査を早める」という目的を具体的な保守作業へ分解し、対象・操作・影響範囲と必要時間を記入するよう依頼した。緊急時に事前承認を要するか、事後レビューを認めるかは、現場の安全を含む組織手順に照らして確認する。</p>

@@ -16,6 +16,7 @@ ARTICLE_AUDIT = ROOT / "docs/review/revision-3-article-audit.csv"
 EXPECTED = set(range(1, 71))
 SUMMARY_HEADING = "<h2>まきと支援ナビゲーターの振り返り</h2>"
 STATUS = "制作ステータス: 第3稿・校閲完了・Blogger未投稿"
+REVISION_2_BASELINE = "395a41f"
 MAKI_ICON = "https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp"
 NAVI_ICON = "https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-navi.webp"
 ERRORS = []
@@ -27,7 +28,7 @@ def visible(markup):
 
 def baseline(rel):
     return subprocess.run(
-        ["git", "show", f"origin/main:{rel}"], cwd=ROOT,
+        ["git", "show", f"{REVISION_2_BASELINE}:{rel}"], cwd=ROOT,
         check=True, capture_output=True, text=True,
     ).stdout
 
@@ -36,10 +37,21 @@ def metadata(markup):
     match = re.match(r"\s*<!--(.*?)-->", markup, re.S)
     if not match:
         return None
+    editable_status = ("制作ステータス:", "アイキャッチ予定:", "アイキャッチ制作状況:")
     return "\n".join(
         line for line in match.group(1).splitlines()
-        if not line.strip().startswith("制作ステータス:")
+        if not line.strip().startswith(editable_status)
     )
+
+
+def normalize_eyecatch(markup):
+    markup = re.sub(
+        r'<!-- アイキャッチ挿入位置 -->\s*<div class="separator"[^>]*>.*?</div>',
+        '<!-- アイキャッチ挿入位置 -->', markup, count=1, flags=re.S,
+    )
+    markup = re.sub(r"^アイキャッチ予定:.*(?:\r?\n)?", "", markup, flags=re.M)
+    markup = re.sub(r"^アイキャッチ制作状況:.*(?:\r?\n)?", "", markup, flags=re.M)
+    return markup
 
 
 def quiz_items(markup):
@@ -226,11 +238,32 @@ for path in paths:
     duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
     if duplicates:
         ERRORS.append(f"{path.name}: duplicate ids {duplicates}")
+    images = re.findall(r"<img\b[^>]*>", text, re.I)
+    roles = re.findall(r'<div class="dialogue-line dialogue-line--(maki|ai)"', text)
+    pairs = re.findall(r'<div class="dialogue-line dialogue-line--(maki|ai)">\s*(<img\b[^>]*>)', text, re.I)
+    eyecatch_tags = [tag for tag in images if re.search(r'class=["\'][^"\']*\bseries-eyecatch\b', tag)]
+    expected_eyecatch = f"https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-{number:03}.webp"
+    if len(eyecatch_tags) != 1:
+        ERRORS.append(f"{path.name}: expected exactly one series eyecatch")
+    elif (f'src="{expected_eyecatch}"' not in eyecatch_tags[0]
+          or f'data-original-width="1672"' not in eyecatch_tags[0]
+          or f'data-original-height="941"' not in eyecatch_tags[0]
+          or 'width="600"' not in eyecatch_tags[0]
+          or not re.search(r'alt=["\'][^"\']+["\']', eyecatch_tags[0])
+          or f'<a href="{expected_eyecatch}"' not in text):
+        ERRORS.append(f"{path.name}: eyecatch URL, alt text, or dimensions are incorrect")
+    marker_pos = text.find('<!-- アイキャッチ挿入位置 -->')
+    eye_pos = text.find('class="series-eyecatch"')
+    first_h2 = re.search(r'<h2\b', text, re.I)
+    if text.count('<!-- アイキャッチ挿入位置 -->') != 1 or not first_h2 or not (marker_pos < eye_pos < first_h2.start()):
+        ERRORS.append(f"{path.name}: eyecatch is not at the single marked position before the first h2")
+    if len(images) != len(roles) + 1 or len(pairs) != len(roles):
+        ERRORS.append(f"{path.name}: expected one eyecatch plus one registered icon per dialogue turn")
     if number == 69:
         if SUMMARY_HEADING in text or "dialogue-line" in text:
             ERRORS.append("069: mock exam must not contain added dialogue or recap")
-        text_without_status = re.sub(r"制作ステータス:[^\r\n]*", "制作ステータス: STATUS", text, count=1)
-        old_without_status = re.sub(r"制作ステータス:[^\r\n]*", "制作ステータス: STATUS", old, count=1)
+        text_without_status = normalize_eyecatch(re.sub(r"制作ステータス:[^\r\n]*", "制作ステータス: STATUS", text, count=1))
+        old_without_status = normalize_eyecatch(re.sub(r"制作ステータス:[^\r\n]*", "制作ステータス: STATUS", old, count=1))
         if text_without_status != old_without_status:
             ERRORS.append("069: mock exam changed from Revision 2 baseline")
         continue

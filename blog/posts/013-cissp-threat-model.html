@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】脅威モデリングと信頼境界｜設計図
 アイキャッチ案: 抽象化されたデータフローと信頼境界を設計者と確認する場面。
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>システムの設計図は、攻撃者を想像するためだけのものでしょうか。</strong> 新しい連絡サービスの設計会議を通して、資産、データフロー、信頼境界、STRIDE分類、対策候補を整理し、脅威モデルを設計改善に使う方法を学びます。</p>
 <p><small>本シリーズは映画「ミッション：インポッシブル」に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-013.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第013話：脅威モデリング。データフローと信頼境界を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-013.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>設計レビューの前に描く一枚の図</h2>
 <p>オービット支援局では、新しい連絡支援サービスの要件整理が始まった。画面案や業務フローはできていたが、利用者、外部委託先、ID管理、保管領域の間でデータがどう動くかは一枚の図になっていない。セキュリティレビューの依頼には「ネットワークは安全にする」とだけ書かれていた。</p>
 <p>まきは、過去の指摘を思い出し、最も強い暗号を選べばよいと考えた。しかし設計の問題は暗号だけではない。誰が資料を作成し、誰が承認し、誰が受け取るのか。外部サービスとの接点や管理者の権限、バックアップの保存先はどこか。利用者の操作とシステム間通信が分からなければ、必要な保護を選べない。</p>

@@ -12,15 +12,31 @@ Bloggerタイトル: 【CISSP】ネットワーク分割と信頼境界｜一つ
 対象Exam Outlineの版: 2024年4月15日適用版および2027年4月15日適用版を参照。2027版公式PDFの適用日、ドメイン名・比率、該当サブドメイン番号・見出しを2026年12月17日に確認。受験日に適用される版はISC2公式情報で確認する。
 使用データ: docs/case-baseline.md（設定の参照のみ）
 アイキャッチ案: 海外支援拠点から、救援調整端末、来訪者用Wi-Fi、設備監視機器、管理用端末を同じネットワ
-アイキャッチ予定: cissp/images/cissp-034.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-034.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 
 <article class="cissp-series-article">
 <p><strong>一つのネットワークに全部つなげていい？</strong> VLAN、VPN、VRF、マイクロセグメンテーションは異なる境界を作ります。必要な通信だけを通し、区画の作成と区画間制御・検証を分ける設計を学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。オービット支援局、人物、事件、情報は独自の架空設定であり、映画本編の組織・人物・場面を再現していません。ISC2および映画の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-034.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第034話：ネットワーク分割と境界。必要な通信だけを通すを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-034.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>任務で起きたこと</h2>
 <p>海外支援拠点から、救援調整端末、来訪者用Wi-Fi、設備監視機器、管理用端末を同じネットワークに接続したいと提案が届いた。現場の担当者は「パスワードがあれば安全」と説明するが、各端末が必要とする通信や、侵害時に影響が広がる範囲は整理されていない。任務を止めずに支援を続けるため、まきは許可する通信と分離境界の案を作る。</p>
 <p>まきは拠点管理者と業務所有者へ、設備センサーが調整サービスへ送る状態通知と、来訪者が必要とするインターネット閲覧を別々に確認した。開始元・宛先・方向が特定されるまで、VLANの追加だけで分離できるという案は審査保留にした。</p>

@@ -14,11 +14,27 @@ Bloggerタイトル: 【CISSP】評価とテスト｜脆弱性診断と侵入テ
 アイキャッチ案: 安全な試験計画を比較するまき（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>「検査をした」と言っても、その方法によって分かることは異なります。</strong> 脆弱性評価、侵入テスト、コードレビュー、インターフェース検査などの目的を比較し、権限と範囲を確認します。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-049.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第049話：評価とテスト。脆弱性診断と侵入テストを学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-049.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>二つの評価報告書</h2><p>支援局の審査会に二つの報告書が届いた。一方は承認済み構成を照合して弱点候補を並べ、もう一方は限定された試験環境で指定ケースを検証していた。部門責任者は後者の成功例を見て「システム全体を検査済み」と説明しようとしたが、報告書の表紙だけでは対象範囲が分からない。切替予定は翌朝で、準備会議には運用側の勤務表も置かれていた。まきは成功例を示した箇所だけでなく、注記と除外記録も開いた。</p><p>まきは名称ではなく、目的、対象版、期間、前提、権限、証拠、除外事項を対比した。画面の特定入力を試した結果から、別の連携や日々の運用まで安全とは言えない。会議ではレッド・ブルー・パープルチーム演習も案に出たが、S01への影響や提供者の許可がまだ整理されていなかった。</p><p>まきは隔離環境、書面の許可、禁止事項、連絡先、停止条件を確かめるよう求めた。ナビゲーターは各報告が答えた問いと未確認の範囲を整理するが、実施権限や結果の判定は担わない。</p><p>審査会は追加演習を保留し、報告担当が構成版と除外経路の根拠を次回会議までに追記する。サービス所有者は資料を確認後、追加評価の範囲と許可条件を決める。まきは既存報告の適用範囲を明記し、未確認の連携を評価済みとは扱わなかった。</p><h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar dialogue-avatar--maki" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/icon/icon-maki.webp" alt="" aria-hidden="true" width="66" height="66" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>脆弱性評価は候補を見つけて優先順位を付けるのに向いています。侵入テストは、定めた範囲で防御の組み合わせを検証する活動ですね。</p></div></div>

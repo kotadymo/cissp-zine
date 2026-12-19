@@ -10,16 +10,32 @@ Bloggerタイトル: 【CISSP】暗号技術の基礎 共通鍵・公開鍵・�
 対応する学習項目: 2024 Exam Outline 3.6; 2027 Exam Outline 3.6 (effective 2027-04-15)
 使用データ: data/assets.csv（A01）、data/services.csv（S01）
 アイキャッチ案: 連絡文書を囲む暗号・署名・ハッシュの青い概念パネル。
-アイキャッチ予定: cissp/images/cissp-027.webp（未生成）
+アイキャッチ予定: cissp/images/cissp-027.webp（確認済み）
 共通CSS: blog/css/blogger-dialogue.css
 対応ドメイン: D3 Security Architecture and Engineering (2024: 13%; 2027: 12.8%)
 対象Exam Outline: 2024-04-15適用版（2026-12-17時点の現行版）／2027-04-15適用版（公式PDF確認済み）
 会話アイコン: blog-img（馬木まき・支援ナビゲーター）挿入済み
+アイキャッチ制作状況: 生成・目視確認済み・GitHub mainアップロード済み・記事挿入済み
 -->
 <article class="cissp-series-article">
 <p><strong>暗号化すれば、文書の内容も送り主も信用できるのでしょうか。</strong> 連絡文書の保護要求から、暗号化、ハッシュ、MAC、デジタル署名、認証付き暗号を目的別に学びます。</p>
 <p><small>本シリーズは映画『ミッション：インポッシブル』に着想を得た非公式の独立教材です。組織・人物・事件・データは独自の架空設定であり、映画本編の出来事ではありません。ISC2および作品の権利者による公認教材ではありません。 試験範囲メモ：本文は2024年4月15日適用Outlineの項目を主基準とし、2027年4月15日適用版の対応項目も公式PDFで確認しています。D3の出題比率は2024年版13%、2027年版12.8%です。この記事は各版のCISSP全範囲を単独で網羅するものではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;">
+  <a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-027.webp"
+     style="display: block; padding: 1em 0; text-align: center;">
+    <img
+      class="series-eyecatch"
+      alt="第027話：暗号技術の基礎。暗号・ハッシュ・電子署名を学ぶアイキャッチ"
+      border="0"
+      width="600"
+      data-original-height="941"
+      data-original-width="1672"
+      src="https://raw.githubusercontent.com/kotadymo/blog-img/main/cissp/images/cissp-027.webp"
+      style="max-width: 100%; height: auto;"
+    />
+  </a>
+</div>
 <h2>暗号化だけでは答えられない要求</h2>
 <p>連絡基盤S01の更新会議で、情報資産A01の文書を関係機関へ共有する方法を検討した。資産の分類と設計原則は既に整理済みだが、所有者は未承認者に本文を読ませず、受領者が改変と送り主を確かめる根拠も求めている。まきは暗号化だけで全てを満たせるか、要求の根拠を確かめる。</p>
 <p>まきは暗号化済みというラベルを設計資料に付けようとしたが、要求欄の三つの条件が気になった。暗号化しただけで改変を必ず検知できるのか。誰が文書を作ったかを第三者に説明できるのか。鍵を持つ人が変わったらどうするのか。設計資料にはまだ答えがなかった。</p>
