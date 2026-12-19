@@ -25,5 +25,6 @@
 ## GitHub反映
 
 - `kotadymo/blog-img` main: `6ee5205` と `14301ae` — 25枚の文字レイアウト改善。
+- `kotadymo/cissp-zine` main: `18c65e5` — 進捗CSV、コンタクトシート、比較画像、品質改善レポートを反映。
 - 記事HTMLと画像URLは変更していない。既存URLのまま画像を差し替えた。
 - 詳細な修正記録は [`eyecatch-quality-improvement.md`](eyecatch-quality-improvement.md)、一覧は [`eyecatch-contact-sheet.webp`](eyecatch-contact-sheet.webp)、進捗は [`../eyecatch-progress.csv`](../eyecatch-progress.csv) を参照。

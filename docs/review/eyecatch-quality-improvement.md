@@ -32,6 +32,7 @@
 ## GitHubと検証
 
 - `kotadymo/blog-img` main に25枚を反映。最終画像コミットは `14301ae`。
+- `kotadymo/cissp-zine` main の `18c65e5` に、進捗CSV、コンタクトシート、比較シート、監査記録を反映。
 - 変更した25個のGitHub raw URLはHTTP 200。画像URLは維持しているため記事HTMLの変更はない。
 - `python scripts/validate_revision3.py`、`python scripts/validate_coverage.py`、`python scripts/validate_datasets.py`、`git diff --check` はすべてPASS。
 - 詳細な最終監査は [`eyecatch-final-audit.md`](eyecatch-final-audit.md)。
